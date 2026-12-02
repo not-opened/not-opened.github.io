@@ -37,6 +37,14 @@ const deck=[{category:'Landmark photo',prompt:landmark.prompt,choices:landmark.c
  })];
 const active=()=>chosen===current()&&VERSION===liveVersion(chosen);
 const nice=new Intl.DateTimeFormat('en',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+/* Friend challenge: ?day=YYYY-MM-DD&v=버전&s=점수. 링크의 점수는 발신자만 알리고 신원은 담지 않는다. */
+const challengeScore=(()=>{
+ const raw=query.get('s');
+ if(raw===null||!/^[0-5]$/.test(raw))return null;
+ return Number(raw);
+})();
+const challenge=challengeScore===null||!validRequest?null:{score:challengeScore,day:requestedDay,version:VERSION};
+const resultLine=(friend,mine)=>friend>mine?'your friend is ahead':friend<mine?'you are ahead':'it’s a tie';
 function records(store){
  try{
   const data=JSON.parse(localStorage.getItem(store)||'{}');
@@ -56,6 +64,29 @@ function updateBanner(){
  const best=active()&&Object.hasOwn(scored,key(today))?' · Best today: '+scored[key(today)]+'/5':'';
  $('streak').textContent=(run?run+'-day streak':'Play daily to build a streak')+best;
  $('today').hidden=active();
+}
+function renderFriend(){
+ const box=$('friend');
+ if(!box)return;
+ if(!challenge){box.hidden=true;return;}
+ const label=nice.format(new Date(challenge.day*86400000));
+ const today=challenge.day===current();
+ const played=records(challenge.version==='2'?NEW_STORE:OLD_STORE)[key(challenge.day)];
+ const play=$('friend-play'), badge=$('friend-badge'), text=$('friend-text');
+ box.hidden=false;
+ box.classList.toggle('done',typeof played==='number');
+ badge.textContent=today?'Challenge from a friend':'Challenge from a friend · '+label;
+ play.href='?day='+key(challenge.day)+'&v='+challenge.version+'&s='+challenge.score;
+ if(typeof played==='number'){
+  text.textContent='Your friend scored '+challenge.score+'/5 on these five questions. You scored '+played+'/5 — '+resultLine(challenge.score,played)+'. You can play the same five questions again.';
+  play.textContent='Play the same five questions again';
+ }else if(today){
+  text.textContent='A friend scored '+challenge.score+'/5 on today’s five questions. Play the same set and see if you can beat it.';
+  play.textContent='Play today’s five questions';
+ }else{
+  text.textContent='A friend scored '+challenge.score+'/5 on the '+label+' challenge. You can still play the same five questions and compare.';
+  play.textContent='Play the '+label+' questions';
+ }
 }
 function saveScore(value){
  if(!active()){updateBanner();return;}
@@ -106,15 +137,25 @@ function result(){
  $('score').textContent=score+' / '+deck.length;
  $('breakdown').replaceChildren(...deck.map((q,k)=>el('li',q.category+' · '+(answers[k]?'Correct':'Missed')+' · '+q.label)));
  $('share-status').textContent='';$('share-url').hidden=true;$('result-title').focus();
+ const box=$('challenge-result');
+ if(challenge&&chosen===challenge.day){
+  const date=chosen===current()?'':' ('+nice.format(new Date(chosen*86400000))+')';
+  box.hidden=false;
+  box.textContent='Friend challenge'+date+': your friend scored '+challenge.score+'/5 · you scored '+score+'/5 — '+resultLine(challenge.score,score)+'.';
+ }else box.hidden=true;
+ $('friend').hidden=true;
 }
 $('next').addEventListener('click',()=>{if(answers.length!==i+1)return;if(++i===deck.length)result();else draw(true);});
-$('replay').addEventListener('click',()=>{i=0;answers=[];draw(true);});
+$('replay').addEventListener('click',()=>{i=0;answers=[];draw(true);renderFriend();});
 $('share').addEventListener('click',async()=>{
- const u=new URL(location.pathname,location.origin);u.searchParams.set('day',key(chosen));u.searchParams.set('v',VERSION);
+ const score=answers.filter(Boolean).length;
+ const u=new URL(location.pathname,location.origin);u.searchParams.set('day',key(chosen));u.searchParams.set('v',VERSION);u.searchParams.set('s',score);
  const url=u.href, title='Daily Korea Quiz';
- if(navigator.share)try{await navigator.share({title,text:'Can you beat my score on the same five questions?',url});return;}catch(e){if(e.name==='AbortError')return;}
+ const when=chosen===current()?'today’s':nice.format(new Date(chosen*86400000))+'’s';
+ const text='I scored '+score+'/5 on '+when+' Daily Korea Quiz. Can you beat it?';
+ if(navigator.share)try{await navigator.share({title,text,url});return;}catch(e){if(e.name==='AbortError')return;}
  try{await navigator.clipboard.writeText(url);$('share-status').textContent='Challenge link copied.';}
  catch{const f=$('share-url');f.value=url;f.hidden=false;f.focus();f.select();$('share-status').textContent='Copy this link to send the exact same quiz.';}
 });
 window.addEventListener('pageshow',updateBanner);
-updateBanner();draw();
+updateBanner();renderFriend();draw();
