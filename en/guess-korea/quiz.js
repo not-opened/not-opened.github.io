@@ -17,11 +17,47 @@ const expand = [
  ['FOvxnIRfRFg','buseok','Interlocking wooden brackets beneath a traditional roof','Which temple in Yeongju is home to Muryangsujeon Hall?',['Bongjeongsa Temple','Sudeoksa Temple','Buseoksa Temple'],2,'부석사 무량수전','Muryangsujeon is an old wooden hall at Buseoksa in Yeongju. Its interlocking wooden brackets are easier to see when you look up from beneath the eaves.','Muryangsujeon_at_Buseoksa_02.jpg','Bernard Gagnon','0','영주','Muryangsujeon Hall at Buseoksa']
 ];
 items.push(...expand.map(([id,image,alt,prompt,choices,correct,ko,fact,file,author,license,city,name])=>({id,image,alt,prompt,choices,correct,ko,fact,file,author,license,city,name})));
+const extra = [
+ ['namsan','namsan','A tall observation tower silhouetted against a sunset','This tower looks out over Seoul from Namsan. Which landmark is it?',['Busan Tower','N Seoul Tower','LOTTE World Tower'],1,'남산서울타워','Namsan is the hill; N Seoul Tower sits at the top.','Ride the Namsan cable car or take a walking trail up the hill.','서울','Namsan Tower sunset, Seoul.jpg','Rtflakfizer','CC BY-SA 4.0'],
+ ['gwangjang','gwangjang','A covered market aisle lined with stalls','Which Seoul market is known for mung bean pancakes and rows of food stalls?',['Gwangjang Market','Noryangjin Fish Market','Yangnyeongsi Herb Market'],0,'광장시장','Look for bindaetteok, savory pancakes made with ground mung beans.','Try a pancake from the food aisle and check the posted price before ordering.','서울','Korea-Seoul-Gwangjang Market-01.jpg','ayustety','CC BY-SA 2.0'],
+ ['bukchon','bukchon','A sloping alley lined with tiled-roof houses','Which Seoul neighborhood is known for alleys lined with traditional hanok homes?',['Hongdae','Yeouido','Bukchon Hanok Village'],2,'북촌 한옥마을','Hanok are traditional Korean houses. Bukchon is still a residential neighborhood.','Keep voices down and check posted visitor hours before entering the residential lanes.','서울','Bukchon Hanok Village.jpg','Penmerahpenbiru','CC BY-SA 3.0'],
+ ['Y7xNqbUogE8','seokjo','A pale building with tall columns and a triangular pediment behind a garden','Which palace building looks more like a European mansion than a Korean throne hall?',['Injeongjeon Hall','Seokjojeon Hall','Geunjeongjeon Hall'],1,'덕수궁 석조전','The columns and triangular pediment make this Deoksugung building stand out.','Compare it with the tiled roofs elsewhere in Deoksugung. Check tour rules before planning to go inside.','서울','Seokjojeon.jpg','Kimhs5400 (블루시티)','CC BY-SA 4.0'],
+ ['Ta5ID3xbyY0','gyeonghoeru','A broad tiled pavilion on columns beside a palace pond','Which Gyeongbokgung pavilion stands beside a rectangular pond?',['Gyeonghoeru Pavilion','Sujeongjeon Hall','Geunjeongjeon Hall'],0,'경복궁 경회루','Gyeonghoeru was used for royal banquets. Its columns lift the main floor above the water.','Walk along the pond for a view of the whole pavilion.','서울','Gyeonghoeru Pavilion at Gyeongbokgung Palace.jpg','Suohros','CC0 1.0'],
+ ['pEeZvUrvcoA','bunhwangsa','A low pagoda made of many dark rectangular stones','Which Gyeongju pagoda looks as if it were built with dark bricks?',['Dabotap Pagoda','Seokgatap Pagoda','Bunhwangsa Stone Pagoda'],2,'분황사 모전석탑','The small blocks were cut from stone to resemble bricks.','Look for the stone figures and carved details around the base.','경주','Korea-Gyeongju-Bunhwangsa-Three story stone pagoda-02.jpg','Alain Seguin','CC BY 3.0'],
+ ['O3oJfyU04U8','jinju','A long tiled-roof pavilion in Jinju Fortress','This pavilion overlooks the Namgang River. Where is it?',['Chokseongnu Pavilion, Jinju','Woljeonggyo Bridge, Gyeongju','Gwanghallu Pavilion, Namwon'],0,'진주 촉석루','Chokseongnu is a riverside pavilion inside Jinju Fortress.','Pair the fortress with a walk along the Namgang River.','진주','Choksuk Pavillion-JinjuCastle.jpg','Knag Byeong Kee','CC BY 3.0'],
+ ['jeonju','jeonju','A view over traditional tiled rooftops with blossoms at the edge','Which city is home to this hanok village, known for its traditional roofs and local food?',['Incheon','Jeonju','Sokcho'],1,'전주한옥마을','Jeonju’s hanok village is in the city center, near Gyeonggijeon Shrine.','Pair a walk among the tiled roofs with a bowl of Jeonju bibimbap.','전주','Jeonju Hanok Village 20230408 003.jpg','Mobius6','CC BY-SA 4.0'],
+ ['haeundae','haeundae','A broad sandy beach backed by a city skyline','Which Busan beach is this wide stretch of sand near Dongbaekseom?',['Dadaepo Beach','Songdo Beach','Haeundae Beach'],2,'해운대해수욕장','Haeundae is a city beach with high-rises close to the sand.','For a longer walk, continue toward Dongbaekseom at the western end.','부산','Haeundae beach in Busan.jpg','Jon Åslund','CC BY 2.0'],
+ ['haenyeo','haenyeo','A diver in a dark wetsuit crouching beside a net by the sea','What are Jeju’s traditional women free divers called?',['Haenyeo','Mudang','Pansori singers'],0,'제주 해녀박물관','Haenyeo gather seafood by holding their breath rather than using air tanks.','The map points to the Haenyeo Museum in Gujwa, where you can learn about their tools and traditions.','제주','Korea-Jeju-Haenyeo-02.jpg','karendotcom127','CC BY 2.0','Jeju haenyeo'],
+ ['gwangalli','gwangalli','An illuminated suspension bridge viewed across the water at night','From which Busan beach is the illuminated Gwangan Bridge directly across the water?',['Haeundae Beach','Gwangalli Beach','Dadaepo Beach'],1,'광안리해수욕장','Gwangan Bridge spans the bay in front of Gwangalli.','Walk the beachfront after dark for the bridge view in the photo.','부산','Gwangan Bridge and Gwangalli Beach - Gwangalli2721.jpg','lumoplank','CC0 1.0'],
+ ['IUv1IaUpmW0','mokpo','A red-brick building with contrasting pale trim','This red-brick building once housed a consulate. Which city is it in?',['Gunsan','Incheon','Mokpo'],2,'목포근대역사관 1관','This is Mokpo Modern History Museum No. 1, in a former Japanese consulate.','Look for the museum’s No. 1 building on the map, not the separate No. 2 site.','목포','Mokpo Modern History Museum (Building 1) 20241005 001.jpg','Mobius6','CC BY-SA 4.0','Mokpo Modern History Museum No. 1']
+];
+items.push(...extra.map(([id,image,alt,prompt,choices,correct,ko,fact,tip,city,file,author,licenseLabel,name])=>({id,image,alt,prompt,choices,correct,ko,fact,tip,city,file,author,licenseLabel,name})));
+const extraByImage = Object.fromEntries(items.map(p=>[p.image,p]));
+const themed = (name, guide, images) => ({name,guide,items:images.map(image=>extraByImage[image])});
 const packs = {
  gyeongju:{name:'Historic Gyeongju', items:items.slice(0,3), guide:'gyeongju'},
  seoul:{name:'Palaces & Gates of Seoul', items:items.slice(3,8), guide:'seoul'},
  beyond:{name:'Beyond Seoul', items:items.slice(8,12), guide:'beyond'},
- all:{name:'Around Korea', items, guide:'all'}
+ all:{name:'Original Korea Challenge', items:items.slice(0,12), guide:'all'},
+ city:themed('Seoul Streets & Skylines','seoul',['namsan','gwangjang','bukchon','gw','heung','sung']),
+ palaces:themed('Palaces & Pavilions','seoul',['seokjo','gyeonghoeru','inj','geun','wolji','buseok']),
+ heritage:themed('Historic Korea','gyeongju',['observatory','pagoda','bunhwangsa','jeong','jinju','jeonju']),
+ coast:themed('Coast & Islands','beyond',['haeundae','haenyeo','gwangalli','gam','sea','mokpo']),
+};
+packs.all24={name:'Around Korea', guide:'all', items:[...packs.city.items,...packs.coast.items,...packs.heritage.items,...packs.palaces.items]};
+const tips = {
+ wolji:'Try a stroll along the pond after dusk for reflections of the lit pavilions.',
+ observatory:'Pair this stop with a walk past the nearby royal tomb mounds.',
+ pagoda:'In the temple courtyard, compare Dabotap with the plainer Seokgatap.',
+ gw:'Step back into Gwanghwamun Square for a wider view.',
+ inj:'Look for the stone markers lined up in the courtyard.',
+ geun:'Walk across the courtyard to see the raised terrace from the front.',
+ heung:'Look for the nearby Seoul City Wall walking route.',
+ sung:'Combine the gate with a visit to nearby Namdaemun Market.',
+ gam:'Stay on public lanes and keep voices down around homes.',
+ sea:'Look out over the cone from the coast if you would rather skip the climb.',
+ jeong:'Walk around the pagoda to see how its layered roofline changes with the light.',
+ buseok:'Look up from beneath the eaves to see the wooden joinery.',
 };
 const guides={
  gyeongju:['Plan two days in Gyeongju','https://ktrip-notes.blogspot.com/2026/11/gyeongju-in-2-days-easy-autumn.html'],
@@ -33,7 +69,7 @@ const byId = new Map(items.map(item=>[item.id,item]));
 const query = new URL(location.href).searchParams;
 const entries = query.getAll('set');
 const incoming = entries[0]?.split(',') || [];
-const selected = Object.hasOwn(packs,query.get('region')) ? query.get('region') : 'gyeongju';
+const selected = Object.hasOwn(packs,query.get('region')) ? query.get('region') : 'city';
 const match = entries.length===1 && new Set(incoming).size===incoming.length && Object.keys(packs).find(key=>packs[key].items.length===incoming.length && incoming.every(id=>byId.has(id)&&packs[key].items.includes(byId.get(id))));
 const pack = packs[match || selected];
 const deck = match ? incoming.map(id=>byId.get(id)) : pack.items;
@@ -66,11 +102,15 @@ function answer(i){
  });
  at('verdict').textContent=(correct?'Correct: ':'Not quite. It’s ')+answerName(p)+' ('+p.ko+').';
  at('detail').textContent=p.fact;
+ at('tip').textContent=p.tip || tips[p.image];
  at('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.ko+' '+(p.city||'경주'));
- at('credit').href=GUIDE+p.file;
- at('credit').textContent='Photo: '+(p.author||'Bernard Gagnon')+' (resized; display may crop)';
- at('license').href=p.license&&p.license!=='0'?'https://creativecommons.org/licenses/by-sa/'+p.license+'/':'https://creativecommons.org/publicdomain/zero/1.0/';
- at('license').textContent=p.license&&p.license!=='0'?'CC BY-SA '+p.license:'CC0 1.0';
+ const credit=at('credit'), license=at('license');
+ credit.href=GUIDE+encodeURIComponent(p.file.replaceAll(' ','_'));
+ credit.textContent='Photo: '+(p.author||'Bernard Gagnon')+' (resized; display may crop)';
+ const label=p.licenseLabel || (p.license&&p.license!=='0'?'CC BY-SA '+p.license:'CC0 1.0');
+ const parts=/^CC (BY-SA|BY) ([0-9.]+)$/.exec(label);
+ license.href=parts?'https://creativecommons.org/licenses/'+parts[1].toLowerCase()+'/'+parts[2]+'/':'https://creativecommons.org/publicdomain/zero/1.0/';
+ license.textContent=label;
  at('reveal').hidden=false;at('feedback').textContent=at('verdict').textContent;
  at('next').textContent=index+1===deck.length?'See my score':'Next photo';at('next').hidden=false;at('next').focus();
 }
@@ -82,6 +122,7 @@ function result(){
 }
 function link(){
  const url=new URL(location.pathname,location.origin);
+ url.searchParams.set('region',match || selected);
  url.searchParams.set('set',deck.map(p=>p.id).join(','));
  return url.href;
 }
