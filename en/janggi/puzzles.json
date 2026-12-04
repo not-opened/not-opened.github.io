@@ -1,0 +1,1444 @@
+[
+ {
+  "id": "chariot-basics",
+  "stage": "Move the pieces",
+  "stageNo": 1,
+  "name": "The chariot (차)",
+  "task": "Move the green chariot straight ahead without jumping a piece.",
+  "mode": "only",
+  "actor": [
+   4,
+   6,
+   "차",
+   "Chariot",
+   "chariot"
+  ],
+  "pieces": [
+   [
+    4,
+    3,
+    "卒",
+    "Red Soldier",
+    true,
+    "soldier"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 4,
+    "y": 4,
+    "tip": "Two points straight ahead and nothing in between. That is a legal chariot move.",
+    "ok": true
+   },
+   {
+    "x": 3,
+    "y": 5,
+    "tip": "A chariot does not cut a corner. It travels along ranks and files."
+   },
+   {
+    "x": 4,
+    "y": 2,
+    "tip": "The red soldier stands in the way. A chariot cannot jump over a piece."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "horse-basics",
+  "stage": "Move the pieces",
+  "stageNo": 1,
+  "name": "The horse (마)",
+  "task": "Which L-shaped move has an open first step?",
+  "mode": "only",
+  "actor": [
+   4,
+   5,
+   "마",
+   "Horse",
+   "horse"
+  ],
+  "pieces": [
+   [
+    4,
+    4,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 3,
+    "y": 3,
+    "tip": "The first step upward is blocked by the green soldier. The horse cannot make that move."
+   },
+   {
+    "x": 6,
+    "y": 4,
+    "tip": "One point right, then one point diagonally up-right. The first point is clear.",
+    "ok": true
+   },
+   {
+    "x": 5,
+    "y": 3,
+    "tip": "This move also starts upward through the occupied point."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "cannon-basics",
+  "stage": "Move the pieces",
+  "stageNo": 1,
+  "name": "The cannon (포)",
+  "task": "Capture a red soldier by jumping exactly one piece.",
+  "mode": "only",
+  "actor": [
+   4,
+   7,
+   "포",
+   "Cannon",
+   "cannon"
+  ],
+  "pieces": [
+   [
+    4,
+    5,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ],
+   [
+    4,
+    3,
+    "卒",
+    "Red Soldier",
+    true,
+    "soldier"
+   ],
+   [
+    6,
+    7,
+    "包",
+    "Red Cannon",
+    true,
+    "cannon"
+   ],
+   [
+    2,
+    7,
+    "卒",
+    "Red Soldier",
+    true,
+    "soldier"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 4,
+    "y": 3,
+    "tip": "The green soldier is the single screen. The cannon jumps it and takes the red soldier.",
+    "ok": true
+   },
+   {
+    "x": 2,
+    "y": 7,
+    "tip": "There is no screen between the cannon and that red soldier, so the cannon cannot move there."
+   },
+   {
+    "x": 6,
+    "y": 7,
+    "tip": "A cannon never captures another cannon, and this line has no screen either."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "general-basics",
+  "stage": "Move the pieces",
+  "stageNo": 1,
+  "name": "The general (궁)",
+  "task": "Which marked point is a legal one-point move for the general?",
+  "mode": "only",
+  "actor": [
+   4,
+   8,
+   "궁",
+   "General",
+   "general"
+  ],
+  "pieces": [],
+  "choices": [
+   {
+    "x": 4,
+    "y": 9,
+    "tip": "One point down the file, still inside the general’s nine-point palace.",
+    "ok": true
+   },
+   {
+    "x": 2,
+    "y": 8,
+    "tip": "A general never leaves its palace. That point is one file outside."
+   },
+   {
+    "x": 4,
+    "y": 6,
+    "tip": "That point is just above the palace, so the general cannot go there."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "elephant-basics",
+  "stage": "Move the pieces",
+  "stageNo": 1,
+  "name": "The elephant (상)",
+  "task": "The elephant steps one point straight, then two points diagonally. Which route is clear?",
+  "mode": "only",
+  "actor": [
+   4,
+   6,
+   "상",
+   "Elephant",
+   "elephant"
+  ],
+  "pieces": [
+   [
+    4,
+    5,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ],
+   [
+    2,
+    5,
+    "卒",
+    "Red Soldier",
+    true,
+    "soldier"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 2,
+    "y": 3,
+    "tip": "The first straight step upward is blocked by the green soldier."
+   },
+   {
+    "x": 7,
+    "y": 4,
+    "tip": "One step right, then two points diagonally up-right. Both intermediate points are clear.",
+    "ok": true
+   },
+   {
+    "x": 1,
+    "y": 4,
+    "tip": "The second intermediate point is occupied by a red soldier, so the elephant cannot land there."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "guard-basics",
+  "stage": "Move the pieces",
+  "stageNo": 1,
+  "name": "The guard (사)",
+  "task": "Choose the one-point diagonal move that keeps the guard inside its palace.",
+  "mode": "only",
+  "actor": [
+   3,
+   9,
+   "사",
+   "Guard",
+   "guard"
+  ],
+  "pieces": [
+   [
+    4,
+    7,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 4,
+    "y": 8,
+    "tip": "The corner and the palace centre are joined by a marked diagonal. A guard may step along it.",
+    "ok": true
+   },
+   {
+    "x": 2,
+    "y": 9,
+    "tip": "That point is outside the palace. Guards never leave their own nine points."
+   },
+   {
+    "x": 2,
+    "y": 8,
+    "tip": "Also outside the palace, so a guard cannot move there."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "soldier-basics",
+  "stage": "Move the pieces",
+  "stageNo": 1,
+  "name": "The soldier (병)",
+  "task": "The green side moves toward the top of the board. Which move is legal for this soldier?",
+  "mode": "only",
+  "actor": [
+   4,
+   5,
+   "병",
+   "Soldier",
+   "soldier"
+  ],
+  "pieces": [],
+  "choices": [
+   {
+    "x": 5,
+    "y": 5,
+    "tip": "One point sideways. Unlike a western chess pawn, a Janggi soldier can step left or right.",
+    "ok": true
+   },
+   {
+    "x": 4,
+    "y": 6,
+    "tip": "A soldier never retreats. For green, one point toward the bottom is backward."
+   },
+   {
+    "x": 5,
+    "y": 4,
+    "tip": "A soldier only gains a forward diagonal inside the enemy palace, and this point is outside it."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "escape-chariot-file",
+  "stage": "Check and escape",
+  "stageNo": 2,
+  "name": "Step off the chariot’s file",
+  "task": "The general is in check. Which marked move gets it out of check?",
+  "mode": "escape",
+  "actor": [
+   4,
+   8,
+   "궁",
+   "General",
+   "general"
+  ],
+  "pieces": [
+   [
+    5,
+    1,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    4,
+    0,
+    "車",
+    "Red Chariot",
+    true,
+    "chariot"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 3,
+    "y": 8,
+    "tip": "The red chariot only sweeps the file it stands on, so one file across is safe.",
+    "ok": true
+   },
+   {
+    "x": 5,
+    "y": 8,
+    "tip": "That squares up the two generals on an open file, which Janggi does not allow."
+   },
+   {
+    "x": 4,
+    "y": 7,
+    "tip": "Still on the checked file, so the chariot keeps hitting the general."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "escape-cannon-line",
+  "stage": "Check and escape",
+  "stageNo": 2,
+  "name": "Leave the cannon’s line",
+  "task": "The general is in check. Which marked move gets it out of check?",
+  "mode": "escape",
+  "actor": [
+   4,
+   8,
+   "궁",
+   "General",
+   "general"
+  ],
+  "pieces": [
+   [
+    3,
+    1,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    4,
+    0,
+    "包",
+    "Red Cannon",
+    true,
+    "cannon"
+   ],
+   [
+    4,
+    4,
+    "卒",
+    "Red Soldier",
+    true,
+    "soldier"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 5,
+    "y": 7,
+    "tip": "Off the cannon’s file, the general is out of the line of fire.",
+    "ok": true
+   },
+   {
+    "x": 4,
+    "y": 9,
+    "tip": "Still on the cannon’s file, so the cannon keeps firing at the general."
+   },
+   {
+    "x": 2,
+    "y": 8,
+    "tip": "That point is outside the palace, so the general cannot move there at all."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "escape-capture-checker",
+  "stage": "Check and escape",
+  "stageNo": 2,
+  "name": "Take the piece that checks",
+  "task": "The general is in check. Which marked move ends the check?",
+  "mode": "escape",
+  "actor": [
+   0,
+   6,
+   "차",
+   "Chariot",
+   "chariot"
+  ],
+  "pieces": [
+   [
+    4,
+    8,
+    "궁",
+    "Green General",
+    false,
+    "general"
+   ],
+   [
+    5,
+    1,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    3,
+    6,
+    "馬",
+    "Red Horse",
+    true,
+    "horse"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 3,
+    "y": 6,
+    "tip": "The chariot takes the horse, and the general is no longer attacked.",
+    "ok": true
+   },
+   {
+    "x": 1,
+    "y": 7,
+    "tip": "A chariot does not cut a corner, so this is not a legal chariot move."
+   },
+   {
+    "x": 2,
+    "y": 6,
+    "tip": "The chariot stops short of the horse, so the general is still in check."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "escape-block-the-line",
+  "stage": "Check and escape",
+  "stageNo": 2,
+  "name": "Put a piece in the way",
+  "task": "The general is in check. Which marked move stops the check?",
+  "mode": "escape",
+  "actor": [
+   0,
+   5,
+   "차",
+   "Chariot",
+   "chariot"
+  ],
+  "pieces": [
+   [
+    4,
+    8,
+    "궁",
+    "Green General",
+    false,
+    "general"
+   ],
+   [
+    3,
+    1,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    4,
+    0,
+    "包",
+    "Red Cannon",
+    true,
+    "cannon"
+   ],
+   [
+    4,
+    3,
+    "卒",
+    "Red Soldier",
+    true,
+    "soldier"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 4,
+    "y": 5,
+    "tip": "The chariot becomes a second piece on the file, so the cannon’s shot stops at it.",
+    "ok": true
+   },
+   {
+    "x": 1,
+    "y": 6,
+    "tip": "A chariot cannot move diagonally, so this move is not allowed."
+   },
+   {
+    "x": 3,
+    "y": 5,
+    "tip": "Off the checked file, so the cannon still reaches the general."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "escape-two-checks",
+  "stage": "Check and escape",
+  "stageNo": 2,
+  "name": "Two checks at once",
+  "task": "The general is in check from two pieces. Which marked move escapes both?",
+  "mode": "escape",
+  "actor": [
+   4,
+   8,
+   "궁",
+   "General",
+   "general"
+  ],
+  "pieces": [
+   [
+    3,
+    1,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    4,
+    0,
+    "車",
+    "Red Chariot",
+    true,
+    "chariot"
+   ],
+   [
+    0,
+    8,
+    "包",
+    "Red Cannon",
+    true,
+    "cannon"
+   ],
+   [
+    1,
+    8,
+    "卒",
+    "Red Soldier",
+    true,
+    "soldier"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 5,
+    "y": 7,
+    "tip": "That corner is off the chariot’s file and off the cannon’s rank.",
+    "ok": true
+   },
+   {
+    "x": 5,
+    "y": 8,
+    "tip": "The cannon still sweeps the whole eighth rank, so the general stays in check."
+   },
+   {
+    "x": 3,
+    "y": 9,
+    "tip": "That squares up the two generals on an open file, which Janggi does not allow."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "mate-chariot-file",
+  "stage": "Mate in one",
+  "stageNo": 3,
+  "name": "Chariot mate",
+  "task": "Green to move. Deliver checkmate in one move.",
+  "mode": "mate",
+  "actor": [
+   0,
+   5,
+   "차",
+   "Chariot",
+   "chariot"
+  ],
+  "pieces": [
+   [
+    4,
+    0,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    3,
+    1,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ],
+   [
+    3,
+    2,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ],
+   [
+    5,
+    1,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ],
+   [
+    5,
+    2,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 4,
+    "y": 5,
+    "tip": "The chariot checks on the file, and the four soldiers cover every square beside the general.",
+    "ok": true
+   },
+   {
+    "x": 3,
+    "y": 5,
+    "tip": "The chariot stops short of the general’s file, so no check at all."
+   },
+   {
+    "x": 0,
+    "y": 1,
+    "tip": "The chariot leaves the fifth rank but never attacks the general."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "mate-cannon-screen",
+  "stage": "Mate in one",
+  "stageNo": 3,
+  "name": "Cannon mate",
+  "task": "Green to move. Deliver checkmate in one move.",
+  "mode": "mate",
+  "actor": [
+   6,
+   6,
+   "포",
+   "Cannon",
+   "cannon"
+  ],
+  "pieces": [
+   [
+    4,
+    1,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    5,
+    6,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ],
+   [
+    4,
+    3,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ],
+   [
+    3,
+    5,
+    "차",
+    "Green Chariot",
+    false,
+    "chariot"
+   ],
+   [
+    5,
+    5,
+    "차",
+    "Green Chariot",
+    false,
+    "chariot"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 4,
+    "y": 6,
+    "tip": "The soldier at the fourth rank is the screen; the cannon checks, and the chariots hold the side files.",
+    "ok": true
+   },
+   {
+    "x": 6,
+    "y": 4,
+    "tip": "A cannon needs exactly one screen on its line, and that line is empty."
+   },
+   {
+    "x": 3,
+    "y": 6,
+    "tip": "The cannon jumps the screen but lands on the wrong square, so there is no line to the general."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "mate-horse-corner",
+  "stage": "Mate in one",
+  "stageNo": 3,
+  "name": "Horse mate",
+  "task": "Green to move. Deliver checkmate in one move.",
+  "mode": "mate",
+  "actor": [
+   1,
+   4,
+   "마",
+   "Horse",
+   "horse"
+  ],
+  "pieces": [
+   [
+    3,
+    0,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    0,
+    1,
+    "차",
+    "Green Chariot",
+    false,
+    "chariot"
+   ],
+   [
+    4,
+    3,
+    "차",
+    "Green Chariot",
+    false,
+    "chariot"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 2,
+    "y": 2,
+    "tip": "The horse covers the corner, the first rank is swept, and the general has nowhere to go.",
+    "ok": true
+   },
+   {
+    "x": 3,
+    "y": 3,
+    "tip": "The horse lands too far away. The general in the corner is not attacked."
+   },
+   {
+    "x": 2,
+    "y": 5,
+    "tip": "A horse never moves one point diagonally; it needs the L shape."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "mate-chariot-palace",
+  "stage": "Mate in one",
+  "stageNo": 3,
+  "name": "Boxed in by its own guards",
+  "task": "Green to move. Deliver checkmate in one move.",
+  "mode": "mate",
+  "actor": [
+   8,
+   4,
+   "차",
+   "Chariot",
+   "chariot"
+  ],
+  "pieces": [
+   [
+    4,
+    2,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    3,
+    2,
+    "士",
+    "Red Guard",
+    true,
+    "guard"
+   ],
+   [
+    5,
+    2,
+    "士",
+    "Red Guard",
+    true,
+    "guard"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 4,
+    "y": 4,
+    "tip": "The chariot checks along the file, and the general’s own guards block both side steps.",
+    "ok": true
+   },
+   {
+    "x": 8,
+    "y": 2,
+    "tip": "The chariot stays on the outside file and never attacks the general."
+   },
+   {
+    "x": 4,
+    "y": 8,
+    "tip": "That point is not on the chariot’s rank or file, so it cannot go there."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "mate-soldier",
+  "stage": "Mate in one",
+  "stageNo": 3,
+  "name": "Soldier mate",
+  "task": "Green to move. Deliver checkmate in one move.",
+  "mode": "mate",
+  "actor": [
+   3,
+   2,
+   "병",
+   "Soldier",
+   "soldier"
+  ],
+  "pieces": [
+   [
+    3,
+    0,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    4,
+    5,
+    "포",
+    "Green Cannon",
+    false,
+    "cannon"
+   ],
+   [
+    4,
+    3,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ],
+   [
+    3,
+    4,
+    "차",
+    "Green Chariot",
+    false,
+    "chariot"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 3,
+    "y": 1,
+    "tip": "The soldier checks from in front, the cannon covers the file beside the palace, and the chariot guards the soldier.",
+    "ok": true
+   },
+   {
+    "x": 4,
+    "y": 2,
+    "tip": "The soldier steps onto the cannon’s line, so the check is harmless and the general walks to the top of its palace."
+   },
+   {
+    "x": 2,
+    "y": 3,
+    "tip": "A soldier never moves on a backward diagonal, so this is not a legal step."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "mate-two-horses",
+  "stage": "Mate in one",
+  "stageNo": 3,
+  "name": "Two horses and a chariot",
+  "task": "Green to move. Deliver checkmate in one move.",
+  "mode": "mate",
+  "actor": [
+   0,
+   4,
+   "차",
+   "Chariot",
+   "chariot"
+  ],
+  "pieces": [
+   [
+    4,
+    0,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    2,
+    2,
+    "마",
+    "Green Horse",
+    false,
+    "horse"
+   ],
+   [
+    6,
+    2,
+    "마",
+    "Green Horse",
+    false,
+    "horse"
+   ],
+   [
+    3,
+    2,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ],
+   [
+    5,
+    2,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 4,
+    "y": 4,
+    "tip": "The chariot checks on the file while the horses cover both corners and the soldiers cover the steps beside them.",
+    "ok": true
+   },
+   {
+    "x": 3,
+    "y": 4,
+    "tip": "The chariot reaches the fourth rank but stays off the general’s file, so there is no check."
+   },
+   {
+    "x": 4,
+    "y": 3,
+    "tip": "A chariot cannot cut the corner: that square is on neither its rank nor its file."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "mate-chariot-corner",
+  "stage": "Mate in one",
+  "stageNo": 3,
+  "name": "Chariot on the first rank",
+  "task": "Green to move. Deliver checkmate in one move.",
+  "mode": "mate",
+  "actor": [
+   8,
+   5,
+   "차",
+   "Chariot",
+   "chariot"
+  ],
+  "pieces": [
+   [
+    3,
+    0,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    0,
+    1,
+    "차",
+    "Green Chariot",
+    false,
+    "chariot"
+   ],
+   [
+    3,
+    2,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 8,
+    "y": 0,
+    "tip": "The chariot swings to the first rank and checks, the second rank is held, and the soldier closes the square in front.",
+    "ok": true
+   },
+   {
+    "x": 8,
+    "y": 3,
+    "tip": "The chariot stays on the outside file and never attacks the general."
+   },
+   {
+    "x": 4,
+    "y": 5,
+    "tip": "It slides across the fifth rank, where the general is far away."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "mate-horse-right",
+  "stage": "Mate in one",
+  "stageNo": 3,
+  "name": "Horse mate from the right",
+  "task": "Green to move. Deliver checkmate in one move.",
+  "mode": "mate",
+  "actor": [
+   7,
+   4,
+   "마",
+   "Horse",
+   "horse"
+  ],
+  "pieces": [
+   [
+    5,
+    0,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    8,
+    1,
+    "차",
+    "Green Chariot",
+    false,
+    "chariot"
+   ],
+   [
+    4,
+    3,
+    "차",
+    "Green Chariot",
+    false,
+    "chariot"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 6,
+    "y": 2,
+    "tip": "The horse covers the corner, one chariot sweeps the second rank, and the other holds the fourth file.",
+    "ok": true
+   },
+   {
+    "x": 5,
+    "y": 3,
+    "tip": "The horse lands in the middle of the board, far from the general."
+   },
+   {
+    "x": 6,
+    "y": 4,
+    "tip": "A horse never moves one point straight; it needs the L shape."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "fork-horse-general-chariot",
+  "stage": "Double attack",
+  "stageNo": 4,
+  "name": "Horse fork",
+  "task": "Green to move. Find the move that checks the general and attacks the chariot at the same time.",
+  "mode": "fork",
+  "actor": [
+   3,
+   4,
+   "마",
+   "Horse",
+   "horse"
+  ],
+  "pieces": [
+   [
+    3,
+    0,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    5,
+    4,
+    "車",
+    "Red Chariot",
+    true,
+    "chariot"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 4,
+    "y": 2,
+    "tip": "From there the horse checks the general and also attacks the chariot on the fifth file.",
+    "ok": true
+   },
+   {
+    "x": 2,
+    "y": 2,
+    "tip": "A good square, but the chariot on the fifth file is not attacked."
+   },
+   {
+    "x": 4,
+    "y": 6,
+    "tip": "The horse moves away from the palace and checks nothing."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "fork-chariot-two",
+  "stage": "Double attack",
+  "stageNo": 4,
+  "name": "Chariot double attack",
+  "task": "Green to move. Find the move that checks the general and attacks the horse at the same time.",
+  "mode": "fork",
+  "actor": [
+   0,
+   4,
+   "차",
+   "Chariot",
+   "chariot"
+  ],
+  "pieces": [
+   [
+    4,
+    0,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    7,
+    4,
+    "馬",
+    "Red Horse",
+    true,
+    "horse"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 4,
+    "y": 4,
+    "tip": "From the fourth file the chariot checks the general and also hits the horse along the rank.",
+    "ok": true
+   },
+   {
+    "x": 0,
+    "y": 0,
+    "tip": "That is a check, but the horse is left alone and can move next turn."
+   },
+   {
+    "x": 7,
+    "y": 4,
+    "tip": "You win the horse, but the general is not in check and gets a free move."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "discover-chariot-line",
+  "stage": "Double attack",
+  "stageNo": 4,
+  "name": "Open the chariot’s line",
+  "task": "Green to move. Move the soldier so that the chariot behind it gives check.",
+  "mode": "discover",
+  "actor": [
+   4,
+   4,
+   "병",
+   "Soldier",
+   "soldier"
+  ],
+  "pieces": [
+   [
+    4,
+    1,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    4,
+    6,
+    "차",
+    "Green Chariot",
+    false,
+    "chariot"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 3,
+    "y": 4,
+    "tip": "Stepping aside opens the file, and the chariot checks the general from below.",
+    "ok": true
+   },
+   {
+    "x": 4,
+    "y": 3,
+    "tip": "That keeps the soldier on the file, so the chariot is still blocked."
+   },
+   {
+    "x": 5,
+    "y": 5,
+    "tip": "A soldier cannot move diagonally outside the enemy palace."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "fork-cannon-switch",
+  "stage": "Double attack",
+  "stageNo": 4,
+  "name": "Cannon switch",
+  "task": "Green to move. Find the move that checks the general and lines up on the chariot too.",
+  "mode": "fork",
+  "actor": [
+   6,
+   6,
+   "포",
+   "Cannon",
+   "cannon"
+  ],
+  "pieces": [
+   [
+    4,
+    1,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    7,
+    6,
+    "車",
+    "Red Chariot",
+    true,
+    "chariot"
+   ],
+   [
+    5,
+    6,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ],
+   [
+    4,
+    3,
+    "병",
+    "Green Soldier",
+    false,
+    "soldier"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 4,
+    "y": 6,
+    "tip": "The soldier below is the screen, so the cannon checks the file and also attacks the chariot through the soldier on the rank.",
+    "ok": true
+   },
+   {
+    "x": 3,
+    "y": 6,
+    "tip": "You hit the chariot, but the general is not in check."
+   },
+   {
+    "x": 6,
+    "y": 4,
+    "tip": "A cannon needs exactly one screen on its line, and that file is empty above it."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "fork-soldier-check",
+  "stage": "Double attack",
+  "stageNo": 4,
+  "name": "Soldier fork in the palace",
+  "task": "Green to move. One soldier step checks the general and attacks the cannon.",
+  "mode": "fork",
+  "actor": [
+   3,
+   2,
+   "병",
+   "Soldier",
+   "soldier"
+  ],
+  "pieces": [
+   [
+    3,
+    0,
+    "將",
+    "Red General",
+    true,
+    "general"
+   ],
+   [
+    4,
+    1,
+    "包",
+    "Red Cannon",
+    true,
+    "cannon"
+   ]
+  ],
+  "choices": [
+   {
+    "x": 3,
+    "y": 1,
+    "tip": "The soldier checks forward and its sideways reach also covers the cannon.",
+    "ok": true
+   },
+   {
+    "x": 4,
+    "y": 2,
+    "tip": "Sideways is legal, but the general is untouched and the cannon can step away."
+   },
+   {
+    "x": 2,
+    "y": 2,
+    "tip": "That step attacks nothing near the palace."
+   }
+  ],
+  "note": ""
+ }
+]

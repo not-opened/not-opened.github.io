@@ -2,9 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learn Janggi: Korean Chess for Beginners | notopened</title>
-<meta name="description" content="Learn how all seven piece types move in Janggi, Korean chess. Seven interactive practice positions.">
-<link rel="canonical" href="https://notopened.com/en/janggi/"><link rel="stylesheet" href="../assets/site.css"><script defer src="./practice.js"></script>
+<title>Learn Janggi: 25 Practice Positions and Checkmates | notopened</title>
+<meta name="description" content="Learn how all seven pieces move in Janggi, Korean chess, then solve 25 practice positions: escape a check, mate in one, and find a double attack.">
+<link rel="canonical" href="https://notopened.com/en/janggi/"><link rel="stylesheet" href="../assets/site.css">
+<style>
+.stage-panel{margin:14px 0 6px;padding:14px 16px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+.stage-panel h2{font-size:1.05rem;margin:0 0 8px}
+#stages{display:grid;gap:6px;margin:0 0 8px}
+.stage-row{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;min-height:42px;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:#f8faf3;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.stage-row:hover{border-color:#47775c}
+.stage-row .stage-count{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:720}
+.stage-total{margin:0;font-size:.86rem;color:var(--muted)}
+.stage-note{margin:0 0 12px;font-size:.9rem;color:var(--muted)}
+.coach.good{background:#e7f5e8;border:1px solid #4d8968}
+.coach.bad{background:#faece5;border:1px solid #b7654e}
+#note{margin:6px 0 0;font-size:.92rem;color:var(--muted)}
+.lesson .progress{margin-bottom:10px}
+.board .piece{width:clamp(22px,6.8vw,34px);height:clamp(22px,6.8vw,34px)}
+.board .target{width:clamp(22px,6.6vw,30px);height:clamp(22px,6.6vw,30px);font-size:.82rem}
+.board .target.occupied{width:19px;height:19px;font-size:.7rem}
+.load-error{margin:14px 0;padding:12px 14px;border:1px solid #b7654e;border-radius:12px;background:#faece5}
+</style>
+<script defer src="./practice.js"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 </head>
 <body>
@@ -12,26 +31,33 @@
 <main class="narrow">
 <a class="back" href="../">← English home</a>
 <h1 class="page-title">Your first Janggi moves</h1>
-<p class="lede">Janggi (장기) is Korean chess. Pieces sit on the intersections of a 9 × 10 board. Try all seven piece types, one position at a time.</p>
+<p class="lede">Janggi (<span lang="ko">장기</span>) is Korean chess. Pieces sit on the intersections of a 9 × 10 board. Start with the seven piece types, then solve 25 positions: escape a check, deliver checkmate in one, and find a move that attacks two pieces at once.</p>
+<p class="load-error" id="load-error" hidden>Could not load the practice positions. Check your connection and reload the page. The movement guide below still works.</p>
 <noscript><p>Turn on JavaScript to use the practice board. The movement guide below is also available without it.</p></noscript>
+<section class="stage-panel" aria-labelledby="stages-title">
+<h2 id="stages-title">Four stages</h2>
+<div id="stages"></div>
+<p class="stage-total">Progress is saved in this browser only. <span id="total"></span></p>
+</section>
+<p class="stage-note" id="stage-note"></p>
 <section class="lesson" id="lesson" aria-labelledby="lesson-title" hidden>
 <div class="progress"><span id="count"></span><div class="meter" aria-hidden="true"><span id="meter"></span></div></div>
-<h2 id="lesson-title" tabindex="-1"></h2><p id="task"></p>
+<h2 id="lesson-title" tabindex="-1"></h2><p id="task"></p><p id="note" hidden></p>
 <div aria-label="Practice board" id="board" class="board" role="group"></div>
 <div id="pick-buttons" class="pick-buttons" aria-label="Move options"></div>
 <div class="reveal coach" id="coach" role="status"></div>
-<div class="actions"><button class="button" id="continue" type="button" hidden>Next move</button></div>
+<div class="actions"><button class="button" id="continue" type="button" hidden>Next puzzle</button><button class="button ghost" id="restart-stage" type="button">Start this stage again</button></div>
 </section>
 <section class="lesson" id="finish" hidden aria-labelledby="finish-title">
-<h2 id="finish-title" tabindex="-1">You tried all seven pieces.</h2>
-<p>Next time you see a Janggi board, look for a cannon’s screen or a horse’s blocked first step.</p>
-<div class="actions"><button class="button" id="again" type="button">Practice again</button><a class="button ghost" href="../guess-korea/">Try the photo quiz</a></div>
+<h2 id="finish-title" tabindex="-1">You reached the end of the set.</h2>
+<p>Go back over any stage, or try the photo quiz next. A Janggi board is easier to read once you have seen a cannon’s screen and a horse’s blocked first step.</p>
+<div class="actions"><button class="button" id="again" type="button">Practice again</button><button class="button ghost" id="reset-progress" type="button">Clear saved progress</button><a class="button ghost" href="../guess-korea/">Try the photo quiz</a></div>
 </section>
 <section class="card" style="margin-top:16px"><h2>Seven pieces at a glance</h2>
 <ul class="piece-guide"><li><strong>Chariot (차):</strong> Moves in a straight line if the path is clear. It can also follow a marked palace diagonal.</li>
 <li><strong>Horse (마):</strong> One point straight, then one point diagonally outward. If the first point is occupied, it cannot make that move.</li>
-<li><strong>Cannon (포):</strong> It must jump exactly one non-cannon piece to move or capture. It cannot capture another cannon.</li>
-<li><strong>General (궁):</strong> One point along a marked line in its own palace. It cannot move into check.</li>
+<li><strong>Cannon (포):</strong> It must jump exactly one non-cannon piece to move or capture. It cannot capture another cannon, and a cannon cannot serve as the screen.</li>
+<li><strong>General (궁):</strong> One point along a marked line in its own palace. It cannot move into check, and the two generals may never face each other on an open file.</li>
 <li><strong>Elephant (상):</strong> One point straight, then two points diagonally outward. Both intermediate points must be clear.</li><li><strong>Guard (사):</strong> One point along a marked line, within its own palace.</li><li><strong>Soldier (병):</strong> One point forward or sideways. A forward diagonal is possible along a marked line inside the enemy palace.</li></ul>
 <p class="credit"><a href="https://janggi.gg/en/wiki/janggi-gg-rules">Read the full movement rules at Janggi.gg</a>. These are practice positions, not a full match.</p></section>
 </main><footer class="narrow foot"><a href="../">English home</a><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>

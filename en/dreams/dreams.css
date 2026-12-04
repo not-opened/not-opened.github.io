@@ -1,1 +1,8 @@
 .dream-search{margin:14px 0 0}.dream-search label{display:block;font-weight:700;margin-bottom:6px}.dream-search input{min-height:44px;width:100%;max-width:35rem;background:var(--white);border:1px solid var(--line);border-radius:10px;color:inherit;font:inherit;padding:9px 12px}.dream-search p{margin:8px 0;color:var(--muted)}.dream-cards .guide h2{font-size:1.2rem;margin:0 0 4px}.dream-cards .guide a{display:inline-block;min-height:36px}.dream-cards .guide p:last-child{margin:0;color:var(--muted)}.dream-article section{margin:24px 0}.dream-article section p,.dream-note p{margin:8px 0 0}.dream-note{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--white);margin:18px 0 24px}.dream-note h2,.dream-related h2{font-size:1.25rem}.dream-related ul{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;list-style:none}.dream-related a{display:inline-block;padding:5px 0}
+/* Theme chips for the expanded guide list (2026-12-04). */
+.dream-filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.dream-filters .chip{min-height:38px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:inherit;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.dream-filters .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fffdf7}
+.dream-filters .chip:hover{border-color:#47775c}
+.dream-cards .guide{display:block}
+.dream-cards .guide p.eyebrow{font-size:.7rem;margin-bottom:2px;color:var(--muted)}

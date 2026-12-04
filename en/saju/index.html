@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Is Saju? The Korean Four Pillars Explained | notopened</title>
-<meta name="description" content="Learn what year, month, day and hour mean in Korean saju, explore two illustrated Four Pillars charts, and discover the tradition behind them.">
+<meta name="description" content="Learn what year, month, day and hour mean in Korean saju, read two illustrated Four Pillars charts, and try a five-element calculator with a daily reading in your browser.">
 <link rel="canonical" href="https://notopened.com/en/saju/">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="./saju.css">
+<script defer src="./saju.js"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 </head>
 <body>
@@ -20,7 +21,7 @@
 <p class="saju-deck">In Korean <i>saju</i> (<span lang="ko">사주</span>), a birth moment becomes four columns of symbols. Here’s how to read the shape of a chart without sharing a single personal detail.</p>
 <div class="saju-hero-keys" aria-label="The four pillars"><span>Year</span><span>Month</span><span>Day</span><span>Hour</span></div>
 </section>
-<nav class="saju-jumps" aria-label="On this page"><a href="#pillars">Four pillars</a><a href="#examples">Explore the charts</a><a href="#tradition">The tradition</a></nav>
+<nav class="saju-jumps" aria-label="On this page"><a href="#pillars">Four pillars</a><a href="#calculator">Try the calculator</a><a href="#examples">Explore the charts</a><a href="#tradition">The tradition</a></nav>
 <section class="saju-section" id="pillars" aria-labelledby="pillars-title">
 <h2 id="pillars-title">Four pillars, eight characters</h2>
 <p>Each pillar is a pair. A <strong>Heavenly Stem</strong> goes on top and an <strong>Earthly Branch</strong> goes below. The pair comes from a repeating calendar cycle: ten stems and twelve branches form sixty combinations in sequence. Four pairs make eight written characters, also called <i>palja</i> (<span lang="ko">팔자</span>) in Korean.</p>
@@ -31,6 +32,18 @@
 <div><dt><span aria-hidden="true">04</span> Hour</dt><dd>The time-of-birth pair. Its branch marks a traditional two-hour period; it isn’t the minutes on a modern clock.</dd></div>
 </dl>
 <p class="saju-muted">Some charts print the columns right to left. This guide starts at the left with the year.</p>
+</section>
+<section class="saju-section" id="calculator" aria-labelledby="calc-title">
+<h2 id="calc-title">Try it: your five-element balance</h2>
+<p>Enter a birth date, and the two-hour period if you know it. The four pillars, the element balance and the daily reading are all calculated in this browser. Nothing is uploaded, and the share link carries no birth data.</p>
+<form class="saju-form" id="saju-form" novalidate>
+<div><label for="sa-birth">Birth date</label><input id="sa-birth" name="birth" type="date" min="1900-01-01" required autocomplete="off"><small class="saju-muted">Used only in this browser tab.</small></div>
+<div><label for="sa-hour">Hour of birth (optional)</label><select id="sa-hour" name="hour"></select><small class="saju-muted">Traditional two-hour periods, not clock minutes.</small></div>
+<div class="sa-actions"><button class="button" type="submit">Read the chart</button><button class="button ghost" type="button" id="sa-example">Use a sample date</button><button class="button ghost" type="button" id="sa-share" hidden>Copy a share link</button></div>
+</form>
+<p class="sa-status" id="sa-status" role="status"></p>
+<div id="sa-result" aria-live="polite" hidden></div>
+<p class="saju-muted">The day cycle follows the same sixty-day count used by the Korean page on this site, so one date gives one answer. A daily score is a game with a calendar. It is not a forecast, and the tradition does not ask you to plan around it.</p>
 </section>
 <section class="saju-section" id="examples" aria-labelledby="examples-title">
 <h2 id="examples-title">Explore two sample charts</h2>

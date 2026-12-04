@@ -31,3 +31,33 @@
 .saju-sources li{margin:.45rem 0}
 .saju-sources ul{padding-left:1.25rem}
 @media(max-width:440px){.saju-pillars{grid-template-columns:1fr}.saju-chart th:first-child{width:2.5rem}.saju-chart{border-spacing:2px}.saju-panel{padding-inline:8px}}
+/* Interactive calculator (2026-12-04). */
+.saju-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 8px;padding:16px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+.saju-form label{display:block;font-weight:750;font-size:.9rem;margin-bottom:6px}
+.saju-form input,.saju-form select{width:100%;min-height:44px;background:#fdfcf6;border:1px solid var(--line);border-radius:10px;color:inherit;font:inherit;padding:8px 10px}
+.saju-form .sa-actions{grid-column:1/-1;display:flex;gap:9px;flex-wrap:wrap}
+.sa-status{min-height:1.4em;margin:4px 0 0;font-size:.9rem;color:var(--muted)}
+#sa-result{margin-top:14px;padding:16px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+.saju-result-head{margin:0 0 10px;font-size:.92rem;color:var(--muted)}
+.saju-chart-live{margin:0 0 6px}
+.sa-hanja{font-family:"Noto Serif CJK KR",serif}
+.sa-balance{margin:16px 0}
+.sa-balance h3,.sa-daily h3{font-size:1.02rem;margin:0 0 8px}
+.sa-bar-row{display:grid;grid-template-columns:3.6rem 1fr 1.4rem;gap:8px;align-items:center;margin:6px 0;font-size:.88rem}
+.sa-bar{height:12px;background:#eceee2;border-radius:99px;overflow:hidden}
+.sa-bar-fill{display:block;height:100%;background:#3d795c;border-radius:99px;min-width:2px}
+.sa-bar-fill.sa-wood{background:#3d795c}.sa-bar-fill.sa-fire{background:#b6543b}.sa-bar-fill.sa-earth{background:#a98b3e}.sa-bar-fill.sa-metal{background:#7c8492}.sa-bar-fill.sa-water{background:#3a6285}
+.sa-bar-count{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.sa-daily{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.sa-today{margin:0 0 8px}
+.sa-today-hanja{font-size:1.3rem;font-weight:800;letter-spacing:.04em}
+.sa-scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.sa-score-card{padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:#f8faf3}
+.sa-score-label{display:block;font-size:.78rem;font-weight:780;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.sa-score-value{display:block;font-size:1.6rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.sa-score-bar{height:7px;background:#e3e7d8;border-radius:99px;margin:5px 0 5px;overflow:hidden}
+.sa-score-bar span{display:block;height:100%;background:#a84824;border-radius:99px}
+.sa-score-card small{display:block;color:var(--muted);font-size:.76rem;line-height:1.35}
+.sa-advice{margin:10px 0 4px;padding:10px 12px;background:#eff4e8;border-radius:10px;font-size:.92rem}
+.sa-privacy{margin-top:12px}
+@media(max-width:520px){.saju-form{grid-template-columns:1fr}.sa-scores{grid-template-columns:1fr}.sa-bar-row{grid-template-columns:3.2rem 1fr 1.2rem}}
