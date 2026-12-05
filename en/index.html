@@ -23,8 +23,12 @@
   main>.hero-copy{padding:clamp(28px,4vw,52px)}
   #traditions .guide-list{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* "Pick a photo theme" has four cards: two columns on tablets, four across on desktop, so the last row is never a lone card. */
+@media(min-width:641px){.routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.routes{grid-template-columns:repeat(4,minmax(0,1fr))}.routes .route img{height:112px}}
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<link rel="stylesheet" href="/assets/trust-footer.css">
 </head>
 <body>
 <header class="bar wrap"><a class="brand" href="./"><span class="mark" aria-hidden="true">▶</span>notopened</a><a class="lang" href="/" lang="ko" hreflang="ko">한국어</a></header>
@@ -54,7 +58,20 @@
 </div></section>
 <section class="route-section" aria-labelledby="more"><h2 id="more">Play more or plan the real trip</h2><div class="cards">
 <article class="card"><p class="eyebrow">Play · Korean chess</p><h2>Your first Janggi moves</h2><p>Learn all seven piece types, then solve 25 positions: escape a check, mate in one, and find a double attack.</p><a href="./janggi/">Learn Janggi →</a></article>
-<article class="card"><p class="eyebrow">Read · Travel notes</p><h2>Practical guides for Korea</h2><p>Find a first-trip checklist, airport and subway guides, food tips and family trip ideas from K-Trip Notes.</p><a href="./travel/">Browse travel guides →</a></article>
+<article class="card"><p class="eyebrow">Read · Travel notes</p><h2>Practical guides for Korea</h2><p>Find a first-trip checklist, airport and subway guides, food tips and family trip ideas from K-Trip Notes.</p><a href="./travel/">Browse travel guides →</a><br><a href="https://ktrip-notes.blogspot.com/" rel="noopener">Read K-Trip Notes</a></article>
 </div></section>
 </main><footer class="wrap foot"><span>notopened</span><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
+<!-- notopened standard trust footer (four pages) -->
+<footer class="trust-footer" aria-label="Site information">
+  <nav aria-label="Trust pages">
+    <a href="/en/about/">About</a>
+    <a href="/en/privacy/">Privacy Policy</a>
+    <a href="/en/terms/">Terms of Service</a>
+    <a href="/en/contact/">Contact</a>
+  </nav>
+  <nav class="trust-footer-channels" aria-label="Official channels">
+    <a href="https://www.youtube.com/@notopened" target="_blank" rel="noopener noreferrer">YouTube @notopened</a>
+    <a href="https://ktrip-notes.blogspot.com/" target="_blank" rel="noopener noreferrer">K-Trip Notes</a>
+  </nav>
+</footer>
 </body></html>

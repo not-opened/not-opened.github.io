@@ -18,3 +18,14 @@ h2{font-size:1.13rem;line-height:1.35;margin:.35rem 0}
 [hidden]{display:none!important}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.42rem .85rem;margin:1rem 0 .4rem}
 dt{font-weight:700}.note{font-size:.85rem}
+/* 2026-12-05: 카드 상세를 정보형 문서로 확장 (한눈에 정리 · 절차 · 체크포인트 · FAQ) */
+article h2{margin:1.5rem 0 .5rem;padding-top:.85rem;border-top:1px solid var(--line);font-size:1.05rem;line-height:1.4;color:var(--accent)}
+article ol,article ul{margin:.2rem 0 .9rem;padding-left:1.35rem;color:var(--muted)}
+article li{margin:.4rem 0;line-height:1.65}
+article li strong{color:var(--ink)}
+article dl.faq{display:block;margin:.2rem 0 .6rem}
+article dl.faq dt{margin-top:.75rem}
+article dl.faq dd{color:var(--muted);margin:.15rem 0 0}
+article .note{margin-top:1.1rem}
+article .source{margin-top:.35rem}
+@media (max-width:420px){article ol,article ul{padding-left:1.15rem}}

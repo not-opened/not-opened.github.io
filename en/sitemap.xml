@@ -133,4 +133,20 @@
   <url><loc>https://notopened.com/en/today/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://notopened.com/en/today/2026-12-04/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://notopened.com/en/today/2026-12-05/</loc><lastmod>2026-12-05</lastmod></url>
+  <url>
+    <loc>https://notopened.com/en/about/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://notopened.com/en/privacy/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://notopened.com/en/terms/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://notopened.com/en/contact/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
 </urlset>
