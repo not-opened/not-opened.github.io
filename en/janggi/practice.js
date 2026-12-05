@@ -152,6 +152,18 @@ by('continue').addEventListener('click', () => {
   else draw(true);
 });
 by('again').addEventListener('click', () => { i = 0; draw(true); });
+for (const id of ['quick-start', 'quick-start-2']) {
+  const quick = by(id);
+  if (!quick) continue;
+  quick.addEventListener('click', event => {
+    if (!puzzles.length) return; // anchor fallback while positions load
+    event.preventDefault();
+    const first = puzzles.findIndex(p => !cleared.has(p.id));
+    i = first === -1 ? 0 : first;
+    draw(true);
+    by('lesson').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
 by('restart-stage').addEventListener('click', () => {
   const stage = puzzles[i].stage;
   const first = puzzles.findIndex(p => p.stage === stage);

@@ -6,3 +6,8 @@
 .dream-filters .chip:hover{border-color:#47775c}
 .dream-cards .guide{display:block}
 .dream-cards .guide p.eyebrow{font-size:.7rem;margin-bottom:2px;color:var(--muted)}
+/* Deeper guide sections (2026-12-05): situation readings and question-and-answer blocks. */
+.dream-article h3{font-size:1.02rem;line-height:1.35;margin:16px 0 2px}
+.dream-article .dream-situations{padding-left:1.15rem;margin:8px 0 0}
+.dream-article .dream-situations li{margin:9px 0}
+.dream-faq h3{color:var(--ink)}

@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learn Janggi: 25 Practice Positions and Checkmates | notopened</title>
-<meta name="description" content="Learn how all seven pieces move in Janggi, Korean chess, then solve 25 practice positions: escape a check, mate in one, and find a double attack.">
+<title>Janggi (Korean Chess): Rules and 25 Practice Puzzles | notopened</title>
+<meta name="description" content="Janggi is Korean chess: a 9×10 board with no river and no queen. Learn how all seven pieces move, how it differs from chess and xiangqi, then solve 25 free positions.">
 <link rel="canonical" href="https://notopened.com/en/janggi/"><link rel="stylesheet" href="../assets/site.css">
 <style>
 .stage-panel{margin:14px 0 6px;padding:14px 16px;background:var(--white);border:1px solid var(--line);border-radius:16px}
@@ -22,6 +22,15 @@
 .board .target{width:clamp(22px,6.6vw,30px);height:clamp(22px,6.6vw,30px);font-size:.82rem}
 .board .target.occupied{width:19px;height:19px;font-size:.7rem}
 .load-error{margin:14px 0;padding:12px 14px;border:1px solid #b7654e;border-radius:12px;background:#faece5}
+.quick-answer{margin:4px 0 18px;padding:16px 18px;background:var(--white);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px}
+.quick-answer h2{font-size:1.15rem;margin:0 0 8px}
+.quick-answer ul{margin:0;padding-left:1.15rem}
+.quick-answer li{margin:6px 0}
+.start-row{margin:0 0 18px}
+.compare{margin:6px 0 4px;padding-left:1.15rem}
+.compare li{margin:8px 0}
+.faq h3{font-size:1rem;margin:14px 0 2px}
+.faq p{margin:0 0 6px}
 </style>
 <script defer src="./practice.js"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
@@ -31,11 +40,21 @@
 <header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a href="/go-chess/" class="lang" lang="ko">한국어 퍼즐</a></header>
 <main class="narrow">
 <a class="back" href="../">← English home</a>
-<h1 class="page-title">Your first Janggi moves</h1>
-<p class="lede">Janggi (<span lang="ko">장기</span>) is Korean chess. Pieces sit on the intersections of a 9 × 10 board. Start with the seven piece types, then solve 25 positions: escape a check, deliver checkmate in one, and find a move that attacks two pieces at once.</p>
+<h1 class="page-title">Janggi (Korean Chess): What It Is and How to Play</h1>
+<p class="lede">Janggi (<span lang="ko">장기</span>) is Korean chess, played on a 9 × 10 board where the pieces stand on the lines. Each side has sixteen pieces, no queen and no river, and the cannon can only move by jumping. Below is what makes it different from chess and Chinese chess, then 25 positions you can solve in your browser with no account.</p>
+<div class="action-row start-row"><a class="button gold" id="quick-start" href="#practice">Start position 1 — free, no sign-up</a><a class="button ghost" href="#pieces">How the seven pieces move</a></div>
+<section class="quick-answer" aria-labelledby="what-is-janggi">
+<h2 id="what-is-janggi">What is Janggi?</h2>
+<ul>
+<li><strong>It is Korean chess, and it is not Chinese chess.</strong> Janggi and xiangqi share the 9 × 10 board and the palace, but Janggi has no river, its soldiers may step sideways from the first move, and its elephant is blocked by different points.</li>
+<li><strong>Sixteen pieces a side, and no queen.</strong> One general, two guards, two elephants, two horses, two chariots, two cannons and five soldiers. The general never leaves its 3 × 3 palace, and the two generals may not face each other on an open file.</li>
+<li><strong>The cannon is the strangest piece.</strong> It cannot move on an empty board: it must jump exactly one piece, and it may never jump or capture another cannon. Elephants travel one point straight and then two diagonally, and both points in between must be clear.</li>
+<li><strong>You can play it here.</strong> The 25 positions below run on a rules engine in your browser: escape a check, deliver checkmate in one, and find a move that attacks two pieces at once, with the reason for every answer.</li>
+</ul>
+</section>
 <p class="load-error" id="load-error" hidden>Could not load the practice positions. Check your connection and reload the page. The movement guide below still works.</p>
 <noscript><p>Turn on JavaScript to use the practice board. The movement guide below is also available without it.</p></noscript>
-<section class="stage-panel" aria-labelledby="stages-title">
+<section class="stage-panel" id="practice" aria-labelledby="stages-title">
 <h2 id="stages-title">Four stages</h2>
 <div id="stages"></div>
 <p class="stage-total">Progress is saved in this browser only. <span id="total"></span></p>
@@ -54,13 +73,35 @@
 <p>Go back over any stage, or try the photo quiz next. A Janggi board is easier to read once you have seen a cannon’s screen and a horse’s blocked first step.</p>
 <div class="actions"><button class="button" id="again" type="button">Practice again</button><button class="button ghost" id="reset-progress" type="button">Clear saved progress</button><a class="button ghost" href="../guess-korea/">Try the photo quiz</a></div>
 </section>
-<section class="card" style="margin-top:16px"><h2>Seven pieces at a glance</h2>
+<section class="card" id="pieces" style="margin-top:16px"><h2>Seven pieces at a glance</h2>
 <ul class="piece-guide"><li><strong>Chariot (차):</strong> Moves in a straight line if the path is clear. It can also follow a marked palace diagonal.</li>
 <li><strong>Horse (마):</strong> One point straight, then one point diagonally outward. If the first point is occupied, it cannot make that move.</li>
 <li><strong>Cannon (포):</strong> It must jump exactly one non-cannon piece to move or capture. It cannot capture another cannon, and a cannon cannot serve as the screen.</li>
 <li><strong>General (궁):</strong> One point along a marked line in its own palace. It cannot move into check, and the two generals may never face each other on an open file.</li>
 <li><strong>Elephant (상):</strong> One point straight, then two points diagonally outward. Both intermediate points must be clear.</li><li><strong>Guard (사):</strong> One point along a marked line, within its own palace.</li><li><strong>Soldier (병):</strong> One point forward or sideways. A forward diagonal is possible along a marked line inside the enemy palace.</li></ul>
 <p class="credit"><a href="https://janggi.gg/en/wiki/janggi-gg-rules">Read the full movement rules at Janggi.gg</a>. These are practice positions, not a full match.</p></section>
+<section class="card" style="margin-top:16px"><h2>Janggi, chess and xiangqi side by side</h2>
+<ul class="compare">
+<li><strong>Board.</strong> Janggi and xiangqi use 9 × 10 intersections; chess uses 8 × 8 squares. In Janggi the pieces sit on the lines, not inside the squares.</li>
+<li><strong>Pieces.</strong> All three start with sixteen pieces a side. Chess has a queen; Janggi and xiangqi do not.</li>
+<li><strong>Cannons.</strong> Janggi and xiangqi cannons must jump exactly one piece to move or capture. Chess has no cannon.</li>
+<li><strong>Elephants.</strong> A Janggi elephant may cross the whole board; a xiangqi elephant may not cross the river. Chess has no elephant.</li>
+<li><strong>Generals.</strong> A Janggi general stays in its palace, and the two generals may never face each other on an open file (the <span lang="ko">비장</span> rule). A xiangqi general may “fly” across the board to capture; a chess king may not.</li>
+<li><strong>Setup.</strong> Before the first move a Janggi player chooses where the horses and elephants sit on the back rank. Chess has one fixed starting position.</li>
+</ul></section>
+<section class="card faq" style="margin-top:16px"><h2>Janggi questions, answered</h2>
+<h3>Is Janggi the same as Chinese chess?</h3>
+<p>No. They share a board size, a palace and a jumping cannon, but the rules diverge: Janggi has no river, its soldiers may move sideways from the start, and its elephant crosses the whole board. Koreans who play both will tell you the feel is different.</p>
+<h3>How is Janggi different from chess?</h3>
+<p>There is no queen, the general is confined to a small palace, the cannon needs a piece to jump over, and the first player to move also arranges the horse and elephant squares on the back rank. Checks and checkmates work much as they do in chess.</p>
+<h3>Do I need to read Korean to play?</h3>
+<p>No. The practice board labels every piece in English and names the start and target points as you play. Knowing the Korean names — <span lang="ko">궁</span>, <span lang="ko">차</span>, <span lang="ko">포</span>, <span lang="ko">마</span>, <span lang="ko">상</span>, <span lang="ko">사</span>, <span lang="ko">병</span> — helps if you later join a game in Korea.</p>
+<h3>How long does it take to learn?</h3>
+<p>The seven piece types take about ten minutes; the positions here are ordered so that each stage adds one idea. A full game between beginners usually runs 20 to 40 minutes.</p>
+<h3>Is it free to play here?</h3>
+<p>Yes. The 25 positions run in your browser, need no account, and save your progress on this device only.</p>
+<div class="actions"><a class="button" href="#lesson" id="quick-start-2">Start position 1</a><a class="button ghost" href="#pieces">Review the pieces</a></div>
+</section>
 </main><footer class="narrow foot"><a href="../">English home</a><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
 <!-- notopened standard trust footer (four pages) -->
 <footer class="trust-footer" aria-label="Site information">
