@@ -24,6 +24,18 @@ function saveCleared() {
   } catch (e) { /* private mode: progress just will not persist */ }
 }
 
+function label(svg, x, y, text, size) {
+  const t = document.createElementNS(ns, 'text');
+  t.setAttribute('x', x); t.setAttribute('y', y);
+  t.setAttribute('text-anchor', 'middle');
+  t.setAttribute('font-size', size);
+  t.setAttribute('font-weight', '600');
+  t.setAttribute('fill', '#7c6229');
+  t.setAttribute('opacity', '.85');
+  t.setAttribute('pointer-events', 'none');
+  t.textContent = text;
+  svg.append(t);
+}
 function grid() {
   const svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('viewBox', '0 0 900 1000');
@@ -36,17 +48,42 @@ function grid() {
   for (let x = 0; x < 9; x++) add(x, 0, x, 9);
   for (let y = 0; y < 10; y++) add(0, y, 8, y);
   for (const y of [0, 7]) { add(3, y, 5, y + 2, 4); add(5, y, 3, y + 2, 4); }
+  for (let x = 0; x < 9; x++) label(svg, 50 + x * 100, 992, 'ABCDEFGHI'[x], 22);
+  for (let y = 0; y < 10; y++) label(svg, 16, 58 + y * 100, String(y + 1), 18);
   return svg;
 }
 function position(el, x, y) {
   el.style.setProperty('--x', ((x + .5) / 9 * 100) + '%');
   el.style.setProperty('--y', ((y + .5) * 10) + '%');
 }
-function piece([x, y, label, name, enemy], active) {
+/* Hanja pieces in the same 2.5D art as the Korean /go-chess/ board.
+   Han (漢, green) and Cho (楚, red) use different characters for general and soldier. */
+const PIECE_ART = { general: 'king', chariot: 'chariot', cannon: 'cannon', horse: 'horse', elephant: 'elephant', soldier: 'soldier' };
+const PIECE_SYM = {
+  han: { general: '漢', chariot: '車', cannon: '包', horse: '馬', elephant: '象', guard: '士', soldier: '兵' },
+  cho: { general: '楚', chariot: '車', cannon: '包', horse: '馬', elephant: '象', guard: '士', soldier: '卒' }
+};
+function piece(a, active) {
+  const [x, y, , name, kindOrEnemy, enemyKind] = a;
+  const enemy = typeof kindOrEnemy === 'boolean' ? kindOrEnemy : false;
+  const kind = typeof kindOrEnemy === 'boolean' ? enemyKind : kindOrEnemy;
+  const side = enemy ? 'cho' : 'han';
+  const symbol = (PIECE_SYM[side] || {})[kind] || '';
+  const file = PIECE_ART[kind];
   const p = document.createElement('span');
-  p.textContent = label;
-  p.className = 'piece' + (enemy ? ' enemy' : '') + (active ? ' start' : '');
-  p.setAttribute('aria-label', name);
+  p.className = 'piece ' + side + (file ? ' art' : ' tile') + (active ? ' start' : '');
+  if (file) {
+    const img = document.createElement('img');
+    img.src = './assets/' + side + '-' + file + '.webp';
+    img.alt = '';
+    img.decoding = 'async';
+    p.append(img);
+  } else {
+    const b = document.createElement('b');
+    b.textContent = symbol;
+    p.append(b);
+  }
+  p.setAttribute('aria-label', `${name}${symbol ? ' (' + symbol + ')' : ''}`);
   p.setAttribute('role', 'img');
   position(p, x, y);
   return p;

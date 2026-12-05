@@ -18,9 +18,19 @@
 .coach.bad{background:#faece5;border:1px solid #b7654e}
 #note{margin:6px 0 0;font-size:.92rem;color:var(--muted)}
 .lesson .progress{margin-bottom:10px}
-.board .piece{width:clamp(22px,6.8vw,34px);height:clamp(22px,6.8vw,34px)}
-.board .target{width:clamp(22px,6.6vw,30px);height:clamp(22px,6.6vw,30px);font-size:.82rem}
-.board .target.occupied{width:19px;height:19px;font-size:.7rem}
+/* Wooden board and Hanja pieces in the same 2.5D style as the Korean /go-chess/ board (2026-12-05). */
+.board{background-color:#e8c893;background-image:linear-gradient(rgba(255,244,214,.22),rgba(176,122,60,.24)),url("assets/board-wood.webp");background-size:auto,190px 190px;border:1px solid #8a6323;box-shadow:inset 0 0 24px rgba(96,60,20,.30),0 3px 8px rgba(60,40,10,.18)}
+.board .piece{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(38px,12vw,56px);height:clamp(38px,12vw,56px);z-index:1;pointer-events:none;border:0;border-radius:0;background:none;box-shadow:none}
+.board .piece img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(60,35,10,.38))}
+.board .piece.start img{filter:drop-shadow(0 2px 2px rgba(60,35,10,.38)) drop-shadow(0 0 5px rgba(251,203,99,.95))}
+.board .piece.tile{width:clamp(28px,8.8vw,41px);height:clamp(28px,8.8vw,41px);background:linear-gradient(#c9a568,#8a6323);clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);color:#2b1c06;font-weight:800;font-size:clamp(16px,4.6vw,21px);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.board .piece.tile::before{content:"";position:absolute;inset:2px;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);background:linear-gradient(#fbe9bf,#f2d9a4 55%,#e5c288)}
+.board .piece.tile b{position:relative;z-index:1;font-weight:800}
+.board .piece.cho.tile{background:linear-gradient(#a8bdd6,#5e7a9c);color:#12325c}
+.board .piece.cho.tile::before{background:linear-gradient(#e9f1fa,#d6e3f2 55%,#bccfe6)}
+.board .piece.start.tile{box-shadow:0 0 0 2px rgba(251,203,99,.95)}
+.board .target{width:clamp(22px,6.4vw,28px);height:clamp(22px,6.4vw,28px);font-size:.74rem;background:rgba(255,253,247,.92);border:2px solid #18392e;color:#18392e;box-shadow:0 1px 3px rgba(60,40,10,.3)}
+.board .target.occupied{width:19px;height:19px;font-size:.64rem}
 .load-error{margin:14px 0;padding:12px 14px;border:1px solid #b7654e;border-radius:12px;background:#faece5}
 .quick-answer{margin:4px 0 18px;padding:16px 18px;background:var(--white);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px}
 .quick-answer h2{font-size:1.15rem;margin:0 0 8px}
@@ -74,11 +84,12 @@
 <div class="actions"><button class="button" id="again" type="button">Practice again</button><button class="button ghost" id="reset-progress" type="button">Clear saved progress</button><a class="button ghost" href="../guess-korea/">Try the photo quiz</a></div>
 </section>
 <section class="card" id="pieces" style="margin-top:16px"><h2>Seven pieces at a glance</h2>
-<ul class="piece-guide"><li><strong>Chariot (차):</strong> Moves in a straight line if the path is clear. It can also follow a marked palace diagonal.</li>
-<li><strong>Horse (마):</strong> One point straight, then one point diagonally outward. If the first point is occupied, it cannot make that move.</li>
-<li><strong>Cannon (포):</strong> It must jump exactly one non-cannon piece to move or capture. It cannot capture another cannon, and a cannon cannot serve as the screen.</li>
-<li><strong>General (궁):</strong> One point along a marked line in its own palace. It cannot move into check, and the two generals may never face each other on an open file.</li>
-<li><strong>Elephant (상):</strong> One point straight, then two points diagonally outward. Both intermediate points must be clear.</li><li><strong>Guard (사):</strong> One point along a marked line, within its own palace.</li><li><strong>Soldier (병):</strong> One point forward or sideways. A forward diagonal is possible along a marked line inside the enemy palace.</li></ul>
+<ul class="piece-guide"><li><strong>Chariot (<span lang="ko">차</span> / <span lang="ko">車</span>):</strong> Moves in a straight line if the path is clear. It can also follow a marked palace diagonal.</li>
+<li><strong>Horse (<span lang="ko">마</span> / <span lang="ko">馬</span>):</strong> One point straight, then one point diagonally outward. If the first point is occupied, it cannot make that move.</li>
+<li><strong>Cannon (<span lang="ko">포</span> / <span lang="ko">包</span>):</strong> It must jump exactly one non-cannon piece to move or capture. It cannot capture another cannon, and a cannon cannot serve as the screen.</li>
+<li><strong>General (<span lang="ko">궁</span> / <span lang="ko">漢 · 楚</span>):</strong> One point along a marked line in its own palace. It cannot move into check, and the two generals may never face each other on an open file.</li>
+<li><strong>Elephant (<span lang="ko">상</span> / <span lang="ko">象</span>):</strong> One point straight, then two points diagonally outward. Both intermediate points must be clear.</li><li><strong>Guard (<span lang="ko">사</span> / <span lang="ko">士</span>):</strong> One point along a marked line, within its own palace.</li><li><strong>Soldier (<span lang="ko">병</span> / <span lang="ko">兵 · 卒</span>):</strong> One point forward or sideways. A forward diagonal is possible along a marked line inside the enemy palace.</li></ul>
+<p>On the board the pieces carry their Hanja, as on a real Janggi set: Han (<span lang="ko">한 / 漢</span>, red) uses <span lang="ko">漢 · 車 · 包 · 馬 · 象 · 士 · 兵</span> and Cho (<span lang="ko">초 / 楚</span>, blue) uses <span lang="ko">楚 · 車 · 包 · 馬 · 象 · 士 · 卒</span>. The English name of each piece is read out in the task text and in the button labels.</p>
 <p class="credit"><a href="https://janggi.gg/en/wiki/janggi-gg-rules">Read the full movement rules at Janggi.gg</a>. These are practice positions, not a full match.</p></section>
 <section class="card" style="margin-top:16px"><h2>Janggi, chess and xiangqi side by side</h2>
 <ul class="compare">
@@ -95,7 +106,7 @@
 <h3>How is Janggi different from chess?</h3>
 <p>There is no queen, the general is confined to a small palace, the cannon needs a piece to jump over, and the first player to move also arranges the horse and elephant squares on the back rank. Checks and checkmates work much as they do in chess.</p>
 <h3>Do I need to read Korean to play?</h3>
-<p>No. The practice board labels every piece in English and names the start and target points as you play. Knowing the Korean names — <span lang="ko">궁</span>, <span lang="ko">차</span>, <span lang="ko">포</span>, <span lang="ko">마</span>, <span lang="ko">상</span>, <span lang="ko">사</span>, <span lang="ko">병</span> — helps if you later join a game in Korea.</p>
+<p>No. The practice board labels every piece in English and names the start and target points as you play. Knowing the Korean names — <span lang="ko">궁</span>(<span lang="ko">漢 · 楚</span>), <span lang="ko">차</span>(<span lang="ko">車</span>), <span lang="ko">포</span>(<span lang="ko">包</span>), <span lang="ko">마</span>(<span lang="ko">馬</span>), <span lang="ko">상</span>(<span lang="ko">象</span>), <span lang="ko">사</span>(<span lang="ko">士</span>), <span lang="ko">병</span>(<span lang="ko">兵 · 卒</span>) — helps if you later join a game in Korea.</p>
 <h3>How long does it take to learn?</h3>
 <p>The seven piece types take about ten minutes; the positions here are ordered so that each stage adds one idea. A full game between beginners usually runs 20 to 40 minutes.</p>
 <h3>Is it free to play here?</h3>
