@@ -26,6 +26,11 @@
 /* "Pick a photo theme" has four cards: two columns on tablets, four across on desktop, so the last row is never a lone card. */
 @media(min-width:641px){.routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:900px){.routes{grid-template-columns:repeat(4,minmax(0,1fr))}.routes .route img{height:112px}}
+#about-en{margin:8px 0 34px}
+#about-en h3{font-size:1.08rem;margin:20px 0 6px;letter-spacing:-.025em}
+#about-en p,#about-en li{color:var(--ink);max-width:70ch}
+#about-en li+li{margin-top:7px}
+#about-en ul{margin:6px 0 0;padding-left:1.15em}
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
@@ -60,9 +65,39 @@
 <article class="card"><p class="eyebrow">Play · Korean chess</p><h2>Your first Janggi moves</h2><p>Learn all seven piece types, then solve 25 positions: escape a check, mate in one, and find a double attack.</p><a href="./janggi/">Learn Janggi →</a></article>
 <article class="card"><p class="eyebrow">Read · Travel notes</p><h2>Practical guides for Korea</h2><p>Find a first-trip checklist, airport and subway guides, food tips and family trip ideas from K-Trip Notes.</p><a href="./travel/">Browse travel guides →</a><br><a href="https://ktrip-notes.blogspot.com/" rel="noopener">Read K-Trip Notes</a></article>
 </div></section>
+<section class="card" id="about-en" aria-labelledby="about-en-title">
+<p class="eyebrow">About this site</p>
+<h2 id="about-en-title">A small, free first look at Korea</h2>
+<p>notopened is a set of short, free pages for people who are curious about Korea — whether you are planning a first trip, studying the language, or simply following a friend’s recommendation. There is no account, no app and nothing to install. Every page opens in the browser, on a phone or a laptop, at the same address.</p>
+<p>We keep each page to one job. A quiz page asks questions; a guide page explains one tradition; a travel page points to a longer article. Nothing is locked behind a sign-up, and no page asks for your name, phone number or address.</p>
+<h3>The Daily Korea Quiz</h3>
+<p>Each day opens with one landmark photograph and four questions on food, travel, everyday Korean and culture, followed by a short explanation for every answer. The five questions come from a thirty-day cycle of 150 prompts, so they return after a full month. At midnight in Korea (KST) a new set opens, which means everyone who plays on the same day answers the same five questions. Your best score and streak stay in your browser only.</p>
+<h3>Guess Where in Korea</h3>
+<p>The photo quiz holds 24 photographs in four themes: Seoul streets, palaces and pavilions, historic towns, and the coast including Jeju. Pick a theme for six photos or play all 24. Each answer reveals the Korean name, a link to the place on a map and one practical tip, so a wrong guess still leaves you with something to use on the trip.</p>
+<h3>Janggi, Korean chess</h3>
+<p>Janggi shares its board and some pieces with Chinese xiangqi but has its own rules, including the palace, the elephant’s long diagonal and the way cannons need a screen to jump. The English guide explains all seven piece types, then walks through 25 positions — escaping check, mating in one and finding a double attack — with the reason for each move written out.</p>
+<h3>Saju, dream guides and MBTI</h3>
+<p>Saju is Korea’s Four Pillars tradition: the year, month, day and hour of birth are read as eight characters and five elements. Our pages explain where the tradition comes from, then offer a calculator that runs entirely in your browser. The dream guides collect 23 common dream subjects and what Korean dream lore says about them, with a note on where the sources disagree. The MBTI pages explain why the question “what’s your MBTI?” comes up so often in Korea, then offer a 16 × 16 pairing matcher.</p>
+<h3>How the site is run</h3>
+<ul>
+<li>Guides name their sources, and links go to the original museum, government or reference page wherever one exists.</li>
+<li>Saju readings, dream lore and MBTI pairings are entertainment and reflection, not medical, legal or financial advice.</li>
+<li>Advertising is kept in labelled slots. It does not decide what the guides say.</li>
+<li>If you find a mistake, write to us through the <a href="/en/contact/">contact page</a> and we will correct the page.</li>
+</ul>
+</section>
 </main><footer class="wrap foot"><span>notopened</span><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
 <!-- notopened standard trust footer (four pages) -->
 <footer class="trust-footer" aria-label="Site information">
+  <nav class="trust-footer-explore" aria-label="Explore in English">
+    <a href="/en/daily/">Daily quiz</a>
+    <a href="/en/guess-korea/">Photo quiz</a>
+    <a href="/en/janggi/">Janggi</a>
+    <a href="/en/saju/">Saju</a>
+    <a href="/en/dreams/">Dreams</a>
+    <a href="/en/mbti/">MBTI</a>
+    <a href="/en/travel/">Travel</a>
+  </nav>
   <nav aria-label="Trust pages">
     <a href="/en/about/">About</a>
     <a href="/en/privacy/">Privacy Policy</a>

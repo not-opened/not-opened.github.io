@@ -37,3 +37,5 @@
   text-underline-offset: 0.2em;
 }
 .trust-footer .trust-footer-channels { font-size: 0.76rem; opacity: 0.92; }
+.trust-footer .trust-footer-explore { font-size: 0.76rem; opacity: 0.92; }
+.trust-footer .trust-footer-explore a { padding: 0 5px; }
