@@ -61,3 +61,57 @@ article .source{margin-top:.35rem}
 /* 영어판 배지 문구 · 긴 안내문 읽기 폭 제한 */
 html[lang="en"] .archive-page .archive li:first-child::before{content:'Latest card'}
 .archive-page .today-guide p,.archive-page .today-guide ul,.archive-page .en-archive-guide p,.archive-page .en-archive-guide ul{max-width:74ch}
+
+/* 2026-12-07 6차: 카드 상세 데스크톱 2단 — 본문 + 오른쪽 '최근 카드' 고정 패널 */
+.day-layout { display: block; }
+.day-side { display: none; }
+@media (min-width: 1000px) {
+  .day-page main { max-width: 76rem; }
+  .day-page .day-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 1.4rem;
+    align-items: start;
+  }
+  .day-page article { padding: clamp(1.4rem, 2.6vw, 2.2rem); }
+  .day-page article h1 { font-size: clamp(2rem, 3vw, 2.5rem); }
+  .day-page article .lede { font-size: 1.08rem; max-width: 60ch; }
+  .day-page article > dl { grid-template-columns: 7.2rem minmax(0, 1fr); }
+  .day-page article p.note, .day-page article p.source { max-width: 66ch; }
+  .day-page .day-side { display: block; position: sticky; top: 1rem; }
+  .day-side .side-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1.05rem 1.15rem;
+  }
+  .day-side .side-card + .side-card { margin-top: .8rem; }
+  .day-side h2 {
+    margin: 0 0 .55rem;
+    font-size: .74rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 800;
+  }
+  .day-side ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .day-side ol a {
+    display: block;
+    padding: .45rem .5rem;
+    border-radius: .55rem;
+    text-decoration: none;
+    font-size: .87rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .day-side ol a:hover, .day-side ol a:focus-visible { background: rgba(255, 229, 145, .1); color: var(--ink); }
+  .day-side ol a[aria-current="page"] { color: var(--ink); background: rgba(255, 229, 145, .14); font-weight: 700; }
+  .day-side ol time { display: block; font-size: .7rem; letter-spacing: .04em; color: var(--muted); }
+  .day-side .side-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .day-side .side-links a {
+    display: flex; align-items: center; min-height: 40px;
+    padding: .2rem .5rem; border-radius: .55rem;
+    text-decoration: none; font-size: .9rem; font-weight: 650;
+  }
+  .day-side .side-links a:hover { background: rgba(255, 229, 145, .1); }
+}

@@ -119,6 +119,82 @@
     @media (max-width: 400px) {
       h1 { font-size: 1.36rem; }
     }
+
+    /* 2026-12-07 6차: 데스크톱 읽기 폭·상단 이동·다른 놀이 크로스링크 */
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 16px;
+      margin: -8px 0 18px;
+      font-size: 0.86rem;
+    }
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      color: var(--muted);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .site-nav a:hover { color: #fff; }
+    .explore {
+      margin: 30px 0 0;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+    .explore h2 {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .explore ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+    }
+    .explore a {
+      display: block;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      text-decoration: none;
+    }
+    .explore a strong { display: block; color: #fff; font-size: 0.95rem; letter-spacing: -0.02em; }
+    .explore a small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+    .explore a:hover, .explore a:focus-visible { border-color: var(--gold); }
+    @media (min-width: 760px) {
+      body { padding: 26px 24px 60px; }
+      .wrap { max-width: 780px; }
+      h1 { font-size: 2.05rem; }
+      .lede { font-size: 1.04rem; }
+      .prose p { font-size: 1rem; line-height: 1.85; }
+      .prose h2 { font-size: 1.22rem; margin-top: 30px; }
+      .explore ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .legal-links { justify-content: center; margin-top: 34px; }
+    }
+    @media (min-width: 1100px) {
+      body { padding-top: 36px; }
+      .wrap { max-width: 1060px; }
+      h1 { font-size: 2.7rem; }
+      .lede { max-width: 62ch; }
+      .about-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+        gap: 44px;
+        align-items: start;
+      }
+      .about-layout .art { position: sticky; top: 22px; margin: 0; aspect-ratio: 4 / 5; }
+      .about-layout .prose p { font-size: 1.04rem; max-width: 66ch; }
+      .explore ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .explore a { height: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -132,6 +208,13 @@
         <span class="brand-name">notopened</span>
       </a>
     </header>
+    <nav class="site-nav" aria-label="사이트 바로가기">
+      <a href="/fortune/">오늘의 운세</a>
+      <a href="/fortune/?tab=dream">꿈풀이</a>
+      <a href="/quiz/">상식 퀴즈</a>
+      <a href="/go-chess/">바둑·체스·장기</a>
+      <a href="/today/">지난 카드</a>
+    </nav>
     <main>
       <h1>문의</h1>
       <p class="lede">사이트 내용, 오류, 개인정보처리방침에 대한 문의는 이메일로 받습니다.</p>
@@ -142,6 +225,15 @@
         <p>메일을 확인하는 대로 답합니다. 주말이나 메일이 몰리는 날에는 조금 늦어질 수 있습니다.</p>
       </div>
     </main>
+    <section class="explore" aria-labelledby="explore-title">
+      <h2 id="explore-title">다른 놀이 둘러보기</h2>
+      <ul>
+        <li><a href="/fortune/"><strong>오늘의 운세</strong><small>사주·꿈풀이·MBTI 궁합을 한자리에서</small></a></li>
+        <li><a href="/quiz/"><strong>상식 퀴즈</strong><small>다섯 문제로 가볍게 머리 쓰기</small></a></li>
+        <li><a href="/go-chess/"><strong>바둑·체스·장기</strong><small>지금 놓인 판에서 다음 한 수</small></a></li>
+        <li><a href="/today/"><strong>지난 카드</strong><small>여행·생활·AI 소식을 날짜별로</small></a></li>
+      </ul>
+    </section>
     <nav class="legal-links" aria-label="안내">
       <a href="/about/">소개</a>
       <a href="/privacy/">개인정보처리방침</a>

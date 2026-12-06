@@ -7,43 +7,99 @@
 <link rel="canonical" href="https://notopened.com/en/travel/"><link rel="stylesheet" href="../assets/site.css">
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
+<style>
+/* 2026-12-07 6차: 여행 허브 폴리싱 — 제휴 카드 정리, 데스크톱 3열, K-Trip Notes·영문 콘텐츠 연결 */
+.travel-page .guide-list > div.promo { display: block; }
+.travel-page .guide-list > div.promo { grid-column: span 1; }
+.travel-page .travel-intro { color: var(--muted); max-width: 62ch; margin: 0 0 6px; }
+.travel-page .guide { display: flex; flex-direction: column; gap: 2px; }
+.travel-page .guide small { margin-top: 1px; }
+.travel-page .promo { border-style: dashed; border-color: #b9c9ae; background: #f6f7ee; }
+.travel-page .promo > small { display: block; color: var(--muted); font-size: .86rem; line-height: 1.55; }
+.travel-page .promo .button { margin-top: 10px; width: 100%; justify-content: center; text-align: center; }
+.travel-page .section-hint { color: var(--muted); font-size: .9rem; margin: -4px 0 10px; max-width: 62ch; }
+.travel-page .ktrip-band {
+  margin: 26px 0 8px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px;
+  background: #f2f4e6; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between;
+}
+.travel-page .ktrip-band p { margin: 0; max-width: 58ch; color: var(--muted); font-size: .95rem; }
+.travel-page .ktrip-band strong { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 2px; }
+.travel-page .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 4px; }
+.travel-page .next-grid a {
+  display: block; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px;
+  background: var(--white); text-decoration: none;
+}
+.travel-page .next-grid a strong { display: block; text-decoration: underline; text-underline-offset: .2em; }
+.travel-page .next-grid a small { color: var(--muted); font-size: .86rem; }
+.travel-page .next-grid a:hover { border-color: #47775c; }
+@media (max-width: 640px) {
+  .travel-page .next-grid { grid-template-columns: 1fr; }
+  .travel-page .ktrip-band { padding: 15px 16px; }
+}
+@media (min-width: 1000px) {
+  body:has(main.travel-main) header.bar,
+  body:has(main.travel-main) main.travel-main,
+  body:has(main.travel-main) footer.narrow { width: min(100% - 48px, 960px); }
+  .travel-page .page-title { font-size: 3.9rem; }
+  .travel-page .lede { font-size: 1.1rem; max-width: 64ch; }
+  .travel-page h2 { font-size: 1.9rem; }
+  .travel-page .guide-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .travel-page .guide { padding: 16px; }
+  .travel-page .guide strong { font-size: 1.02rem; }
+  .travel-page .next-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+</style>
 </head>
-<body>
+<body class="travel-page">
 <header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a href="/" class="lang" lang="ko" hreflang="ko">한국어 홈</a></header>
-<main class="narrow">
+<main class="narrow travel-main">
 <a class="back" href="../">← English home</a><h1 class="page-title">Plan your Korea trip</h1>
-<p class="lede">Start with the question you need answered next. Read the full English guides on <a href="https://ktrip-notes.blogspot.com/">K-Trip Notes</a>.</p>
-<section aria-labelledby="first"><h2 id="first">First visit essentials</h2><div class="guide-list">
+<p class="lede">Start with the question you need answered next. Every card below opens a full English guide on <a href="https://ktrip-notes.blogspot.com/">K-Trip Notes</a>, our travel notebook.</p>
+<section aria-labelledby="first"><h2 id="first">First visit essentials</h2>
+<p class="section-hint">Arrival, transit and food — the four things people ask about before their first day in Seoul.</p>
+<div class="guide-list">
 <a class="guide" href="https://ktrip-notes.blogspot.com/2026/11/first-time-in-korea-15-things-you.html"><strong>First time in Korea?</strong><small>Start with 15 practical things to know before you go.</small></a>
-<div>
 <a class="guide" href="https://ktrip-notes.blogspot.com/2026/11/how-to-get-from-incheon-airport-to-seoul.html"><strong>Incheon Airport to Seoul</strong><small>Choose your transfer before you land.</small></a>
-<div class="guide" id="arex-ticket">
+<div class="guide promo" id="arex-ticket">
 <small>Already chosen the nonstop train to Seoul Station?</small>
 <small id="arex-ticket-disclosure">We may earn a commission if you book through this link.</small>
 <a class="button ghost" rel="sponsored" aria-describedby="arex-ticket-disclosure" href="https://us.trip.com/things-to-do/detail/50095890?Allianceid=11474380&amp;SID=337246890&amp;trip_sub1=en_arex_express&amp;trip_sub3=D21631724">Check AREX Express tickets on Trip.com</a>
-</div>
 </div>
 <a class="guide" href="https://ktrip-notes.blogspot.com/2026/11/how-to-use-seoul-subway-as-tourist.html"><strong>How to use the Seoul subway</strong><small>Get around the city with less guesswork.</small></a>
 <a class="guide" href="https://ktrip-notes.blogspot.com/2026/11/korean-food-menu-guide-for-foreigners.html"><strong>How to read a Korean menu</strong><small>Recognize common menu terms and order with confidence.</small></a>
 <a class="guide" href="https://ktrip-notes.blogspot.com/2026/11/blog-post_27.html"><strong>Seoul street food markets</strong><small>Six markets with what to eat, opening hours and subway exits.</small></a>
 </div></section>
-<section aria-labelledby="trips"><h2 id="trips">Choose a place to explore</h2><div class="guide-list">
-<div>
+<section aria-labelledby="trips"><h2 id="trips">Choose a place to explore</h2>
+<p class="section-hint">Seoul, Gyeongju, Busan or Jeju — pick a base and read the day plan first.</p>
+<div class="guide-list">
 <a class="guide" href="https://ktrip-notes.blogspot.com/2026/11/best-areas-to-stay-in-seoul-for-first.html"><strong>Where to stay in Seoul</strong><small>Compare areas for your first visit.</small></a>
-<div class="guide" id="myeongdong-hotels">
+<div class="guide promo" id="myeongdong-hotels">
 <small>Decided to stay near Myeongdong Station?</small>
 <small id="myeongdong-hotels-disclosure">We may earn a commission if you book through this link.</small>
 <a class="button ghost" rel="sponsored" aria-describedby="myeongdong-hotels-disclosure" href="https://www.trip.com/hotels/landmark/kr/myeongdong-station.1.html?Allianceid=11474380&amp;SID=337246890&amp;trip_sub1=en_seoul_hotels&amp;trip_sub3=D21631724">Compare Myeongdong hotels on Trip.com</a>
 </div>
-</div>
 <a class="guide" href="https://ktrip-notes.blogspot.com/2026/11/gyeongju-in-2-days-easy-autumn.html"><strong>Gyeongju in two days</strong><small>Temple grounds, royal tombs and Wolji Pond after dark.</small></a>
 <a class="guide" href="https://ktrip-notes.blogspot.com/2026/11/busan-with-kids-family-day-at-lotte.html"><strong>Busan with kids</strong><small>A family day split between a theme park and an aquarium.</small></a>
 <a class="guide" href="https://ktrip-notes.blogspot.com/2026/11/hamdeok-beach-jeju-with-toddler-emerald.html"><strong>Hamdeok Beach with a toddler</strong><small>A Jeju family trip with a beach and sunset walk.</small></a>
+<a class="guide" href="https://ktrip-notes.blogspot.com/"><strong>All travel guides</strong><small>Browse every K-Trip Notes guide in English.</small></a>
 </div></section>
 <section aria-labelledby="gyeongju-stays"><h2 id="gyeongju-stays">Where to stay in Gyeongju</h2>
 <p>Stay near Hwangnidan-gil for cafés and historic sights, or look around Bomun Lake for resort-style stays.</p>
 <p id="gyeongju-affiliate-note">We may earn a commission if you book through the link below.</p>
 <a class="button" rel="sponsored" aria-describedby="gyeongju-affiliate-note" href="https://www.trip.com/hotels/gyeongju-hotels-list-3675/?Allianceid=11474380&amp;SID=337246890&amp;trip_sub1=&amp;trip_sub3=D21631724">Compare Gyeongju hotels on Trip.com</a>
+</section>
+<div class="ktrip-band">
+  <p><strong>More guides on K-Trip Notes</strong>The travel blog keeps adding city walk-throughs, seasonal plans and family itineraries in English.</p>
+  <a class="button" href="https://ktrip-notes.blogspot.com/">Open K-Trip Notes →</a>
+</div>
+<section aria-labelledby="read-next"><h2 id="read-next">Before you fly</h2>
+<p class="section-hint">Three short English pages on this site that pair well with a trip plan.</p>
+<div class="next-grid">
+  <a href="../daily/"><strong>Daily Korea quiz</strong><small>Five questions a day about places and customs.</small></a>
+  <a href="../guess-korea/?region=all"><strong>Photo place quiz</strong><small>Twenty-four landmarks — can you name them?</small></a>
+  <a href="../janggi/"><strong>Learn janggi</strong><small>Korean chess piece by piece.</small></a>
+  <a href="../dreams/"><strong>Dream guides</strong><small>Korean dream folklore in English.</small></a>
+</div>
 </section>
 <div class="actions"><a class="button" href="../guess-korea/?region=all">Try the landmark quiz</a><a class="button ghost" href="../janggi/">Learn Korean chess</a></div>
 </main><footer class="narrow foot"><a href="../">English home</a><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
