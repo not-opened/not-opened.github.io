@@ -29,3 +29,35 @@ article dl.faq dd{color:var(--muted);margin:.15rem 0 0}
 article .note{margin-top:1.1rem}
 article .source{margin-top:.35rem}
 @media (max-width:420px){article ol,article ul{padding-left:1.15rem}}
+
+/* 2026-12-07 3차: 지난 카드 목록을 카드형 그리드로 (데스크탑 2~3열 · 날짜/배지 줄 · hover) */
+.archive-page h1{letter-spacing:-.035em}
+.archive-page .lede{max-width:46rem;font-size:clamp(.95rem,1.6vw,1.05rem);line-height:1.7}
+.archive-page .archive li{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;position:relative;overflow:hidden;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.archive-page .archive li h2,.archive-page .archive li p{flex:1 0 100%}
+.archive-page .archive time{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.archive-page .archive .tag{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.01em;padding:.08rem .5rem;background:rgba(255,229,145,.08);border-color:rgba(255,229,145,.35);color:#ffe9a8}
+.archive-page .archive .tag[data-event-end]{background:rgba(184,196,216,.08);border-color:var(--line);color:var(--muted)}
+.archive-page .archive h2{margin:.1rem 0 0;font-size:1.08rem;line-height:1.4;letter-spacing:-.01em}
+.archive-page .archive h2 a{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .2s ease}
+.archive-page .archive p{font-size:.9rem;line-height:1.6;margin:.1rem 0 0}
+.archive-page .archive li:first-child::before{content:'최신 카드';position:absolute;top:.75rem;right:.9rem;font-size:.66rem;font-weight:800;letter-spacing:.08em;color:#0b1220;background:var(--accent);border-radius:999px;padding:.16rem .5rem}
+.archive-page .archive li:first-child h2{font-size:clamp(1.18rem,2.4vw,1.42rem);padding-right:5.2rem}
+@media (hover:hover){
+  .archive-page .archive li:hover{border-color:rgba(255,229,145,.55);transform:translateY(-2px);box-shadow:0 10px 30px rgba(2,6,23,.45)}
+  .archive-page .archive li:hover h2 a{background-size:100% 1px}
+}
+@media (min-width:760px){
+  .archive-page main{max-width:76rem}
+  .archive-page .archive{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .archive-page .archive li:first-child{grid-column:1/-1;padding:clamp(1.1rem,2.4vw,1.7rem)}
+  .archive-page .archive li:first-child p{font-size:1rem;max-width:62ch}
+}
+@media (min-width:1180px){
+  .archive-page .archive{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .archive-page .archive li:first-child{grid-column:span 2}
+}
+
+/* 영어판 배지 문구 · 긴 안내문 읽기 폭 제한 */
+html[lang="en"] .archive-page .archive li:first-child::before{content:'Latest card'}
+.archive-page .today-guide p,.archive-page .today-guide ul,.archive-page .en-archive-guide p,.archive-page .en-archive-guide ul{max-width:74ch}

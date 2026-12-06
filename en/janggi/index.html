@@ -59,6 +59,8 @@
 .score-table td:last-child{font-variant-numeric:tabular-nums;font-weight:750}
 .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
 .tag-row span{font-size:.72rem;font-weight:750;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);background:#fbfaf1}
+.hint-note{margin:0;font-size:.82rem;line-height:1.5;color:var(--muted)}
+.hint-note strong{color:var(--ink)}
 @media(min-width:1000px){
   /* Practice area breaks out of the 700px article column so the board and the stage sidebar can breathe on a laptop. */
   .practice-layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:20px;align-items:start;width:min(1080px,calc(100vw - 36px));margin-left:calc(50% - min(1080px,100vw - 36px) / 2)}
@@ -126,6 +128,7 @@
   <span class="share-status" role="status" data-share-status></span>
 </div>
 <div class="actions"><button class="button" id="continue" type="button" hidden>Next puzzle</button><button class="button ghost" id="hint-btn" type="button" aria-expanded="false" aria-controls="hint-box">Show hint</button><button class="button ghost" id="restart-stage" type="button">Start this stage again</button></div>
+<p class="hint-note" id="hint-note">Heads-up: showing a hint resets your streak, and that position won’t count toward it.</p>
 </section>
 <section class="lesson" id="finish" hidden aria-labelledby="finish-title">
 <h2 id="finish-title" tabindex="-1">You reached the end of the set.</h2>

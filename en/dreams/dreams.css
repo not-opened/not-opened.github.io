@@ -31,3 +31,26 @@
 .sentence-match .sentence-match-meta{font-size:.79rem;color:#5f7368}
 @media (max-width:420px){.dream-sentence{padding:14px}.dream-sentence-matches{gap:8px}}
 .dream-sentence textarea::placeholder{color:#74877c;opacity:1}
+/* 2026-12-07 3차: 데스크탑 3열 카드, Random dream pick, 카드 hover */
+.dream-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 0}
+.dream-random{min-height:44px}
+.dream-random-note{margin:0;color:var(--muted);font-size:.9rem;max-width:48ch}
+.dream-random-note a{font-weight:750}
+.dream-cards .guide{display:flex;flex-direction:column;gap:2px}
+.dream-cards .guide p:last-child{margin-top:auto}
+.dream-picked{border-color:var(--green)!important;box-shadow:0 0 0 3px rgba(32,74,57,.16);animation:dream-pick 1.1s ease}
+@keyframes dream-pick{0%{transform:scale(1)}30%{transform:scale(1.015)}100%{transform:scale(1)}}
+@media (hover:hover){
+  .dream-cards .guide{transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+  .dream-cards .guide:hover{border-color:#47775c;transform:translateY(-2px);box-shadow:0 10px 24px rgba(24,57,46,.14)}
+}
+@media (min-width:900px){
+  body.dreams-hub main{width:min(100% - 40px,1080px)}
+  body.dreams-hub header.bar{width:min(100% - 40px,1080px)}
+  body.dreams-hub .lede{max-width:72ch}
+  body.dreams-hub .dream-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  body.dreams-hub .dream-cards .guide{padding:16px 16px 18px}
+  body.dreams-hub .dream-cards .guide h2{font-size:1.06rem;line-height:1.3}
+  body.dreams-hub .dream-cards .guide p:last-child{font-size:.94rem}
+  body.dreams-hub .dream-sentence{max-width:none}
+}
