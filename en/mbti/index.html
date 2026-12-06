@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why Do Koreans Ask for Your MBTI? | notopened</title>
-<meta name="description" content="What MBTI talk sounds like in South Korea, how it differs from a personality assessment, four ways to keep the conversation going, and a 16 × 16 pairing matcher.">
+<meta name="description" content="What MBTI talk sounds like in South Korea, how it differs from a personality assessment, four ways to keep the conversation going, and a 16 × 16 chemistry matcher with a score gauge, type cards and a friend invite.">
 <link rel="canonical" href="https://notopened.com/en/mbti/"><link rel="stylesheet" href="../assets/site.css">
 <style>
 .mbti-main{max-width:49rem}.mbti-hero{background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:1.35rem;padding:clamp(1.1rem,4vw,2.25rem);margin:1rem 0 1.75rem}.mbti-intro{font-size:1.075rem;max-width:52ch}.mbti-label{font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:0 0 .7rem}.mbti-hero h1{line-height:1.1;margin-top:0;text-wrap:balance}.mbti-quote{background:#f7f0d8;color:#283025;border-radius:.9rem;padding:.8rem 1rem;margin:1.15rem 0 0}.mbti-quote p{margin:.15rem 0}.mbti-section{margin:2rem 0}.mbti-section h2{line-height:1.23}.mbti-options{display:grid;gap:.6rem}.mbti-options details{background:#fff;border:1px solid var(--line,#ddd);border-radius:.8rem;overflow:clip}.mbti-options summary{padding:.85rem 1rem;cursor:pointer;font-weight:700;min-height:2.75rem}.mbti-options summary:focus-visible{outline:2px solid #574446;outline-offset:-4px;border-radius:.7rem}.mbti-options details[open] summary{background:#f7f0d8;color:#283025}.mbti-response{padding:0 1rem .7rem}.mbti-response p{margin:.65rem 0}.mbti-sources li{margin:.55rem 0}.mbti-type-list{padding-inline-start:1.3rem}
@@ -13,20 +13,43 @@
 .mbti-match-form .mbti-match-actions{grid-column:1/-1;display:flex;gap:9px;flex-wrap:wrap}
 .mbti-status{min-height:1.4em;margin:4px 0 0;font-size:.9rem;color:#586b5f}
 #mbti-result{margin-top:14px;padding:15px;background:#fff;border:1px solid var(--line,#ddd);border-radius:1rem}
+.mbti-pair-head{display:flex;gap:14px;align-items:center;margin:2px 0 12px}
+.mbti-gauge-wrap{flex:0 0 104px;width:104px}
+.mbti-gauge{display:block;width:100%;height:auto}
+.mbti-gauge-track{fill:none;stroke:#e7ebdf;stroke-width:9}
+.mbti-gauge-value{fill:none;stroke:#204a39;stroke-width:9;stroke-linecap:round}
+.mbti-gauge-num{font-size:30px;font-weight:850;fill:#204a39}
+.mbti-gauge-sub{font-size:12px;fill:#586b5f}
+.mbti-pair-head[data-tier="0"] .mbti-gauge-value{stroke:#b8860b}
+.mbti-pair-head[data-tier="0"] .mbti-gauge-num{fill:#8a6a1f}
+.mbti-pair-head[data-tier="3"] .mbti-gauge-value{stroke:#2f5e86}
+.mbti-pair-head[data-tier="3"] .mbti-gauge-num{fill:#2f5e86}
+.mbti-pair-head[data-tier="4"] .mbti-gauge-value{stroke:#a84824}
+.mbti-pair-head[data-tier="4"] .mbti-gauge-num{fill:#a84824}
+.mbti-pair-headbody{min-width:0;flex:1 1 auto}
 .mbti-pair-types{margin:0;font-weight:800;letter-spacing:.04em}
-.mbti-pair-score-row{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}
-.mbti-pair-score{font-size:2.3rem;line-height:1;color:#204a39}
+.mbti-pair-score-row{display:flex;align-items:baseline;gap:8px;margin:4px 0 4px;flex-wrap:wrap}
+.mbti-pair-score{font-size:1.55rem;line-height:1;color:#204a39}
 .mbti-pair-grade{font-weight:750}
-.mbti-pair-meter{height:8px;background:#e7ebdf;border-radius:99px;overflow:hidden;margin:4px 0 8px}
-.mbti-pair-meter span{display:block;height:100%;background:#204a39}
-.mbti-pair-note{margin:0 0 10px}
+.mbti-pair-note{margin:0;font-size:.9rem;line-height:1.5;color:#3c5247}
+.mbti-type-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.mbti-type-card{border:1px solid var(--line,#ddd);border-radius:.85rem;padding:11px 12px;background:#fbfaf4;min-width:0}
+.mbti-type-code{display:inline-block;font-size:.74rem;font-weight:850;letter-spacing:.1em;color:#204a39;background:#e3ecdd;border-radius:6px;padding:2px 7px}
+.mbti-type-name{display:block;margin:5px 0 2px;font-size:.95rem}
+.mbti-type-line{margin:0 0 7px;font-size:.83rem;color:#4a6156;line-height:1.45}
+.mbti-type-tags{display:flex;flex-wrap:wrap;gap:4px}
+.mbti-type-tags span{font-size:.7rem;border:1px solid #d8dfcd;border-radius:999px;padding:2px 8px;color:#3c5247;background:#fff}
+.mbti-spotlight{margin:0 0 12px;padding:12px 14px;border-radius:.85rem;background:linear-gradient(135deg,#f7f0d8,#fff);border:1px solid #e6d9ab}
+.mbti-spotlight-kicker{margin:0;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;font-weight:850;color:#8a6a1f}
+.mbti-spotlight-title{display:block;margin:3px 0 4px;font-size:1rem}
+.mbti-spotlight-body{margin:0;font-size:.9rem;line-height:1.5;color:#3c5247}
 .mbti-pair-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
 .mbti-pair-col h3{font-size:.95rem;margin:0 0 4px}
 .mbti-pair-col ul{margin:0;padding-left:1.15rem}
 .mbti-pair-col li{margin:.3rem 0;font-size:.92rem}
 .mbti-pair-who{margin:8px 0 4px;font-size:.9rem;color:#4a6156}
 .mbti-pair-foot{margin:8px 0 0;font-size:.84rem;color:#4a6156}
-@media(max-width:640px){.mbti-match-form{grid-template-columns:1fr}.mbti-pair-cols{grid-template-columns:1fr}}
+@media(max-width:640px){.mbti-match-form{grid-template-columns:1fr}.mbti-pair-cols{grid-template-columns:1fr}.mbti-type-cards{grid-template-columns:1fr}.mbti-gauge-wrap{flex-basis:92px;width:92px}}
 </style>
 <script defer src="./mbti.js"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
@@ -82,11 +105,11 @@
 
 <section class="mbti-section" id="match" aria-labelledby="match-title">
 <h2 id="match-title">Try a pairing</h2>
-<p>Choose two of the sixteen types to see a score, what you share, and a few ways to keep the conversation going. Nothing you pick is submitted or saved, and the share link carries the two type codes only.</p>
+<p>Choose two of the sixteen types to see a chemistry score, what you share, where the pairing shines, and a few ways to keep the conversation going. Nothing you pick is submitted or saved, and “Invite a friend” shares the two type codes only.</p>
 <form class="mbti-match-form" id="mbti-match-form">
 <div><label for="mbti-you">Your type</label><select id="mbti-you" autocomplete="off"><option value="">Choose a type</option></select></div>
 <div><label for="mbti-them">Their type</label><select id="mbti-them" autocomplete="off"><option value="">Choose a type</option></select></div>
-<div class="mbti-match-actions"><button class="button" type="button" id="mbti-example">Try ENFP and INTJ</button><button class="button ghost" type="button" id="mbti-share" hidden>Copy a share link</button></div>
+<div class="mbti-match-actions"><button class="button" type="button" id="mbti-example">Try ENFP and INTJ</button><button class="button ghost" type="button" id="mbti-share" hidden>Invite a friend to try</button></div>
 </form>
 <p class="mbti-status" id="mbti-status" role="status">Choose both types to see the pairing.</p>
 <div id="mbti-result" aria-live="polite" hidden></div>

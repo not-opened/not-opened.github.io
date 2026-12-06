@@ -43,7 +43,7 @@
 .sa-hanja{font-family:"Noto Serif CJK KR",serif}
 .sa-balance{margin:16px 0}
 .sa-balance h3,.sa-daily h3{font-size:1.02rem;margin:0 0 8px}
-.sa-bar-row{display:grid;grid-template-columns:3.6rem 1fr 1.4rem;gap:8px;align-items:center;margin:6px 0;font-size:.88rem}
+.sa-bar-row{display:grid;grid-template-columns:5.4rem 1fr 4.2rem;gap:8px;align-items:center;margin:6px 0;font-size:.88rem}
 .sa-bar{height:12px;background:#eceee2;border-radius:99px;overflow:hidden}
 .sa-bar-fill{display:block;height:100%;background:#3d795c;border-radius:99px;min-width:2px}
 .sa-bar-fill.sa-wood{background:#3d795c}.sa-bar-fill.sa-fire{background:#b6543b}.sa-bar-fill.sa-earth{background:#a98b3e}.sa-bar-fill.sa-metal{background:#7c8492}.sa-bar-fill.sa-water{background:#3a6285}
@@ -61,3 +61,284 @@
 .sa-advice{margin:10px 0 4px;padding:10px 12px;background:#eff4e8;border-radius:10px;font-size:.92rem}
 .sa-privacy{margin-top:12px}
 @media(max-width:520px){.saju-form{grid-template-columns:1fr}.sa-scores{grid-template-columns:1fr}.sa-bar-row{grid-template-columns:3.2rem 1fr 1.2rem}}
+
+/* ---------------------------------------- Five-element radar · Day Master · shared type card (2026-12-07) */
+.sa-balance-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  margin: 6px 0 10px;
+}
+
+.sa-radar-wrap {
+  background: #fbfcf6;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 6px;
+}
+
+.sa-radar {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sa-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sa-bar-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+}
+
+.sa-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.sa-bar-count {
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.sa-daymaster {
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid #dbe4cf;
+  background: linear-gradient(160deg, #f4f8ec, #ffffff);
+  border-radius: 16px;
+}
+
+.sa-dm-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.sa-dm-hanja {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--green);
+  color: var(--gold);
+  font-family: "Noto Serif CJK KR", serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.sa-dm-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.sa-dm-title {
+  margin: 2px 0 0;
+  font-size: 1.2rem;
+}
+
+.sa-dm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.sa-dm-tags span {
+  background: #e8f0dc;
+  border: 1px solid #cfdcbd;
+  color: #2f4a38;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.sa-dm-line {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.sa-dm-lucky {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sa-lucky {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 11px;
+}
+
+.sa-lucky-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.sa-lucky-value {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sa-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  flex: 0 0 auto;
+  display: inline-block;
+}
+
+.sa-dm-two {
+  display: grid;
+  gap: 4px;
+  font-size: 0.86rem;
+  color: #3c5247;
+}
+
+.sa-dm-two p {
+  margin: 0;
+}
+
+.sa-dm-two strong {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sa-dm-foot {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.sa-shared-card {
+  margin: 14px 0 4px;
+  padding: 15px;
+  border: 1px dashed #a84824;
+  border-radius: 16px;
+  background: #fff8f0;
+}
+
+.sa-shared-card[hidden] {
+  display: none;
+}
+
+.sa-shared-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #a84824;
+}
+
+.sa-shared-type {
+  margin: 6px 0 2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.sa-shared-type .sa-dm-hanja {
+  width: 44px;
+  height: 44px;
+  font-size: 1.4rem;
+}
+
+.sa-shared-line {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+
+.sa-shared-lucky {
+  margin: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.sa-shared-cta {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 800;
+}
+
+/* Form and card polish for the three widths */
+.saju-form {
+  padding: 18px;
+  gap: 14px;
+}
+
+.saju-form input,
+.saju-form select {
+  min-height: 46px;
+  font-size: 0.98rem;
+}
+
+.saju-form label {
+  font-size: 0.88rem;
+}
+
+#sa-result {
+  padding: clamp(14px, 3.4vw, 20px);
+}
+
+.sa-balance h3,
+.sa-daily h3 {
+  font-size: 1.06rem;
+}
+
+@media (max-width: 520px) {
+  .sa-balance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sa-radar-wrap {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  .sa-dm-lucky {
+    grid-template-columns: 1fr;
+  }
+
+  .sa-bar-row {
+    grid-template-columns: 4.9rem 1fr 3.9rem;
+  }
+}

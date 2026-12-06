@@ -34,6 +34,24 @@
     ['T', 'F', 'decisions', 'Thinking and feeling — the logic, or the people'],
     ['J', 'P', 'plans', 'Judging and perceiving — a fixed plan, or room to move']
   ];
+  const TYPE_TAGS = {
+    INTJ: ['long view', 'independent', 'quietly sure'],
+    INTP: ['curious', 'exact', 'happiest in theory'],
+    ENTJ: ['decisive', 'driven', 'takes the lead'],
+    ENTP: ['quick', 'playful', 'argues to think'],
+    INFJ: ['perceptive', 'private', 'principled'],
+    INFP: ['idealistic', 'gentle', 'value-led'],
+    ENFJ: ['warm', 'organising', 'reads the room'],
+    ENFP: ['open', 'enthusiastic', 'starts things'],
+    ISTJ: ['reliable', 'orderly', 'keeps the record'],
+    ISFJ: ['steady', 'caring', 'remembers everything'],
+    ESTJ: ['practical', 'direct', 'gets it done'],
+    ESFJ: ['sociable', 'attentive', 'brings people in'],
+    ISTP: ['hands-on', 'calm', 'fixes things'],
+    ISFP: ['observant', 'easygoing', 'aesthetic'],
+    ESTP: ['bold', 'in the moment', 'moves first'],
+    ESFP: ['fun', 'present', 'lights the room']
+  };
   const TYPE_KEYS = Object.keys(TYPES);
   const mySelect = document.getElementById('mbti-you');
   const otherSelect = document.getElementById('mbti-them');
@@ -79,6 +97,45 @@
     return ul;
   }
 
+  function gaugeSvg(value) {
+    const r = 54;
+    const c = 2 * Math.PI * r;
+    const dash = (value / 100 * c).toFixed(1);
+    const rest = (c - value / 100 * c).toFixed(1);
+    return `<svg class="mbti-gauge" viewBox="0 0 128 128" role="img" aria-label="Chemistry ${value} out of 100">`
+      + `<circle class="mbti-gauge-track" cx="64" cy="64" r="${r}"/>`
+      + `<circle class="mbti-gauge-value" cx="64" cy="64" r="${r}" stroke-dasharray="${dash} ${rest}" transform="rotate(-90 64 64)"/>`
+      + `<text x="64" y="62" text-anchor="middle" class="mbti-gauge-num">${value}</text>`
+      + `<text x="64" y="82" text-anchor="middle" class="mbti-gauge-sub">/ 100</text></svg>`;
+  }
+
+  /* One “where it shines” line, chosen from the dimension that differs the most usefully. */
+  function spotlightFor(a, b) {
+    if (a[1] === b[1]) {
+      return a[1] === 'N'
+        ? { title: 'You see the world the same way', body: 'Both of you reach for the pattern before the detail. Ideas arrive quickly and neither has to translate — just put the first concrete step on paper.' }
+        : { title: 'You see the world the same way', body: 'Both of you start with what actually happened. Plans get grounded in facts early, and a story only lands if it comes with a real example.' };
+    }
+    if (a[2] !== b[2]) {
+      return { title: 'Head and heart in the same conversation', body: 'One of you reaches for the answer, the other for how it lands. Used well, that is a decision that is both accurate and kind — say which one you are doing.' };
+    }
+    if (a[0] !== b[0]) {
+      return { title: 'One brings the room, one brings the quiet', body: 'One of you gains energy from company, the other spends it. The pairing works when the quiet one gets a real pause and the social one gets a real outing.' };
+    }
+    return { title: 'Different maps, same destination', body: 'You take in the world differently: one asks what exactly happened, the other what it means. Ask for the other’s version before deciding yours is the obvious one.' };
+  }
+
+  function typeCard(t) {
+    const card = el('div', 'mbti-type-card');
+    card.append(el('span', 'mbti-type-code', t));
+    card.append(el('strong', 'mbti-type-name', TYPES[t][0]));
+    card.append(el('p', 'mbti-type-line', TYPES[t][1]));
+    const tags = el('div', 'mbti-type-tags');
+    for (const tag of TYPE_TAGS[t]) tags.append(el('span', '', tag));
+    card.append(tags);
+    return card;
+  }
+
   function render() {
     const a = mySelect.value, b = otherSelect.value;
     if (!a || !b) {
@@ -87,7 +144,7 @@
       share.hidden = true;
       return;
     }
-    const { same, grade } = score(a, b);
+    const { same, grade, tier } = score(a, b);
     const tips = [];
     const caution = [];
     const shared = [];
@@ -153,18 +210,29 @@
     result.hidden = false;
 
     const head = el('div', 'mbti-pair-head');
-    head.append(el('p', 'mbti-pair-types', `${a} + ${b}`));
-    head.append(el('p', 'mbti-pair-score-row'));
-    const scoreRow = head.querySelector('.mbti-pair-score-row');
+    head.dataset.tier = String(tier);
+    const gauge = el('div', 'mbti-gauge-wrap');
+    gauge.innerHTML = gaugeSvg(grade[0]);
+    const headBody = el('div', 'mbti-pair-headbody');
+    headBody.append(el('p', 'mbti-pair-types', `${a} + ${b}`));
+    const scoreRow = el('p', 'mbti-pair-score-row');
     scoreRow.append(el('strong', 'mbti-pair-score', String(grade[0])));
     scoreRow.append(el('span', 'mbti-pair-grade', grade[1]));
-    const meter = el('div', 'mbti-pair-meter');
-    const fill = el('span');
-    fill.style.width = grade[0] + '%';
-    meter.append(fill);
-    head.append(meter);
-    head.append(el('p', 'mbti-pair-note', grade[2]));
+    headBody.append(scoreRow);
+    headBody.append(el('p', 'mbti-pair-note', grade[2]));
+    head.append(gauge, headBody);
     result.append(head);
+
+    const cards = el('div', 'mbti-type-cards');
+    cards.append(typeCard(a), typeCard(b));
+    result.append(cards);
+
+    const spot = spotlightFor(a, b);
+    const spotlight = el('div', 'mbti-spotlight');
+    spotlight.append(el('p', 'mbti-spotlight-kicker', 'Where it shines'));
+    spotlight.append(el('strong', 'mbti-spotlight-title', spot.title));
+    spotlight.append(el('p', 'mbti-spotlight-body', spot.body));
+    result.append(spotlight);
 
     const cols = el('div', 'mbti-pair-cols');
     const click = el('section', 'mbti-pair-col');
@@ -199,10 +267,23 @@
   mySelect.addEventListener('change', render);
   otherSelect.addEventListener('change', render);
   share.addEventListener('click', async () => {
-    const url = `${location.origin}/en/mbti/?a=${mySelect.value}&b=${otherSelect.value}#match`;
+    const a = mySelect.value, b = otherSelect.value;
+    if (!a || !b) return;
+    const { grade } = score(a, b);
+    const url = `${location.origin}/en/mbti/?a=${a}&b=${b}#match`;
+    const text = `My MBTI pairing: ${a} + ${b} — ${grade[0]}/100, “${grade[1]}”. What do we get?`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'MBTI pairing', text, url });
+        status.textContent = 'Invite sent. The link carries the two types and nothing else.';
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
     try {
-      await navigator.clipboard.writeText(url);
-      status.textContent = 'Link copied. It carries the two types and nothing else.';
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      status.textContent = 'Invite text and link copied. It carries the two types and nothing else.';
     } catch (e) {
       status.textContent = url;
     }

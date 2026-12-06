@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Is Saju? The Korean Four Pillars Explained | notopened</title>
-<meta name="description" content="Learn what year, month, day and hour mean in Korean saju, read two illustrated Four Pillars charts, and try a five-element calculator with a daily reading in your browser.">
+<meta name="description" content="Learn what year, month, day and hour mean in Korean saju, read two illustrated Four Pillars charts, and try a five-element calculator with a radar balance chart, Day Master card and daily reading in your browser.">
 <link rel="canonical" href="https://notopened.com/en/saju/">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="./saju.css">
@@ -36,11 +36,12 @@
 </section>
 <section class="saju-section" id="calculator" aria-labelledby="calc-title">
 <h2 id="calc-title">Try it: your five-element balance</h2>
-<p>Enter a birth date, and the two-hour period if you know it. The four pillars, the element balance and the daily reading are all calculated in this browser. Nothing is uploaded, and the share link carries no birth data.</p>
+<p>Enter a birth date, and the two-hour period if you know it. The four pillars, the element balance, the Day Master card and the daily reading are all calculated in this browser. Nothing is uploaded, and “Share my type” sends only the element type — never the date or hour.</p>
+<div id="sa-shared" class="sa-shared-card" hidden></div>
 <form class="saju-form" id="saju-form" novalidate>
 <div><label for="sa-birth">Birth date</label><input id="sa-birth" name="birth" type="date" min="1900-01-01" required autocomplete="off"><small class="saju-muted">Used only in this browser tab.</small></div>
 <div><label for="sa-hour">Hour of birth (optional)</label><select id="sa-hour" name="hour"></select><small class="saju-muted">Traditional two-hour periods, not clock minutes.</small></div>
-<div class="sa-actions"><button class="button" type="submit">Read the chart</button><button class="button ghost" type="button" id="sa-example">Use a sample date</button><button class="button ghost" type="button" id="sa-share" hidden>Copy a share link</button></div>
+<div class="sa-actions"><button class="button" type="submit">Read the chart</button><button class="button ghost" type="button" id="sa-example">Use a sample date</button><button class="button ghost" type="button" id="sa-share" hidden>Share my type</button></div>
 </form>
 <p class="sa-status" id="sa-status" role="status"></p>
 <div id="sa-result" aria-live="polite" hidden></div>

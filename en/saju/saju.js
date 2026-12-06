@@ -25,6 +25,97 @@
     Metal: { color: 'silver and white', number: '4 and 9', habit: 'a list of three things, not ten' },
     Water: { color: 'navy and pale blue', number: '1 and 6', habit: 'a glass of water and five quiet minutes' }
   };
+  const ELEMENT_META = {
+    Wood: { hanja: '木', color: '#3d795c' },
+    Fire: { hanja: '火', color: '#b6543b' },
+    Earth: { hanja: '土', color: '#a98b3e' },
+    Metal: { hanja: '金', color: '#7c8492' },
+    Water: { hanja: '水', color: '#3a6285' }
+  };
+  // Day Master notes are written for one stem each: three keywords, one line,
+  // and the traditional “lucky” pair the Korean page also uses as a light touch.
+  const DAY_MASTER = {
+    Gap: {
+      keywords: ['pioneer', 'steady growth', 'straight talk'],
+      line: 'Yang Wood is the tall tree: visible, upright, and slower to bend than people expect.',
+      luckyColor: { name: 'Forest green', hex: '#2f6b4f' },
+      luckyItem: 'a wooden pencil you actually use',
+      strength: 'starting things and keeping them alive after the first week',
+      watch: 'digging in when a small turn would help'
+    },
+    Eul: {
+      keywords: ['flexible', 'patient', 'quietly persuasive'],
+      line: 'Yin Wood is the climbing plant: it finds the light without breaking the wall.',
+      luckyColor: { name: 'Mint green', hex: '#7fc4a4' },
+      luckyItem: 'a small potted plant on your desk',
+      strength: 'adapting without losing the thread',
+      watch: 'saying yes while you are still deciding'
+    },
+    Byeong: {
+      keywords: ['open', 'warm', 'hard to miss'],
+      line: 'Yang Fire is the sun: it lights the whole room and does not ask to be thanked.',
+      luckyColor: { name: 'Coral', hex: '#e2674b' },
+      luckyItem: 'a bright scarf or a bold notebook',
+      strength: 'giving a group its energy and its direction',
+      watch: 'burning hot for a week and then needing a month off'
+    },
+    Jeong: {
+      keywords: ['attentive', 'focused', 'discerning'],
+      line: 'Yin Fire is the candle: a small light placed exactly where it is needed.',
+      luckyColor: { name: 'Burgundy', hex: '#8c2f39' },
+      luckyItem: 'a candle you light at dinner',
+      strength: 'noticing the one detail everyone else walked past',
+      watch: 'keeping a small worry lit long after it is useful'
+    },
+    Mu: {
+      keywords: ['reliable', 'grounded', 'hard to budge'],
+      line: 'Yang Earth is the mountain: people build on it because it stays put.',
+      luckyColor: { name: 'Mustard', hex: '#c9a227' },
+      luckyItem: 'a sturdy canvas tote',
+      strength: 'being the person others can plan around',
+      watch: 'carrying a weight that should have been shared'
+    },
+    Gi: {
+      keywords: ['nurturing', 'adaptable', 'detail-keeping'],
+      line: 'Yin Earth is the garden bed: it holds what is planted and makes room for it.',
+      luckyColor: { name: 'Beige', hex: '#cbb89d' },
+      luckyItem: 'a notebook with a cloth cover',
+      strength: 'making a place feel organised and calm',
+      watch: 'looking after everyone before asking what you need'
+    },
+    Gyeong: {
+      keywords: ['decisive', 'fair', 'built for the hard call'],
+      line: 'Yang Metal is the axe: it is not cruel, it is simply finished deciding.',
+      luckyColor: { name: 'Silver', hex: '#a7adb5' },
+      luckyItem: 'a good pen with some weight to it',
+      strength: 'cutting a messy problem down to the real one',
+      watch: 'being right in a tone that costs more than it earns'
+    },
+    Sin: {
+      keywords: ['precise', 'polished', 'quality-sensitive'],
+      line: 'Yin Metal is the jewel: small, exact, and easy to recognise at a glance.',
+      luckyColor: { name: 'Ivory', hex: '#f2efe4' },
+      luckyItem: 'a small pair of scissors or tweezers',
+      strength: 'finishing things to a standard other people notice',
+      watch: 'waiting for perfect before letting anyone see it'
+    },
+    Im: {
+      keywords: ['big-picture', 'mobile', 'think in motion'],
+      line: 'Yang Water is the river: it does not argue with the rock, it goes around it and arrives.',
+      luckyColor: { name: 'Navy', hex: '#23395b' },
+      luckyItem: 'a refillable water bottle',
+      strength: 'seeing where a plan is heading before the meeting starts',
+      watch: 'changing course so often that nobody else can book a date'
+    },
+    Gye: {
+      keywords: ['observant', 'soft-spoken', 'perceptive'],
+      line: 'Yin Water is the rain: quiet enough that people forget to be careful around it.',
+      luckyColor: { name: 'Pale blue', hex: '#9ec5e5' },
+      luckyItem: 'a warm cup of tea at the same time each day',
+      strength: 'reading a room without being told anything',
+      watch: 'absorbing a mood that was never yours to carry'
+    }
+  };
   const DAY_LINE = {
     Wood: 'A day for beginnings: choose one thing and start it before the afternoon.',
     Fire: 'A day for words: say the short version out loud, then let it settle.',
@@ -138,6 +229,61 @@
     return node;
   }
 
+  function percent(part, whole) {
+    return whole ? Math.round((part / whole) * 100) : 0;
+  }
+
+  /* A small five-axis radar drawn inline: no library, no request, no data. */
+  function radarSvg(balance, totalChars) {
+    const cx = 100, cy = 100, R = 62;
+    const maxCount = Math.max(...ELEMENTS.map(e => balance[e]), 1);
+    const angle = i => (-90 + i * 72) * Math.PI / 180;
+    const point = (i, r) => [cx + Math.cos(angle(i)) * r, cy + Math.sin(angle(i)) * r];
+    const fmt = p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+    const rings = [0.25, 0.5, 0.75, 1].map(k =>
+      `<polygon points="${ELEMENTS.map((_, i) => fmt(point(i, R * k))).join(' ')}" fill="none" stroke="#dde3d2" stroke-width="1"/>`
+    ).join('');
+    const axes = ELEMENTS.map((_, i) => {
+      const [x, y] = point(i, R);
+      return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#dde3d2" stroke-width="1"/>`;
+    }).join('');
+    const shape = ELEMENTS.map((e, i) => fmt(point(i, R * (0.12 + 0.88 * (balance[e] / maxCount))))).join(' ');
+    const dots = ELEMENTS.map((e, i) => {
+      const [x, y] = point(i, R * (0.12 + 0.88 * (balance[e] / maxCount)));
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${ELEMENT_META[e].color}"/>`;
+    }).join('');
+    const labels = ELEMENTS.map((e, i) => {
+      const [x, y] = point(i, R + 18);
+      return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6156">${e}</text>`;
+    }).join('');
+    return `<svg class="sa-radar" viewBox="0 0 200 200" role="img" aria-label="Five-element balance: ${ELEMENTS.map(e => `${e} ${balance[e]} of ${totalChars}`).join(', ')}">${rings}${axes}<polygon points="${shape}" fill="rgba(61,121,92,0.22)" stroke="#3d795c" stroke-width="2" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+  }
+
+  function dayMasterCard(chart) {
+    const stem = STEMS[chart.pillars[2].s];
+    const info = DAY_MASTER[stem[1]];
+    const balance = counts(chart.pillars);
+    const sorted = ELEMENTS.slice().sort((a, b) => balance[b] - balance[a]);
+    const strong = sorted[0], thin = sorted[sorted.length - 1];
+    const box = el('section', 'sa-daymaster');
+    box.innerHTML = `<div class="sa-dm-head">
+        <span class="sa-dm-hanja" aria-hidden="true">${stem[0]}</span>
+        <div><p class="sa-dm-kicker">Your Day Master</p><h3 class="sa-dm-title">${stem[1]} ${stem[2]}</h3></div>
+      </div>
+      <div class="sa-dm-tags">${info.keywords.map(k => `<span>${k}</span>`).join('')}</div>
+      <p class="sa-dm-line">${info.line}</p>
+      <div class="sa-dm-lucky">
+        <div class="sa-lucky"><span class="sa-lucky-label">Lucky colour</span><span class="sa-lucky-value"><i class="sa-swatch" style="background:${info.luckyColor.hex}" aria-hidden="true"></i>${info.luckyColor.name}</span></div>
+        <div class="sa-lucky"><span class="sa-lucky-label">Lucky item</span><span class="sa-lucky-value">${info.luckyItem}</span></div>
+      </div>
+      <div class="sa-dm-two">
+        <p><strong>At your best</strong>${info.strength}.</p>
+        <p><strong>Watch for</strong>${info.watch}.</p>
+      </div>
+      <p class="sa-dm-foot">This is the traditional reading of one stem, not a personality test. The other seven characters sit around it: this chart leans on <strong>${strong}</strong> and has the least <strong>${thin}</strong>.</p>`;
+    return box;
+  }
+
   function render(chart) {
     const todayInfo = dayInfo(0);
     const userDayStem = chart.pillars[2].s;
@@ -187,21 +333,19 @@
     const dayMaster = el('p', 'saju-takeaway');
     dayMaster.textContent = `Day master: ${STEMS[chart.pillars[2].s][0]} ${STEMS[chart.pillars[2].s][1]}, a ${STEMS[chart.pillars[2].s][2]} stem. Many readers start here, then read the other seven characters against it.`;
     result.append(dayMaster);
+    result.append(dayMasterCard(chart));
 
     const balanceBox = el('div', 'sa-balance');
-    balanceBox.append(el('h3', '', 'Five-element balance'));
-    for (const element of ELEMENTS) {
-      const row = el('div', 'sa-bar-row');
-      row.append(el('span', 'sa-bar-label', element));
-      const track = el('div', 'sa-bar');
-      const fill = el('span', 'sa-bar-fill sa-' + element.toLowerCase());
-      fill.style.width = Math.round(balance[element] / totalChars * 100) + '%';
-      track.append(fill);
-      row.append(track);
-      row.append(el('span', 'sa-bar-count', String(balance[element])));
-      balanceBox.append(row);
-    }
-    balanceBox.append(el('p', 'saju-muted', `Strongest: ${strong}. Thinnest: ${weak}. A chart is not a score; the counts only say which element has more room to speak.`));
+    const barRows = ELEMENTS.map((element) => {
+      const pct = percent(balance[element], totalChars);
+      return `<div class="sa-bar-row"><span class="sa-bar-label"><i class="sa-dot" style="background:${ELEMENT_META[element].color}" aria-hidden="true"></i>${element}</span>`
+        + `<span class="sa-bar"><span class="sa-bar-fill sa-${element.toLowerCase()}" style="width:${pct}%"></span></span>`
+        + `<span class="sa-bar-count">${balance[element]} · ${pct}%</span></div>`;
+    }).join('');
+    balanceBox.innerHTML = `<h3>Five-element balance</h3>`
+      + `<div class="sa-balance-grid"><div class="sa-radar-wrap">${radarSvg(balance, totalChars)}</div>`
+      + `<div class="sa-bars">${barRows}</div></div>`
+      + `<p class="saju-muted">Strongest: ${strong}. Thinnest: ${weak}. A chart is not a score; the counts only say which element has more room to speak.</p>`;
     result.append(balanceBox);
 
     const daily = el('div', 'sa-daily');
@@ -251,7 +395,7 @@
     result.append(daily);
 
     const foot = el('p', 'saju-muted sa-privacy');
-    foot.textContent = 'Your date is kept in this browser only, so it is here when you come back. The share button copies a link with the tab name and nothing else — no date, no hour, no name.';
+    foot.textContent = 'Your date is kept in this browser only, so it is here when you come back. “Share my type” copies a link with your day master and two elements — no date, no hour, no name.';
     result.append(foot);
     status.textContent = '';
     shareButton.hidden = false;
@@ -293,11 +437,60 @@
     status.textContent = 'Sample date loaded. The chart is computed the same way as for any other date.';
   });
 
+  const STEM_BY_ROMAN = {};
+  STEMS.forEach(s => { STEM_BY_ROMAN[s[1].toLowerCase()] = s; });
+  const ELEMENT_BY_NAME = {};
+  ELEMENTS.forEach(e => { ELEMENT_BY_NAME[e.toLowerCase()] = e; });
+
+  /* A shared link carries the type only, so the recipient can see the shape
+     of the reading without ever receiving the birth date or hour. */
+  function renderSharedCard() {
+    const holder = document.getElementById('sa-shared');
+    if (!holder) return;
+    const params = new URLSearchParams(location.search);
+    const stem = STEM_BY_ROMAN[(params.get('dm') || '').toLowerCase()];
+    if (!stem) { holder.hidden = true; return; }
+    const info = DAY_MASTER[stem[1]];
+    const strong = ELEMENT_BY_NAME[(params.get('el') || '').toLowerCase()];
+    const thin = ELEMENT_BY_NAME[(params.get('s') || '').toLowerCase()];
+    const elementLine = strong || thin
+      ? `<p class="sa-shared-line">${strong ? `Strongest element: <strong>${strong}</strong>` : ''}${strong && thin ? ' · ' : ''}${thin ? `thinnest: <strong>${thin}</strong>` : ''}.</p>`
+      : '';
+    holder.hidden = false;
+    holder.innerHTML = `<p class="sa-shared-kicker">Someone shared a saju type</p>`
+      + `<p class="sa-shared-type"><span class="sa-dm-hanja" aria-hidden="true">${stem[0]}</span> ${stem[1]} ${stem[2]} day master</p>`
+      + `<div class="sa-dm-tags">${info.keywords.map(k => `<span>${k}</span>`).join('')}</div>`
+      + elementLine
+      + `<p class="sa-shared-lucky"><i class="sa-swatch" style="background:${info.luckyColor.hex}" aria-hidden="true"></i>${info.luckyColor.name} · ${info.luckyItem}</p>`
+      + `<p class="saju-muted">This card carries the type only. No birth date, hour or name travelled with this link. Add your own date below to see your chart.</p>`
+      + `<a class="sa-shared-cta" href="#calculator">Read your own chart →</a>`;
+  }
+
   if (shareButton) shareButton.addEventListener('click', async () => {
-    const url = location.origin + '/en/saju/?tab=saju#calculator';
+    const value = birthInput.value;
+    if (!value) {
+      status.textContent = 'Read a chart first — then you can share its type.';
+      return;
+    }
+    const chart = pillarsFor(value, hourSelect.value);
+    if (!chart) return;
+    const stem = STEMS[chart.pillars[2].s];
+    const balance = counts(chart.pillars);
+    const sorted = ELEMENTS.slice().sort((a, b) => balance[b] - balance[a]);
+    const url = `${location.origin}/en/saju/?dm=${stem[1].toLowerCase()}&el=${sorted[0].toLowerCase()}&s=${sorted[sorted.length - 1].toLowerCase()}#calculator`;
+    const text = `My saju type: ${stem[0]} ${stem[1]} ${stem[2]} day master — strongest ${sorted[0]}, thinnest ${sorted[sorted.length - 1]}. What’s yours?`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'My saju type', text, url });
+        status.textContent = 'Shared. The link carries the type only — no birth date.';
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
     try {
-      await navigator.clipboard.writeText(url);
-      status.textContent = 'Link copied. It carries the tab name only — no birth date.';
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      status.textContent = 'Share text and link copied. The link carries the type only — no birth date.';
     } catch (e) {
       status.textContent = url;
     }
@@ -315,4 +508,6 @@
       }
     }
   } catch (e) { /* ignore */ }
+
+  renderSharedCard();
 })();
