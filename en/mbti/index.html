@@ -75,6 +75,9 @@
   #match .mbti-match-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:14px}
   .mbti-match-left{position:sticky;top:22px}
   .mbti-match-right .mbti-empty{margin-top:0}
+  .mbti-match-right .mbti-pair-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .mbti-match-right .mbti-pair-col:nth-child(3){grid-column:1/-1}
+  .mbti-match-right .mbti-pair-col h3{font-size:.92rem}
   #mbti-result{margin-top:0}
   .mbti-options details{transition:border-color .15s ease,box-shadow .15s ease}
   .mbti-options details:hover{border-color:#b9c6b4;box-shadow:0 6px 16px rgba(24,57,46,.06)}
