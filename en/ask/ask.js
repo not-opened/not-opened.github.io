@@ -84,10 +84,11 @@
     const saju = isSaju(), hasTime = saju && known.checked;
     fields.hidden = fields.disabled = !saju;
     birth.required = saju;
+    question.maxLength = saju ? 478 : 480;
     clock.hidden = !hasTime;
     time.disabled = zone.disabled = !hasTime;
     time.required = hasTime;
-    hint.textContent = saju ? 'Ask about one part of your chart. Up to 480 characters.' : dreamHint;
+    hint.textContent = saju ? 'Ask about one part of your chart. Up to 478 characters.' : dreamHint;
     birth.setCustomValidity('');
     question.setCustomValidity('');
     if (!saju) { birth.value = ''; known.checked = false; }
@@ -99,9 +100,9 @@
   form.addEventListener('submit', event => {
     payload.value = '';
     const q = question.value.trim();
-    if (!q || q.length > 480) {
+    if (!q || q.length > question.maxLength) {
       event.preventDefault();
-      question.setCustomValidity('Enter a question of one to 480 characters.');
+      question.setCustomValidity('Enter a question of one to ' + question.maxLength + ' characters.');
       question.reportValidity();
       return;
     }
