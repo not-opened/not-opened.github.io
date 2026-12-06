@@ -11,3 +11,8 @@
 .ask button{width:fit-content;min-height:44px;padding:.55rem 1rem;border:0;border-radius:.55rem;background:#46318a;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .ask button:disabled{opacity:.55;cursor:default}
 .ask a:focus-visible,.ask input:focus-visible,.ask textarea:focus-visible,.ask button:focus-visible{outline:3px solid #785ac7;outline-offset:3px}
+
+.ask #birth-fields[hidden],.ask #birth-clock[hidden]{display:none}
+.ask #birth-clock{display:grid;gap:.55rem;min-width:0}
+.ask input[type=date],.ask input[type=time],.ask select{display:block;max-width:100%;width:100%;box-sizing:border-box;min-height:44px;padding:.55rem;font:inherit;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#9ba1aa);border-radius:.5rem}
+.ask select:focus-visible{outline:3px solid #785ac7;outline-offset:3px}
