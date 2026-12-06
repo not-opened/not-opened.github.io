@@ -75,8 +75,40 @@ const pack = packs[match || selected];
 const deck = match ? incoming.map(id=>byId.get(id)) : pack.items;
 const at = id => document.getElementById(id);
 const answerName = p => p.name || p.choices[p.correct];
-let index = 0, answers = [];
+let index = 0, answers = [], streak = 0, best = 0;
 const make = (tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+
+function queueLabel(p,i){
+ if(answers[i]===undefined) return 'Photo '+(i+1);
+ return (answers[i]?'✓ ':'✗ ')+answerName(p);
+}
+function renderQueue(){
+ const list=at('gk-queue'); if(!list) return;
+ list.replaceChildren(...deck.map((p,i)=>{
+  const li=make('li',queueLabel(p,i));
+  li.title=p.prompt;
+  if(i===index&&!at('quiz').hidden) li.classList.add('now');
+  if(answers[i]===true) li.classList.add('ok');
+  else if(answers[i]===false) li.classList.add('no');
+  return li;
+ }));
+}
+function sideUpdate(){
+ if(!at('gk-score-side')) return;
+ at('gk-pack-name').textContent=pack.name;
+ at('gk-count-side').textContent=(at('quiz').hidden?deck.length:index+1)+' / '+deck.length;
+ at('gk-meter').style.width=(deck.length?((at('quiz').hidden?deck.length:index+(answers.length===index+1?1:0))/deck.length*100):0)+'%';
+ at('gk-score-side').textContent=answers.filter(Boolean).length;
+ at('gk-streak-side').textContent=streak;
+ at('gk-best-side').textContent=best;
+ renderQueue();
+}
+function comboUpdate(){
+ const c=at('combo'); if(!c) return;
+ c.hidden=streak<2;
+ c.textContent='🔥 '+streak+' in a row';
+ c.classList.toggle('hot',streak>=4);
+}
 function draw(focus=false) {
  const p=deck[index];
  at('quiz').hidden=false;at('results').hidden=true;
@@ -85,6 +117,7 @@ function draw(focus=false) {
  at('photo').alt=p.alt;at('photo').src='../assets/'+p.image+'.webp';
  at('question').textContent=p.prompt;
  at('reveal').hidden=true;at('feedback').textContent='';at('next').hidden=true;
+ comboUpdate();sideUpdate();
  at('choices').replaceChildren(...p.choices.map((choice,i)=>{
   const button=make('button',choice);button.type='button';button.className='choice';
   button.addEventListener('click',()=>answer(i));return button;
@@ -95,6 +128,7 @@ function answer(i){
  if(answers.length!==index)return;
  const p=deck[index], correct=i===p.correct;
  answers.push(correct);
+ if(correct){streak++;best=Math.max(best,streak);}else{streak=0;}
  [...at('choices').children].forEach((button,k)=>{
    button.disabled=true;
    if(k===p.correct)button.classList.add('correct');
@@ -112,11 +146,20 @@ function answer(i){
  license.href=parts?'https://creativecommons.org/licenses/'+parts[1].toLowerCase()+'/'+parts[2]+'/':'https://creativecommons.org/publicdomain/zero/1.0/';
  license.textContent=label;
  at('reveal').hidden=false;at('feedback').textContent=at('verdict').textContent;
+ comboUpdate();sideUpdate();
  at('next').textContent=index+1===deck.length?'See my score':'Next photo';at('next').hidden=false;at('next').focus();
 }
 function result(){
  at('quiz').hidden=true;at('results').hidden=false;
- at('score').textContent=answers.filter(Boolean).length+' / '+deck.length;
+ const right=answers.filter(Boolean).length,rate=Math.round(right/deck.length*100);
+ at('score').textContent=right+' / '+deck.length;
+ at('gk-grade').textContent=rate===100?'Perfect round — every place found. 🏆':
+  rate>=80?'Sharp eye — almost all of them. 🥇':
+  rate>=60?'A solid round — more than half. 🥈':
+  rate>=40?'A start — the visit tips still work. 🥉':
+  'Tough round — try a six-photo theme first.';
+ at('gk-best').textContent=best;at('gk-total').textContent=deck.length;at('gk-acc').textContent=rate+'%';
+ sideUpdate();
  at('summary').replaceChildren(...deck.map((p,i)=>make('li',(answers[i]?'Correct: ':'Missed: ')+answerName(p))));
  at('sharing').textContent='';at('share-url').hidden=true;at('result-title').focus();
 }
@@ -127,7 +170,7 @@ function link(){
  return url.href;
 }
 at('next').addEventListener('click',()=>{if(answers.length!==index+1)return;if(++index===deck.length)result();else draw(true);});
-at('reset').addEventListener('click',()=>{index=0;answers=[];draw(true);});
+at('reset').addEventListener('click',()=>{index=0;answers=[];streak=0;best=0;draw(true);});
 at('share').addEventListener('click',async()=>{
  const url=link(), title='Guess Where in Korea: '+pack.name;
  if(navigator.share) try {await navigator.share({title,text:'Can you guess the same '+deck.length+' places?',url});return;} catch(error){if(error.name==='AbortError')return;}
@@ -140,4 +183,13 @@ at('result-title').textContent=pack.name+': your score';
 const [guideText,guideUrl]=guides[pack.guide];
 at('trip-link').textContent=guideText+' →';at('trip-link').href=guideUrl;
 for(const a of document.querySelectorAll('[data-pack]')) if(packs[a.dataset.pack]===pack) a.setAttribute('aria-current','page');
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||at('quiz').hidden) return;
+ const tag=(e.target.tagName||'').toLowerCase();
+ if(tag==='input'||tag==='textarea'||tag==='select') return;
+ if(answers.length===index&&/^[1-4]$/.test(e.key)){
+  const button=at('choices').children[Number(e.key)-1];
+  if(button&&!button.disabled){e.preventDefault();button.click();}
+ }else if(answers.length===index+1&&e.key==='Enter'){e.preventDefault();at('next').click();}
+});
 draw();

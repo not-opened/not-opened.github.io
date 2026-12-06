@@ -6,23 +6,24 @@
 <meta name="description" content="Play five questions about Korea daily: a landmark photo, food, travel, language and culture. A rotating bank of 150 questions, with exact-set sharing.">
 <link rel="canonical" href="https://notopened.com/en/daily/">
 <meta property="og:type" content="website"><meta property="og:title" content="Daily Korea Quiz"><meta property="og:description" content="Five quick questions: one photo, plus food, travel, language and culture."><meta property="og:url" content="https://notopened.com/en/daily/">
-<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="./daily.css?v=2"><script defer src="./bank.js"></script><script defer src="./tips-v2.js"></script><script defer src="./questions-food-v2.js"></script><script defer src="./questions-travel-v2.js"></script><script defer src="./questions-everyday-v2.js"></script><script defer src="./questions-culture-v2.js"></script><script defer src="./bank-v2.js"></script><script defer src="./daily-v2.js?v=2"></script>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="./daily.css?v=3"><script defer src="./bank.js"></script><script defer src="./tips-v2.js"></script><script defer src="./questions-food-v2.js"></script><script defer src="./questions-travel-v2.js"></script><script defer src="./questions-everyday-v2.js"></script><script defer src="./questions-culture-v2.js"></script><script defer src="./bank-v2.js"></script><script defer src="./daily-v2.js?v=3"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <style>.quiz-guide{margin-top:26px}.quiz-guide h2{margin-top:0}.quiz-guide h3{font-size:1.02rem;margin:16px 0 6px;letter-spacing:-.02em}.quiz-guide p,.quiz-guide li{color:var(--ink)}.quiz-guide ul{margin:6px 0 0;padding-left:1.15em}.quiz-guide li+li{margin-top:6px}</style>
 </head>
 <body>
 <header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a href="/quiz/" class="lang" lang="ko">한국어 퀴즈</a></header>
-<main class="narrow">
+<main class="narrow daily-page">
 <a class="back" href="../">← English home</a>
 <p class="eyebrow">A five-question daily challenge</p>
 <h1 class="page-title">Daily Korea Quiz</h1>
 <p class="lede">One landmark photo, then four questions on food, travel, everyday Korean and culture. An explanation follows each answer.</p>
 <noscript><p>This quiz needs JavaScript. You can still <a href="../travel/">browse the travel guides</a>.</p></noscript>
+<div class="dl-layout"><div class="dl-main">
 <div class="daily-banner" id="banner" hidden><div><strong id="day"></strong><span id="streak"></span></div><a id="today" href="./" hidden>Play today’s quiz</a></div>
 <div class="friend-challenge" id="friend" hidden><p class="eyebrow" id="friend-badge">Challenge from a friend</p><p id="friend-text"></p><a class="button gold" id="friend-play" href="./">Play the same five questions</a></div>
 <section class="quiz-panel" id="round" aria-labelledby="question" hidden>
-<div class="progress"><span id="count"></span><div class="meter" aria-hidden="true"><span id="meter"></span></div></div>
+<div class="progress"><span id="count"></span><span class="dl-combo" id="combo" hidden></span><div class="meter" aria-hidden="true"><span id="meter"></span></div></div>
 <p class="eyebrow" id="category"></p><img class="quiz-photo" id="image" alt="" hidden>
 <h2 id="question" tabindex="-1"></h2>
 <div class="choices" id="choices"></div>
@@ -31,7 +32,11 @@
 <div class="actions"><button class="button" type="button" id="next" hidden>Next question</button></div>
 </section>
 <section class="quiz-panel" id="results" aria-labelledby="result-title" hidden>
-<h2 id="result-title" tabindex="-1">Your Daily Korea score</h2><p class="score" id="score"></p><ul id="breakdown" class="summary"></ul>
+<h2 id="result-title" tabindex="-1">Your Daily Korea score</h2><p class="score" id="score"></p>
+<p class="dl-grade" id="daily-grade"></p>
+<ul class="dl-stats"><li><span>Best today</span><strong id="dl-best">0 / 5</strong></li><li><span>Best run</span><strong id="dl-maxrun">0</strong></li><li><span>Day streak</span><strong id="dl-daystreak-result">0</strong></li></ul>
+<div class="daily-pick" id="daily-pick"><strong id="daily-pick-title">Today’s pick</strong> <span id="daily-pick-text"></span></div>
+<ul id="breakdown" class="summary"></ul>
 <div class="actions"><button class="button" type="button" id="share">Send this quiz to a friend</button><button class="button ghost" type="button" id="replay">Play again</button></div>
 <p class="challenge-result" id="challenge-result" hidden></p>
 <p id="share-status" role="status" class="status"></p><input id="share-url" class="daily-share-url" type="url" aria-label="Copy this challenge link" readonly hidden>
@@ -48,6 +53,25 @@
 <h3>What stays on your device</h3>
 <p>Your best score and your streak are saved in this browser when storage is available; they are not sent to a server and disappear if you clear browsing data. There is no account to manage and nothing to sign up for. To keep going, try the <a href="../guess-korea/?region=all24">24-photo place quiz</a>, <a href="../janggi/">Janggi lessons</a>, or the <a href="../travel/">Korea travel guides</a>.</p>
 </section>
+</div>
+<aside class="dl-side" aria-label="Today’s progress">
+<section class="side-panel">
+<h2>Today</h2>
+<p class="side-line"><span id="dl-date">Five questions</span><strong id="dl-left">5 left</strong></p>
+<div class="side-meter" aria-hidden="true"><span id="dl-meter"></span></div>
+<dl><div><dt>Correct</dt><dd id="dl-correct">0</dd></div><div><dt>Streak</dt><dd id="dl-streak">0</dd></div><div><dt>Day streak</dt><dd id="dl-daystreak">0</dd></div></dl>
+</section>
+<section class="side-panel">
+<h2>Today’s five</h2>
+<ol class="dl-queue" id="dl-queue"></ol>
+</section>
+<section class="side-panel">
+<h2>Keep going</h2>
+<ul class="side-links"><li><a href="../guess-korea/?region=all24">24-photo place quiz</a></li><li><a href="../janggi/">Learn Janggi</a></li><li><a href="../travel/">Korea travel guides</a></li><li><a href="../dreams/">Dream guides</a></li><li><a href="./photo-credits/">Photo credits</a></li></ul>
+<p class="side-note">On a desktop, press <kbd>1</kbd>–<kbd>3</kbd> to answer and <kbd>Enter</kbd> for the next question.</p>
+</section>
+</aside>
+</div>
 </main><footer class="narrow foot"><a href="../">English home</a><a href="/" lang="ko">한국어 홈</a></footer>
 <!-- notopened standard trust footer (four pages) -->
 <footer class="trust-footer" aria-label="Site information">

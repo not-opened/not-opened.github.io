@@ -54,3 +54,30 @@
   body.dreams-hub .dream-cards .guide p:last-child{font-size:.94rem}
   body.dreams-hub .dream-sentence{max-width:none}
 }
+
+/* 2026-12-07 5차: 상세 글 1000px 이상 2단 — 본문 740px + 오른쪽 'Related dreams' sticky */
+.dream-related-more{margin:8px 0 0}
+@media (min-width:1000px){
+  body:has(main.dream-detail) header.bar,
+  body:has(main.dream-detail) main.dream-detail,
+  body:has(main.dream-detail) footer.narrow{width:min(100% - 40px,1080px)}
+  main.dream-detail{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:36px;align-items:start}
+  main.dream-detail > .back{grid-column:1/-1;margin:10px 0 0}
+  main.dream-detail > .dream-article{min-width:0;max-width:740px}
+  main.dream-detail > .dream-article .lede{font-size:1.12rem;max-width:66ch}
+  main.dream-detail > .dream-article section{margin:28px 0}
+  main.dream-detail > .dream-related{
+    display:block;position:sticky;top:24px;margin:14px 0 0;
+    background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+    box-shadow:0 1px 0 rgba(24,57,46,.04);
+  }
+  main.dream-detail > .dream-related h2{font-size:1.02rem;margin:0 0 8px;letter-spacing:-.02em}
+  main.dream-detail > .dream-related ul{display:grid;gap:2px;margin:0 0 6px}
+  main.dream-detail > .dream-related a{
+    display:flex;align-items:center;min-height:40px;padding:4px 8px;border-radius:9px;
+    text-decoration:none;font-weight:700;font-size:.95rem;
+  }
+  main.dream-detail > .dream-related a:hover{background:#eef3e8}
+  main.dream-detail > .dream-related .dream-related-more{border-top:1px solid var(--line);padding-top:8px;margin:6px 0 0}
+  main.dream-detail > .dream-related .dream-related-more a{font-size:.9rem;color:var(--green);text-decoration:underline;text-underline-offset:.2em;padding:4px 8px}
+}

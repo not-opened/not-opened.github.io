@@ -8,3 +8,52 @@
 .friend-challenge.done{border-left-color:var(--green)}
 .friend-challenge.done .eyebrow{color:var(--green)}
 .challenge-result{display:block;background:#fdf3d7;border:1px solid var(--gold);border-radius:11px;padding:9px 12px;margin:14px 0 0;font-weight:730}
+
+/* 2026-12-07 5차: 연속 정답·결과 카드·오늘의 추천·데스크톱 2단 */
+.dl-layout{display:block}
+.dl-main{min-width:0}
+.dl-combo{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:#fdf3d7;border:1px solid var(--gold);color:#7a5109;font-size:.78rem;font-weight:800}
+.dl-combo.hot{background:#ffe6b0}
+.dl-grade{margin:0 0 10px;font-size:1.06rem;font-weight:780;color:var(--green)}
+.dl-stats{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;margin:0 0 14px}
+.dl-stats li{border:1px solid var(--line);border-radius:12px;background:#f8faf3;padding:9px 6px;text-align:center}
+.dl-stats span{display:block;font-size:.74rem;color:var(--muted);font-weight:650}
+.dl-stats strong{display:block;font-size:1.18rem;margin-top:2px;color:var(--ink)}
+.daily-pick{background:#fdf3d7;border:1px solid var(--gold);border-radius:12px;padding:11px 14px;margin:0 0 14px;font-size:.95rem;color:#5d4510}
+.daily-pick strong{color:#7a5109;margin-right:4px}
+.daily-pick a{font-weight:750;color:#5d3c06}
+.dl-side{display:none}
+@media (min-width:1000px){
+  body:has(main.daily-page) header.bar,body:has(main.daily-page) main.daily-page,body:has(main.daily-page) footer.narrow{width:min(100% - 40px,1080px)}
+  .daily-page .page-title{font-size:3.5rem}
+  .daily-page .lede{max-width:62ch;font-size:1.06rem}
+  .dl-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+  .dl-main .quiz-panel{padding:28px 30px}
+  .dl-main .quiz-photo{height:clamp(280px,30vw,400px)}
+  .dl-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:20px}
+}
+.dl-side .side-panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.dl-side h2{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px;font-weight:800}
+.dl-side .side-line{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px;font-size:.9rem;color:var(--muted);gap:8px}
+.dl-side .side-line span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-side .side-line strong{color:var(--ink);font-size:.95rem;white-space:nowrap}
+.dl-side .side-meter{height:8px;border-radius:99px;background:#e5e7da;overflow:hidden;margin:0 0 12px}
+.dl-side .side-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#3d795c,#7fb069);transition:width .3s ease}
+.dl-side dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;text-align:center}
+.dl-side dt{font-size:.72rem;color:var(--muted)}
+.dl-side dd{margin:2px 0 0;font-size:1.12rem;font-weight:850;color:var(--green)}
+.dl-queue{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.dl-queue li{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 7px;border-radius:9px;border:1px solid transparent;font-size:.86rem;color:var(--muted)}
+.dl-queue li::before{content:"";flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#cfd8cb}
+.dl-queue li>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-queue li.now{color:var(--ink);border-color:rgba(61,121,92,.45);background:#eef3e8;font-weight:720}
+.dl-queue li.now::before{background:var(--green)}
+.dl-queue li.ok{color:#245c40}
+.dl-queue li.ok::before{background:#3d795c}
+.dl-queue li.no{color:#8f3722}
+.dl-queue li.no::before{background:#b7654e}
+.dl-side .side-links{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.dl-side .side-links a{display:flex;align-items:center;min-height:40px;padding:2px 6px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.92rem}
+.dl-side .side-links a:hover{background:#eef3e8}
+.dl-side .side-note{margin:10px 0 0;font-size:.78rem;color:var(--muted);line-height:1.5}
+.dl-side kbd{display:inline-block;min-width:1.5em;text-align:center;padding:0 .35em;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:#f2f0e4;font:inherit;font-size:.75rem;font-weight:750}

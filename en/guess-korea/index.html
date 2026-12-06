@@ -6,21 +6,78 @@
 <meta name="description" content="Explore Korea in 24 photos. Play a six-photo theme, discover each place on the map, and send a friend the same challenge.">
 <link rel="canonical" href="https://notopened.com/en/guess-korea/">
 <meta property="og:type" content="website"><meta property="og:title" content="Guess Where in Korea: 24 Photo Challenges"><meta property="og:description" content="Play 24 photos across four themes, from Seoul street markets to the coast of Jeju."><meta property="og:url" content="https://notopened.com/en/guess-korea/"><meta property="og:image" content="https://notopened.com/en/assets/namsan.webp">
-<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=24"></script>
+<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=25"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
-<style>.quiz-guide{margin-top:26px}.quiz-guide h2{margin-top:0}.quiz-guide h3{font-size:1.02rem;margin:16px 0 6px;letter-spacing:-.02em}.quiz-guide p,.quiz-guide li{color:var(--ink)}.quiz-guide ul{margin:6px 0 0;padding-left:1.15em}.quiz-guide li+li{margin-top:6px}</style>
+<style>.quiz-guide{margin-top:26px}.quiz-guide h2{margin-top:0}.quiz-guide h3{font-size:1.02rem;margin:16px 0 6px;letter-spacing:-.02em}.quiz-guide p,.quiz-guide li{color:var(--ink)}.quiz-guide ul{margin:6px 0 0;padding-left:1.15em}.quiz-guide li+li{margin-top:6px}
+/* 2026-12-07 5차: 테마 카드·연속 정답·결과 카드·데스크톱 2단 */
+.gk-head .back{margin-top:8px}
+.gk-packs{margin:0 0 18px}
+.gk-packs a{flex:1 1 190px;justify-content:space-between;min-height:64px;border-radius:14px;padding:11px 14px;font-size:.95rem;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
+.gk-packs a:hover{border-color:#47775c;background:#eef3e8;transform:translateY(-2px);box-shadow:0 10px 22px rgba(24,57,46,.12)}
+.gk-packs a[aria-current=page]:hover{background:var(--green);border-color:var(--green)}
+.gk-packs .gk-pack-count{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 8px;background:#e4eddf;color:var(--ink)}
+.gk-packs a[aria-current=page] .gk-pack-count{background:rgba(255,255,255,.18);color:#fff}
+.gk-progress{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.87rem;font-weight:760;margin-bottom:12px}
+.gk-progress .gk-combo{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:#fdf3d7;border:1px solid var(--gold);color:#7a5109;font-size:.78rem;font-weight:800}
+.gk-progress .gk-combo.hot{background:#ffe6b0}
+.gk-grade{margin:0 0 4px;font-size:1.08rem;font-weight:780;color:var(--green)}
+.gk-stats{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;margin:16px 0 4px}
+.gk-stats li{border:1px solid var(--line);border-radius:12px;background:#f8faf3;padding:9px 6px;text-align:center}
+.gk-stats span{display:block;font-size:.74rem;color:var(--muted);font-weight:650}
+.gk-stats strong{display:block;font-size:1.2rem;margin-top:2px;color:var(--ink)}
+.gk-side{display:none}
+.gk-side .side-panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.gk-side h2{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px;font-weight:800}
+.gk-side .side-line{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px;font-size:.9rem;color:var(--muted)}
+.gk-side .side-line strong{color:var(--ink);font-size:1rem}
+.gk-side .side-meter{height:8px;border-radius:99px;background:#e5e7da;overflow:hidden;margin:0 0 12px}
+.gk-side .side-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#3d795c,#7fb069);transition:width .3s ease}
+.gk-side dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;text-align:center}
+.gk-side dt{font-size:.72rem;color:var(--muted)}
+.gk-side dd{margin:2px 0 0;font-size:1.14rem;font-weight:850;color:var(--green)}
+.gk-queue{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.gk-queue li{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 7px;border-radius:9px;border:1px solid transparent;font-size:.86rem;color:var(--muted)}
+.gk-queue li::before{content:"";flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#cfd8cb}
+.gk-queue li>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gk-queue li.now{color:var(--ink);border-color:rgba(61,121,92,.45);background:#eef3e8;font-weight:720}
+.gk-queue li.now::before{background:var(--green)}
+.gk-queue li.ok{color:#245c40}
+.gk-queue li.ok::before{background:#3d795c}
+.gk-queue li.no{color:#8f3722}
+.gk-queue li.no::before{background:#b7654e}
+.gk-side .side-links{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.gk-side .side-links a{display:flex;align-items:center;min-height:40px;padding:2px 6px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.92rem}
+.gk-side .side-links a:hover{background:#eef3e8}
+.gk-side .side-note{margin:10px 0 0;font-size:.78rem;color:var(--muted);line-height:1.5}
+.gk-side kbd{display:inline-block;min-width:1.5em;text-align:center;padding:0 .35em;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:#f2f0e4;font:inherit;font-size:.75rem;font-weight:750}
+@media (min-width:1000px){
+  body:has(main.gk-page) header.bar,body:has(main.gk-page) main.gk-page,body:has(main.gk-page) footer.narrow{width:min(100% - 40px,1080px)}
+  .gk-page .page-title{font-size:3.6rem}
+  .gk-page .lede{max-width:62ch;font-size:1.06rem}
+  .gk-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+  .gk-main{min-width:0;display:flex;flex-direction:column;gap:0}
+  .gk-main .quiz-panel{padding:28px 30px}
+  .gk-main .quiz-photo{height:clamp(300px,32vw,430px)}
+  .gk-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:20px}
+  .quiz-guide{margin-top:26px}
+}
+</style>
 </head>
 <body>
 <header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a class="lang" href="/quiz/places/" lang="ko">한국어 퀴즈</a></header>
-<main class="narrow">
+<main class="narrow gk-page">
+<div class="gk-head">
 <a class="back" href="../">← English home</a>
 <h1 class="page-title">Guess Where in Korea</h1><p class="lede">Pick a six-photo theme for a quick round, or try all 24. Each answer reveals the Korean name, a map and a tip for your visit.</p>
-<nav class="tabs" aria-label="Choose a photo quiz theme"><a data-pack="city" href="?region=city">Seoul Streets <span>6</span></a><a data-pack="palaces" href="?region=palaces">Palaces &amp; Pavilions <span>6</span></a><a data-pack="heritage" href="?region=heritage">Historic Korea <span>6</span></a><a data-pack="coast" href="?region=coast">Coast &amp; Islands <span>6</span></a><a data-pack="all24" href="?region=all24">All photos <span>24</span></a></nav>
+</div>
+<nav class="tabs gk-packs" aria-label="Choose a photo quiz theme"><a data-pack="city" href="?region=city">Seoul Streets <span class="gk-pack-count">6</span></a><a data-pack="palaces" href="?region=palaces">Palaces &amp; Pavilions <span class="gk-pack-count">6</span></a><a data-pack="heritage" href="?region=heritage">Historic Korea <span class="gk-pack-count">6</span></a><a data-pack="coast" href="?region=coast">Coast &amp; Islands <span class="gk-pack-count">6</span></a><a data-pack="all24" href="?region=all24">All photos <span class="gk-pack-count">24</span></a></nav>
+<div class="gk-layout">
+<div class="gk-main">
 <p class="eyebrow" id="edition"></p>
 <noscript><p>Turn on JavaScript to play. You can still <a href="https://ktrip-notes.blogspot.com/2026/11/gyeongju-in-2-days-easy-autumn.html">read the Gyeongju guide</a>.</p></noscript>
 <section class="quiz-panel" id="quiz" hidden aria-labelledby="question">
-<div class="progress"><span id="progress"></span><div class="meter" aria-hidden="true"><span id="bar"></span></div></div>
+<div class="progress gk-progress"><span id="progress"></span><span class="gk-combo" id="combo" hidden></span><div class="meter" aria-hidden="true"><span id="bar"></span></div></div>
 <img class="quiz-photo" id="photo" alt="">
 <h2 id="question" tabindex="-1"></h2>
 <div class="choices" id="choices"></div>
@@ -30,6 +87,8 @@
 </section>
 <section class="quiz-panel" id="results" hidden aria-labelledby="result-title">
 <h2 id="result-title" tabindex="-1">Your score</h2><p id="score" class="score"></p>
+<p class="gk-grade" id="gk-grade"></p>
+<ul class="gk-stats"><li><span>Best streak</span><strong id="gk-best">0</strong></li><li><span>Photos</span><strong id="gk-total">0</strong></li><li><span>Accuracy</span><strong id="gk-acc">0%</strong></li></ul>
 <ul id="summary" class="summary"></ul>
 <div class="reveal"><strong>Plan the real trip</strong><br><a id="trip-link" href="../travel/">Find a K-Trip Notes guide →</a></div>
 <div class="actions"><button class="button" id="share" type="button">Challenge a friend</button><button class="button ghost" id="reset" type="button">Play again</button></div>
@@ -50,6 +109,25 @@
 </ul>
 <p>Photographs come from Wikimedia Commons contributors under CC0 or public-domain terms; the credit and licence for each photo appear with the answer, and the full list is on the <a href="../daily/photo-credits/">photo credits</a> page.</p>
 </section>
+</div>
+<aside class="gk-side" aria-label="Round progress">
+<section class="side-panel">
+<h2>This round</h2>
+<p class="side-line"><span id="gk-pack-name">Seoul Streets</span><strong id="gk-count-side">0 / 0</strong></p>
+<div class="side-meter" aria-hidden="true"><span id="gk-meter"></span></div>
+<dl><div><dt>Correct</dt><dd id="gk-score-side">0</dd></div><div><dt>Streak</dt><dd id="gk-streak-side">0</dd></div><div><dt>Best</dt><dd id="gk-best-side">0</dd></div></dl>
+</section>
+<section class="side-panel">
+<h2>Photos in this round</h2>
+<ol class="gk-queue" id="gk-queue"></ol>
+</section>
+<section class="side-panel">
+<h2>Keep playing</h2>
+<ul class="side-links"><li><a href="../daily/">Daily Korea Quiz</a></li><li><a href="../janggi/">Learn Janggi</a></li><li><a href="../travel/">Korea travel guides</a></li><li><a href="../dreams/">Dream guides</a></li></ul>
+<p class="side-note">On a desktop, press <kbd>1</kbd>–<kbd>4</kbd> to choose an answer and <kbd>Enter</kbd> for the next photo.</p>
+</section>
+</aside>
+</div>
 </main><footer class="narrow foot"><a href="../">English home</a><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
 <!-- notopened standard trust footer (four pages) -->
 <footer class="trust-footer" aria-label="Site information">

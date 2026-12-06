@@ -64,6 +64,10 @@ function updateBanner(){
  const best=active()&&Object.hasOwn(scored,key(today))?' · Best today: '+scored[key(today)]+'/5':'';
  $('streak').textContent=(run?run+'-day streak':'Play daily to build a streak')+best;
  $('today').hidden=active();
+ dayStreak=run;
+ bestToday=active()&&Object.hasOwn(scored,key(today))?scored[key(today)]:0;
+ if($('dl-date')) $('dl-date').textContent=nice.format(new Date(chosen*86400000));
+ sideUpdate();
 }
 function renderFriend(){
  const box=$('friend');
@@ -96,7 +100,45 @@ function saveScore(value){
  updateBanner();
 }
 const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
-let i=0,answers=[];
+let i=0,answers=[],streak=0,maxRun=0,dayStreak=0,bestToday=0;
+
+function buildQueue(){
+ const list=$('dl-queue');if(!list)return;
+ list.replaceChildren(...deck.map(q=>{const li=el('li',q.category);li.title=q.prompt;return li;}));
+}
+function sideUpdate(){
+ if(!$('dl-correct'))return;
+ $('dl-left').textContent=Math.max(deck.length-answers.length,0)+' left';
+ $('dl-meter').style.width=(answers.length/deck.length*100)+'%';
+ $('dl-correct').textContent=answers.filter(Boolean).length;
+ $('dl-streak').textContent=streak;
+ $('dl-daystreak').textContent=dayStreak;
+ [...$('dl-queue').children].forEach((li,k)=>{
+  li.classList.toggle('now',k===i&&!$('round').hidden);
+  li.classList.toggle('ok',answers[k]===true);
+  li.classList.toggle('no',answers[k]===false);
+ });
+}
+function comboUpdate(){
+ const c=$('combo');if(!c)return;
+ c.hidden=streak<2;
+ c.textContent='🔥 '+streak+' in a row';
+ c.classList.toggle('hot',streak>=4);
+}
+const PICKS=[
+ {t:'Try the ',a:'24-photo Korea quiz',h:'../guess-korea/?region=all24',z:' — the same places, without the multiple choice.'},
+ {t:'Read ',a:'a two-day Gyeongju plan',h:'https://ktrip-notes.blogspot.com/2026/11/gyeongju-in-2-days-easy-autumn.html',z:' if today’s landmark made you want to go.'},
+ {t:'Learn ',a:'the seven pieces of janggi',h:'../janggi/',z:' — Korean chess, one practice position at a time.'},
+ {t:'Open ',a:'the dream guides',h:'../dreams/',z:' if you would rather read than answer tonight.'}
+];
+function renderPick(){
+ const box=$('daily-pick'),text=$('daily-pick-text');
+ if(!box||!text)return;
+ const pick=PICKS[mod(chosen,PICKS.length)];
+ text.replaceChildren(document.createTextNode(pick.t));
+ const a=document.createElement('a');a.href=pick.h;a.textContent=pick.a;text.append(a);
+ text.append(document.createTextNode(pick.z));
+}
 function draw(moveFocus=false){
  const q=deck[i];
  $('round').hidden=false;$('results').hidden=true;$('reveal').hidden=true;$('next').hidden=true;
@@ -106,6 +148,7 @@ function draw(moveFocus=false){
  $('image').hidden=!q.photo;
  if(q.photo){$('image').src='../assets/'+q.photo.image+'.webp';$('image').alt=q.photo.alt;}
  else {$('image').removeAttribute('src');$('image').alt='';}
+ comboUpdate();sideUpdate();
  $('choices').replaceChildren(...q.choices.map((label,k)=>{
   const button=el('button',label);button.type='button';button.className='choice';button.addEventListener('click',()=>answer(k));return button;
  }));
@@ -114,6 +157,7 @@ function draw(moveFocus=false){
 function answer(k){
  if(answers.length!==i)return;
  const q=deck[i],right=k===q.correct;answers.push(right);
+ if(right){streak++;maxRun=Math.max(maxRun,streak);}else{streak=0;}
  [...$('choices').children].forEach((b,n)=>{b.disabled=true;if(n===q.correct)b.classList.add('correct');else if(n===k)b.classList.add('wrong');});
  $('verdict').textContent=(right?'Correct: ':'Not quite. The answer is ')+q.label+'.';
  $('explanation').textContent=q.description;
@@ -129,12 +173,23 @@ function answer(k){
   $('image-license').textContent=!lic||lic==='0'?'CC0 1.0':(/^[0-9]+\.[0-9]+$/.test(lic)?'CC BY-SA '+lic:lic);
  }
  $('reveal').hidden=false;$('feedback').textContent=$('verdict').textContent;
+ comboUpdate();sideUpdate();
  $('next').textContent=i+1===deck.length?'See my score':'Next question';$('next').hidden=false;$('next').focus();
 }
 function result(){
  const score=answers.filter(Boolean).length;saveScore(score);
  $('round').hidden=true;$('results').hidden=false;
  $('score').textContent=score+' / '+deck.length;
+ $('daily-grade').textContent=score===5?'Five out of five — a clean sweep. 🏆':
+  score===4?'Four of five — very close. 🥇':
+  score===3?'Three of five — a solid daily. 🥈':
+  score===2?'Two of five — every explanation is still yours to keep. 🥉':
+  'Every answer comes with the story; a new set opens tomorrow.';
+ $('dl-best').textContent=Math.max(bestToday,score)+' / 5';
+ $('dl-maxrun').textContent=maxRun;
+ $('dl-daystreak-result').textContent=dayStreak;
+ renderPick();
+ sideUpdate();
  $('breakdown').replaceChildren(...deck.map((q,k)=>el('li',q.category+' · '+(answers[k]?'Correct':'Missed')+' · '+q.label)));
  $('share-status').textContent='';$('share-url').hidden=true;$('result-title').focus();
  const box=$('challenge-result');
@@ -146,7 +201,7 @@ function result(){
  $('friend').hidden=true;
 }
 $('next').addEventListener('click',()=>{if(answers.length!==i+1)return;if(++i===deck.length)result();else draw(true);});
-$('replay').addEventListener('click',()=>{i=0;answers=[];draw(true);renderFriend();});
+$('replay').addEventListener('click',()=>{i=0;answers=[];streak=0;maxRun=0;draw(true);renderFriend();});
 $('share').addEventListener('click',async()=>{
  const score=answers.filter(Boolean).length;
  const u=new URL(location.pathname,location.origin);u.searchParams.set('day',key(chosen));u.searchParams.set('v',VERSION);u.searchParams.set('s',score);
@@ -158,4 +213,14 @@ $('share').addEventListener('click',async()=>{
  catch{const f=$('share-url');f.value=url;f.hidden=false;f.focus();f.select();$('share-status').textContent='Copy this link to send the exact same quiz.';}
 });
 window.addEventListener('pageshow',updateBanner);
+buildQueue();
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||$('round').hidden)return;
+ const tag=(e.target.tagName||'').toLowerCase();
+ if(tag==='input'||tag==='textarea'||tag==='select')return;
+ if(answers.length===i&&/^[1-4]$/.test(e.key)){
+  const button=$('choices').children[Number(e.key)-1];
+  if(button&&!button.disabled){e.preventDefault();button.click();}
+ }else if(answers.length===i+1&&e.key==='Enter'){e.preventDefault();$('next').click();}
+});
 updateBanner();renderFriend();draw();
