@@ -2,6 +2,7 @@
   'use strict';
   const get = id => document.getElementById(id);
   const form = get('ask-form'), question = get('question'), hint = get('question-hint');
+  const sajuChoice = get('saju-choice'), sajuOptions = get('saju-options');
   const fields = get('birth-fields'), birth = get('birth-date');
   const known = get('time-known'), clock = get('birth-clock');
   const time = get('birth-time'), zone = get('birth-zone'), payload = get('form-question');
@@ -79,19 +80,23 @@
   }
 
   const isSaju = () => form.elements.askTopic.value === 'saju';
+  const isPersonal = () => isSaju() && form.elements.sajuStyle.value === 'personal';
   if (new URLSearchParams(location.search).get('topic') === 'saju') form.elements.askTopic.value = 'saju';
   function update() {
-    const saju = isSaju(), hasTime = saju && known.checked;
-    fields.hidden = fields.disabled = !saju;
-    birth.required = saju;
-    question.maxLength = saju ? 478 : 480;
+    const saju = isSaju(), personal = isPersonal(), hasTime = personal && known.checked;
+    sajuChoice.hidden = sajuOptions.disabled = !saju;
+    fields.hidden = fields.disabled = !personal;
+    birth.required = personal;
+    question.maxLength = personal ? 478 : 480;
     clock.hidden = !hasTime;
     time.disabled = zone.disabled = !hasTime;
     time.required = hasTime;
-    hint.textContent = saju ? 'Ask about one part of your chart. Up to 478 characters.' : dreamHint;
+    hint.textContent = personal ? 'Ask about one part of your chart. Up to 478 characters.'
+      : saju ? 'Ask about Saju, such as what a Day Master means. Up to 480 characters.' : dreamHint;
     birth.setCustomValidity('');
     question.setCustomValidity('');
-    if (!saju) { birth.value = ''; known.checked = false; }
+    if (!saju) form.elements.sajuStyle.value = 'general';
+    if (!personal) { birth.value = ''; known.checked = false; }
     if (!hasTime) { time.value = ''; zone.value = ''; }
   }
   form.addEventListener('change', update);
@@ -107,6 +112,7 @@
       return;
     }
     if (!isSaju()) { payload.value = '[EN DREAM] ' + q; return; }
+    if (!isPersonal()) { payload.value = '[EN SAJU] ' + q; return; }
     const summary = chart(birth.value,known.checked ? time.value : '',known.checked ? zone.value : '');
     if (!summary || (known.checked && !time.value)) {
       event.preventDefault();
