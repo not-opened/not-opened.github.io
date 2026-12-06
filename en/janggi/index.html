@@ -42,6 +42,38 @@
 .faq h3{font-size:1rem;margin:14px 0 2px}
 .faq p{margin:0 0 6px}
 </style>
+<style id="janggi-r2">/* 2026-12-07: streak summary, hint toggle, piece score card, desktop sidebar layout. */
+.practice-layout{display:block}
+.round-summary{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#eef4e6,#fffdf7)}
+.round-summary .rs-num{font-size:1.15rem;font-weight:850;letter-spacing:-.02em;color:var(--green);line-height:1.1}
+.round-summary .rs-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.round-summary .rs-streak{font-size:.86rem;font-weight:750;color:#2f6b4f;white-space:nowrap}
+.round-meter{grid-column:1 / -1;height:7px;border-radius:99px;background:#e5e7da;overflow:hidden}
+.round-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#3d795c,#7aa982);transition:width .4s ease}
+.practice-layout{display:block}
+#hint-box{margin:8px 0 0;padding:10px 12px;border:1px dashed #b9c8b2;border-radius:12px;background:#fbfaf1;font-size:.92rem;color:var(--ink)}
+#hint-box[hidden]{display:none}
+.score-table{width:100%;border-collapse:collapse;margin:10px 0 0;font-size:.92rem}
+.score-table th,.score-table td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.score-table th{background:#eef3e8;font-weight:800;font-size:.8rem;letter-spacing:.03em;text-transform:uppercase}
+.score-table td:last-child{font-variant-numeric:tabular-nums;font-weight:750}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.tag-row span{font-size:.72rem;font-weight:750;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);background:#fbfaf1}
+@media(min-width:1000px){
+  /* Practice area breaks out of the 700px article column so the board and the stage sidebar can breathe on a laptop. */
+  .practice-layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:20px;align-items:start;width:min(1080px,calc(100vw - 36px));margin-left:calc(50% - min(1080px,100vw - 36px) / 2)}
+  .practice-layout .lesson{padding:26px 28px}
+  .practice-layout #practice{position:sticky;top:14px;margin:0}
+  .practice-layout #stage-note{grid-column:1;margin:8px 0 0}
+  .practice-layout .lesson{grid-column:2;grid-row:1 / span 3;margin-top:0}
+  .practice-layout #finish{grid-column:2;margin-top:0}
+  .board{width:min(100%,460px)}
+  #hint-box{max-width:520px}
+  .pick-buttons{justify-content:flex-start}
+  .coach{max-width:520px}
+  .lesson h2{max-width:34ch}
+}
+</style>
 <script defer src="./practice.js?v=2"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
@@ -66,8 +98,16 @@
 </section>
 <p class="load-error" id="load-error" hidden>Could not load the practice positions. Check your connection and reload the page. The movement guide below still works.</p>
 <noscript><p>Turn on JavaScript to use the practice board. The movement guide below is also available without it.</p></noscript>
+<div class="practice-layout">
 <section class="stage-panel" id="practice" aria-labelledby="stages-title">
-<h2 id="stages-title">Four stages</h2>
+<h2 id="stages-title">Your progress</h2>
+<div class="round-summary" aria-live="polite">
+  <span><span class="rs-num" id="round-cleared">0 / 25</span><span class="rs-label">positions cleared</span></span>
+  <span class="rs-streak" id="round-streak">Streak 0</span>
+  <span class="rs-streak" id="round-best">Best 0</span>
+  <span class="round-meter" aria-hidden="true"><span id="round-meter-fill"></span></span>
+</div>
+<h2 id="stages-title-2" style="font-size:1rem;margin:4px 0 8px">Four stages</h2>
 <div id="stages"></div>
 <p class="stage-total">Progress is saved in this browser only. <span id="total"></span></p>
 </section>
@@ -75,6 +115,7 @@
 <section class="lesson" id="lesson" aria-labelledby="lesson-title" hidden>
 <div class="progress"><span id="count"></span><div class="meter" aria-hidden="true"><span id="meter"></span></div></div>
 <h2 id="lesson-title" tabindex="-1"></h2><p id="task"></p><p id="note" hidden></p>
+<p id="hint-box" hidden></p>
 <div aria-label="Practice board" id="board" class="board" role="group"></div>
 <div id="pick-buttons" class="pick-buttons" aria-label="Move options"></div>
 <div class="reveal coach" id="coach" role="status"></div>
@@ -84,13 +125,15 @@
   <input class="share-manual" type="url" readonly aria-label="Link to copy" data-share-manual hidden>
   <span class="share-status" role="status" data-share-status></span>
 </div>
-<div class="actions"><button class="button" id="continue" type="button" hidden>Next puzzle</button><button class="button ghost" id="restart-stage" type="button">Start this stage again</button></div>
+<div class="actions"><button class="button" id="continue" type="button" hidden>Next puzzle</button><button class="button ghost" id="hint-btn" type="button" aria-expanded="false" aria-controls="hint-box">Show hint</button><button class="button ghost" id="restart-stage" type="button">Start this stage again</button></div>
 </section>
 <section class="lesson" id="finish" hidden aria-labelledby="finish-title">
 <h2 id="finish-title" tabindex="-1">You reached the end of the set.</h2>
 <p>Go back over any stage, or try the photo quiz next. A Janggi board is easier to read once you have seen a cannon’s screen and a horse’s blocked first step.</p>
-<div class="actions"><button class="button" id="again" type="button">Practice again</button><button class="button ghost" id="reset-progress" type="button">Clear saved progress</button><a class="button ghost" href="../guess-korea/">Try the photo quiz</a></div>
+<div class="actions"><button class="button" id="again" type="button">Practice again</button><button class="button ghost" id="share-result" type="button">Copy my result</button><button class="button ghost" id="reset-progress" type="button">Clear saved progress</button><a class="button ghost" href="../guess-korea/">Try the photo quiz</a></div>
+<p class="status" id="share-result-status" role="status"></p>
 </section>
+</div>
 <section class="card" id="pieces" style="margin-top:16px"><h2>Seven pieces at a glance</h2>
 <ul class="piece-guide"><li><strong>Chariot (<span lang="ko">차</span> / <span lang="ko">車</span>):</strong> Moves in a straight line if the path is clear. It can also follow a marked palace diagonal.</li>
 <li><strong>Horse (<span lang="ko">마</span> / <span lang="ko">馬</span>):</strong> One point straight, then one point diagonally outward. If the first point is occupied, it cannot make that move.</li>
@@ -99,6 +142,21 @@
 <li><strong>Elephant (<span lang="ko">상</span> / <span lang="ko">象</span>):</strong> One point straight, then two points diagonally outward. Both intermediate points must be clear.</li><li><strong>Guard (<span lang="ko">사</span> / <span lang="ko">士</span>):</strong> One point along a marked line, within its own palace.</li><li><strong>Soldier (<span lang="ko">병</span> / <span lang="ko">兵 · 卒</span>):</strong> One point forward or sideways. A forward diagonal is possible along a marked line inside the enemy palace.</li></ul>
 <p>On the board the pieces carry their Hanja, as on a real Janggi set: Han (<span lang="ko">한 / 漢</span>, red) uses <span lang="ko">漢 · 車 · 包 · 馬 · 象 · 士 · 兵</span> and Cho (<span lang="ko">초 / 楚</span>, blue) uses <span lang="ko">楚 · 車 · 包 · 馬 · 象 · 士 · 卒</span>. The English name of each piece is read out in the task text and in the button labels.</p>
 <p class="credit"><a href="https://janggi.gg/en/wiki/janggi-gg-rules">Read the full movement rules at Janggi.gg</a>. These are practice positions, not a full match.</p></section>
+<section class="card" id="piece-score" style="margin-top:16px"><h2>What the pieces are worth</h2>
+<div class="tag-row"><span>Common Korean point count</span><span>Used when players exchange pieces</span></div>
+<p>Korean players often count material in points while deciding whether to trade. The general is not counted — losing it ends the game.</p>
+<table class="score-table"><caption class="sr">Point value of each Janggi piece</caption>
+<thead><tr><th scope="col">Piece</th><th scope="col">Korean</th><th scope="col">Points</th></tr></thead>
+<tbody>
+<tr><td>Chariot</td><td lang="ko">차 · 車</td><td>13</td></tr>
+<tr><td>Cannon</td><td lang="ko">포 · 包</td><td>7</td></tr>
+<tr><td>Horse</td><td lang="ko">마 · 馬</td><td>5</td></tr>
+<tr><td>Elephant</td><td lang="ko">상 · 象</td><td>3</td></tr>
+<tr><td>Guard</td><td lang="ko">사 · 士</td><td>3</td></tr>
+<tr><td>Soldier</td><td lang="ko">졸 · 兵</td><td>2</td></tr>
+<tr><td>General</td><td lang="ko">궁 · 漢</td><td>—</td></tr>
+</tbody></table>
+<p class="credit">Counts follow the common Korean convention; clubs sometimes adjust the cannon and chariot slightly.</p></section>
 <section class="card" style="margin-top:16px"><h2>Janggi, chess and xiangqi side by side</h2>
 <ul class="compare">
 <li><strong>Board.</strong> Janggi and xiangqi use 9 × 10 intersections; chess uses 8 × 8 squares. In Janggi the pieces sit on the lines, not inside the squares.</li>

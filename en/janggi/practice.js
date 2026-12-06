@@ -9,6 +9,39 @@ let puzzles = [];
 let i = 0;
 let done = false;
 let cleared = new Set();
+/* 2026-12-07: 연속 정답 스트릭·힌트 사용 기록 (브라우저에만 저장) */
+const STREAK_KEY = 'notopened-janggi-streak-v1';
+let streak = 0;
+let bestStreak = 0;
+let hinted = new Set();
+function loadStreak() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STREAK_KEY) || '{}');
+    bestStreak = Math.max(0, Number(raw.best) || 0);
+    streak = Math.max(0, Number(raw.streak) || 0);
+  } catch (e) { bestStreak = 0; streak = 0; }
+}
+function saveStreak() {
+  try { localStorage.setItem(STREAK_KEY, JSON.stringify({ streak, best: bestStreak })); } catch (e) { /* ignore */ }
+}
+function renderSummary() {
+  const clearedEl = by('round-cleared');
+  if (clearedEl) clearedEl.textContent = `${cleared.size} / ${puzzles.length || 25}`;
+  const sEl = by('round-streak');
+  if (sEl) sEl.textContent = `Streak ${streak}`;
+  const bEl = by('round-best');
+  if (bEl) bEl.textContent = `Best ${bestStreak}`;
+  const fill = by('round-meter-fill');
+  if (fill && puzzles.length) fill.style.width = Math.round((cleared.size / puzzles.length) * 100) + '%';
+}
+function hintFor(p) {
+  const piece = p.actor && p.actor[3] ? p.actor[3] : 'piece';
+  if (p.note) return 'Hint: ' + p.note;
+  if (p.mode === 'escape') return `Hint: your general is in check. Find the point that takes it out of the attack — or blocks the line.`;
+  if (p.mode === 'mate') return `Hint: look for the point where the ${piece} attacks the general and also covers the squares it could step to.`;
+  if (p.mode === 'fork' || p.mode === 'double') return `Hint: one point can attack two enemy pieces at once. Check what the ${piece} reaches from each letter.`;
+  return `Hint: trace the ${piece} one step at a time. Only one letter matches how it is allowed to move.`;
+}
 
 function loadCleared() {
   try {
@@ -112,6 +145,7 @@ function renderStages() {
   }
   const total = by('total');
   if (total) total.textContent = `${cleared.size} of ${puzzles.length} cleared`;
+  renderSummary();
   const note = by('stage-note');
   const current = puzzles[i];
   if (note && current) {
@@ -131,6 +165,11 @@ function draw(focus) {
   by('finish').hidden = true;
   by('lesson').hidden = false;
   by('continue').hidden = true;
+  const hintBox = by('hint-box');
+  if (hintBox) { hintBox.hidden = true; hintBox.textContent = ''; }
+  const hintBtn = by('hint-btn');
+  if (hintBtn) { hintBtn.setAttribute('aria-expanded', 'false'); hintBtn.textContent = 'Show hint'; }
+  renderSummary();
   by('coach').textContent = 'Choose A, B or C on the board or below.';
   by('coach').className = 'reveal coach';
   by('count').textContent = `${p.stage} · ${i + 1} of ${puzzles.length}`;
@@ -176,6 +215,8 @@ function attempt(j, target) {
   done = true;
   cleared.add(p.id);
   saveCleared();
+  if (!hinted.has(p.id)) { streak += 1; bestStreak = Math.max(bestStreak, streak); saveStreak(); }
+  renderSummary();
   for (const b of document.querySelectorAll('#board button, #pick-buttons button')) b.disabled = true;
   const board = by('board');
   board.replaceChildren(grid(),
@@ -188,6 +229,30 @@ function attempt(j, target) {
   renderStages();
 }
 
+const hintButton = by('hint-btn');
+if (hintButton) hintButton.addEventListener('click', () => {
+  const p = puzzles[i];
+  const box = by('hint-box');
+  if (!p || !box) return;
+  const open = box.hidden;
+  box.hidden = !open;
+  box.textContent = open ? hintFor(p) : '';
+  hintButton.textContent = open ? 'Hide hint' : 'Show hint';
+  hintButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) { hinted.add(p.id); streak = 0; saveStreak(); renderSummary(); }
+});
+const shareResult = by('share-result');
+if (shareResult) shareResult.addEventListener('click', () => {
+  const text = `I cleared ${cleared.size} of ${puzzles.length} Janggi positions on notopened — best streak ${bestStreak}.\nLearn the seven pieces and try a position:`;
+  const url = 'https://notopened.com/en/janggi/';
+  const status = by('share-result-status');
+  const done = ok => { if (status) status.textContent = ok ? 'Copied to the clipboard.' : 'Select the address bar and copy the page link.'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text + '\n' + url).then(() => done(true), () => done(false));
+  } else {
+    done(false);
+  }
+});
 by('continue').addEventListener('click', () => {
   if (!done) return;
   if (++i === puzzles.length) { by('lesson').hidden = true; by('finish').hidden = false; by('finish-title').focus(); }
@@ -227,6 +292,7 @@ function showError() {
 }
 
 loadCleared();
+loadStreak();
 fetch('./puzzles.json', { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {

@@ -33,6 +33,33 @@
 #about-en ul{margin:6px 0 0;padding-left:1.15em}
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<style id="hub-r2">/* 2026-12-07: Start-here path, today's pick, badges and desktop grid balance. */
+.start-here{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.85fr);gap:20px;align-items:start;margin-top:20px}
+.start-here h2{font-size:clamp(1.3rem,2.2vw,1.7rem);margin:0 0 4px}
+.start-sub{margin:0 0 12px;color:var(--muted);font-size:.94rem}
+.start-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.start-steps a{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--white);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.start-steps a:hover,.start-steps a:focus-visible{border-color:#47775c;transform:translateY(-1px);box-shadow:0 6px 16px rgba(32,74,57,.08)}
+.step-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:850;font-size:.9rem}
+.start-steps strong{display:block;font-size:.98rem;line-height:1.3}
+.start-steps small{display:block;color:var(--muted);font-size:.85rem;line-height:1.45;margin-top:2px}
+.step-go{color:#2f6b4f;font-weight:800;font-size:.88rem;white-space:nowrap}
+.pick-card{background:linear-gradient(160deg,#eef4e6,#fffdf7);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pick-card h3{margin:0 0 6px;font-size:1.12rem;letter-spacing:-.02em}
+.pick-card p{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.5}
+.pick-card .button{width:100%}
+.pick-note{margin:10px 0 0;font-size:.78rem;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.68rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase;color:#2f6b4f;background:#e4eddf;border-radius:999px;padding:3px 9px;margin-bottom:7px}
+.badge.gold{color:#6b4b06;background:var(--gold)}
+.guide{transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.guide:hover,.guide:focus-visible{transform:translateY(-1px);box-shadow:0 6px 16px rgba(32,74,57,.08)}
+.card{transition:border-color .18s ease,box-shadow .18s ease}
+.card:hover{border-color:#c3cfba;box-shadow:0 8px 20px rgba(32,74,57,.06)}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tag-row span{font-size:.72rem;font-weight:750;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);background:#fbfaf1}
+@media(max-width:900px){.start-here{grid-template-columns:1fr}}
+@media(min-width:1000px){#more-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 </head>
 <body>
@@ -40,6 +67,25 @@
 <main class="wrap">
 <section class="hero" aria-labelledby="intro"><div class="hero-copy"><p class="eyebrow">Explore Korea by playing</p><h1 id="intro">A little more Korea.</h1><p class="lede">Start with five daily questions, then explore Korean landmarks, learn Janggi, or read about Korean traditions.</p><div class="action-row"><a class="button gold" href="./daily/">Play the Daily Korea Quiz</a><a class="button gold" href="./guess-korea/?region=all24">Play all 24 photos</a></div></div><img src="./assets/wolji.webp" alt="A traditional Korean pavilion reflected in a pond"></section>
 <p class="credit">Cover photo: Bernard Gagnon, <a href="https://commons.wikimedia.org/wiki/File:Donggung_Palace_01.jpg">Wikimedia Commons (CC0)</a>.</p>
+<section class="start-here" id="start-here" aria-labelledby="start-title">
+<div class="card">
+<p class="eyebrow">Start here · about 10 minutes</p>
+<h2 id="start-title">New here? Take this path</h2>
+<p class="start-sub">Three short stops, in order. No account, no app, nothing to install.</p>
+<ol class="start-steps">
+<li><a href="./daily/"><span class="step-no" aria-hidden="true">1</span><span><strong>Five questions, one minute</strong><small>Today’s Korea quiz: a landmark photo plus food, travel and everyday culture, with an explanation for every answer.</small></span><span class="step-go">Play →</span></a></li>
+<li><a href="./janggi/"><span class="step-no" aria-hidden="true">2</span><span><strong>Your first Janggi moves</strong><small>All seven piece types on a 2.5D hanja board, then 25 positions with the reason for each move.</small></span><span class="step-go">Learn →</span></a></li>
+<li><a href="./saju/"><span class="step-no" aria-hidden="true">3</span><span><strong>Read your five elements</strong><small>A five-axis radar and a Day Master card. Birth details are optional and never leave your browser.</small></span><span class="step-go">Try →</span></a></li>
+</ol>
+</div>
+<aside class="pick-card" aria-labelledby="pick-title">
+<p class="eyebrow">Today’s 1-minute pick</p>
+<h3 id="pick-title">Five questions a day</h3>
+<p id="pick-desc">One landmark photo and four culture questions, the same set for everyone in Korea today.</p>
+<a class="button gold" id="pick-link" href="./daily/">Open today’s quiz →</a>
+<p class="pick-note" id="pick-note">A new pick each day at midnight KST.</p>
+</aside>
+</section>
 <section class="route-section card" id="korea-today" aria-labelledby="korea-today-title">
 <p class="eyebrow">Korea Today · Travel · <time datetime="2026-12-06">December 6, 2026</time></p>
 <h2 id="korea-today-title">Last Day of the Free World Webtoon Festival at COEX</h2>
@@ -57,13 +103,18 @@
 </section>
 <section class="route-section" id="traditions" aria-labelledby="culture"><div class="route-title"><h2 id="culture">Get to know Korean traditions</h2><span class="subdued">Read and try</span></div>
 <div class="guide-list">
-<a class="guide" href="./saju/"><strong>What is Saju?</strong><small>Learn Korea’s Four Pillars tradition, then try the five-element calculator and today’s reading.</small></a>
-<a class="guide" href="./dreams/"><strong>Dream Guides</strong><small>78 guides, from teeth and being chased to spiders, dragons and the lucky pig — or describe your dream in a sentence.</small></a>
-<a class="guide" href="./mbti/"><strong>Why do Koreans ask for your MBTI?</strong><small>Learn why the question comes up, then try the 16 × 16 pairing matcher.</small></a>
+<a class="guide" href="./saju/"><span class="badge gold">New · 5-axis radar</span><strong>What is Saju?</strong><small>Learn Korea’s Four Pillars tradition, then try the five-element calculator and today’s reading.</small></a>
+<a class="guide" href="./dreams/"><span class="badge">78 guides · sentence search</span><strong>Dream Guides</strong><small>78 guides, from teeth and being chased to spiders, dragons and the lucky pig — or describe your dream in a sentence.</small></a>
+<a class="guide" href="./mbti/"><span class="badge">16 × 16 chemistry</span><strong>Why do Koreans ask for your MBTI?</strong><small>Learn why the question comes up, then try the 16 × 16 pairing matcher.</small></a>
 </div></section>
-<section class="route-section" aria-labelledby="more"><h2 id="more">Play more or plan the real trip</h2><div class="cards">
-<article class="card"><p class="eyebrow">Play · Korean chess</p><h2>Your first Janggi moves</h2><p>Learn all seven piece types, then solve 25 positions: escape a check, mate in one, and find a double attack.</p><a href="./janggi/">Learn Janggi →</a></article>
+<section class="route-section" id="more-cards-wrap" aria-labelledby="more"><h2 id="more">Play more or plan the real trip</h2><div class="cards" id="more-cards">
+<article class="card"><p class="eyebrow">Play · Korean chess</p><h2>Your first Janggi moves</h2>
+<div class="tag-row"><span>2.5D hanja pieces</span><span>25 positions</span><span>Streak + hint</span></div>
+<p>Learn all seven piece types, then solve 25 positions: escape a check, mate in one, and find a double attack. Each answer explains the move.</p><a href="./janggi/">Learn Janggi →</a></article>
 <article class="card"><p class="eyebrow">Read · Travel notes</p><h2>Practical guides for Korea</h2><p>Find a first-trip checklist, airport and subway guides, food tips and family trip ideas from K-Trip Notes.</p><a href="./travel/">Browse travel guides →</a><br><a href="https://ktrip-notes.blogspot.com/" rel="noopener">Read K-Trip Notes</a></article>
+<article class="card"><p class="eyebrow">Play · Every day</p><h2>Five questions, one landmark</h2>
+<div class="tag-row"><span>New at midnight KST</span><span>Score + streak</span></div>
+<p>A landmark photograph and four questions on food, travel, everyday Korean and culture. Answers come with a short explanation.</p><a href="./daily/">Play the daily quiz →</a></article>
 </div></section>
 <section class="card" id="about-en" aria-labelledby="about-en-title">
 <p class="eyebrow">About this site</p>
@@ -109,4 +160,32 @@
     <a href="https://ktrip-notes.blogspot.com/" target="_blank" rel="noopener noreferrer">K-Trip Notes</a>
   </nav>
 </footer>
+<script>/* Today's 1-minute pick — rotates by Korea date, links only to pages on this site. */
+(function () {
+  var picks = [
+    { t: 'Five questions a day', h: './daily/', b: 'Open today’s quiz →',
+      d: 'One landmark photo and four culture questions, the same set for everyone in Korea today.' },
+    { t: 'One Janggi position', h: './janggi/', b: 'Try a position →',
+      d: 'Pick a piece, tap a target: escape a check, mate in one, or set up a double attack. Every answer is explained.' },
+    { t: 'Read your five elements', h: './saju/', b: 'See your elements →',
+      d: 'Enter a birthday, or only your birth year, and get a five-axis radar with a Day Master card.' },
+    { t: 'Guess one photo', h: './guess-korea/?region=all24', b: 'Guess a place →',
+      d: 'Twenty-four Korean places in four themes. A wrong guess still gives you the name, map link and a travel tip.' },
+    { t: 'Check a pairing', h: './mbti/', b: 'Match two types →',
+      d: 'Why Koreans ask for your MBTI, then a 16 × 16 chemistry matcher with a gauge and a friend invite.' },
+    { t: 'Look up a dream', h: './dreams/', b: 'Search 78 guides →',
+      d: 'Teeth, being chased, spiders, dragons — or describe your dream in one sentence and see which guides fit.' }
+  ];
+  try {
+    var now = new Date();
+    var kst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
+    var day = Math.floor(Date.UTC(kst.getFullYear(), kst.getMonth(), kst.getDate()) / 86400000);
+    var pick = picks[day % picks.length];
+    var t = document.getElementById('pick-title');
+    var d = document.getElementById('pick-desc');
+    var a = document.getElementById('pick-link');
+    if (t && d && a) { t.textContent = pick.t; d.textContent = pick.d; a.textContent = pick.b; a.href = pick.h; }
+  } catch (e) { /* keep the static default */ }
+})();
+</script>
 </body></html>
