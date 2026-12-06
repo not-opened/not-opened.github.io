@@ -11,3 +11,23 @@
 .dream-article .dream-situations{padding-left:1.15rem;margin:8px 0 0}
 .dream-article .dream-situations li{margin:9px 0}
 .dream-faq h3{color:var(--ink)}
+/* Sentence search on the hub (2026-12-06): describe a dream, get keyword chips and matching guides. */
+.dream-sentence{margin:18px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.dream-sentence h2{font-size:1.2rem;margin:0 0 6px}
+.dream-sentence-lede{margin:0 0 12px;color:var(--muted);font-size:.95rem;overflow-wrap:anywhere}
+.dream-sentence textarea{display:block;box-sizing:border-box;width:100%;max-width:35rem;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:inherit;font:inherit;resize:vertical}
+.dream-sentence-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dream-sentence .chip{min-height:38px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:inherit;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.dream-sentence .chip:hover{border-color:#47775c}
+.dream-sentence-try{margin:10px 0 0;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.dream-sentence-try .linkish{background:none;border:0;padding:2px 0;margin:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.dream-sentence-out{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.dream-sentence-status{margin:0 0 10px;font-weight:650;overflow-wrap:anywhere}
+.dream-sentence-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.dream-sentence-matches{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.sentence-match{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0;overflow-wrap:anywhere}
+.sentence-match a{font-weight:750;display:inline-block;padding:2px 0}
+.sentence-match p{margin:4px 0 0;color:var(--muted);font-size:.93rem;line-height:1.5}
+.sentence-match .sentence-match-meta{font-size:.79rem;color:#5f7368}
+@media (max-width:420px){.dream-sentence{padding:14px}.dream-sentence-matches{gap:8px}}
+.dream-sentence textarea::placeholder{color:#74877c;opacity:1}
