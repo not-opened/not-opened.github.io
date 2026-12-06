@@ -1,0 +1,13 @@
+.ask{max-width:40rem;margin:0 auto;padding:clamp(1rem,4vw,2.2rem);line-height:1.6}
+.ask form,.ask fieldset{display:grid;gap:.75rem;min-width:0}
+.ask form{border:1px solid var(--line,#d4d8de);border-radius:1rem;padding:clamp(.8rem,3vw,1.4rem);margin:1.25rem 0}
+.ask fieldset{margin:0;padding:.55rem .85rem .85rem;border:1px solid var(--line,#d4d8de);border-radius:.65rem}
+.ask legend{font-weight:700}
+.ask .choice{display:flex;align-items:baseline;gap:.65rem;min-height:2rem}
+.ask .choice input{flex:none}
+.ask input[type=email],.ask input[type=text],.ask textarea{width:100%;box-sizing:border-box;min-height:44px;padding:.6rem;font:inherit;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#9ba1aa);border-radius:.5rem}
+.ask textarea{resize:vertical}
+.ask p.hint{font-size:.95rem;margin:0}
+.ask button{width:fit-content;min-height:44px;padding:.55rem 1rem;border:0;border-radius:.55rem;background:#46318a;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.ask button:disabled{opacity:.55;cursor:default}
+.ask a:focus-visible,.ask input:focus-visible,.ask textarea:focus-visible,.ask button:focus-visible{outline:3px solid #785ac7;outline-offset:3px}
