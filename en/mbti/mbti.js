@@ -152,6 +152,7 @@
     // Energy
     if (a[0] !== b[0]) {
       tips.push('Plan the evening by halves: one of you recharges with people, the other with quiet. Agree on when the quiet starts.');
+      caution.push('The social one can fill a silence before the quiet one has found the answer. Leave a beat before asking again.');
       shared.push('Energy differs (E / I): one of you gains from the room, the other spends in it.');
     } else if (a[0] === 'E') {
       tips.push('You both gain energy from company, so conversations can run long. Decide the point of the evening before it starts.');
@@ -166,6 +167,7 @@
     // Information
     if (a[1] !== b[1]) {
       tips.push('One of you starts from the detail and the other from the pattern. Say which one you are doing before you start explaining.');
+      caution.push('You can describe two halves of the same event and both be right. Check you mean the same thing before you disagree.');
       shared.push('Information differs (S / N): one of you asks “what exactly happened”, the other “what does it mean”.');
     } else if (a[1] === 'N') {
       tips.push('You both jump ahead, so write the first concrete step down where you can both see it.');
@@ -178,6 +180,7 @@
     // Decisions
     if (a[2] !== b[2]) {
       tips.push('When the other person is upset, ask whether they want the problem solved or the feeling heard. Then do that one.');
+      caution.push('A fix offered too early can land as “your feeling is wrong”. Ask first, then answer.');
       shared.push('Decisions differ (T / F): one of you reaches for the answer, the other for how it lands.');
     } else if (a[2] === 'T') {
       tips.push('You both fix things. Add one sentence about how you feel, or the other person will hear only the correction.');
@@ -192,6 +195,7 @@
     // Plans
     if (a[3] !== b[3]) {
       tips.push('Agree on one fixed point — a time, a place — and leave the rest loose. That gives both of you something to hold.');
+      caution.push('A loose plan can read as disinterest to the planner, and a fixed plan as pressure to the other. Say which parts are settled.');
       shared.push('Plans differ (J / P): one of you wants the schedule, the other wants the option.');
     } else if (a[3] === 'J') {
       tips.push('Two planners can over-plan. Keep one hour of the day unbooked on purpose.');
@@ -205,6 +209,7 @@
 
     if (same <= 1 && caution.length === 0) caution.push('With so little shared, intent is easy to misread. Ask rather than guess.');
     if (same === 4) caution.push('You can finish each other’s sentences and also each other’s mistakes. Invite one outside opinion.');
+    if (caution.length === 0) caution.push('Nothing structural — the usual care about time and tone is enough.');
 
     result.replaceChildren();
     result.hidden = false;
