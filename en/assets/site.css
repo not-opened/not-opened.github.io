@@ -5,3 +5,20 @@
 /* 2026-11-28: keep guide cards hugging their content and grouped cards evenly spaced. */
 .guide-list{align-items:start}
 .guide-list>div{display:contents}
+
+/* 2026-12-07: 'Try another Korean game' — 상호 추천 카드 (사주·MBTI·장기 결과/완료 하단) */
+.try-next{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.try-next h2{font-size:1.12rem;margin:0 0 5px}
+.try-next-lede{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.try-next-grid{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:641px){.try-next-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.try-next-card{display:flex;flex-direction:column;gap:3px;padding:13px 14px;background:var(--white);border:1px solid var(--line);border-radius:14px;text-decoration:none}
+.try-next-card:hover{border-color:#47775c}
+.try-next-card:focus-visible{outline:3px solid #a84824;outline-offset:3px}
+.try-next-kicker{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;font-weight:780;color:var(--muted)}
+.try-next-card strong{font-size:1rem;line-height:1.3}
+.try-next-desc{color:var(--muted);font-size:.87rem;line-height:1.5}
+.try-next-go{margin-top:auto;padding-top:7px;font-weight:750;font-size:.9rem;color:var(--green)}
+#calculator .try-next,#match .try-next{display:none}
+#calculator:has(#sa-result:not([hidden])) .try-next,#match:has(#mbti-result:not([hidden])) .try-next{display:block}
+@media(max-width:640px){.try-next{margin-top:14px}.try-next-card{padding:12px}.try-next-desc{font-size:.86rem}}
