@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Ask Notopened | Dreams and Saju</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="./ask.css">
+<script src="./ask.js" defer></script>
+</head>
+<body>
+<main class="ask">
+<nav aria-label="Back to Notopened"><a href="/en/">Notopened</a> · <a href="/en/dreams/">Dreams</a> · <a href="/en/saju/">Saju</a></nav>
+<h1>Ask Notopened</h1>
+<p>Send one question about a dream or Korean saju. Once you verify your email address, Notopened’s AI will write a short reply in English. It’s free and replies may take time.</p>
+<form id="ask-form" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSfYGp4fer4MfNVwglR6U1l9LuCfDng6cvHTYV2OD0I5p558pw/formResponse?hl=en" accept-charset="UTF-8">
+<fieldset>
+<legend>What would you like to ask about?</legend>
+<label class="choice"><input type="radio" name="askTopic" value="dream" checked> Ask About a Dream</label>
+<label class="choice"><input type="radio" name="askTopic" value="saju"> Ask About Saju</label>
+</fieldset>
+<label for="question"><strong>Your question</strong></label>
+<p class="hint" id="question-hint">Describe one scene you remember and how it felt. Up to 480 characters.</p>
+<textarea id="question" required maxlength="480" rows="5" aria-describedby="question-hint"></textarea>
+<input type="hidden" id="form-question" name="entry.1331930154">
+<label for="email"><strong>Your email address</strong></label>
+<input id="email" name="emailAddress" type="email" autocomplete="email" maxlength="254" required>
+<input type="hidden" name="fvv" value="1">
+<input type="hidden" name="pageHistory" value="0">
+<label class="choice"><input type="checkbox" name="entry.488606339" value="신청 정보가 답변 작성과 이메일 회신에 사용되며, 답변은 AI가 작성하는 참고용 풀이임을 확인했어요." required> I agree that Notopened may use my email and question to verify my address and send one AI-written reply for personal reflection.</label>
+<p class="hint">For adults 18 and older. No names, birth dates, phone numbers or other private details. This is not a prediction, counseling, or professional advice. Google Forms processes the submission. <a href="/en/privacy/#consultation">Privacy details</a></p>
+<button id="ask-submit" type="submit" disabled>Send my question</button>
+<noscript><p>Turn on JavaScript to send a question.</p></noscript>
+</form>
+<p class="hint">After submitting, look for the verification email from <b>fortune@notopened.com</b>. If you don’t see it, check your spam folder. If you already have a code, <a href="./verify/">verify your email here</a>.</p>
+</main>
+</body></html>
