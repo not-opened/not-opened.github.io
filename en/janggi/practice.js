@@ -122,6 +122,11 @@ function renderStages() {
 
 function draw(focus) {
   const p = puzzles[i];
+  const share = by('puzzle-share');
+  if (share) {
+    share.dataset.sharePuzzle = p.id;
+    share.dispatchEvent(new Event('notopened:share-reset'));
+  }
   done = false;
   by('finish').hidden = true;
   by('lesson').hidden = false;
@@ -227,7 +232,11 @@ fetch('./puzzles.json', { cache: 'no-cache' })
   .then(data => {
     if (!Array.isArray(data) || !data.length) throw new Error('empty');
     puzzles = data;
-    if (cleared.size === puzzles.length) { i = puzzles.length - 1; }
+    const keys = new URLSearchParams(window.location.search).getAll('puzzle');
+    const sharedIndex = keys.length === 1 ? puzzles.findIndex(p => p.id === keys[0]) : -1;
+    if (sharedIndex >= 0) i = sharedIndex;
+    else if (cleared.size === puzzles.length) i = puzzles.length - 1;
     draw(false);
+    if (sharedIndex >= 0) by('lesson').scrollIntoView({ block: 'start' });
   })
   .catch(showError);

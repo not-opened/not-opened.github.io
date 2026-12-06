@@ -42,9 +42,11 @@
 .faq h3{font-size:1rem;margin:14px 0 2px}
 .faq p{margin:0 0 6px}
 </style>
-<script defer src="./practice.js"></script>
+<script defer src="./practice.js?v=2"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
+<link rel="stylesheet" href="/en/assets/content-share.css">
+<script defer src="/en/assets/content-share.js"></script>
 </head>
 <body>
 <header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a href="/go-chess/" class="lang" lang="ko">한국어 퍼즐</a></header>
@@ -76,6 +78,12 @@
 <div aria-label="Practice board" id="board" class="board" role="group"></div>
 <div id="pick-buttons" class="pick-buttons" aria-label="Move options"></div>
 <div class="reveal coach" id="coach" role="status"></div>
+<div class="share-controls actions" id="puzzle-share" data-share-kind="puzzle" role="group" aria-label="Share this puzzle" hidden>
+  <button class="button ghost" type="button" data-share-native hidden>Share</button>
+  <button class="button ghost" type="button" data-share-copy>Copy link</button>
+  <input class="share-manual" type="url" readonly aria-label="Link to copy" data-share-manual hidden>
+  <span class="share-status" role="status" data-share-status></span>
+</div>
 <div class="actions"><button class="button" id="continue" type="button" hidden>Next puzzle</button><button class="button ghost" id="restart-stage" type="button">Start this stage again</button></div>
 </section>
 <section class="lesson" id="finish" hidden aria-labelledby="finish-title">
