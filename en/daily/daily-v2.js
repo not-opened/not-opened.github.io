@@ -221,6 +221,6 @@ document.addEventListener('keydown',e=>{
  if(answers.length===i&&/^[1-4]$/.test(e.key)){
   const button=$('choices').children[Number(e.key)-1];
   if(button&&!button.disabled){e.preventDefault();button.click();}
- }else if(answers.length===i+1&&e.key==='Enter'){e.preventDefault();$('next').click();}
+ }else if(answers.length===i+1&&e.key==='Enter'&&!(e.target.closest&&e.target.closest('button,a,input,textarea,select'))){e.preventDefault();$('next').click();}
 });
 updateBanner();renderFriend();draw();

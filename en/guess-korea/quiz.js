@@ -190,6 +190,6 @@ document.addEventListener('keydown',e=>{
  if(answers.length===index&&/^[1-4]$/.test(e.key)){
   const button=at('choices').children[Number(e.key)-1];
   if(button&&!button.disabled){e.preventDefault();button.click();}
- }else if(answers.length===index+1&&e.key==='Enter'){e.preventDefault();at('next').click();}
+ }else if(answers.length===index+1&&e.key==='Enter'&&!(e.target.closest&&e.target.closest('button,a,input,textarea,select'))){e.preventDefault();at('next').click();}
 });
 draw();
