@@ -14,27 +14,69 @@
 .prose ul{padding-left:1.15rem}
 .prose li{margin:.3rem 0}
 .note{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:20px 0}
+
+/* ---------------------------------------------------- Desktop layout + trust cards (2026-12-07) */
+.about-layout{width:min(100% - 32px,700px);margin-inline:auto;display:block}
+.about-toc{display:none}
+.about-facts{list-style:none;display:grid;grid-template-columns:1fr;gap:10px;padding:0;margin:18px 0 6px}
+.about-facts li{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:border-color .15s ease,transform .15s ease}
+.about-facts strong{display:block;font-size:.98rem}
+.about-facts span{display:block;color:var(--muted);font-size:.87rem;line-height:1.5;margin-top:2px}
+.about-facts li:hover{border-color:#9fbdab;transform:translateY(-2px)}
+.prose h2{scroll-margin-top:16px}
+@media (min-width:640px){.about-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){
+  .about-layout{width:min(100% - 56px,1040px);display:grid;grid-template-columns:220px minmax(0,1fr);gap:44px;align-items:start}
+  body:has(.about-layout) header.bar.wrap,body:has(.about-layout) footer.foot.narrow{width:min(100% - 56px,1040px);max-width:1040px}
+  .about-toc{display:block;position:sticky;top:24px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:8px}
+  .about-toc-title{margin:0 0 8px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+  .about-toc nav{display:grid;gap:2px}
+  .about-toc a{display:block;padding:6px 8px;margin:0 -8px;border-radius:8px;text-decoration:none;font-size:.92rem;font-weight:650}
+  .about-toc a:hover{background:#ece8d8}
+  .about-layout .prose{max-width:680px}
+  .page-title{font-size:3rem}
+  .lede{max-width:60ch;font-size:1.08rem}
+  .prose p,.prose li{font-size:.98rem;line-height:1.68}
+  .note{padding:18px 20px}
+}
 </style>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 </head>
 <body>
 <header class="bar wrap"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a class="lang" href="/about/" lang="ko" hreflang="ko">한국어</a></header>
-<main class="narrow prose">
+<main class="about-layout">
+<aside class="about-toc" aria-label="On this page">
+<p class="about-toc-title">On this page</p>
+<nav>
+<a href="#what">What this site is</a>
+<a href="#who">Who writes it</a>
+<a href="#made">How it is made</a>
+<a href="#not">What we do not do</a>
+<a href="#ads">Ads and affiliate links</a>
+<a href="#contact">Contact and corrections</a>
+</nav>
+</aside>
+<div class="prose">
 <h1 class="page-title">About notopened</h1>
 <p class="lede">notopened is a small collection of free browser games and guides about Korea. No sign-up, no app to install: open a page, play a round, and close it.</p>
+<ul class="about-facts">
+<li><strong>Free to use</strong><span>No account, no payment, no newsletter.</span></li>
+<li><strong>78 dream guides</strong><span>Korean dream folklore, explained in English.</span></li>
+<li><strong>Written and reviewed</strong><span>Drafted with AI tools, checked by a person before publishing.</span></li>
+</ul>
 
-<h2>What this site is</h2>
+<h2 id="what">What this site is</h2>
 <p>The English section, <em>Explore Korea by Playing</em>, is built for people who are curious about Korea or planning a trip. It holds a five-question daily Korea quiz, twenty-four photo questions that ask you to name a real landmark, a Janggi (Korean chess) lesson with twenty-five positions, 78 dream-folklore guides, a Saju explainer with a five-element calculator, an MBTI pairing tool, and travel notes.</p>
 <p>The Korean side of the same site (<a href="/" lang="ko" hreflang="ko">notopened.com</a>) adds daily fortunes, a larger dream dictionary and a general-knowledge quiz. Everything runs in the browser; the tools that calculate something, such as the Saju calculator or the MBTI matcher, work on your device.</p>
 
-<h2>Who writes it</h2>
+<h2 id="who">Who writes it</h2>
 <p>notopened is run by a small team in Korea under the name notopened AI ENTERPRISE. The site, the writing and the pictures are made and maintained by that team, with AI tools used for drafting, translation and illustration, and human review before anything is published. We are not a travel agency, a fortune-telling practice or a news organisation, and we do not sell guided tours or readings.</p>
 
-<h2>How the questions and guides are made</h2>
+<h2 id="made">How the questions and guides are made</h2>
 <p>Quiz questions are drawn from public reference material: museum and heritage-site pages, city and tourism-board notices, standard history and science references. Photo questions use freely licensed images, credited on each page with the photographer and licence. When a fact is likely to change, such as opening hours or a festival date, we link to the official page and say that the card reflects the day it was written.</p>
 <p>Culture guides, including the dream and Saju pages, describe how these traditions are usually explained in Korea. They are written for curiosity and self-reflection. They are not predictions, and they are not medical, legal or financial advice.</p>
 
-<h2>What we do not do</h2>
+<h2 id="not">What we do not do</h2>
 <ul>
 <li>We do not ask you to create an account, and we have no member database.</li>
 <li>We do not send newsletters you did not ask for.</li>
@@ -42,16 +84,17 @@
 <li>We do not present Korean folk interpretations as scientific fact.</li>
 </ul>
 
-<h2>Ads and affiliate links</h2>
+<h2 id="ads">Ads and affiliate links</h2>
 <p>Some pages on notopened.com, including the Korean home page, load Google AdSense. Some pages also carry a Coupang Partners banner, an affiliate programme; if you buy through it, the site may receive a small commission at no extra cost to you, and the banner is labelled as such. The four pages linked in the footer here do not carry ad units.</p>
 
 <div class="note">
 <p><strong>How to use this site</strong> — start with the <a href="../daily/">Daily Korea Quiz</a>, then pick a <a href="../guess-korea/?region=all24">photo theme</a> or learn your <a href="../janggi/">first Janggi moves</a>. For the real trip, the <a href="../travel/">travel guides</a> point to full articles on <a href="https://ktrip-notes.blogspot.com/" rel="noopener">K-Trip Notes</a>.</p>
 </div>
 
-<h2>Contact and corrections</h2>
+<h2 id="contact">Contact and corrections</h2>
 <p>If a fact is wrong, a photo credit is missing, or a page does not work on your device, please write to <a href="mailto:penta309@gmail.com">penta309@gmail.com</a> with the address of the page. We fix what we can confirm and update the page rather than leaving a known error in place.</p>
 <p><a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms of Service</a> · <a href="../contact/">Contact</a></p>
+</div>
 </main>
 <footer class="narrow foot"><a href="../">English home</a><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
 <!-- notopened standard trust footer (four pages) -->

@@ -51,6 +51,34 @@
 .mbti-pair-foot{margin:8px 0 0;font-size:.84rem;color:#4a6156}
 @media(max-width:640px){.mbti-match-form{grid-template-columns:1fr}.mbti-pair-cols{grid-template-columns:1fr}.mbti-type-cards{grid-template-columns:1fr}.mbti-gauge-wrap{flex-basis:92px;width:92px}}
 @media(max-width:420px){.mbti-pair-head{flex-direction:column;align-items:center;text-align:center}.mbti-gauge-wrap{flex-basis:auto;width:104px}.mbti-pair-score-row{justify-content:center}}
+
+/* ---------------------------------------------------- Desktop: two balanced columns (2026-12-07) */
+.mbti-match-grid{display:block}
+.mbti-match-right{display:flex;flex-direction:column;gap:14px}
+.mbti-empty{background:#fff;border:1px solid var(--line,#ddd);border-radius:1rem;padding:15px 17px;margin-top:14px}
+.mbti-empty h3{margin:0 0 8px;font-size:1rem}
+.mbti-empty ul{margin:0 0 8px;padding-left:1.1rem}
+.mbti-empty li{margin:.35rem 0;font-size:.92rem;color:#4a6156}
+.mbti-empty p{margin:0;font-size:.88rem;color:#4a6156}
+.mbti-hint{margin:12px 0 0;font-size:.88rem;color:#4a6156}
+#match:has(#mbti-result:not([hidden])) .mbti-empty{display:none}
+@media (min-width:1000px){
+  main.mbti-main,header.mbti-main.narrow,footer.mbti-main.narrow{width:min(100% - 48px,1060px);max-width:1060px}
+  .mbti-hero{padding:clamp(1.6rem,4vw,2.6rem)}
+  .mbti-intro{font-size:1.12rem;max-width:62ch}
+  .mbti-section{margin:2.4rem 0}
+  .mbti-section>p{max-width:76ch}
+  .mbti-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mbti-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:6px 36px;align-items:center}
+  .mbti-label,.mbti-hero h1,.mbti-intro{grid-column:1}
+  .mbti-quote{grid-column:2;grid-row:1/4;margin:0;align-self:center}
+  #match .mbti-match-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:14px}
+  .mbti-match-left{position:sticky;top:22px}
+  .mbti-match-right .mbti-empty{margin-top:0}
+  #mbti-result{margin-top:0}
+  .mbti-options details{transition:border-color .15s ease,box-shadow .15s ease}
+  .mbti-options details:hover{border-color:#b9c6b4;box-shadow:0 6px 16px rgba(24,57,46,.06)}
+}
 </style>
 <script defer src="./mbti.js"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
@@ -107,13 +135,30 @@
 <section class="mbti-section" id="match" aria-labelledby="match-title">
 <h2 id="match-title">Try a pairing</h2>
 <p>Choose two of the sixteen types to see a chemistry score, what you share, where the pairing shines, and a few ways to keep the conversation going. Nothing you pick is submitted or saved, and “Invite a friend” shares the two type codes only.</p>
+<div class="mbti-match-grid">
+<div class="mbti-match-left">
 <form class="mbti-match-form" id="mbti-match-form">
 <div><label for="mbti-you">Your type</label><select id="mbti-you" autocomplete="off"><option value="">Choose a type</option></select></div>
 <div><label for="mbti-them">Their type</label><select id="mbti-them" autocomplete="off"><option value="">Choose a type</option></select></div>
 <div class="mbti-match-actions"><button class="button" type="button" id="mbti-example">Try ENFP and INTJ</button><button class="button ghost" type="button" id="mbti-share" hidden>Invite a friend to try</button></div>
 </form>
 <p class="mbti-status" id="mbti-status" role="status">Choose both types to see the pairing.</p>
+<p class="mbti-hint">Not sure of your own type? The four letters describe preferences, not abilities — answer with what feels like your default, then try the pairing the other way round.</p>
+</div>
+<div class="mbti-match-right">
+<aside class="mbti-empty" aria-label="What the pairing shows">
+<h3>What you get</h3>
+<ul>
+<li><strong>A chemistry score</strong> on a ring gauge, with a tier colour.</li>
+<li><strong>Two type cards</strong> — nickname, one line and three keywords each.</li>
+<li><strong>Shared ground</strong>, where the pairing shines, and a few openers.</li>
+<li><strong>Invite a friend</strong> — the link carries the two type codes only.</li>
+</ul>
+<p>Nothing you pick is submitted or saved. The matcher runs in this browser.</p>
+</aside>
 <div id="mbti-result" aria-live="polite" hidden></div>
+</div>
+</div>
 </section>
 </article>
 <div class="actions"><a class="button" href="../travel/">Explore Korea travel guides</a><a class="button ghost" href="../">Back to the English home</a></div>

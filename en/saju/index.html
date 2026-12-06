@@ -14,7 +14,7 @@
 </head>
 <body>
 <header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span> notopened</a><a class="lang" href="/" lang="ko" hreflang="ko">한국어 홈</a></header>
-<main class="narrow">
+<main class="narrow" id="saju-main">
 <a class="back" href="../">← English home</a>
 <section class="saju-hero" aria-labelledby="page-title">
 <p class="eyebrow">Culture guide · Korea</p>
@@ -37,6 +37,8 @@
 <section class="saju-section" id="calculator" aria-labelledby="calc-title">
 <h2 id="calc-title">Try it: your five-element balance</h2>
 <p>Enter a birth date, and the two-hour period if you know it. The four pillars, the element balance, the Day Master card and the daily reading are all calculated in this browser. Nothing is uploaded, and “Share my type” sends only the element type — never the date or hour.</p>
+<div class="sa-calc-grid">
+<div class="sa-calc-left">
 <div id="sa-shared" class="sa-shared-card" hidden></div>
 <form class="saju-form" id="saju-form" novalidate>
 <div><label for="sa-birth">Birth date</label><input id="sa-birth" name="birth" type="date" min="1900-01-01" required autocomplete="off"><small class="saju-muted">Used only in this browser tab.</small></div>
@@ -44,9 +46,23 @@
 <div class="sa-actions"><button class="button" type="submit">Read the chart</button><button class="button ghost" type="button" id="sa-example">Use a sample date</button><button class="button ghost" type="button" id="sa-share" hidden>Share my type</button></div>
 </form>
 <p class="sa-status" id="sa-status" role="status"></p>
-<div id="sa-result" aria-live="polite" hidden></div>
 <p><a href="/en/ask/?topic=saju">Ask about your saju chart</a> <small>· Free AI-written reply by email</small></p>
 <p class="saju-muted">The day cycle follows the same sixty-day count used by the Korean page on this site, so one date gives one answer. A daily score is a game with a calendar. It is not a forecast, and the tradition does not ask you to plan around it.</p>
+</div>
+<div class="sa-calc-right">
+<aside class="sa-empty" aria-label="What a reading shows">
+<h3>What you will see</h3>
+<ul>
+<li><strong>Four Pillars</strong> — the year, month, day and hour pairs, with the Day stem picked out.</li>
+<li><strong>Element balance</strong> — a five-axis radar and the same figures as bars.</li>
+<li><strong>Day Master card</strong> — the ten stems' keywords, a lucky colour and a lucky item.</li>
+<li><strong>Today's line</strong> — a short reading for the day, kept on your device.</li>
+</ul>
+<p class="saju-muted">Type a date, or press <em>Use a sample date</em> to see the shape first. Nothing leaves this browser tab.</p>
+</aside>
+<div id="sa-result" aria-live="polite" hidden></div>
+</div>
+</div>
 </section>
 <section class="saju-section" id="examples" aria-labelledby="examples-title">
 <h2 id="examples-title">Explore two sample charts</h2>

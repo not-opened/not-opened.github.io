@@ -342,3 +342,44 @@
     grid-template-columns: 4.9rem 1fr 3.9rem;
   }
 }
+
+/* ---------------------------------------------------- Desktop: two balanced columns (2026-12-07) */
+.sa-calc-grid{display:block}
+.sa-calc-right{display:flex;flex-direction:column;gap:14px}
+.sa-empty{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
+.sa-empty h3{margin:0 0 8px;font-size:1rem}
+.sa-empty ul{padding-left:1.1rem;margin:0 0 8px}
+.sa-empty li{margin:.35rem 0;font-size:.92rem;color:var(--muted)}
+.sa-empty p{margin:0}
+
+@media (min-width:1000px){
+  #saju-main{width:min(100% - 48px,1080px);margin-inline:auto}
+  body:has(#saju-main) header.bar.narrow,body:has(#saju-main) footer.foot.narrow{width:min(100% - 48px,1080px);max-width:1080px}
+  .saju-hero{padding:42px 46px}
+  .saju-deck{max-width:56ch;font-size:1.1rem}
+  #calculator .sa-calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
+  .sa-calc-left{position:sticky;top:22px}
+  .sa-calc-right .sa-empty{margin-top:0}
+  #sa-result{margin-top:0}
+  .saju-pillars{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .saju-pillars>div{padding:16px 17px;transition:border-color .16s ease,transform .16s ease}
+  .saju-pillars>div:hover{border-color:#7aa88d;transform:translateY(-2px)}
+  .saju-pillars dd{font-size:.94rem}
+  #examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  #examples>h2,#examples>p{grid-column:1/-1}
+  .saju-sample{margin:0}
+  .saju-sample summary{min-height:54px}
+  .saju-section>p{max-width:76ch}
+  .saju-jumps{justify-content:center;gap:6px 10px}
+  .saju-jumps a{border-radius:8px;padding:0 10px;margin:0 -10px}
+  .saju-jumps a:hover{background:#ece8d8}
+  .saju-section{scroll-margin-top:16px}
+}
+#calculator:has(#sa-result:not([hidden])) .sa-empty{display:none}
+@media (min-width:1000px){
+  .saju-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:6px 42px;align-items:center;padding:42px 46px}
+  .saju-hero>.eyebrow,.saju-hero>h1,.saju-hero>.saju-deck{grid-column:1}
+  .saju-hero-keys{grid-column:2;grid-row:1/4;grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;gap:10px}
+  .saju-hero-keys span{padding:16px 6px;font-size:.95rem}
+  .saju-sources{max-width:76ch}
+}
