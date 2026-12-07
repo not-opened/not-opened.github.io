@@ -37,6 +37,7 @@ const deck=[{category:'Landmark photo',prompt:landmark.prompt,choices:landmark.c
  })];
 const active=()=>chosen===current()&&VERSION===liveVersion(chosen);
 const nice=new Intl.DateTimeFormat('en',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+const WEEKDAYS_LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 /* Friend challenge: ?day=YYYY-MM-DD&v=버전&s=점수. 링크의 점수는 발신자만 알리고 신원은 담지 않는다. */
 const challengeScore=(()=>{
  const raw=query.get('s');
@@ -101,6 +102,31 @@ function saveScore(value){
 }
 const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 let i=0,answers=[],streak=0,maxRun=0,dayStreak=0,bestToday=0;
+
+/* 지난 7일 데일리 세트 탐색: 날짜별 링크와 이 브라우저에 저장된 점수 */
+function renderArchive(){
+ const list=$('archive-list');if(!list)return;
+ const v1=records(OLD_STORE),v2=records(NEW_STORE),items=[];
+ for(let k=0;k<7;k++){
+  const n=current()-k;
+  if(n<EPOCH)break;
+  const version=liveVersion(n);
+  const store=version==='2'?v2:v1;
+  const score=Object.hasOwn(store,key(n))?store[key(n)]:null;
+  const date=new Date(n*86400000);
+  const a=document.createElement('a');
+  a.className='archive-day';
+  a.href='?day='+key(n)+'&v='+version;
+  if(n===current())a.setAttribute('aria-current','page');
+  const cell=(cls,text)=>{const span=document.createElement('span');span.className=cls;span.textContent=text;return span;};
+  a.append(cell('archive-date',nice.format(date)),
+   cell('archive-meta',n===current()?'Today':WEEKDAYS_LONG[date.getUTCDay()]),
+   cell('archive-score',score===null?'Play →':score+'/5'));
+  if(score!==null)a.lastChild.classList.add('done');
+  const li=document.createElement('li');li.append(a);items.push(li);
+ }
+ list.replaceChildren(...items);
+}
 
 function buildQueue(){
  const list=$('dl-queue');if(!list)return;
@@ -191,6 +217,7 @@ function result(){
  renderPick();
  sideUpdate();
  $('breakdown').replaceChildren(...deck.map((q,k)=>el('li',q.category+' · '+(answers[k]?'Correct':'Missed')+' · '+q.label)));
+ renderArchive();
  $('share-status').textContent='';$('share-url').hidden=true;$('result-title').focus();
  const box=$('challenge-result');
  if(challenge&&chosen===challenge.day){
@@ -223,4 +250,4 @@ document.addEventListener('keydown',e=>{
   if(button&&!button.disabled){e.preventDefault();button.click();}
  }else if(answers.length===i+1&&e.key==='Enter'&&!(e.target.closest&&e.target.closest('button,a,input,textarea,select'))){e.preventDefault();$('next').click();}
 });
-updateBanner();renderFriend();draw();
+updateBanner();renderFriend();renderArchive();draw();

@@ -256,6 +256,7 @@
     who.textContent = `${a} is ${TYPES[a][0]}. ${TYPES[a][1]} ${b} is ${TYPES[b][0]}. ${TYPES[b][1]}`;
     result.append(who);
     result.append(el('p', 'mbti-pair-foot', 'This is a conversation aid built on the four letter pairs, not a verdict on two people. The Myers & Briggs Foundation itself does not rank type pairings, and no score here predicts whether a friendship or a relationship will work.'));
+    result.append(el('p', 'mbti-pair-privacy', 'A shared link carries the two type codes only — no name, birthday or contact details.'));
 
     status.textContent = '';
     share.hidden = false;

@@ -22,3 +22,9 @@
 #calculator .try-next,#match .try-next{display:none}
 #calculator:has(#sa-result:not([hidden])) .try-next,#match:has(#mbti-result:not([hidden])) .try-next{display:block}
 @media(max-width:640px){.try-next{margin-top:14px}.try-next-card{padding:12px}.try-next-desc{font-size:.86rem}}
+
+/* 2026-12-08: 다음 동선 보조 링크 (사주·MBTI 결과 하단) */
+.try-next-more{margin:11px 0 0;font-size:.9rem;line-height:1.6;color:var(--muted)}
+.try-next-more a{font-weight:750;color:var(--green)}
+.try-next-more span{margin:0 2px}
+.mbti-pair-privacy{margin:6px 0 0;font-size:.82rem;color:var(--muted)}

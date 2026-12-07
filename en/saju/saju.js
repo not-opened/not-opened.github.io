@@ -395,7 +395,7 @@
     result.append(daily);
 
     const foot = el('p', 'saju-muted sa-privacy');
-    foot.textContent = 'Your date is kept in this browser only, so it is here when you come back. “Share my type” copies a link with your day master and two elements — no date, no hour, no name.';
+    foot.textContent = '🔒 Your date is kept in this browser only (localStorage), so it is here when you come back, and it is never put in the page address. “Share my type” copies a link with your day master and two elements — no date, no hour, no name.';
     result.append(foot);
     status.textContent = '';
     shareButton.hidden = false;
