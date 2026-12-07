@@ -94,7 +94,7 @@ function renderFriend(){
  }
 }
 function saveScore(value){
- if(!active()){updateBanner();return;}
+ // 지난 날짜의 세트를 골라 풀어도 그날 점수로 저장해 Past daily sets 목록에 남긴다.
  const store=VERSION==='2'?NEW_STORE:OLD_STORE;
  const data=records(store);const p=key(chosen);
  try {localStorage.setItem(store,JSON.stringify({...data,[p]:Math.max(data[p]??0,value)}));}catch{}
@@ -211,7 +211,9 @@ function result(){
   score===3?'Three of five — a solid daily. 🥈':
   score===2?'Two of five — every explanation is still yours to keep. 🥉':
   'Every answer comes with the story; a new set opens tomorrow.';
- $('dl-best').textContent=Math.max(bestToday,score)+' / 5';
+ const bestLabel=$('dl-best-label');
+ if(bestLabel)bestLabel.textContent=active()?'Best today':'Best that day';
+ $('dl-best').textContent=Math.max(records(VERSION==='2'?NEW_STORE:OLD_STORE)[key(chosen)]??0,bestToday,score)+' / 5';
  $('dl-maxrun').textContent=maxRun;
  $('dl-daystreak-result').textContent=dayStreak;
  renderPick();
