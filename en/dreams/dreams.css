@@ -44,6 +44,25 @@
   .dream-cards .guide{transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
   .dream-cards .guide:hover{border-color:#47775c;transform:translateY(-2px);box-shadow:0 10px 24px rgba(24,57,46,.14)}
 }
+
+/* 2026-12-08 4차: 검색 입력·칩·랜덤 픽 동선 정비 */
+.dream-query-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dream-query-row input{flex:1 1 14rem}
+.dream-query-clear{min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:inherit;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.dream-query-clear:hover{border-color:#47775c}
+.dream-query-try{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:8px 0;color:var(--muted);font-size:.88rem}
+.dream-query-try span{font-weight:700}
+.linkish{background:none;border:0;padding:2px 0;margin:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.linkish:hover,.linkish:focus-visible{color:var(--ink)}
+.dream-filters .chip{display:inline-flex;align-items:baseline;gap:5px}
+.dream-filters .chip-count{font-size:.76rem;font-weight:800;font-variant-numeric:tabular-nums;opacity:.75}
+.dream-filters .chip[aria-pressed="true"] .chip-count{opacity:.95}
+.dream-backtop{margin:0 0 22px;font-size:.9rem;font-weight:700}
+.dream-backtop a{text-decoration:none;display:inline-block;padding:6px 0}
+.dream-backtop a:hover{text-decoration:underline}
+@media (min-width:820px){
+  body.dreams-hub .dream-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+}
 @media (min-width:900px){
   body.dreams-hub main{width:min(100% - 40px,1080px)}
   body.dreams-hub header.bar{width:min(100% - 40px,1080px)}

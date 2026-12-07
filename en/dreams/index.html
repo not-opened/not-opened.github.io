@@ -40,8 +40,19 @@
 </section>
 <div class="dream-search" id="dream-search" hidden>
 <label for="dream-query">Search 78 dream guides</label>
+<div class="dream-query-row">
 <input id="dream-query" type="search" placeholder="Try teeth, snake, or money" autocomplete="off" maxlength="100" aria-controls="dream-guides">
-<p id="dream-results" role="status">78 guides</p>
+<button type="button" class="dream-query-clear" id="dream-query-clear" hidden aria-label="Clear the search">Clear</button>
+</div>
+<p class="dream-query-try" id="dream-query-try"><span>Popular:</span>
+<button type="button" class="linkish" data-try="teeth">teeth</button>
+<button type="button" class="linkish" data-try="snake">snake</button>
+<button type="button" class="linkish" data-try="falling">falling</button>
+<button type="button" class="linkish" data-try="money">money</button>
+<button type="button" class="linkish" data-try="exam">exam</button>
+<button type="button" class="linkish" data-try="taemong">taemong</button>
+</p>
+<p id="dream-results" role="status" aria-live="polite">78 guides</p>
 </div>
 <div class="dream-filters" id="dream-filters" aria-label="Filter by theme">
 <button type="button" class="chip" data-cat="all" aria-pressed="true">All 78</button>
@@ -140,7 +151,8 @@
 <article class="guide" data-dream-card data-category="Taemong" data-terms="gold jewel jewelry ring necklace bracelet diamond geum banji boseok 금·보석·반지 태몽"><p class="eyebrow">Taemong</p><h2><a href="taemong-jewelry/">Gold, Jewelry and Ring Taemong: Something Precious</a></h2><p>Gold and jewelry taemong read as a child who is valued — preciousness before money.</p></article>
 <article class="guide" data-dream-card data-category="Taemong" data-terms="flower butterfly bird blossom petal kkot nabi sae taemong flower 꽃·나비·새 태몽"><p class="eyebrow">Taemong</p><h2><a href="taemong-flower-butterfly-bird/">Flower, Butterfly and Bird Taemong: The Gentle Child</a></h2><p>Flower, butterfly and bird taemong tell a gentle child — temperament symbols rather than money or status.</p></article>
 </div>
-<p id="dream-empty" class="dream-note" hidden>No matches. Try a broader word like “fall”, pick another theme, or clear the search to see all 78 guides.</p>
+<p id="dream-empty" class="dream-note" hidden>No matches. Try a broader word like “fall”, pick another theme, or clear the search to see all 78 guides. <button type="button" class="linkish" id="dream-reset">Show all 78 guides</button></p>
+<p class="dream-backtop"><a href="#dream-guides">↑ Back to the search and themes</a></p>
 <aside class="dream-note"><h2>What is <span lang="ko">해몽</span>?</h2><p><i>Haemong</i> means interpreting a dream. <a href="https://encykorea.aks.ac.kr/Article/E0011278">The Academy of Korean Studies</a> describes <i>haemong</i> (<span lang="ko">해몽</span>) as the reading of dreams and records how older stories sorted them into <i>gilmong</i> (auspicious) and <i>hyungmong</i> (inauspicious). Those labels explain how stories were told and understood. They do not tell you what will happen.</p></aside>
 <p><a href="/en/ask/?topic=dream">Ask about your own dream</a> <small>· Free AI-written reply by email</small></p>
 <section class="try-next" id="try-next-dreams" aria-labelledby="try-next-dreams-title">

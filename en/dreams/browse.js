@@ -5,11 +5,19 @@ const dreamResults = document.getElementById('dream-results');
 const dreamEmpty = document.getElementById('dream-empty');
 const dreamFilters = document.getElementById('dream-filters');
 const dreamCards = [...document.querySelectorAll('[data-dream-card]')].map(card => ({
-  card,
-  category: card.dataset.category || '',
-  terms: (card.textContent + ' ' + card.dataset.terms).toLowerCase().normalize('NFC')
+  card
+  , category: card.dataset.category || ''
+  , title: (card.querySelector('h2') ? card.querySelector('h2').textContent : '').toLowerCase().normalize('NFC')
+  , terms: (card.textContent + ' ' + card.dataset.terms).toLowerCase().normalize('NFC')
 }));
 let activeCategory = 'all';
+
+function categoryLabel(cat) {
+  if (cat === 'all') return 'All themes';
+  const chip = dreamFilters ? dreamFilters.querySelector('button[data-cat="' + cat + '"]') : null;
+  if (!chip) return cat;
+  return (chip.dataset.label || chip.textContent).replace(/\s+\d+$/, '').trim();
+}
 
 function filterDreams() {
   const words = dreamQuery.value.toLowerCase().normalize('NFC').trim().split(/\s+/).filter(Boolean);
@@ -20,9 +28,28 @@ function filterDreams() {
     item.card.hidden = !(inCategory && inSearch);
     if (!item.card.hidden) matches++;
   }
-  dreamResults.textContent = matches + ' ' + (matches === 1 ? 'guide' : 'guides');
-  dreamEmpty.hidden = matches !== 0;
+  const count = matches + ' ' + (matches === 1 ? 'guide' : 'guides');
+  const query = dreamQuery.value.trim();
+  dreamResults.textContent = query
+    ? count + ' for “' + query + '” in ' + categoryLabel(activeCategory).toLowerCase()
+    : categoryLabel(activeCategory) + ' · ' + count;
+  if (dreamEmpty) dreamEmpty.hidden = matches !== 0;
+  const clear = document.getElementById('dream-query-clear');
+  if (clear) clear.hidden = query === '';
+  return matches;
 }
+
+function resetAll() {
+  activeCategory = 'all';
+  if (dreamQuery) dreamQuery.value = '';
+  if (dreamFilters) {
+    for (const chip of dreamFilters.querySelectorAll('button[data-cat]')) {
+      chip.setAttribute('aria-pressed', String(chip.dataset.cat === 'all'));
+    }
+  }
+  filterDreams();
+}
+
 if (dreamFilters) {
   dreamFilters.addEventListener('click', event => {
     const button = event.target.closest('button[data-cat]');
@@ -34,12 +61,46 @@ if (dreamFilters) {
     filterDreams();
   });
 }
-dreamQuery.addEventListener('input', filterDreams);
-dreamSearch.hidden = false;
+if (dreamQuery) {
+  dreamQuery.addEventListener('input', filterDreams);
+  dreamQuery.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dreamQuery.value = '';
+      filterDreams();
+      return;
+    }
+    if (event.key === 'Enter') {
+      /* 첫 결과로 바로 이동 — 검색어를 다 치고 Enter만 눌러도 열린다. */
+      event.preventDefault();
+      const first = dreamCards.find(item => !item.card.hidden);
+      const link = first && first.card.querySelector('a');
+      if (link) link.focus({ preventScroll: true });
+      if (first) first.card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+}
+const dreamClear = document.getElementById('dream-query-clear');
+if (dreamClear) dreamClear.addEventListener('click', () => {
+  dreamQuery.value = '';
+  filterDreams();
+  dreamQuery.focus();
+});
+const dreamTry = document.getElementById('dream-query-try');
+if (dreamTry) dreamTry.addEventListener('click', event => {
+  const button = event.target.closest('button[data-try]');
+  if (!button) return;
+  dreamQuery.value = button.dataset.try;
+  filterDreams();
+  dreamQuery.focus();
+});
+const dreamReset = document.getElementById('dream-reset');
+if (dreamReset) dreamReset.addEventListener('click', resetAll);
+if (dreamSearch) dreamSearch.hidden = false;
 if (dreamFilters) dreamFilters.hidden = false;
 filterDreams();
 
-/* 2026-12-07 3차: 카테고리 칩에 편수 표시 + Random dream pick */
+/* 2026-12-07 3차: 카테고리 칩에 편수 표시 + Random dream pick (2026-12-08 4차: 칩 라벨·접근성 정비) */
 const dreamRandom = document.getElementById('dream-random');
 const dreamRandomNote = document.getElementById('dream-random-note');
 if (dreamFilters) {
@@ -47,7 +108,9 @@ if (dreamFilters) {
     const cat = chip.dataset.cat;
     const n = cat === 'all' ? dreamCards.length : dreamCards.filter(item => item.category === cat).length;
     const base = chip.textContent.replace(/\s+\d+$/, '').trim();
-    chip.textContent = base + ' ' + n;
+    chip.dataset.label = base;
+    chip.innerHTML = '<span class="chip-label">' + base + '</span><span class="chip-count">' + n + '</span>';
+    chip.setAttribute('aria-label', base + ', ' + n + (n === 1 ? ' guide' : ' guides'));
   }
 }
 if (dreamRandom) {

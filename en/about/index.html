@@ -2,20 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About notopened | Explore Korea by Playing</title>
-<meta name="description" content="Who makes notopened, what you can play in the English section, how the quizzes and culture guides are made, and how we handle your data.">
+<title>About notopened | Who writes it, how it is checked, what we store</title>
+<meta name="description" content="Who makes notopened, the English and Korean things you can play, the public sources behind the quizzes and guides, how each page is checked before publishing, and what the site stores in your browser (and what it never asks for).">
 <link rel="canonical" href="https://notopened.com/en/about/">
-<meta property="og:type" content="website"><meta property="og:title" content="About notopened"><meta property="og:description" content="Who makes notopened, what you can play, and how the English guides are written."><meta property="og:url" content="https://notopened.com/en/about/"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="notopened">
+<meta property="og:type" content="website"><meta property="og:title" content="About notopened"><meta property="og:description" content="Who writes notopened, where the facts come from, how pages are checked, and what the site stores."><meta property="og:url" content="https://notopened.com/en/about/"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="notopened">
 <link rel="alternate" hreflang="en" href="https://notopened.com/en/about/"><link rel="alternate" hreflang="ko" href="https://notopened.com/about/">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
 .prose h2{margin-top:30px}
+.prose h3{margin:18px 0 4px;font-size:1.02rem}
 .prose p,.prose li{color:var(--muted)}
 .prose ul{padding-left:1.15rem}
-.prose li{margin:.3rem 0}
+.prose li{margin:.35rem 0}
 .note{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:20px 0}
+.prose table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:.92rem}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+.prose th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.prose td strong{color:var(--ink)}
 
-/* ---------------------------------------------------- Desktop layout + trust cards (2026-12-07) */
+/* ---------------------------------------------------- Desktop layout + trust cards (2026-12-07, 2026-12-08 4차) */
 .about-layout{width:min(100% - 32px,700px);margin-inline:auto;display:block}
 .about-toc{display:none}
 .about-facts{list-style:none;display:grid;grid-template-columns:1fr;gap:10px;padding:0;margin:18px 0 6px}
@@ -24,7 +29,18 @@
 .about-facts span{display:block;color:var(--muted);font-size:.87rem;line-height:1.5;margin-top:2px}
 .about-facts li:hover{border-color:#9fbdab;transform:translateY(-2px)}
 .prose h2{scroll-margin-top:16px}
-@media (min-width:640px){.about-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.prose h3{scroll-margin-top:16px}
+/* Things you can play — one card per service, 1 → 2 → 3 columns */
+.service-list{list-style:none;display:grid;grid-template-columns:1fr;gap:10px;padding:0;margin:14px 0 8px}
+.service-list li{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.service-list strong{display:block;font-size:.98rem;color:var(--ink)}
+.service-list strong a{text-decoration:none}
+.service-list strong a:hover,.service-list strong a:focus-visible{text-decoration:underline}
+.service-list span{display:block;color:var(--muted);font-size:.88rem;line-height:1.5;margin-top:3px}
+.service-list .svc-store{display:block;margin-top:6px;font-size:.79rem;color:#5f7368}
+.about-meta{margin:6px 0 0;font-size:.8rem;color:var(--muted)}
+@media (min-width:560px){.about-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:720px){.service-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){
   .about-layout{width:min(100% - 56px,1040px);display:grid;grid-template-columns:220px minmax(0,1fr);gap:44px;align-items:start}
   body:has(.about-layout) header.bar.wrap,body:has(.about-layout) footer.foot.narrow{width:min(100% - 56px,1040px);max-width:1040px}
@@ -37,8 +53,10 @@
   .page-title{font-size:3rem}
   .lede{max-width:60ch;font-size:1.08rem}
   .prose p,.prose li{font-size:.98rem;line-height:1.68}
+  .service-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .note{padding:18px 20px}
 }
+@media (min-width:1180px){.service-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 </head>
@@ -49,50 +67,112 @@
 <p class="about-toc-title">On this page</p>
 <nav>
 <a href="#what">What this site is</a>
+<a href="#play">What you can play</a>
 <a href="#who">Who writes it</a>
-<a href="#made">How it is made</a>
+<a href="#made">How pages are made and checked</a>
+<a href="#sources">Where the facts come from</a>
+<a href="#folk">Dreams, Saju and MBTI</a>
+<a href="#data">What is stored in your browser</a>
 <a href="#not">What we do not do</a>
-<a href="#ads">Ads and affiliate links</a>
+<a href="#ads">Ads, links and the view counter</a>
 <a href="#contact">Contact and corrections</a>
 </nav>
 </aside>
 <div class="prose">
 <h1 class="page-title">About notopened</h1>
-<p class="lede">notopened is a small collection of free browser games and guides about Korea. No sign-up, no app to install: open a page, play a round, and close it.</p>
+<p class="lede">notopened is a small collection of free browser games and guides about Korea. No sign-up, no app to install: open a page, play a round, and close it. This page explains who writes the English section, where the facts come from, how each page is checked before it goes up, and what the site does and does not keep.</p>
 <ul class="about-facts">
 <li><strong>Free to use</strong><span>No account, no payment, no newsletter.</span></li>
 <li><strong>78 dream guides</strong><span>Korean dream folklore, explained in English.</span></li>
-<li><strong>Written and reviewed</strong><span>Drafted with AI tools, checked by a person before publishing.</span></li>
+<li><strong>Written and reviewed</strong><span>Drafted with AI tools, checked by a person against public sources before publishing.</span></li>
 </ul>
+<p class="about-meta">Last reviewed: 8 December 2026 · Publisher: notopened AI ENTERPRISE, Republic of Korea</p>
 
 <h2 id="what">What this site is</h2>
-<p>The English section, <em>Explore Korea by Playing</em>, is built for people who are curious about Korea or planning a trip. It holds a five-question daily Korea quiz, twenty-four photo questions that ask you to name a real landmark, a Janggi (Korean chess) lesson with twenty-five positions, 78 dream-folklore guides, a Saju explainer with a five-element calculator, an MBTI pairing tool, and travel notes.</p>
-<p>The Korean side of the same site (<a href="/" lang="ko" hreflang="ko">notopened.com</a>) adds daily fortunes, a larger dream dictionary and a general-knowledge quiz. Everything runs in the browser; the tools that calculate something, such as the Saju calculator or the MBTI matcher, work on your device.</p>
+<p>The English section, <em>Explore Korea by Playing</em>, is built for people who are curious about Korea or planning a trip. It holds a five-question daily Korea quiz, 24 photo questions that ask you to name a real landmark, a Janggi (Korean chess) lesson with 25 positions, 78 dream-folklore guides, a Saju explainer with a five-element calculator, an MBTI pairing tool, and travel notes.</p>
+<p>The Korean side of the same site (<a href="/" lang="ko" hreflang="ko">notopened.com</a>) adds a daily fortune page with a Saju calculator, a dream dictionary, and a general-knowledge quiz with 88 questions. Everything runs in the browser; the tools that calculate something, such as the Saju calculator or the MBTI matcher, work on your device.</p>
+<p>Most pages are made to be used for ten minutes, not read for an hour. Where a page explains a tradition or a quiz answer, it says what it is based on and links to the place a reader can check it. Where a page gives a reading — a dream, a Saju chart, an MBTI pairing — it is written as a way to reflect on the day, not as a prediction about a person's life.</p>
+
+<h2 id="play">What you can play</h2>
+<ul class="service-list">
+<li><strong><a href="../daily/">Daily Korea Quiz</a></strong><span>Five questions a day on Korea, the same set for everyone that day, with a short explanation after each answer.</span><span class="svc-store">Your best score for that day stays in this browser.</span></li>
+<li><strong><a href="../guess-korea/">Photo quiz — where is this?</a></strong><span>24 real places in Korea, one photo each, with themed rounds and a short note on the place after you answer.</span><span class="svc-store">Rounds you have finished stay in this browser.</span></li>
+<li><strong><a href="../janggi/">Janggi — one move at a time</a></strong><span>25 positions from a real Korean chess game. You pick the next move and read why it works.</span><span class="svc-store">Your progress through the positions stays in this browser.</span></li>
+<li><strong><a href="../dreams/">Dream guides</a></strong><span>78 readings of common dreams — teeth, snakes, water, exams, taemong and more — with the Korean folklore behind each one.</span><span class="svc-store">Nothing is stored; the sentence search runs on the page.</span></li>
+<li><strong><a href="../saju/">Saju explainer</a></strong><span>What a Saju chart is, the five elements, and a calculator that uses your birth date on your device.</span><span class="svc-store">A birth date you type is kept only in this browser and is never put in a link.</span></li>
+<li><strong><a href="../mbti/">MBTI pairing</a></strong><span>How any two of the 16 types are usually read together, with a conversation tip.</span><span class="svc-store">Only a shared type code travels in a link — no name, birthday or contact.</span></li>
+<li><strong><a href="../travel/">Travel notes</a></strong><span>Short guides to Korean cities, food and transport, linking to the longer K-Trip Notes blog.</span><span class="svc-store">No account and nothing to store.</span></li>
+</ul>
 
 <h2 id="who">Who writes it</h2>
-<p>notopened is run by a small team in Korea under the name notopened AI ENTERPRISE. The site, the writing and the pictures are made and maintained by that team, with AI tools used for drafting, translation and illustration, and human review before anything is published. We are not a travel agency, a fortune-telling practice or a news organisation, and we do not sell guided tours or readings.</p>
+<p>notopened is run by a small team in Korea under the name notopened AI ENTERPRISE. The site, the writing and the pictures are made and maintained by that team. We are not a travel agency, a fortune-telling practice or a news organisation, and we do not sell guided tours, readings or advertising placements to readers.</p>
+<h3>How AI tools are used</h3>
+<p>AI tools help with drafting, translation from Korean into English, and illustration. They do not decide what gets published. Every new or edited page is read by a person before it goes live, and that person is responsible for what the page claims. If a draft cannot be checked against a public source, it does not go up: a page with a gap is better than a page with a guess in it.</p>
+<h3>What that means for you</h3>
+<p>You can expect plain English, a named source for facts that can be checked, and a correction when we get something wrong. You should not treat the site as expert advice on health, law, money or safety, and we do not ask you to trust a claim because it is on our page — each checkable claim is linked so you can read the source yourself.</p>
 
-<h2 id="made">How the questions and guides are made</h2>
-<p>Quiz questions are drawn from public reference material: museum and heritage-site pages, city and tourism-board notices, standard history and science references. Photo questions use freely licensed images, credited on each page with the photographer and licence. When a fact is likely to change, such as opening hours or a festival date, we link to the official page and say that the card reflects the day it was written.</p>
-<p>Culture guides, including the dream and Saju pages, describe how these traditions are usually explained in Korea. They are written for curiosity and self-reflection. They are not predictions, and they are not medical, legal or financial advice.</p>
+<h2 id="made">How pages are made and checked</h2>
+<p>Each page goes through the same steps.</p>
+<ul>
+<li><strong>Draft.</strong> The question set or guide is written around a small number of facts that can be verified, with the reader's likely question first.</li>
+<li><strong>Source check.</strong> Each fact is matched to a public reference — a heritage or tourism page, a museum page, a government notice or a standard history or science reference. The source is listed on the page or in the answer explanation.</li>
+<li><strong>Photo and licence check.</strong> Photo questions use freely licensed images. The photographer and licence are credited on the page, and an image without a clear licence is not used.</li>
+<li><strong>Read-through.</strong> A person reads the finished page on a phone-sized screen and a desktop screen, checks that the answer really is the answer, and fixes anything that reads as a guess.</li>
+<li><strong>Re-check.</strong> Pages whose facts can change — opening hours, ticket prices, festival dates — carry the date they were written and link to the official page. When we learn a detail has changed, we correct the page rather than leaving it as it was.</li>
+</ul>
+
+<h2 id="sources">Where the facts come from</h2>
+<p>Quiz questions and place notes draw on public reference material, for example:</p>
+<ul>
+<li>Heritage and tourism pages: the Korea Heritage Service and the Korea Tourism Organization, including their English pages.</li>
+<li>Museum and institution pages: the National Museum of Korea and city or district museum sites.</li>
+<li>Official notices: city, district and public-agency announcements for anything that changes by season.</li>
+<li>Standard references for history, science and language questions, and the official style used by Korean public bodies for place and person names.</li>
+<li>Photographs from Wikimedia Commons and similar free-licence collections, with the photographer and licence noted on the page.</li>
+</ul>
+<p>Where a question depends on a single number — a height, a year, a length — the number comes from one of those sources, not from memory, and the explanation names the source.</p>
+
+<h2 id="folk">Dreams, Saju and MBTI</h2>
+<p>The dream guides, the Saju explainer and the MBTI pairing tool describe how these ideas are usually explained in Korea. They are written for curiosity and self-reflection. They are not predictions, and they are not medical, legal or financial advice.</p>
+<p>Dream readings on this site are collected from widely published Korean dream dictionaries and folk sayings, then written in our own words. Where Korean tradition reads an image in a way that surprises an English reader — a death dream read backwards, for instance — the page says so rather than smoothing it over. A dream page should leave you with a question about your week, not a forecast.</p>
+<p>Saju and MBTI results are calculated entirely in your browser. A Saju chart depends on a birth date and time, so the page asks you to type them, uses them on your device, and keeps them out of the address bar. MBTI results depend only on the type codes you pick.</p>
+
+<h2 id="data">What is stored in your browser</h2>
+<p>notopened has no accounts, no log-in, no member database and no mailing list. What a game needs to remember is kept in your own browser, and you can clear it at any time from your browser settings.</p>
+<table>
+<thead><tr><th>Page</th><th>Kept in this browser</th><th>Sent anywhere?</th></tr></thead>
+<tbody>
+<tr><td><strong>Daily quiz</strong></td><td>Which day you played and your score that day</td><td>No</td></tr>
+<tr><td><strong>Photo quiz</strong></td><td>Rounds finished and best streak</td><td>No</td></tr>
+<tr><td><strong>Janggi</strong></td><td>Positions solved</td><td>No</td></tr>
+<tr><td><strong>Saju</strong></td><td>A birth date you chose to save, so the page can fill it in next time</td><td>No — and it is never written into a share link</td></tr>
+<tr><td><strong>Dreams</strong></td><td>Nothing</td><td>No</td></tr>
+</tbody>
+</table>
+<p>Share links carry only what is needed to show a result to a friend: a type code, a day, or a direction of play. They do not carry a name, a birth date, a birth time or a contact address. If an old link you were sent contains a birth date, the page does not use it and asks you to type the date yourself.</p>
+<p>One small counter records page views: it sends the page name to a counter we run and keeps a daily total per page. It does not store cookies, IP addresses or personal details, and it does not see search terms. The site does not use Google Analytics or another third-party analytics script.</p>
 
 <h2 id="not">What we do not do</h2>
 <ul>
 <li>We do not ask you to create an account, and we have no member database.</li>
 <li>We do not send newsletters you did not ask for.</li>
 <li>We do not take payment for any feature in the English section.</li>
-<li>We do not present Korean folk interpretations as scientific fact.</li>
+<li>We do not put your birth date or birth time in a share link.</li>
+<li>We do not present Korean folk interpretations as scientific fact, or a quiz score as a measure of a person.</li>
+<li>We do not copy another site's text or use a photo whose licence we cannot name.</li>
 </ul>
 
-<h2 id="ads">Ads and affiliate links</h2>
-<p>Some pages on notopened.com, including the Korean home page, load Google AdSense. Some pages also carry a Coupang Partners banner, an affiliate programme; if you buy through it, the site may receive a small commission at no extra cost to you, and the banner is labelled as such. The four pages linked in the footer here do not carry ad units.</p>
+<h2 id="ads">Ads, links and the view counter</h2>
+<p>Some pages on notopened.com, including the Korean home page and the Korean legal pages, load Google AdSense. That script can store or read Google's advertising cookies even where no ad unit is visible. The English pages linked in the footer here do not carry an ad unit; the <a href="../privacy/">Privacy Policy</a> sets out what the AdSense script can do and how to turn off personalised advertising.</p>
+<p>Some pages also carry a Coupang Partners banner, an affiliate programme. If you buy through it, the site may receive a small commission at no extra cost to you, and the banner is labelled as an affiliate link. An affiliate link never decides what a guide says.</p>
 
 <div class="note">
 <p><strong>How to use this site</strong> — start with the <a href="../daily/">Daily Korea Quiz</a>, then pick a <a href="../guess-korea/?region=all24">photo theme</a> or learn your <a href="../janggi/">first Janggi moves</a>. For the real trip, the <a href="../travel/">travel guides</a> point to full articles on <a href="https://ktrip-notes.blogspot.com/" rel="noopener">K-Trip Notes</a>.</p>
 </div>
 
 <h2 id="contact">Contact and corrections</h2>
-<p>If a fact is wrong, a photo credit is missing, or a page does not work on your device, please write to <a href="mailto:penta309@gmail.com">penta309@gmail.com</a> with the address of the page. We fix what we can confirm and update the page rather than leaving a known error in place.</p>
+<p>If a fact is wrong, a photo credit is missing, a page does not work on your device, or a sentence reads badly in English, please write to <a href="mailto:penta309@gmail.com">penta309@gmail.com</a> with the address of the page and, if you can, the sentence you mean. We read every message, normally within a few days, and we fix what we can confirm and update the page rather than leaving a known error in place. If a correction changes a fact, the page keeps the corrected version with the date it was updated.</p>
+<p>Corrections are welcome from readers, teachers and the institutions whose pages we cite. We do not ask you to sign up, and we do not add your address to a list.</p>
 <p><a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms of Service</a> · <a href="../contact/">Contact</a></p>
 </div>
 </main>
