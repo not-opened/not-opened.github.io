@@ -112,4 +112,6 @@
 .dream-crumbs [aria-current]{color:var(--muted);font-weight:650;max-width:56vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (min-width:1000px){
   main.dream-detail>.dream-crumbs{grid-column:1/-1;margin:10px 0 0}
+  /* 2단 사이드 패널에서는 링크가 각 줄로 서므로 가운뎃점을 숨긴다. */
+  main.dream-detail>.dream-related .dream-related-more .rel-sep{display:none}
 }
