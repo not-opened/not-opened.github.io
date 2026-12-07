@@ -101,3 +101,15 @@
   main.dream-detail > .dream-related .dream-related-more{border-top:1px solid var(--line);padding-top:8px;margin:6px 0 0}
   main.dream-detail > .dream-related .dream-related-more a{font-size:.9rem;color:var(--green);text-decoration:underline;text-underline-offset:.2em;padding:4px 8px}
 }
+
+/* 2026-12-08 5차: 상세 78편 공통 브레드크럼 (허브 테마 필터와 이어지는 동선) */
+.dream-crumbs{margin:8px 0 0;font-size:.88rem;color:var(--muted)}
+.dream-crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;list-style:none;margin:0;padding:0}
+.dream-crumbs li{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.dream-crumbs li+li::before{content:"›";color:#8b9c92;font-weight:700}
+.dream-crumbs a{display:inline-block;padding:4px 0;font-weight:700;color:var(--green);text-decoration:none}
+.dream-crumbs a:hover,.dream-crumbs a:focus-visible{text-decoration:underline}
+.dream-crumbs [aria-current]{color:var(--muted);font-weight:650;max-width:56vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:1000px){
+  main.dream-detail>.dream-crumbs{grid-column:1/-1;margin:10px 0 0}
+}

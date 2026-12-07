@@ -98,7 +98,38 @@ const dreamReset = document.getElementById('dream-reset');
 if (dreamReset) dreamReset.addEventListener('click', resetAll);
 if (dreamSearch) dreamSearch.hidden = false;
 if (dreamFilters) dreamFilters.hidden = false;
+
+/* 2026-12-08 5차: 상세 페이지·공유 링크에서 넘어오는 ?theme= / ?q= 동선 (브레드컬과 허브 필터 연결) */
+function applyUrlState() {
+  if (!dreamQuery || !dreamFilters) return false;
+  const params = new URLSearchParams(location.search);
+  const theme = params.get('theme');
+  const q = params.get('q');
+  let touched = false;
+  if (theme) {
+    const target = [...dreamFilters.querySelectorAll('button[data-cat]')]
+      .find(button => button.dataset.cat.toLowerCase() === theme.toLowerCase());
+    if (target) {
+      activeCategory = target.dataset.cat;
+      for (const chip of dreamFilters.querySelectorAll('button[data-cat]')) {
+        chip.setAttribute('aria-pressed', String(chip === target));
+      }
+      touched = true;
+    }
+  }
+  if (q) {
+    dreamQuery.value = q;
+    touched = true;
+  }
+  return touched;
+}
+
+const urlTouched = applyUrlState();
 filterDreams();
+if (urlTouched && location.hash === '#dream-guides') {
+  const guides = document.getElementById('dream-guides');
+  if (guides) window.setTimeout(() => guides.scrollIntoView({ block: 'start' }), 40);
+}
 
 /* 2026-12-07 3차: 카테고리 칩에 편수 표시 + Random dream pick (2026-12-08 4차: 칩 라벨·접근성 정비) */
 const dreamRandom = document.getElementById('dream-random');
