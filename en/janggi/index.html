@@ -61,6 +61,23 @@
 .tag-row span{font-size:.72rem;font-weight:750;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);background:#fbfaf1}
 .hint-note{margin:0;font-size:.82rem;line-height:1.5;color:var(--muted)}
 .hint-note strong{color:var(--ink)}
+/* 2026-12-08 새벽 2차: 힌트 3단계 체크리스트·정답 뒤 다음 동선 */
+#hint-box .hint-lead{margin:0 0 .5rem;font-weight:700;color:var(--ink)}
+#hint-box .hint-watch{margin:0 0 .2rem;font-size:.72rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#8a6323}
+#hint-box .hint-steps{margin:0;padding-left:1.25em}
+#hint-box .hint-steps li{margin:.28rem 0;font-size:.89rem;line-height:1.55;color:var(--ink)}
+#hint-box .hint-steps li::marker{color:#b98a2f;font-weight:850}
+#hint-box .hint-why{margin:.5rem 0 0;font-size:.82rem;color:var(--muted)}
+.next-routes{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line)}
+.next-routes[hidden]{display:none!important}
+.next-routes h3{margin:0 0 8px;font-size:.74rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.next-routes .route-grid{display:grid;gap:8px}
+.next-routes a,.next-routes button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:#f8faf3;color:var(--ink);font:inherit;font-weight:750;text-align:left;text-decoration:none;cursor:pointer}
+.next-routes a:hover,.next-routes a:focus-visible,.next-routes button:hover,.next-routes button:focus-visible{border-color:#47775c;background:#eef3e8}
+.next-routes .route-label{min-width:0}
+.next-routes .route-label small{display:block;font-weight:600;font-size:.78rem;color:var(--muted);margin-top:1px}
+.next-routes .route-meta{flex:0 0 auto;font-size:.74rem;font-weight:750;color:var(--muted);white-space:nowrap}
+@media(min-width:640px){.next-routes .route-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.next-routes a,.next-routes button{flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:76px}.next-routes .route-meta{margin-top:auto}}
 @media(min-width:1000px){
   /* Practice area breaks out of the 700px article column so the board and the stage sidebar can breathe on a laptop. */
   .practice-layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:20px;align-items:start;width:min(1080px,calc(100vw - 36px));margin-left:calc(50% - min(1080px,100vw - 36px) / 2)}
@@ -76,7 +93,7 @@
   .lesson h2{max-width:34ch}
 }
 </style>
-<script defer src="./practice.js?v=2"></script>
+<script defer src="./practice.js?v=3"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <link rel="stylesheet" href="/en/assets/content-share.css">
@@ -117,10 +134,14 @@
 <section class="lesson" id="lesson" aria-labelledby="lesson-title" hidden>
 <div class="progress"><span id="count"></span><div class="meter" aria-hidden="true"><span id="meter"></span></div></div>
 <h2 id="lesson-title" tabindex="-1"></h2><p id="task"></p><p id="note" hidden></p>
-<p id="hint-box" hidden></p>
+<div id="hint-box" hidden></div>
 <div aria-label="Practice board" id="board" class="board" role="group"></div>
 <div id="pick-buttons" class="pick-buttons" aria-label="Move options"></div>
 <div class="reveal coach" id="coach" role="status"></div>
+<div class="next-routes" id="next-routes" hidden aria-labelledby="next-routes-title">
+<h3 id="next-routes-title">Keep going</h3>
+<div class="route-grid" id="route-grid"></div>
+</div>
 <div class="share-controls actions" id="puzzle-share" data-share-kind="puzzle" role="group" aria-label="Share this puzzle" hidden>
   <button class="button ghost" type="button" data-share-native hidden>Share</button>
   <button class="button ghost" type="button" data-share-copy>Copy link</button>
@@ -128,7 +149,7 @@
   <span class="share-status" role="status" data-share-status></span>
 </div>
 <div class="actions"><button class="button" id="continue" type="button" hidden>Next puzzle</button><button class="button ghost" id="hint-btn" type="button" aria-expanded="false" aria-controls="hint-box">Show hint</button><button class="button ghost" id="restart-stage" type="button">Start this stage again</button></div>
-<p class="hint-note" id="hint-note">Heads-up: showing a hint resets your streak, and that position won’t count toward it.</p>
+<p class="hint-note" id="hint-note">Showing a hint opens a three-step checklist. It resets your streak, and that position won’t count toward it.</p>
 </section>
 <section class="lesson" id="finish" hidden aria-labelledby="finish-title">
 <h2 id="finish-title" tabindex="-1">You reached the end of the set.</h2>

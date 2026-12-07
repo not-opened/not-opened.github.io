@@ -43,6 +43,67 @@ function hintFor(p) {
   return `Hint: trace the ${piece} one step at a time. Only one letter matches how it is allowed to move.`;
 }
 
+/* 힌트와 함께 보여 주는 '먼저 볼 것' 3단계 — 국문 /go-chess/의 관찰 순서를 장기 판에 맞춰 옮겼습니다. */
+const WATCH_STEPS = {
+  escape: [
+    'Find the checking piece, then list every point your general can step to — including the palace diagonals.',
+    'Cross off the escape points that still stand on an attack line.',
+    'Look for a block or a capture that removes the check itself.'
+  ],
+  mate: [
+    'Locate the enemy general and the squares it could escape to.',
+    'Find the point where your piece checks the general and covers those escape squares at once.',
+    'Check that your own general is not left open after the move.'
+  ],
+  fork: [
+    'Name the two pieces you want to win before you move.',
+    'Trace what your piece reaches from each letter — one step at a time.',
+    'Pick the point that attacks both pieces and cannot be captured cheaply.'
+  ],
+  discover: [
+    'Look for the piece that is hiding the line to the enemy general.',
+    'Check what opens up when that piece steps aside.',
+    'Make sure the moving piece does something useful as well.'
+  ],
+  only: [
+    'Read the task once: which piece are you moving, and where can it legally go?',
+    'Trace its allowed directions from where it stands now.',
+    'Rule out the points blocked by another piece or by the palace edge.'
+  ]
+};
+const WATCH_GENERIC = [
+  'Find your own general first and check whether it is safe.',
+  'List the enemy pieces that can reach your side of the board.',
+  'Choose the point that improves your position without leaving the general open.'
+];
+function watchSteps(p) {
+  return WATCH_STEPS[p.mode] || WATCH_GENERIC;
+}
+function renderHintBox(p) {
+  const box = by('hint-box');
+  if (!box) return;
+  box.replaceChildren();
+  if (!p) { box.hidden = true; return; }
+  const lead = document.createElement('p');
+  lead.className = 'hint-lead';
+  lead.textContent = hintFor(p);
+  const kicker = document.createElement('p');
+  kicker.className = 'hint-watch';
+  kicker.textContent = 'What to check first';
+  const ol = document.createElement('ol');
+  ol.className = 'hint-steps';
+  for (const step of watchSteps(p)) {
+    const li = document.createElement('li');
+    li.textContent = step;
+    ol.append(li);
+  }
+  const why = document.createElement('p');
+  why.className = 'hint-why';
+  why.textContent = 'The answer is still up to you — the checklist only tells you where to look. Your streak resets for this position.';
+  box.append(lead, kicker, ol, why);
+  box.hidden = false;
+}
+
 function loadCleared() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
@@ -166,9 +227,10 @@ function draw(focus) {
   by('lesson').hidden = false;
   by('continue').hidden = true;
   const hintBox = by('hint-box');
-  if (hintBox) { hintBox.hidden = true; hintBox.textContent = ''; }
+  if (hintBox) { hintBox.hidden = true; hintBox.replaceChildren(); }
   const hintBtn = by('hint-btn');
   if (hintBtn) { hintBtn.setAttribute('aria-expanded', 'false'); hintBtn.textContent = 'Show hint'; }
+  renderNextRoutes(null);
   renderSummary();
   by('coach').textContent = 'Choose A, B or C on the board or below.';
   by('coach').className = 'reveal coach';
@@ -224,8 +286,11 @@ function attempt(j, target) {
     piece([c.x, c.y, ...p.actor.slice(2)], true));
   const more = by('continue');
   more.textContent = i + 1 === puzzles.length ? 'See your progress' : 'Next puzzle';
-  more.hidden = false;
-  more.focus();
+  more.hidden = true;
+  renderNextRoutes(p);
+  const firstRoute = document.querySelector('#route-grid a, #route-grid button');
+  if (firstRoute) firstRoute.focus();
+  else { more.hidden = false; more.focus(); }
   renderStages();
 }
 
@@ -236,11 +301,86 @@ if (hintButton) hintButton.addEventListener('click', () => {
   if (!p || !box) return;
   const open = box.hidden;
   box.hidden = !open;
-  box.textContent = open ? hintFor(p) : '';
+  if (open) renderHintBox(p); else box.replaceChildren();
   hintButton.textContent = open ? 'Hide hint' : 'Show hint';
   hintButton.setAttribute('aria-expanded', open ? 'true' : 'false');
   if (open) { hinted.add(p.id); streak = 0; saveStreak(); renderSummary(); }
 });
+
+/* 정답 뒤 다음 동선: 다음 문제 / 다른 단계 / 사주·운세 */
+function routeTargets(p) {
+  const stages = [...new Set(puzzles.map((x) => x.stage))];
+  const nextSame = puzzles[i + 1] || null;
+  const here = stages.indexOf(p.stage);
+  const rotated = [...stages.slice(here + 1), ...stages.slice(0, here)];
+  let nextStage = null;
+  for (const stage of rotated) {
+    const found = puzzles.find((x) => x.stage === stage && !cleared.has(x.id));
+    if (found) { nextStage = found; break; }
+  }
+  if (!nextStage) nextStage = puzzles.find((x) => !cleared.has(x.id) && x.id !== p.id) || null;
+  return { nextSame, nextStage };
+}
+function routeItem(label, sub, meta) {
+  const el = document.createElement('a');
+  el.href = '#';
+  const span = document.createElement('span');
+  span.className = 'route-label';
+  span.textContent = label;
+  if (sub) {
+    const small = document.createElement('small');
+    small.textContent = sub;
+    span.append(small);
+  }
+  const m = document.createElement('span');
+  m.className = 'route-meta';
+  m.textContent = meta;
+  el.append(span, m);
+  return el;
+}
+function renderNextRoutes(p) {
+  const wrap = by('next-routes'), grid = by('route-grid');
+  if (!wrap || !grid) return;
+  grid.replaceChildren();
+  if (!p) { wrap.hidden = true; return; }
+  const { nextSame, nextStage } = routeTargets(p);
+  if (nextSame) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const span = document.createElement('span');
+    span.className = 'route-label';
+    span.textContent = 'Next puzzle';
+    const small = document.createElement('small');
+    small.textContent = nextSame.name;
+    span.append(small);
+    const meta = document.createElement('span');
+    meta.className = 'route-meta';
+    meta.textContent = 'Position ' + (puzzles.indexOf(nextSame) + 1) + ' · ' + nextSame.stage;
+    btn.append(span, meta);
+    btn.addEventListener('click', advance);
+    grid.append(btn);
+  } else if (i + 1 >= puzzles.length) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'See your progress';
+    btn.addEventListener('click', advance);
+    grid.append(btn);
+  }
+  if (nextStage) {
+    const btn = routeItem('Try another level', nextStage.name, nextStage.stage);
+    btn.addEventListener('click', (e) => { e.preventDefault(); i = puzzles.indexOf(nextStage); draw(true); });
+    grid.append(btn);
+  }
+  const saju = routeItem('Saju & Fortune', 'Four Pillars chart and today’s fortune', 'Korean divination');
+  saju.href = '/en/saju/';
+  grid.append(saju);
+  wrap.hidden = grid.children.length === 0;
+}
+function advance() {
+  if (!done) return;
+  if (++i === puzzles.length) { by('lesson').hidden = true; by('finish').hidden = false; by('finish-title').focus(); }
+  else draw(true);
+}
 const shareResult = by('share-result');
 if (shareResult) shareResult.addEventListener('click', () => {
   const text = `I cleared ${cleared.size} of ${puzzles.length} Janggi positions on notopened — best streak ${bestStreak}.\nLearn the seven pieces and try a position:`;
@@ -253,11 +393,7 @@ if (shareResult) shareResult.addEventListener('click', () => {
     done(false);
   }
 });
-by('continue').addEventListener('click', () => {
-  if (!done) return;
-  if (++i === puzzles.length) { by('lesson').hidden = true; by('finish').hidden = false; by('finish-title').focus(); }
-  else draw(true);
-});
+by('continue').addEventListener('click', advance);
 by('again').addEventListener('click', () => { i = 0; draw(true); });
 for (const id of ['quick-start', 'quick-start-2']) {
   const quick = by(id);
