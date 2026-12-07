@@ -75,8 +75,32 @@ const pack = packs[match || selected];
 const deck = match ? incoming.map(id=>byId.get(id)) : pack.items;
 const at = id => document.getElementById(id);
 const answerName = p => p.name || p.choices[p.correct];
-let index = 0, answers = [], streak = 0, best = 0;
+let index = 0, answers = [], streak = 0, best = 0, hintUsed = 0, hintThis = false;
 const make = (tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+const STORE_PROGRESS = 'gk.progress.v1';
+function loadProgress(){ try { return JSON.parse(localStorage.getItem(STORE_PROGRESS) || '{}') || {}; } catch { return {}; } }
+function saveProgress(o){ try { localStorage.setItem(STORE_PROGRESS, JSON.stringify(o)); } catch {} }
+function progressKey(){ return match || selected; }
+function renderPackProgress(){
+ const prog = loadProgress();
+ document.querySelectorAll('[data-pack]').forEach(a => {
+  const rec = prog[a.dataset.pack];
+  a.classList.toggle('done', !!(rec && rec.done));
+  let badge = a.querySelector('.gk-done');
+  if (rec && rec.done) {
+   if (!badge) { badge = make('span', '✓'); badge.className = 'gk-done'; badge.setAttribute('aria-label', 'finished'); a.appendChild(badge); }
+   badge.title = 'Best ' + rec.right + '/' + rec.total;
+  } else if (badge) { badge.remove(); }
+ });
+ const sid = at('gk-theme-best'), cur = prog[progressKey()];
+ if (sid) sid.textContent = cur ? cur.right + '/' + cur.total : '—';
+ const line = at('gk-themes-line');
+ if (line) {
+  const themes = ['city','palaces','heritage','coast','all24'];
+  const done = themes.filter(k => prog[k] && prog[k].done).length;
+  line.textContent = done ? 'Themes finished: ' + done + ' of ' + themes.length + '.' : 'Finish a theme to save your best result here.';
+ }
+}
 
 function queueLabel(p,i){
  if(answers[i]===undefined) return 'Photo '+(i+1);
@@ -117,6 +141,10 @@ function draw(focus=false) {
  at('photo').alt=p.alt;at('photo').src='../assets/'+p.image+'.webp';
  at('question').textContent=p.prompt;
  at('reveal').hidden=true;at('feedback').textContent='';at('next').hidden=true;
+ hintThis=false;
+ const hintBtn=at('hint');
+ if(hintBtn){hintBtn.disabled=false;hintBtn.textContent='Need a hint? Remove one wrong choice';}
+ at('hint-status').textContent='';
  comboUpdate();sideUpdate();
  at('choices').replaceChildren(...p.choices.map((choice,i)=>{
   const button=make('button',choice);button.type='button';button.className='choice';
@@ -146,6 +174,8 @@ function answer(i){
  license.href=parts?'https://creativecommons.org/licenses/'+parts[1].toLowerCase()+'/'+parts[2]+'/':'https://creativecommons.org/publicdomain/zero/1.0/';
  license.textContent=label;
  at('reveal').hidden=false;at('feedback').textContent=at('verdict').textContent;
+ const hb=at('hint');if(hb){hb.disabled=true;if(!hintThis)hb.textContent='Hint unavailable after answering';}
+ at('hint-status').textContent='';
  comboUpdate();sideUpdate();
  at('next').textContent=index+1===deck.length?'See my score':'Next photo';at('next').hidden=false;at('next').focus();
 }
@@ -159,6 +189,17 @@ function result(){
   rate>=40?'A start — the visit tips still work. 🥉':
   'Tough round — try a six-photo theme first.';
  at('gk-best').textContent=best;at('gk-total').textContent=deck.length;at('gk-acc').textContent=rate+'%';
+ const key=progressKey(), prog=loadProgress(), prev=prog[key];
+ const rec={right:right,total:deck.length,done:answers.length===deck.length,best:best,at:new Date().toISOString().slice(0,10)};
+ if(!prev||rec.right>prev.right){prog[key]=rec;saveProgress(prog);}
+ renderPackProgress();
+ at('gk-hints').textContent=hintUsed?(hintUsed+' hint'+(hintUsed>1?'s':'')+' used — hints do not change your score.'):'No hints used — every choice was yours.';
+ const order=['city','palaces','heritage','coast','all24'];
+ const nextKey=order.find(k=>!(prog[k]&&prog[k].done))||'all24';
+ const np=packs[nextKey];
+ at('next-theme').href='?region='+nextKey;
+ at('next-theme').querySelector('strong').textContent=(np===pack?'Play this theme again →':'Next theme: '+np.name+' →');
+ at('next-theme-note').textContent=np.items.length+' photos · best '+(prog[nextKey]?prog[nextKey].right+'/'+prog[nextKey].total:'not played yet');
  sideUpdate();
  at('summary').replaceChildren(...deck.map((p,i)=>make('li',(answers[i]?'Correct: ':'Missed: ')+answerName(p))));
  at('sharing').textContent='';at('share-url').hidden=true;at('result-title').focus();
@@ -170,7 +211,20 @@ function link(){
  return url.href;
 }
 at('next').addEventListener('click',()=>{if(answers.length!==index+1)return;if(++index===deck.length)result();else draw(true);});
-at('reset').addEventListener('click',()=>{index=0;answers=[];streak=0;best=0;draw(true);});
+at('hint').addEventListener('click',()=>{
+ if(hintThis||answers.length!==index)return;
+ const p=deck[index];
+ const open=p.choices.map((_,i)=>i).filter(i=>i!==p.correct&&!at('choices').children[i].disabled);
+ if(!open.length)return;
+ const pick=open[Math.floor(Math.random()*open.length)];
+ const btn=at('choices').children[pick];
+ btn.classList.add('hinted');btn.disabled=true;
+ hintThis=true;hintUsed++;
+ at('hint').disabled=true;at('hint').textContent='Hint used';
+ at('hint-status').textContent='One wrong choice is out. Pick from the rest — your score stays the same.';
+ at('feedback').textContent='Hint: one wrong choice removed.';
+});
+at('reset').addEventListener('click',()=>{index=0;answers=[];streak=0;best=0;hintUsed=0;draw(true);});
 at('share').addEventListener('click',async()=>{
  const url=link(), title='Guess Where in Korea: '+pack.name;
  if(navigator.share) try {await navigator.share({title,text:'Can you guess the same '+deck.length+' places?',url});return;} catch(error){if(error.name==='AbortError')return;}
@@ -187,9 +241,11 @@ document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||at('quiz').hidden) return;
  const tag=(e.target.tagName||'').toLowerCase();
  if(tag==='input'||tag==='textarea'||tag==='select') return;
+ if((e.key==='h'||e.key==='H')&&answers.length===index){e.preventDefault();at('hint').click();return;}
  if(answers.length===index&&/^[1-4]$/.test(e.key)){
   const button=at('choices').children[Number(e.key)-1];
   if(button&&!button.disabled){e.preventDefault();button.click();}
  }else if(answers.length===index+1&&e.key==='Enter'&&!(e.target.closest&&e.target.closest('button,a,input,textarea,select'))){e.preventDefault();at('next').click();}
 });
 draw();
+renderPackProgress();

@@ -6,7 +6,7 @@
 <meta name="description" content="Explore Korea in 24 photos. Play a six-photo theme, discover each place on the map, and send a friend the same challenge.">
 <link rel="canonical" href="https://notopened.com/en/guess-korea/">
 <meta property="og:type" content="website"><meta property="og:title" content="Guess Where in Korea: 24 Photo Challenges"><meta property="og:description" content="Play 24 photos across four themes, from Seoul street markets to the coast of Jeju."><meta property="og:url" content="https://notopened.com/en/guess-korea/"><meta property="og:image" content="https://notopened.com/en/assets/namsan.webp">
-<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=26"></script>
+<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=27"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <style>.quiz-guide{margin-top:26px}.quiz-guide h2{margin-top:0}.quiz-guide h3{font-size:1.02rem;margin:16px 0 6px;letter-spacing:-.02em}.quiz-guide p,.quiz-guide li{color:var(--ink)}.quiz-guide ul{margin:6px 0 0;padding-left:1.15em}.quiz-guide li+li{margin-top:6px}
@@ -62,6 +62,24 @@
   .gk-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:20px}
   .quiz-guide{margin-top:26px}
 }
+/* 2026-12-08 새벽 1차: 힌트·테마 진행도·결과 다음 동선 */
+.hint-choice{margin-top:10px;width:100%;min-height:44px;padding:8px 12px;border:1px dashed #b9c9ae;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:.9rem;font-weight:720;cursor:pointer}
+.hint-choice:hover:not(:disabled){border-color:#47775c;background:#f2f6ec;color:var(--ink)}
+.hint-choice:disabled{cursor:default;opacity:.75}
+.hint-status{min-height:1.2em;margin:6px 0 0;font-size:.84rem;font-weight:650;color:#7a5109}
+.choice.hinted{text-decoration:line-through;opacity:.55}
+.gk-packs a.done{border-color:#4d8968;background:#f0f6ec}
+.gk-packs .gk-done{margin-left:4px;font-size:.78rem;font-weight:850;color:#245c40}
+.gk-packs a[aria-current=page] .gk-done{color:#fff}
+.gk-hints{margin:8px 0 0;font-size:.86rem;color:var(--muted);font-weight:650}
+.try-next{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.try-next>strong{display:block;margin:0 0 8px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.try-next .try-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.try-next a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#f8faf3;text-decoration:none;min-height:52px}
+.try-next a strong{display:block;font-size:.92rem;text-decoration:underline;text-underline-offset:.2em}
+.try-next a small{color:var(--muted);font-size:.81rem;line-height:1.4}
+.try-next a:hover,.try-next a:focus-visible{border-color:#47775c;background:#eef3e8}
+@media (min-width:640px){.try-next .try-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -81,6 +99,8 @@
 <img class="quiz-photo" id="photo" alt="Korean landmark photo for this question" decoding="async">
 <h2 id="question" tabindex="-1"></h2>
 <div class="choices" id="choices"></div>
+<button id="hint" class="hint-choice" type="button">Need a hint? Remove one wrong choice</button>
+<p id="hint-status" class="hint-status" role="status"></p>
 <div class="reveal" id="reveal" hidden><p><strong id="verdict"></strong></p><p id="detail"></p><p><strong>Visit tip:</strong> <span id="tip"></span></p><a id="map" href="">View on map</a> · <a id="credit" href="">Photo credit</a><span id="license-separator"> · </span><a id="license" href="">License</a></div>
 <p id="feedback" class="sr" role="status"></p>
 <div class="actions"><button id="next" class="button" type="button" hidden>Next photo</button></div>
@@ -89,8 +109,17 @@
 <h2 id="result-title" tabindex="-1">Your score</h2><p id="score" class="score"></p>
 <p class="gk-grade" id="gk-grade"></p>
 <ul class="gk-stats"><li><span>Best streak</span><strong id="gk-best">0</strong></li><li><span>Photos</span><strong id="gk-total">0</strong></li><li><span>Accuracy</span><strong id="gk-acc">0%</strong></li></ul>
+<p class="gk-hints" id="gk-hints"></p>
 <ul id="summary" class="summary"></ul>
 <div class="reveal"><strong>Plan the real trip</strong><br><a id="trip-link" href="../travel/">Find a K-Trip Notes guide →</a></div>
+<div class="try-next" id="try-next">
+<strong>Try next</strong>
+<div class="try-grid">
+<a id="next-theme" href="?region=palaces"><strong>Next theme →</strong><small id="next-theme-note">Six more photos in another part of Korea.</small></a>
+<a href="../daily/"><strong>Daily Korea Quiz</strong><small>Five new questions every midnight KST.</small></a>
+<a href="../travel/"><strong>Korea travel guides</strong><small>First-trip checklist and city guides.</small></a>
+</div>
+</div>
 <div class="actions"><button class="button" id="share" type="button">Challenge a friend</button><button class="button ghost" id="reset" type="button">Play again</button></div>
 <p id="sharing" class="status" role="status"></p><input id="share-url" type="url" aria-label="Challenge link" style="width:100%" readonly hidden>
 </section>
@@ -101,6 +130,8 @@
 <p><strong>Seoul Streets</strong> covers markets, gates and city views. <strong>Palaces &amp; Pavilions</strong> collects royal halls and waterside landmarks such as Donggung Palace. <strong>Historic Korea</strong> moves out to ancient monuments and old towns, and <strong>Coast &amp; Islands</strong> ends at the sea, with Jeju and Gamcheon among the stops. A theme round is six photos; playing all 24 takes about ten minutes.</p>
 <h3>Sending a challenge</h3>
 <p>At the end of a round you can copy a challenge link. The link carries the theme and the exact set of photos, and nothing else — no name, no score, no location. The friend who opens it plays the same set of photos.</p>
+<h3>Hints and saving your progress</h3>
+<p>If a photo could be one of two places, the hint button removes one wrong choice so you can decide between the rest. Using a hint does not change your score. Each theme you finish is remembered in this browser, with your best result shown on the theme tabs and in the round panel; nothing is sent to a server and there is no sign-in.</p>
 <h3>Where to go next</h3>
 <ul>
 <li><a href="../daily/">Daily Korea Quiz</a> — five new questions every day at midnight KST, with the answer explained.</li>
@@ -116,6 +147,8 @@
 <p class="side-line"><span id="gk-pack-name">Seoul Streets</span><strong id="gk-count-side">0 / 0</strong></p>
 <div class="side-meter" aria-hidden="true"><span id="gk-meter"></span></div>
 <dl><div><dt>Correct</dt><dd id="gk-score-side">0</dd></div><div><dt>Streak</dt><dd id="gk-streak-side">0</dd></div><div><dt>Best</dt><dd id="gk-best-side">0</dd></div></dl>
+<p class="side-line"><span>Theme best</span><strong id="gk-theme-best">—</strong></p>
+<p class="side-note" id="gk-themes-line"></p>
 </section>
 <section class="side-panel">
 <h2>Photos in this round</h2>

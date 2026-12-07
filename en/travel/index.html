@@ -48,6 +48,26 @@
   .travel-page .guide strong { font-size: 1.02rem; }
   .travel-page .next-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+/* 2026-12-08 새벽 1차: 출발 전 체크리스트 (이 브라우저에만 저장) */
+.travel-page .checklist-card { margin: 4px 0 10px; padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+.travel-page .checklist-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.travel-page .checklist-head p { margin: 0; font-size: .86rem; color: var(--muted); font-weight: 650; }
+.travel-page .checklist-head strong { font-size: 1rem; }
+.travel-page .checklist-bar { height: 8px; border-radius: 99px; background: #e5e7da; overflow: hidden; margin: 8px 0 12px; }
+.travel-page .checklist-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #3d795c, #7fb069); transition: width .25s ease; }
+.travel-page .checklist-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.travel-page .checklist-list li { margin: 0; }
+.travel-page .checklist-list label { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border: 1px solid transparent; border-radius: 10px; cursor: pointer; font-size: .93rem; line-height: 1.45; }
+.travel-page .checklist-list label:hover { background: #f4f7ee; border-color: #d2ddc8; }
+.travel-page .checklist-list input { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: #3d795c; }
+.travel-page .checklist-list input:checked + span { color: var(--muted); text-decoration: line-through; }
+.travel-page .checklist-list small { display: block; font-size: .82rem; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.travel-page .checklist-list input:checked + span small { color: #7d8d81; }
+.travel-page .checklist-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.travel-page .checklist-foot p { margin: 0; font-size: .8rem; color: var(--muted); }
+.travel-page .checklist-foot button { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.travel-page .checklist-foot button:hover { border-color: #47775c; color: var(--ink); }
+@media (min-width: 700px) { .travel-page .checklist-list { grid-template-columns: 1fr 1fr; gap: 4px 14px; } }
 </style>
 </head>
 <body class="travel-page">
@@ -55,6 +75,23 @@
 <main class="narrow travel-main">
 <a class="back" href="../">← English home</a><h1 class="page-title">Korea travel guides: plan your trip</h1>
 <p class="lede">Start with the question you need answered next. Every card below opens a full English guide on <a href="https://ktrip-notes.blogspot.com/">K-Trip Notes</a>, our travel notebook.</p>
+<section aria-labelledby="checklist"><h2 id="checklist">Before you fly: first-trip checklist</h2>
+<p class="section-hint">Eight things worth settling before the flight. Tick them off as you go; the ticks stay in this browser only.</p>
+<div class="checklist-card">
+<div class="checklist-head"><strong id="trip-progress-text">0 of 8 ready</strong><p>Saved on this device · no sign-in</p></div>
+<div class="checklist-bar" role="progressbar" aria-labelledby="trip-progress-text" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="trip-progress-bar"></span></div>
+<ul class="checklist-list" id="trip-checklist">
+<li><label><input type="checkbox" data-trip="passport"><span>Passport and entry rules checked<small>Confirm passport validity and the latest visa or K-ETA rules for your nationality on the official Korea Immigration website.</small></span></label></li>
+<li><label><input type="checkbox" data-trip="transfer"><span>Airport transfer decided<small>AREX train, airport limousine bus or taxi — choose before you land so arrival is calm.</small></span></label></li>
+<li><label><input type="checkbox" data-trip="tmoney"><span>T-money or transit payment ready<small>A T-money card works on Seoul subways and buses; buy one at the airport or a convenience store.</small></span></label></li>
+<li><label><input type="checkbox" data-trip="data"><span>Mobile data sorted<small>eSIM, roaming or pocket Wi-Fi, so maps and translation work on arrival.</small></span></label></li>
+<li><label><input type="checkbox" data-trip="hotel"><span>Hotel booked near a line you will use<small>Save the address in Korean as well — it helps in a taxi and at a front desk.</small></span></label></li>
+<li><label><input type="checkbox" data-trip="offline"><span>Offline map and booking screenshots<small>Download the area and capture the hotel address, booking number and first train times.</small></span></label></li>
+<li><label><input type="checkbox" data-trip="adapter"><span>Plug adapter packed<small>Korea uses 220V with round two-pin plugs (Type C or F). Most hotels lend one, but not always.</small></span></label></li>
+<li><label><input type="checkbox" data-trip="cash"><span>A little cash for markets<small>Cards work almost everywhere; small bills still help at market stalls and some taxis.</small></span></label></li>
+</ul>
+<div class="checklist-foot"><p id="trip-progress-note">Nothing checked yet — start with the passport.</p><button type="button" id="trip-reset">Reset checklist</button></div>
+</div></section>
 <section aria-labelledby="first"><h2 id="first">Korea travel essentials for a first visit</h2>
 <p class="section-hint">Arrival, transit and food — the four things people ask about before their first day in Seoul.</p>
 <div class="guide-list">
@@ -102,6 +139,43 @@
 </div>
 </section>
 <div class="actions"><a class="button" href="../guess-korea/?region=all">Try the landmark quiz</a><a class="button ghost" href="../janggi/">Learn Korean chess</a></div>
+<script>
+(function () {
+  var KEY = 'travel.checklist.v1';
+  var list = document.getElementById('trip-checklist');
+  if (!list) return;
+  var boxes = Array.prototype.slice.call(list.querySelectorAll('input[data-trip]'));
+  var text = document.getElementById('trip-progress-text');
+  var bar = document.getElementById('trip-progress-bar');
+  var wrap = bar.parentElement;
+  var note = document.getElementById('trip-progress-note');
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+  function render() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    text.textContent = n + ' of ' + boxes.length + ' ready';
+    bar.style.width = Math.round(n / boxes.length * 100) + '%';
+    wrap.setAttribute('aria-valuenow', String(n));
+    note.textContent = n === 0 ? 'Nothing checked yet — start with the passport.'
+      : n === boxes.length ? 'All eight ready. Enjoy Korea.'
+      : (boxes.length - n) + ' left — the rest can wait until the week before.';
+  }
+  var saved = load();
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.getAttribute('data-trip')];
+    b.addEventListener('change', function () {
+      var v = load();
+      if (b.checked) v[b.getAttribute('data-trip')] = true; else delete v[b.getAttribute('data-trip')];
+      save(v); render();
+    });
+  });
+  document.getElementById('trip-reset').addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    save({}); render();
+  });
+  render();
+})();
+</script>
 </main><footer class="narrow foot"><a href="../">English home</a><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
 <!-- notopened standard trust footer (four pages) -->
 <footer class="trust-footer" aria-label="Site information">
