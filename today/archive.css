@@ -143,3 +143,9 @@ html[lang="en"] .archive-page .archive li:first-child::before{content:'Latest ca
   .archive-filters{margin-bottom:0}
   .archive-toggles{justify-content:flex-end}
 }
+
+/* 좁은 화면: 장식용 '최신 카드' 배지는 숨기고 날짜·읽음·주제 배지가 한 줄에 들어가게 */
+@media (max-width:560px){
+  .archive-page .archive li:first-child::before{display:none}
+  .archive-page .archive li:first-child h2{padding-right:0}
+}

@@ -7,13 +7,33 @@
   }
 
   /* 2026-12-08 새벽 2차: 지난 카드 읽음 표시 · 연속 방문 · 주제 필터 (국문 목록에서만, 브라우저 저장 전용) */
-  if (document.documentElement.lang !== 'ko' || !document.body.classList.contains('archive-page')) return;
+  if (!document.body.classList.contains('archive-page')) return;
+  const KO = document.documentElement.lang === 'ko';
+  const T = KO ? {
+    all: '전체',
+    unread: '안 읽은 카드만 보기',
+    streak: (d, best, read, total) => `🔥 연속 ${d}일 방문${best > d ? ` (최고 ${best}일)` : ''} · 카드 ${total}장 중 ${read}장 읽음`,
+    showing: (n) => ` · 지금 보이는 카드 ${n}장`,
+    readFlag: '✓ 읽음',
+    next: (title) => `이어 읽기: ${title} →`,
+    allRead: '모든 카드를 다 읽었어요 · 최신 카드 다시 보기 →',
+    empty: '이 조건에 맞는 카드가 아직 없어요. 필터를 ‘전체’로 바꿔 보세요.'
+  } : {
+    all: 'All',
+    unread: 'Unread only',
+    streak: (d, best, read, total) => `🔥 ${d}-day visit streak${best > d ? ` (best ${best})` : ''} · ${read} of ${total} cards read`,
+    showing: (n) => ` · showing ${n} card${n === 1 ? '' : 's'}`,
+    readFlag: '✓ Read',
+    next: (title) => `Continue: ${title} →`,
+    allRead: 'You have read every card · open the latest again →',
+    empty: 'No cards match this filter yet. Switch back to All.'
+  };
   const list = document.querySelector('ol.archive');
   const tools = document.getElementById('archive-tools');
   if (!list || !tools) return;
 
-  const READ_KEY = 'notopened.today.read.v1';
-  const VISIT_KEY = 'notopened.today.visits.v1';
+  const READ_KEY = 'notopened.today.read.v1.' + (KO ? 'ko' : 'en');
+  const VISIT_KEY = 'notopened.today.visits.v1.' + (KO ? 'ko' : 'en');
 
   function safeGet(key, fallback) {
     try {
@@ -77,7 +97,7 @@
   /* --- 주제 필터 --- */
   const counts = new Map();
   for (const c of cards) for (const t of c.tags) counts.set(t, (counts.get(t) || 0) + 1);
-  let activeTag = '전체';
+  let activeTag = T.all;
   const filters = document.getElementById('archive-filters');
   const chip = (label, count) => {
     const b = document.createElement('button');
@@ -89,7 +109,7 @@
     b.addEventListener('click', () => { activeTag = label; render(); });
     return b;
   };
-  filters.append(chip('전체', cards.length));
+  filters.append(chip(T.all, cards.length));
   for (const [tag, n] of counts) filters.append(chip(tag, n));
 
   const unreadOnly = document.getElementById('archive-unread-only');
@@ -111,7 +131,7 @@
         if (!flag && time) {
           flag = document.createElement('span');
           flag.className = 'read-flag';
-          flag.textContent = '✓ 읽음';
+          flag.textContent = T.readFlag;
           time.after(flag);
         }
         if (flag) flag.hidden = false;
@@ -123,26 +143,27 @@
     const onlyUnread = !!(unreadOnly && unreadOnly.checked);
     let shown = 0;
     for (const c of cards) {
-      const byTag = activeTag === '전체' || c.tags.includes(activeTag);
+      const byTag = activeTag === T.all || c.tags.includes(activeTag);
       const byRead = !onlyUnread || !read[c.date];
       const visible = byTag && byRead;
       c.li.hidden = !visible;
       if (visible) shown += 1;
     }
-    let text = `🔥 연속 ${days}일 방문${bestDays > days ? ` (최고 ${bestDays}일)` : ''} · 카드 ${cards.length}장 중 ${readCount}장 읽음`;
-    if (onlyUnread || activeTag !== '전체') text += ` · 지금 보이는 카드 ${shown}장`;
+    let text = T.streak(days, bestDays, readCount, cards.length);
+    if (onlyUnread || activeTag !== T.all) text += T.showing(shown);
     if (status) status.textContent = text;
-    list.classList.toggle('is-filtered', onlyUnread || activeTag !== '전체');
+    list.classList.toggle('is-filtered', onlyUnread || activeTag !== T.all);
 
-    const nextCard = cards.find((c) => !read[c.date] && (activeTag === '전체' || c.tags.includes(activeTag)));
+    const nextCard = cards.find((c) => !read[c.date] && (activeTag === T.all || c.tags.includes(activeTag)));
     if (continueLink) {
       if (nextCard && readCount < cards.length) {
         continueLink.hidden = false;
         continueLink.href = nextCard.href;
-        continueLink.textContent = `이어 읽기: ${nextCard.title.slice(0, 16)}${nextCard.title.length > 16 ? '…' : ''} →`;
+        const short = nextCard.title.length > 34 ? nextCard.title.slice(0, 34) + '…' : nextCard.title;
+        continueLink.textContent = T.next(short);
       } else {
         continueLink.hidden = readCount === 0;
-        if (readCount) continueLink.textContent = '모든 카드를 다 읽었어요 · 최신 카드 다시 보기 →';
+        if (readCount) continueLink.textContent = T.allRead;
         if (readCount && cards[0]) continueLink.href = cards[0].href;
       }
     }
@@ -151,7 +172,7 @@
       const p = document.createElement('p');
       p.id = 'archive-empty';
       p.className = 'archive-empty';
-      p.textContent = '이 조건에 맞는 카드가 아직 없어요. 필터를 ‘전체’로 바꿔 보세요.';
+      p.textContent = T.empty;
       list.after(p);
     } else if (shown && empty) {
       empty.remove();
