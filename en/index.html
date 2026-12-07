@@ -16,6 +16,12 @@
 }
 @media(min-width:641px) and (max-width:899px){
   main>.hero .button{width:100%;text-align:center;justify-content:center}
+  main>.hero h1{font-size:clamp(2rem,5.2vw,2.8rem)}
+  main>.hero-copy{padding:clamp(22px,3.4vw,34px)}
+  /* Two cards plus one: let the last card take the full row instead of leaving a half-empty gap. */
+  #traditions .guide-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #traditions .guide-list .guide:last-child{grid-column:1/-1}
+  #more-cards .card:last-child{grid-column:1/-1}
 }
 /* Desktop: keep the hero inside the first screen and balance the traditions grid. */
 @media(min-width:900px){
@@ -31,6 +37,9 @@
 #about-en p,#about-en li{color:var(--ink);max-width:70ch}
 #about-en li+li{margin-top:7px}
 #about-en ul{margin:6px 0 0;padding-left:1.15em}
+.theme-hint{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--gold);background:#fbf7e6;border-radius:0 10px 10px 0;font-size:.9rem;color:var(--muted);max-width:72ch}
+.theme-hint strong{color:var(--ink)}
+.about-updated{margin:16px 0 0;font-size:.86rem;color:var(--muted)}
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <style id="hub-r2">/* 2026-12-07: Start-here path, today's pick, badges and desktop grid balance. */
@@ -65,7 +74,7 @@
 <body>
 <header class="bar wrap"><a class="brand" href="./"><span class="mark" aria-hidden="true">▶</span>notopened</a><a class="lang" href="/" lang="ko" hreflang="ko">한국어</a></header>
 <main class="wrap">
-<section class="hero" aria-labelledby="intro"><div class="hero-copy"><p class="eyebrow">A little more Korea</p><h1 id="intro">Explore Korea by playing</h1><p class="lede">Start with five daily questions, then explore Korean landmarks, learn Janggi, or read about Korean traditions.</p><div class="action-row"><a class="button gold" href="./daily/">Play the Daily Korea Quiz</a><a class="button gold" href="./guess-korea/?region=all24">Play all 24 photos</a></div></div><img src="./assets/wolji.webp" alt="Donggung Palace and Wolji Pond: a traditional Korean pavilion reflected in the water" fetchpriority="high" decoding="async"></section>
+<section class="hero" aria-labelledby="intro"><div class="hero-copy"><p class="eyebrow">A little more Korea</p><h1 id="intro">Explore Korea by playing</h1><p class="lede">Five Korea questions a day, 24 landmark photos with a hint when you need one, Janggi one move at a time, and 78 dream guides you can search.</p><div class="action-row"><a class="button gold" href="./daily/">Play the Daily Korea Quiz</a><a class="button gold" href="./guess-korea/?region=all24">Play all 24 photos</a></div></div><img src="./assets/wolji.webp" alt="Donggung Palace and Wolji Pond: a traditional Korean pavilion reflected in the water" fetchpriority="high" decoding="async"></section>
 <p class="credit">Cover photo: Bernard Gagnon, <a href="https://commons.wikimedia.org/wiki/File:Donggung_Palace_01.jpg">Wikimedia Commons (CC0)</a>.</p>
 <section class="start-here" id="start-here" aria-labelledby="start-title">
 <div class="card">
@@ -73,8 +82,8 @@
 <h2 id="start-title">New here? Take this path</h2>
 <p class="start-sub">Three short stops, in order. No account, no app, nothing to install.</p>
 <ol class="start-steps">
-<li><a href="./daily/"><span class="step-no" aria-hidden="true">1</span><span><strong>Five questions, one minute</strong><small>Today’s Korea quiz: a landmark photo plus food, travel and everyday culture, with an explanation for every answer.</small></span><span class="step-go">Play →</span></a></li>
-<li><a href="./janggi/"><span class="step-no" aria-hidden="true">2</span><span><strong>Your first Janggi moves</strong><small>All seven piece types on a 2.5D hanja board, then 25 positions with the reason for each move.</small></span><span class="step-go">Learn →</span></a></li>
+<li><a href="./daily/"><span class="step-no" aria-hidden="true">1</span><span><strong>Five questions, one minute</strong><small>Today’s Korea quiz: a landmark photo plus food, travel and everyday culture, with an explanation for every answer. The past seven days stay open if you miss one.</small></span><span class="step-go">Play →</span></a></li>
+<li><a href="./janggi/"><span class="step-no" aria-hidden="true">2</span><span><strong>Your first Janggi moves</strong><small>All seven piece types on a 2.5D hanja board, then 25 positions with a three-step hint and the reason for each move.</small></span><span class="step-go">Learn →</span></a></li>
 <li><a href="./saju/"><span class="step-no" aria-hidden="true">3</span><span><strong>Read your five elements</strong><small>A five-axis radar and a Day Master card. Birth details are optional and never leave your browser.</small></span><span class="step-go">Try →</span></a></li>
 </ol>
 </div>
@@ -101,20 +110,23 @@
 </div>
 <p class="credit">Theme photos: <a href="https://commons.wikimedia.org/wiki/File:Gwanghwamun_Close_Up_of_Roof_and_Title.jpg">Gwanghwamun, Huntsmanleader</a>; <a href="https://commons.wikimedia.org/wiki/File:Donggung_Palace_01.jpg">Donggung Palace</a>, <a href="https://commons.wikimedia.org/wiki/File:Cheomseongdae_Observatory_01.jpg">Cheomseongdae</a> and <a href="https://commons.wikimedia.org/wiki/File:Gamcheon_Culture_Village.jpg">Gamcheon, Bernard Gagnon</a>. Resized, may be cropped. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p>
 </section>
+<p class="theme-hint"><strong>Stuck between two?</strong> The hint button removes one wrong choice, and using it does not change your score. Finish a theme and its best result stays on the tab as a badge in this browser.</p>
 <section class="route-section" id="traditions" aria-labelledby="culture"><div class="route-title"><h2 id="culture">Get to know Korean traditions</h2><span class="subdued">Read and try</span></div>
 <div class="guide-list">
 <a class="guide" href="./saju/"><span class="badge gold">New · 5-axis radar</span><strong>What is Saju?</strong><small>Learn Korea’s Four Pillars tradition, then try the five-element calculator and today’s reading.</small></a>
-<a class="guide" href="./dreams/"><span class="badge">78 guides · sentence search</span><strong>Dream Guides</strong><small>78 guides, from teeth and being chased to spiders, dragons and the lucky pig — or describe your dream in a sentence.</small></a>
+<a class="guide" href="./dreams/"><span class="badge">78 guides · sentence search</span><strong>Dream Guides</strong><small>78 guides, from teeth and being chased to spiders, dragons and the lucky pig — search a keyword or describe your dream in a sentence.</small></a>
 <a class="guide" href="./mbti/"><span class="badge">16 × 16 chemistry</span><strong>Why do Koreans ask for your MBTI?</strong><small>Learn why the question comes up, then try the 16 × 16 pairing matcher.</small></a>
 </div></section>
 <section class="route-section" id="more-cards-wrap" aria-labelledby="more"><h2 id="more">More Korean games and travel guides</h2><div class="cards" id="more-cards">
 <article class="card"><p class="eyebrow">Play · Korean chess</p><h2>Your first Janggi moves</h2>
-<div class="tag-row"><span>2.5D hanja pieces</span><span>25 positions</span><span>Streak + hint</span></div>
-<p>Learn all seven piece types, then solve 25 positions: escape a check, mate in one, and find a double attack. Each answer explains the move.</p><a href="./janggi/">Learn Janggi →</a></article>
-<article class="card"><p class="eyebrow">Read · Travel notes</p><h2>Practical guides for Korea</h2><p>Find a first-trip checklist, airport and subway guides, food tips and family trip ideas from K-Trip Notes.</p><a href="./travel/">Browse travel guides →</a><br><a href="https://ktrip-notes.blogspot.com/" rel="noopener">Read K-Trip Notes</a></article>
+<div class="tag-row"><span>2.5D hanja pieces</span><span>25 positions</span><span>3-step hint</span><span>Streak</span></div>
+<p>Learn all seven piece types, then solve 25 positions: escape a check, mate in one, and find a double attack. A hint opens a three-step checklist and resets your streak; every answer explains the move.</p><a href="./janggi/">Learn Janggi →</a></article>
+<article class="card"><p class="eyebrow">Read · Travel notes</p><h2>Practical guides for Korea</h2>
+<div class="tag-row"><span>First-trip checklist</span><span>Saved in this browser</span></div>
+<p>Tick off a first-trip checklist that stays saved on this device, then read airport, subway, food and family-trip guides from K-Trip Notes.</p><a href="./travel/">Browse travel guides →</a><br><a href="https://ktrip-notes.blogspot.com/" rel="noopener">Read K-Trip Notes</a></article>
 <article class="card"><p class="eyebrow">Play · Every day</p><h2>Five questions, one landmark</h2>
-<div class="tag-row"><span>New at midnight KST</span><span>Score + streak</span></div>
-<p>A landmark photograph and four questions on food, travel, everyday Korean and culture. Answers come with a short explanation.</p><a href="./daily/">Play the daily quiz →</a></article>
+<div class="tag-row"><span>New at midnight KST</span><span>Past 7 days open</span><span>Score + streak</span></div>
+<p>A landmark photograph and four questions on food, travel, everyday Korean and culture. Answers come with a short explanation, and you can replay any of the last seven daily sets.</p><a href="./daily/">Play the daily quiz →</a></article>
 </div></section>
 <section class="card" id="about-en" aria-labelledby="about-en-title">
 <p class="eyebrow">About this site</p>
@@ -122,20 +134,22 @@
 <p>notopened is a set of short, free pages for people who are curious about Korea — whether you are planning a first trip, studying the language, or simply following a friend’s recommendation. There is no account, no app and nothing to install. Every page opens in the browser, on a phone or a laptop, at the same address.</p>
 <p>We keep each page to one job. A quiz page asks questions; a guide page explains one tradition; a travel page points to a longer article. Nothing is locked behind a sign-up, and no page asks for your name, phone number or address.</p>
 <h3>The Daily Korea Quiz</h3>
-<p>Each day opens with one landmark photograph and four questions on food, travel, everyday Korean and culture, followed by a short explanation for every answer. The five questions come from a thirty-day cycle of 150 prompts, so they return after a full month. At midnight in Korea (KST) a new set opens, which means everyone who plays on the same day answers the same five questions. Your best score and streak stay in your browser only.</p>
+<p>Each day opens with one landmark photograph and four questions on food, travel, everyday Korean and culture, followed by a short explanation for every answer. The five questions come from a thirty-day cycle of 150 prompts, so they return after a full month. At midnight in Korea (KST) a new set opens, which means everyone who plays on the same day answers the same five questions. Your best score and streak stay in your browser only, and the last seven daily sets stay open on the <a href="./daily/#archive">Past daily sets</a> list if you miss a day.</p>
 <h3>Guess Where in Korea</h3>
-<p>The photo quiz holds 24 photographs in four themes: Seoul streets, palaces and pavilions, historic towns, and the coast including Jeju. Pick a theme for six photos or play all 24. Each answer reveals the Korean name, a link to the place on a map and one practical tip, so a wrong guess still leaves you with something to use on the trip.</p>
+<p>The photo quiz holds 24 photographs in four themes: Seoul streets, palaces and pavilions, historic towns, and the coast including Jeju. Pick a theme for six photos or play all 24. If a photo could be one of two places, a hint removes one wrong choice without changing your score; each theme you finish keeps a best result as a badge on its tab. Every answer reveals the Korean name, a link to the place on a map and one practical tip, so a wrong guess still leaves you with something to use on the trip.</p>
 <h3>Janggi, Korean chess</h3>
-<p>Janggi shares its board and some pieces with Chinese xiangqi but has its own rules, including the palace, the elephant’s long diagonal and the way cannons need a screen to jump. The English guide explains all seven piece types, then walks through 25 positions — escaping check, mating in one and finding a double attack — with the reason for each move written out.</p>
+<p>Janggi shares its board and some pieces with Chinese xiangqi but has its own rules, including the palace, the elephant’s long diagonal and the way cannons need a screen to jump. The English guide explains all seven piece types, then walks through 25 positions — escaping check, mating in one and finding a double attack — with the reason for each move written out. A hint opens a three-step checklist of what to look at; it resets the current streak and that position stops counting toward it.</p>
 <h3>Saju, dream guides and MBTI</h3>
 <p>Saju is Korea’s Four Pillars tradition: the year, month, day and hour of birth are read as eight characters and five elements. Our pages explain where the tradition comes from, then offer a calculator that runs entirely in your browser. The dream guides collect 78 common dream subjects and what Korean dream lore says about them, with a note on where the sources disagree. You can also describe a dream in one sentence and the page picks the guides that fit best. The MBTI pages explain why the question “what’s your MBTI?” comes up so often in Korea, then offer a 16 × 16 pairing matcher.</p>
 <h3>How the site is run</h3>
 <ul>
 <li>Guides name their sources, and links go to the original museum, government or reference page wherever one exists.</li>
 <li>Saju readings, dream lore and MBTI pairings are entertainment and reflection, not medical, legal or financial advice.</li>
+<li>Games remember only what they need to, and only in your browser: a best score, a streak, a finished theme, a ticked checklist.</li>
 <li>Advertising is kept in labelled slots. It does not decide what the guides say.</li>
 <li>If you find a mistake, write to us through the <a href="/en/contact/">contact page</a> and we will correct the page.</li>
 </ul>
+<p class="about-updated">Last reviewed: 8 December 2026 · <a href="./about/">More about how pages are made and checked</a></p>
 </section>
 </main><footer class="wrap foot"><span>notopened</span><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
 <!-- notopened standard trust footer (four pages) -->
