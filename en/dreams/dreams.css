@@ -48,6 +48,7 @@
 /* 2026-12-08 4차: 검색 입력·칩·랜덤 픽 동선 정비 */
 .dream-query-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dream-query-row input{flex:1 1 14rem}
+.dream-query-row input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .dream-query-clear{min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:inherit;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
 .dream-query-clear:hover{border-color:#47775c}
 .dream-query-try{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:8px 0;color:var(--muted);font-size:.88rem}
