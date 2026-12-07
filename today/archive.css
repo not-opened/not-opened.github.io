@@ -128,7 +128,7 @@ html[lang="en"] .archive-page .archive li:first-child::before{content:'Latest ca
 .archive-toggles{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}
 .archive-unread{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-size:.87rem;font-weight:650;color:var(--muted);cursor:pointer}
 .archive-unread input{width:18px;height:18px;accent-color:#ffe591}
-.archive-continue{display:inline-flex;align-items:center;min-height:44px;font-size:.87rem;font-weight:750}
+.archive-continue{display:inline-flex;align-items:center;min-height:44px;max-width:100%;font-size:.87rem;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .archive-page .archive li.is-read{border-color:rgba(255,229,145,.22)}
 .archive-page .archive li.is-read h2{font-weight:600}
 .archive-page .archive li.is-read h2 a{color:#dbe4f3}

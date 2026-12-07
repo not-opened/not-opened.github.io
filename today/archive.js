@@ -139,7 +139,7 @@
       if (nextCard && readCount < cards.length) {
         continueLink.hidden = false;
         continueLink.href = nextCard.href;
-        continueLink.textContent = `이어 읽기: ${nextCard.title.slice(0, 20)}${nextCard.title.length > 20 ? '…' : ''} →`;
+        continueLink.textContent = `이어 읽기: ${nextCard.title.slice(0, 16)}${nextCard.title.length > 16 ? '…' : ''} →`;
       } else {
         continueLink.hidden = readCount === 0;
         if (readCount) continueLink.textContent = '모든 카드를 다 읽었어요 · 최신 카드 다시 보기 →';
