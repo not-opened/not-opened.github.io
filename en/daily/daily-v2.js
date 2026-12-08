@@ -23,7 +23,7 @@ const offset=chosen-(VERSION==='1'?EPOCH:CUTOVER);
 const expanded=VERSION==='2', slot=mod(offset,30);
 const newPhotos=photosA_v2.flatMap((photo,i)=>[photo,photosB_v2[i]]);
 const landmark=expanded?[...newPhotos,...photos][slot]:photos[mod(offset,photos.length)];
-const deck=[{category:'Landmark photo',prompt:landmark.prompt,choices:landmark.choices,correct:landmark.correct,
+const dailyDeck=[{category:'Landmark photo',prompt:landmark.prompt,choices:landmark.choices,correct:landmark.correct,
  label:(landmark.name||landmark.choices[landmark.correct])+' ('+landmark.ko+')',description:landmark.fact,photo:landmark,
  reference:'https://commons.wikimedia.org/wiki/File:'+landmark.file},...banks.map(({category,items},i)=>{
   const oldIdx=expanded?mod(slot-20+[3,5,7,9][i],10):mod(offset+[0,2,4,6][i],items.length);
@@ -35,6 +35,20 @@ const deck=[{category:'Landmark photo',prompt:landmark.prompt,choices:landmark.c
   const takeaway=expanded&&slot>=20?tipsV2[i][oldIdx]:'';
   return {category,prompt,choices:options.slice(turn).concat(options.slice(0,turn)),correct:mod(-turn,options.length),label:first,description,reference,takeaway};
  })];
+/* 2026-12-09 round 6: practice set by theme (?cat=Food|Travel|Everyday Korean|Culture).
+   Three questions from that theme only, and nothing is saved to the daily record. */
+const drillCat=banks.some(b=>b.category===query.get('cat'))?query.get('cat'):null;
+const drillDeck=drillCat?(()=>{
+ const j=banks.findIndex(b=>b.category===drillCat);
+ const items=banks[j].items,out=[];
+ for(let k=0;k<3;k++){
+  const [prompt,first,second,third,description,reference]=items[mod(chosen+k*3+1,items.length)];
+  out.push({category:drillCat,prompt,choices:[first,second,third],correct:0,label:first,description,reference,takeaway:''});
+ }
+ return out;
+})():null;
+const deck=drillDeck||dailyDeck;
+const drill=!!drillDeck;
 const active=()=>chosen===current()&&VERSION===liveVersion(chosen);
 const nice=new Intl.DateTimeFormat('en',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
 const WEEKDAYS_LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -56,6 +70,12 @@ function records(store){
  }catch{return {};}
 }
 function updateBanner(){
+ if(drill){
+  $('banner').hidden=false;$('day').textContent='Practice · '+drillCat;
+  $('streak').textContent='3 questions from this theme · not saved to your daily score';
+  $('today').hidden=false;$('today').textContent='Play today’s quiz';
+  sideUpdate();return;
+ }
  const today=current(), v1=records(OLD_STORE), v2=records(NEW_STORE), data={...v1,...v2};
  let n=Object.hasOwn(data,key(today))?today:today-1;
  let run=0;while(Object.hasOwn(data,key(n))){run++;n--;}
@@ -95,6 +115,7 @@ function renderFriend(){
 }
 function saveScore(value){
  // 지난 날짜의 세트를 골라 풀어도 그날 점수로 저장해 Past daily sets 목록에 남긴다.
+ if(drill)return;
  const store=VERSION==='2'?NEW_STORE:OLD_STORE;
  const data=records(store);const p=key(chosen);
  try {localStorage.setItem(store,JSON.stringify({...data,[p]:Math.max(data[p]??0,value)}));}catch{}
@@ -235,6 +256,12 @@ function startReview(k){
  const pos=missed.indexOf(k)+1;
  $('review-pos').textContent=missed.length>1?'Reviewing a missed question · '+pos+' of '+missed.length:'Reviewing your missed question';
  $('review-score-tag').textContent='Your score '+answers.filter(Boolean).length+' / '+deck.length;
+ const more=$('review-more');
+ if(more){
+  if(deck[k].category==='Landmark photo'){more.href='../guess-korea/?region=all';more.textContent='Try more landmark photos →';}
+  else{more.href='?cat='+encodeURIComponent(deck[k].category);more.textContent='Try more in '+deck[k].category+' →';}
+  more.hidden=false;
+ }
  $('count').textContent='Review · '+pos+' of '+missed.length+' missed';
  $('review-next-miss').hidden=missed.length<2;
  $('question').focus();
@@ -242,6 +269,7 @@ function startReview(k){
 function backToScore(){
  reviewing=false;reviewIdx=-1;
  $('review-bar').hidden=true;
+ const more=$('review-more');if(more)more.hidden=true;
  $('round').hidden=true;$('results').hidden=false;
  $('result-title').focus();
 }
@@ -267,9 +295,12 @@ function result(){
  const score=answers.filter(Boolean).length;saveScore(score);
  reviewing=false;reviewIdx=-1;
  $('review-bar').hidden=true;
+ const more=$('review-more');if(more)more.hidden=true;
  $('round').hidden=true;$('results').hidden=false;
  $('score').textContent=score+' / '+deck.length;
- $('daily-grade').textContent=score===5?'Five out of five — a clean sweep. 🏆':
+ const statBox=document.querySelector('#results .dl-stats');if(statBox)statBox.hidden=drill;
+ $('daily-grade').textContent=drill?`Practice set · ${drillCat} — ${score} of ${deck.length}. This one is not saved to your daily score.`:
+  score===5?'Five out of five — a clean sweep. 🏆':
   score===4?'Four of five — very close. 🥇':
   score===3?'Three of five — a solid daily. 🥈':
   score===2?'Two of five — every explanation is still yours to keep. 🥉':
@@ -281,6 +312,7 @@ function result(){
  $('dl-daystreak-result').textContent=dayStreak;
  const streakNote=$('dl-streak-note');
  if(streakNote){
+  streakNote.hidden=drill;
   streakNote.textContent=dayStreak>=2?`🔥 ${dayStreak}-day streak — play tomorrow to keep it going.`:
    dayStreak===1?'Day 1 of your streak — come back tomorrow to make it 2.':
    'Play tomorrow to start a day streak.';

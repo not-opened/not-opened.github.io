@@ -79,6 +79,27 @@
       });
       sec.append(row);
       article.append(sec);
+
+      /* 2026-12-09 round 6: recently viewed dreams on detail pages (max 4). */
+      const recent = read().filter(item => item.slug !== current.slug).slice(0, 4);
+      if (recent.length) {
+        const back = document.createElement('section');
+        back.className = 'dream-next dream-recent-inline';
+        const h2 = document.createElement('h2');
+        h2.textContent = 'Recently viewed dreams';
+        const lede = document.createElement('p');
+        lede.className = 'dream-next-lede';
+        lede.textContent = 'Saved on this device only, so you can go straight back to a guide you opened earlier. Nothing is sent anywhere.';
+        const ul = document.createElement('ul');
+        ul.className = 'dream-next-guides';
+        recent.forEach(item => {
+          const li = document.createElement('li');
+          li.append(card(bySlug.get(item.slug)));
+          ul.append(li);
+        });
+        back.append(h2, lede, ul);
+        article.append(back);
+      }
     }
   }
 
