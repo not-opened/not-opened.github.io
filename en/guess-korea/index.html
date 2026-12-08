@@ -6,7 +6,7 @@
 <meta name="description" content="Explore Korea in 24 photos. Play a six-photo theme, discover each place on the map, and send a friend the same challenge.">
 <link rel="canonical" href="https://notopened.com/en/guess-korea/">
 <meta property="og:type" content="website"><meta property="og:title" content="Guess Where in Korea: 24 Photo Challenges"><meta property="og:description" content="Play 24 photos across four themes, from Seoul street markets to the coast of Jeju."><meta property="og:url" content="https://notopened.com/en/guess-korea/"><meta property="og:image" content="https://notopened.com/en/assets/namsan.webp">
-<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=27"></script>
+<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=28"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <style>.quiz-guide{margin-top:26px}.quiz-guide h2{margin-top:0}.quiz-guide h3{font-size:1.02rem;margin:16px 0 6px;letter-spacing:-.02em}.quiz-guide p,.quiz-guide li{color:var(--ink)}.quiz-guide ul{margin:6px 0 0;padding-left:1.15em}.quiz-guide li+li{margin-top:6px}
@@ -80,6 +80,30 @@
 .try-next a small{color:var(--muted);font-size:.81rem;line-height:1.4}
 .try-next a:hover,.try-next a:focus-visible{border-color:#47775c;background:#eef3e8}
 @media (min-width:640px){.try-next .try-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 2026-12-09 새벽 2차: 결과 성취감·공유 문구·테마 진행 배지 */
+.gk-hero{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#f1f6ea,#e7efe0)}
+.gk-medal{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:#fff;border:2px solid var(--gold,#d8b24a);font-size:1.95rem;line-height:1;box-shadow:0 4px 14px rgba(24,57,46,.12)}
+.gk-hero-body{min-width:0;flex:1 1 auto}
+.gk-score{font-size:2.5rem;font-weight:860;letter-spacing:-.03em;line-height:1.05;margin:0;color:var(--green)}
+.gk-score small{font-size:1.05rem;font-weight:750;color:var(--muted);letter-spacing:0}
+.gk-hero .gk-grade{margin:3px 0 0;font-size:.95rem}
+.gk-newbest{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:2px 9px;border-radius:999px;background:#fdf3d7;border:1px solid var(--gold,#d8b24a);color:#7a5109;font-size:.74rem;font-weight:850}
+.gk-themes{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:10px 0 0}
+.gk-themes li{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#f8faf3;font-size:.82rem;font-weight:700;color:var(--muted)}
+.gk-themes li.done{border-color:#4d8968;background:#eef5e8;color:#245c40}
+.gk-themes li.now{box-shadow:inset 0 0 0 1px var(--green)}
+.gk-themes b{font-weight:850;color:var(--ink);font-size:.8rem}
+.gk-share-result{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gk-share-result button{flex:1 1 200px}
+@media (max-width:520px){
+  .gk-hero{gap:10px;padding:12px 13px;margin-top:10px}
+  .gk-score{font-size:2.05rem}
+  .gk-medal{width:50px;height:50px;font-size:1.7rem}
+  .gk-themes{grid-template-columns:1fr}
+  .gk-themes li{padding:5px 9px;font-size:.79rem}
+  #results .actions{display:grid;gap:8px}
+  #results .actions .button{width:100%}
+}
 </style>
 </head>
 <body>
@@ -106,9 +130,10 @@
 <div class="actions"><button id="next" class="button" type="button" hidden>Next photo</button></div>
 </section>
 <section class="quiz-panel" id="results" hidden aria-labelledby="result-title">
-<h2 id="result-title" tabindex="-1">Your score</h2><p id="score" class="score"></p>
-<p class="gk-grade" id="gk-grade"></p>
+<h2 id="result-title" tabindex="-1">Your score</h2>
+<div class="gk-hero"><span class="gk-medal" id="gk-medal" aria-hidden="true">🥉</span><div class="gk-hero-body"><p id="score" class="score gk-score"></p><p class="gk-grade" id="gk-grade"></p><span class="gk-newbest" id="gk-newbest" hidden>↑ New best</span></div></div>
 <ul class="gk-stats"><li><span>Best streak</span><strong id="gk-best">0</strong></li><li><span>Photos</span><strong id="gk-total">0</strong></li><li><span>Accuracy</span><strong id="gk-acc">0%</strong></li></ul>
+<ul class="gk-themes" id="gk-themes" aria-label="Theme progress"></ul>
 <p class="gk-hints" id="gk-hints"></p>
 <ul id="summary" class="summary"></ul>
 <div class="reveal"><strong>Plan the real trip</strong><br><a id="trip-link" href="../travel/">Find a K-Trip Notes guide →</a></div>
@@ -121,6 +146,7 @@
 </div>
 </div>
 <div class="actions"><button class="button" id="share" type="button">Challenge a friend</button><button class="button ghost" id="reset" type="button">Play again</button></div>
+<div class="gk-share-result"><button class="button ghost" id="copy-result" type="button">Copy result text</button></div>
 <p id="sharing" class="status" role="status"></p><input id="share-url" type="url" aria-label="Challenge link" style="width:100%" readonly hidden>
 </section>
 <section class="card quiz-guide" aria-labelledby="photo-guide-title">

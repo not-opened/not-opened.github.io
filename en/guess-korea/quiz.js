@@ -143,7 +143,7 @@ function draw(focus=false) {
  at('reveal').hidden=true;at('feedback').textContent='';at('next').hidden=true;
  hintThis=false;
  const hintBtn=at('hint');
- if(hintBtn){hintBtn.disabled=false;hintBtn.textContent='Need a hint? Remove one wrong choice';}
+ if(hintBtn){hintBtn.hidden=false;hintBtn.disabled=false;hintBtn.textContent='Need a hint? Remove one wrong choice';}
  at('hint-status').textContent='';
  comboUpdate();sideUpdate();
  at('choices').replaceChildren(...p.choices.map((choice,i)=>{
@@ -174,7 +174,7 @@ function answer(i){
  license.href=parts?'https://creativecommons.org/licenses/'+parts[1].toLowerCase()+'/'+parts[2]+'/':'https://creativecommons.org/publicdomain/zero/1.0/';
  license.textContent=label;
  at('reveal').hidden=false;at('feedback').textContent=at('verdict').textContent;
- const hb=at('hint');if(hb){hb.disabled=true;if(!hintThis)hb.textContent='Hint unavailable after answering';}
+ const hb=at('hint');if(hb){hb.disabled=true;hb.hidden=true;}
  at('hint-status').textContent='';
  comboUpdate();sideUpdate();
  at('next').textContent=index+1===deck.length?'See my score':'Next photo';at('next').hidden=false;at('next').focus();
@@ -183,18 +183,34 @@ function result(){
  at('quiz').hidden=true;at('results').hidden=false;
  const right=answers.filter(Boolean).length,rate=Math.round(right/deck.length*100);
  at('score').textContent=right+' / '+deck.length;
- at('gk-grade').textContent=rate===100?'Perfect round — every place found. 🏆':
-  rate>=80?'Sharp eye — almost all of them. 🥇':
-  rate>=60?'A solid round — more than half. 🥈':
-  rate>=40?'A start — the visit tips still work. 🥉':
+ at('gk-grade').textContent=rate===100?'Perfect round — every place found.':
+  rate>=80?'Sharp eye — almost all of them.':
+  rate>=60?'A solid round — more than half.':
+  rate>=40?'A start — the visit tips still work.':
   'Tough round — try a six-photo theme first.';
+ const medal=at('gk-medal');
+ if(medal) medal.textContent=rate===100?'🏆':rate>=80?'🥇':rate>=60?'🥈':rate>=40?'🥉':'🎯';
  at('gk-best').textContent=best;at('gk-total').textContent=deck.length;at('gk-acc').textContent=rate+'%';
  const key=progressKey(), prog=loadProgress(), prev=prog[key];
  const rec={right:right,total:deck.length,done:answers.length===deck.length,best:best,at:new Date().toISOString().slice(0,10)};
- if(!prev||rec.right>prev.right){prog[key]=rec;saveProgress(prog);}
+ const newBest=!prev||right>prev.right;
+ if(newBest){prog[key]=rec;saveProgress(prog);}
+ const nbEl=at('gk-newbest');
+ if(nbEl){nbEl.hidden=!newBest;nbEl.textContent=(prev?'↑ Best for this theme: '+right+'/'+deck.length:'↑ First result for this theme');}
  renderPackProgress();
  at('gk-hints').textContent=hintUsed?(hintUsed+' hint'+(hintUsed>1?'s':'')+' used — hints do not change your score.'):'No hints used — every choice was yours.';
  const order=['city','palaces','heritage','coast','all24'];
+ const themeWrap=at('gk-themes');
+ if(themeWrap){
+  themeWrap.replaceChildren(...order.map(k=>{
+   const p2=prog[k], li=make('li',packs[k].name);
+   if(p2&&p2.done) li.classList.add('done');
+   if(k===progressKey()) li.classList.add('now');
+   const scoreEl=make('b',p2?p2.right+'/'+p2.total:'—');
+   li.appendChild(scoreEl);
+   return li;
+  }));
+ }
  const nextKey=order.find(k=>!(prog[k]&&prog[k].done))||'all24';
  const np=packs[nextKey];
  at('next-theme').href='?region='+nextKey;
@@ -230,6 +246,15 @@ at('share').addEventListener('click',async()=>{
  if(navigator.share) try {await navigator.share({title,text:'Can you guess the same '+deck.length+' places?',url});return;} catch(error){if(error.name==='AbortError')return;}
  try {await navigator.clipboard.writeText(url);at('sharing').textContent='Challenge link copied.';} catch {
   const field=at('share-url');field.value=url;field.hidden=false;field.focus();field.select();at('sharing').textContent='Copy this link to send the exact same photos.';
+ }
+});
+at('copy-result').addEventListener('click',async()=>{
+ const right=answers.filter(Boolean).length, rate=Math.round(right/deck.length*100);
+ const text='Guess Where in Korea — '+pack.name+': '+right+'/'+deck.length+' ('+rate+'%)'+', best streak '+best+'. Can you beat it?';
+ const body=text+'\n'+link();
+ try {await navigator.clipboard.writeText(body);at('sharing').textContent='Result text copied — paste it anywhere. The link only carries the theme and photo set.';}
+ catch {
+  const field=at('share-url');field.value=body;field.hidden=false;field.focus();field.select();at('sharing').textContent='Copy this text to share your result.';
  }
 });
 at('edition').textContent=pack.name+' · '+deck.length+' photos';

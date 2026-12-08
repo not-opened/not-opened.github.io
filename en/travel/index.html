@@ -67,6 +67,18 @@
 .travel-page .checklist-foot p { margin: 0; font-size: .8rem; color: var(--muted); }
 .travel-page .checklist-foot button { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
 .travel-page .checklist-foot button:hover { border-color: #47775c; color: var(--ink); }
+.travel-page .checklist-foot .checklist-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.travel-page .checklist-foot .checklist-actions button.primary { border-color: #3d795c; color: var(--ink); font-weight: 800; }
+.travel-page .trip-next { margin: 10px 0 0; padding: 10px 12px; border: 1px solid #4d8968; border-radius: 10px; background: #eef5e8; font-size: .9rem; line-height: 1.55; color: #245c40; }
+.travel-page .trip-next[hidden] { display: none; }
+.travel-page .trip-next a { color: #1d4d36; font-weight: 750; }
+.travel-page .play-korea { list-style: none; margin: 10px 0 4px; padding: 0; display: grid; gap: 8px; }
+.travel-page .play-korea a { display: block; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); text-decoration: none; }
+.travel-page .play-korea a:hover, .travel-page .play-korea a:focus-visible { border-color: #47775c; background: #f4f7ee; }
+.travel-page .play-korea strong { display: block; font-size: .96rem; text-decoration: underline; text-underline-offset: .2em; }
+.travel-page .play-korea small { display: block; margin-top: 2px; color: var(--muted); font-size: .85rem; line-height: 1.45; }
+.travel-page .play-korea .play-count { float: right; margin-left: 8px; font-size: .76rem; font-weight: 800; color: #3d795c; }
+@media (min-width: 700px) { .travel-page .play-korea { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 700px) { .travel-page .checklist-list { grid-template-columns: 1fr 1fr; gap: 4px 14px; } }
 </style>
 </head>
@@ -78,7 +90,7 @@
 <section aria-labelledby="checklist"><h2 id="checklist">Before you fly: first-trip checklist</h2>
 <p class="section-hint">Eight things worth settling before the flight. Tick them off as you go; the ticks stay in this browser only.</p>
 <div class="checklist-card">
-<div class="checklist-head"><strong id="trip-progress-text">0 of 8 ready</strong><p>Saved on this device · no sign-in</p></div>
+<div class="checklist-head"><strong id="trip-progress-text" aria-live="polite">0 of 8 ready</strong><p>Saved on this device · no sign-in</p></div>
 <div class="checklist-bar" role="progressbar" aria-labelledby="trip-progress-text" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="trip-progress-bar"></span></div>
 <ul class="checklist-list" id="trip-checklist">
 <li><label><input type="checkbox" data-trip="passport"><span>Passport and entry rules checked<small>Confirm passport validity and the latest visa or K-ETA rules for your nationality on the official Korea Immigration website.</small></span></label></li>
@@ -90,8 +102,9 @@
 <li><label><input type="checkbox" data-trip="adapter"><span>Plug adapter packed<small>Korea uses 220V with round two-pin plugs (Type C or F). Most hotels lend one, but not always.</small></span></label></li>
 <li><label><input type="checkbox" data-trip="cash"><span>A little cash for markets<small>Cards work almost everywhere; small bills still help at market stalls and some taxis.</small></span></label></li>
 </ul>
-<div class="checklist-foot"><p id="trip-progress-note">Nothing checked yet — start with the passport.</p><button type="button" id="trip-reset">Reset checklist</button></div>
-</div></section>
+<div class="checklist-foot"><p id="trip-progress-note">Nothing checked yet — start with the passport.</p><div class="checklist-actions"><button type="button" id="trip-copy" class="primary">Copy checklist</button><button type="button" id="trip-reset">Reset checklist</button></div></div>
+</div>
+<p class="trip-next" id="trip-next" hidden>All eight ticked — nice. Warm up for the trip: <a href="../guess-korea/?region=all">name 24 Korean places</a>, <a href="../daily/">answer today's five questions</a>, or <a href="../today/">read today's Korea card</a>.</p></section>
 <section aria-labelledby="first"><h2 id="first">Korea travel essentials for a first visit</h2>
 <p class="section-hint">Arrival, transit and food — the four things people ask about before their first day in Seoul.</p>
 <div class="guide-list">
@@ -129,16 +142,20 @@
   <p><strong>More guides on K-Trip Notes</strong>The travel blog keeps adding city walk-throughs, seasonal plans and family itineraries in English.</p>
   <a class="button" href="https://ktrip-notes.blogspot.com/">Open K-Trip Notes →</a>
 </div>
-<section aria-labelledby="read-next"><h2 id="read-next">Before you fly to Korea</h2>
-<p class="section-hint">Three short English pages on this site that pair well with a trip plan.</p>
+<section aria-labelledby="read-next"><h2 id="read-next">Keep the trip going: Korea, one question at a time</h2>
+<p class="section-hint">Three short pages on this site, each under three minutes — the fastest way to recognise what you will see on the ground.</p>
+<ul class="play-korea">
+  <li><a href="../guess-korea/?region=all"><span class="play-count">24 photos</span><strong>Photo place quiz</strong><small>Name the landmark, get the Korean name, a map and a visit tip.</small></a></li>
+  <li><a href="../daily/"><span class="play-count">5 a day</span><strong>Daily Korea quiz</strong><small>Five new questions every midnight KST, with the answer explained.</small></a></li>
+  <li><a href="../today/"><span class="play-count">by date</span><strong>Korea Today archive</strong><small>Seasonal events, transport changes and rules, one card a day.</small></a></li>
+</ul>
 <div class="next-grid">
-  <a href="../daily/"><strong>Daily Korea quiz</strong><small>Five questions a day about places and customs.</small></a>
-  <a href="../guess-korea/?region=all"><strong>Photo place quiz</strong><small>Twenty-four landmarks — can you name them?</small></a>
   <a href="../janggi/"><strong>Learn janggi</strong><small>Korean chess piece by piece.</small></a>
   <a href="../dreams/"><strong>Dream guides</strong><small>Korean dream folklore in English.</small></a>
+  <a href="../saju/"><strong>Saju reading</strong><small>A short four-pillars reading.</small></a>
+  <a href="../mbti/"><strong>MBTI pair</strong><small>Compare two types.</small></a>
 </div>
 </section>
-<div class="actions"><a class="button" href="../guess-korea/?region=all">Try the landmark quiz</a><a class="button ghost" href="../janggi/">Learn Korean chess</a></div>
 <script>
 (function () {
   var KEY = 'travel.checklist.v1';
@@ -149,6 +166,10 @@
   var bar = document.getElementById('trip-progress-bar');
   var wrap = bar.parentElement;
   var note = document.getElementById('trip-progress-note');
+  var next = document.getElementById('trip-next');
+  var resetBtn = document.getElementById('trip-reset');
+  var copyBtn = document.getElementById('trip-copy');
+  var lastCleared = null;
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
   function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private mode */ } }
   function render() {
@@ -159,6 +180,27 @@
     note.textContent = n === 0 ? 'Nothing checked yet — start with the passport.'
       : n === boxes.length ? 'All eight ready. Enjoy Korea.'
       : (boxes.length - n) + ' left — the rest can wait until the week before.';
+    if (next) next.hidden = n !== boxes.length;
+  }
+  function labelText(b) {
+    var span = b.parentElement.querySelector('span');
+    var first = span && span.firstChild;
+    return ((first && first.textContent) || '').trim();
+  }
+  function copyText(body) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(body);
+    return new Promise(function (resolve, reject) {
+      try {
+        var area = document.createElement('textarea');
+        area.value = body;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed'; area.style.opacity = '0';
+        document.body.appendChild(area); area.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        ok ? resolve() : reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
   }
   var saved = load();
   boxes.forEach(function (b) {
@@ -169,9 +211,38 @@
       save(v); render();
     });
   });
-  document.getElementById('trip-reset').addEventListener('click', function () {
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    var lines = ['Korea first-trip checklist — ' + n + ' of ' + boxes.length + ' ready'];
+    boxes.forEach(function (b) { lines.push((b.checked ? '[x] ' : '[ ] ') + labelText(b)); });
+    lines.push('Saved on this device only · notopened.com/en/travel/');
+    copyText(lines.join('\n')).then(function () {
+      note.textContent = 'Checklist copied — paste it to whoever is travelling with you.';
+      window.setTimeout(render, 3600);
+    }).catch(function () {
+      note.textContent = 'Could not copy automatically — tick the boxes and read them off instead.';
+    });
+  });
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    if (lastCleared) {
+      save(lastCleared);
+      boxes.forEach(function (b) { b.checked = !!lastCleared[b.getAttribute('data-trip')]; });
+      lastCleared = null;
+      resetBtn.textContent = 'Reset checklist';
+      render();
+      return;
+    }
+    lastCleared = load();
     boxes.forEach(function (b) { b.checked = false; });
     save({}); render();
+    note.textContent = 'Checklist cleared — nothing is lost yet.';
+    resetBtn.textContent = 'Undo reset';
+    window.setTimeout(function () {
+      if (!lastCleared) return;
+      lastCleared = null;
+      resetBtn.textContent = 'Reset checklist';
+      render();
+    }, 9000);
   });
   render();
 })();
