@@ -68,6 +68,23 @@
 .tag-row span{font-size:.72rem;font-weight:750;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);background:#fbfaf1}
 @media(max-width:900px){.start-here{grid-template-columns:1fr}}
 @media(min-width:1000px){#more-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 2026-12-09 5차: Today's pick 강화 + 코너 위게·간격 */
+.start-here{gap:22px}
+.pick-card{padding:20px;display:flex;flex-direction:column}
+.pick-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin:0 0 8px}
+.pick-tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:var(--gold);color:#1a1403;font-size:.63rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.pick-date{margin:0;font-size:.76rem;color:var(--muted);font-weight:650}
+.pick-card h3{font-size:1.2rem;letter-spacing:-.025em}
+.pick-card p#pick-desc{margin-bottom:14px}
+.pick-note{margin:10px 0 0;font-size:.76rem;line-height:1.5;color:var(--muted)}
+.pick-stats{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.pick-stats strong{display:block;font-size:1.16rem;font-weight:850;letter-spacing:-.03em;color:#204a39;line-height:1.25}
+.pick-stats span{display:block;margin-top:1px;font-size:.74rem;line-height:1.4;color:var(--muted)}
+.is-today{border-color:#c9a227 !important;background:#fffdf2 !important;box-shadow:0 0 0 1px rgba(201,162,39,.28)}
+.start-steps a.is-today .step-go{color:#8a6a06}
+#more-cards .card,#traditions .guide{padding-top:15px}
+@media(min-width:641px) and (max-width:899px){.pick-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.pick-card .button{max-width:340px}.pick-card h3{font-size:1.32rem}}
+@media(min-width:900px){.pick-card{padding:22px}}
 </style>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 </head>
@@ -82,17 +99,23 @@
 <h2 id="start-title">New here? Take this path</h2>
 <p class="start-sub">Three short stops, in order. No account, no app, nothing to install.</p>
 <ol class="start-steps">
-<li><a href="./daily/"><span class="step-no" aria-hidden="true">1</span><span><strong>Five questions, one minute</strong><small>Today’s Korea quiz: a landmark photo plus food, travel and everyday culture, with an explanation for every answer. The past seven days stay open if you miss one.</small></span><span class="step-go">Play →</span></a></li>
-<li><a href="./janggi/"><span class="step-no" aria-hidden="true">2</span><span><strong>Your first Janggi moves</strong><small>All seven piece types on a 2.5D hanja board, then 25 positions with a three-step hint and the reason for each move.</small></span><span class="step-go">Learn →</span></a></li>
-<li><a href="./saju/"><span class="step-no" aria-hidden="true">3</span><span><strong>Read your five elements</strong><small>A five-axis radar and a Day Master card. Birth details are optional and never leave your browser.</small></span><span class="step-go">Try →</span></a></li>
+<li><a href="./daily/" data-pick-key="daily"><span class="step-no" aria-hidden="true">1</span><span><strong>Five questions, one minute</strong><small>Today’s Korea quiz: a landmark photo plus food, travel and everyday culture, with an explanation for every answer. The past seven days stay open if you miss one.</small></span><span class="step-go">Play →</span></a></li>
+<li><a href="./janggi/" data-pick-key="janggi"><span class="step-no" aria-hidden="true">2</span><span><strong>Your first Janggi moves</strong><small>All seven piece types on a 2.5D hanja board, then 25 positions with a three-step hint and the reason for each move.</small></span><span class="step-go">Learn →</span></a></li>
+<li><a href="./saju/" data-pick-key="saju"><span class="step-no" aria-hidden="true">3</span><span><strong>Read your five elements</strong><small>A five-axis radar and a Day Master card. Birth details are optional and never leave your browser.</small></span><span class="step-go">Try →</span></a></li>
 </ol>
 </div>
 <aside class="pick-card" aria-labelledby="pick-title">
-<p class="eyebrow">Today’s 1-minute pick</p>
+<p class="pick-top"><span class="pick-tag">Today</span><time class="pick-date" id="pick-date" datetime="2026-12-09">Wednesday, 9 December</time></p>
 <h3 id="pick-title">Five questions a day</h3>
 <p id="pick-desc">One landmark photo and four culture questions, the same set for everyone in Korea today.</p>
 <a class="button gold" id="pick-link" href="./daily/">Open today’s quiz →</a>
-<p class="pick-note" id="pick-note">A new pick each day at midnight KST.</p>
+<p class="pick-note" id="pick-note">A new pick each day at midnight KST. About a minute, no account, nothing to install.</p>
+<ul class="pick-stats" aria-label="What is inside">
+<li><strong>5</strong><span>questions a day</span></li>
+<li><strong>24</strong><span>photo places</span></li>
+<li><strong>25</strong><span>Janggi positions</span></li>
+<li><strong>78</strong><span>dream guides</span></li>
+</ul>
 </aside>
 </section>
 <section class="route-section card" id="korea-today" aria-labelledby="korea-today-title">
@@ -113,18 +136,18 @@
 <p class="theme-hint"><strong>Stuck between two?</strong> The hint button removes one wrong choice, and using it does not change your score. Finish a theme and its best result stays on the tab as a badge in this browser.</p>
 <section class="route-section" id="traditions" aria-labelledby="culture"><div class="route-title"><h2 id="culture">Get to know Korean traditions</h2><span class="subdued">Read and try</span></div>
 <div class="guide-list">
-<a class="guide" href="./saju/"><span class="badge gold">New · 5-axis radar</span><strong>What is Saju?</strong><small>Learn Korea’s Four Pillars tradition, then try the five-element calculator and today’s reading.</small></a>
-<a class="guide" href="./dreams/"><span class="badge">78 guides · sentence search</span><strong>Dream Guides</strong><small>78 guides, from teeth and being chased to spiders, dragons and the lucky pig — search a keyword or describe your dream in a sentence.</small></a>
-<a class="guide" href="./mbti/"><span class="badge">16 × 16 chemistry</span><strong>Why do Koreans ask for your MBTI?</strong><small>Learn why the question comes up, then try the 16 × 16 pairing matcher.</small></a>
+<a class="guide" href="./saju/" data-pick-key="saju"><span class="badge gold">New · 5-axis radar</span><strong>What is Saju?</strong><small>Learn Korea’s Four Pillars tradition, then try the five-element calculator and today’s reading.</small></a>
+<a class="guide" href="./dreams/" data-pick-key="dreams"><span class="badge">78 guides · sentence search</span><strong>Dream Guides</strong><small>78 guides, from teeth and being chased to spiders, dragons and the lucky pig — search a keyword or describe your dream in a sentence.</small></a>
+<a class="guide" href="./mbti/" data-pick-key="mbti"><span class="badge">16 × 16 chemistry</span><strong>Why do Koreans ask for your MBTI?</strong><small>Learn why the question comes up, then try the 16 × 16 pairing matcher.</small></a>
 </div></section>
 <section class="route-section" id="more-cards-wrap" aria-labelledby="more"><h2 id="more">More Korean games and travel guides</h2><div class="cards" id="more-cards">
-<article class="card"><p class="eyebrow">Play · Korean chess</p><h2>Your first Janggi moves</h2>
+<article class="card" data-pick-key="janggi"><p class="eyebrow">Play · Korean chess</p><h2>Your first Janggi moves</h2>
 <div class="tag-row"><span>2.5D hanja pieces</span><span>25 positions</span><span>3-step hint</span><span>Streak</span></div>
 <p>Learn all seven piece types, then solve 25 positions: escape a check, mate in one, and find a double attack. A hint opens a three-step checklist and resets your streak; every answer explains the move.</p><a href="./janggi/">Learn Janggi →</a></article>
 <article class="card"><p class="eyebrow">Read · Travel notes</p><h2>Practical guides for Korea</h2>
 <div class="tag-row"><span>First-trip checklist</span><span>Saved in this browser</span></div>
 <p>Tick off a first-trip checklist that stays saved on this device, then read airport, subway, food and family-trip guides from K-Trip Notes.</p><a href="./travel/">Browse travel guides →</a><br><a href="https://ktrip-notes.blogspot.com/" rel="noopener">Read K-Trip Notes</a></article>
-<article class="card"><p class="eyebrow">Play · Every day</p><h2>Five questions, one landmark</h2>
+<article class="card" data-pick-key="daily"><p class="eyebrow">Play · Every day</p><h2>Five questions, one landmark</h2>
 <div class="tag-row"><span>New at midnight KST</span><span>Past 7 days open</span><span>Score + streak</span></div>
 <p>A landmark photograph and four questions on food, travel, everyday Korean and culture. Answers come with a short explanation, and you can replay any of the last seven daily sets.</p><a href="./daily/">Play the daily quiz →</a></article>
 </div></section>
@@ -149,7 +172,7 @@
 <li>Advertising is kept in labelled slots. It does not decide what the guides say.</li>
 <li>If you find a mistake, write to us through the <a href="/en/contact/">contact page</a> and we will correct the page.</li>
 </ul>
-<p class="about-updated">Last reviewed: 8 December 2026 · <a href="./about/">More about how pages are made and checked</a></p>
+<p class="about-updated">Last reviewed: 9 December 2026 · <a href="./about/">More about how pages are made and checked</a></p>
 </section>
 </main><footer class="wrap foot"><span>notopened</span><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
 <!-- notopened standard trust footer (four pages) -->
@@ -174,32 +197,69 @@
     <a href="https://ktrip-notes.blogspot.com/" target="_blank" rel="noopener noreferrer">K-Trip Notes</a>
   </nav>
 </footer>
-<script>/* Today's 1-minute pick — rotates by Korea date, links only to pages on this site. */
+<script>/* Today's pick — chosen by Korea date only, links only to pages on this site, and stores nothing about the reader. */
 (function () {
   var picks = [
-    { t: 'Five questions a day', h: './daily/', b: 'Open today’s quiz →',
+    { k: 'daily', t: 'Five questions a day', h: './daily/', b: 'Open today’s quiz →',
       d: 'One landmark photo and four culture questions, the same set for everyone in Korea today.' },
-    { t: 'One Janggi position', h: './janggi/', b: 'Try a position →',
+    { k: 'janggi', t: 'One Janggi position', h: './janggi/', b: 'Try a position →',
       d: 'Pick a piece, tap a target: escape a check, mate in one, or set up a double attack. Every answer is explained.' },
-    { t: 'Read your five elements', h: './saju/', b: 'See your elements →',
+    { k: 'saju', t: 'Read your five elements', h: './saju/', b: 'See your elements →',
       d: 'Enter a birthday, or only your birth year, and get a five-axis radar with a Day Master card.' },
-    { t: 'Guess one photo', h: './guess-korea/?region=all24', b: 'Guess a place →',
-      d: 'Twenty-four Korean places in four themes. A wrong guess still gives you the name, map link and a travel tip.' },
-    { t: 'Check a pairing', h: './mbti/', b: 'Match two types →',
+    { k: 'dreams', t: 'Look up a dream', h: './dreams/', b: 'Search 78 guides →',
+      d: 'Teeth, being chased, spiders, dragons — or describe your dream in one sentence and see which guides fit.' },
+    { k: 'mbti', t: 'Check a pairing', h: './mbti/', b: 'Match two types →',
       d: 'Why Koreans ask for your MBTI, then a 16 × 16 chemistry matcher with a gauge and a friend invite.' },
-    { t: 'Look up a dream', h: './dreams/', b: 'Search 78 guides →',
-      d: 'Teeth, being chased, spiders, dragons — or describe your dream in one sentence and see which guides fit.' }
+    { k: 'guess', t: 'Guess one photo', h: './guess-korea/?region=all24', b: 'Guess a place →',
+      d: 'Twenty-four Korean places in four themes. A wrong guess still gives you the name, map link and a travel tip.' }
   ];
+  var weeks = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var marked = null, markedText = null;
+
+  function clearToday() {
+    if (!marked) return;
+    marked.classList.remove('is-today');
+    if (markedText) { markedText.el.textContent = markedText.text; markedText.el.classList.remove('gold'); }
+    marked = null; markedText = null;
+  }
+  function markToday(key) {
+    clearToday();
+    var card = document.querySelector('[data-pick-key="' + key + '"]');
+    if (!card) return;
+    card.classList.add('is-today');
+    marked = card;
+    var step = card.querySelector('.step-go');
+    var badge = card.querySelector('.badge');
+    var eyebrow = card.querySelector('.eyebrow');
+    var target = step || badge || eyebrow;
+    if (target) {
+      markedText = { el: target, text: target.textContent };
+      if (step) target.textContent = 'Today →';
+      else { target.textContent = 'Today · ' + target.textContent; if (badge) badge.classList.add('gold'); }
+    }
+  }
+  function render(p) {
+    var t = document.getElementById('pick-title')
+    var d = document.getElementById('pick-desc')
+    var a = document.getElementById('pick-link')
+    if (t) t.textContent = p.t
+    if (d) d.textContent = p.d
+    if (a) { a.textContent = p.b; a.href = p.h }
+    markToday(p.k)
+  }
   try {
     var now = new Date();
     var kst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
-    var day = Math.floor(Date.UTC(kst.getFullYear(), kst.getMonth(), kst.getDate()) / 86400000);
-    var pick = picks[day % picks.length];
-    var t = document.getElementById('pick-title');
-    var d = document.getElementById('pick-desc');
-    var a = document.getElementById('pick-link');
-    if (t && d && a) { t.textContent = pick.t; d.textContent = pick.d; a.textContent = pick.b; a.href = pick.h; }
-  } catch (e) { /* keep the static default */ }
+    var y = kst.getFullYear(), m = kst.getMonth(), day = kst.getDate();
+    var n = Math.floor(Date.UTC(y, m, day) / 86400000);
+    var stamp = document.getElementById('pick-date');
+    if (stamp) {
+      stamp.textContent = weeks[kst.getDay()] + ', ' + day + ' ' + months[m];
+      stamp.setAttribute('datetime', y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + day).slice(-2));
+    }
+    render(picks[n % picks.length]);
+  } catch (e) { render(picks[0]) }
 })();
 </script>
 </body></html>
