@@ -60,7 +60,8 @@
 .travel-page .checklist-list label { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border: 1px solid transparent; border-radius: 10px; cursor: pointer; font-size: .93rem; line-height: 1.45; }
 .travel-page .checklist-list label:hover { background: #f4f7ee; border-color: #d2ddc8; }
 .travel-page .checklist-list input { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: #3d795c; }
-.travel-page .checklist-list input:checked + span { color: var(--muted); text-decoration: line-through; }
+.travel-page .checklist-list input:checked + span { color: var(--muted); }
+.travel-page .checklist-list label:has(input:checked) { background: #f4f7ee; opacity: .82; }
 .travel-page .checklist-list small { display: block; font-size: .82rem; color: var(--muted); line-height: 1.45; margin-top: 2px; }
 .travel-page .checklist-list input:checked + span small { color: #7d8d81; }
 .travel-page .checklist-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
