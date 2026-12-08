@@ -383,3 +383,155 @@
   .saju-hero-keys span{padding:16px 6px;font-size:.95rem}
   .saju-sources{max-width:76ch}
 }
+
+/* ----------------------------------------------- 결과 요약 카드 · 오늘의 실천 · 다음 동선 (2026-12-09) */
+.sa-summary {
+  margin: 14px 0;
+  padding: 15px 16px;
+  border: 1px solid #dbe4cf;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fbfcf4, #ffffff);
+}
+
+.sa-sum-kicker {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 850;
+  color: #8a6a1f;
+}
+
+.sa-sum-headline {
+  margin: 5px 0 10px;
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+
+.sa-sum-elements {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sa-sum-el {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 7px 3px 6px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--el, #3d795c);
+  border-radius: 9px;
+  background: #fff;
+  min-width: 0;
+}
+
+.sa-sum-el i {
+  font-family: "Noto Serif CJK KR", serif;
+  font-style: normal;
+  font-size: 1rem;
+  color: var(--el, #3d795c);
+  line-height: 1.15;
+}
+
+.sa-sum-el b {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.sa-sum-el small {
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sa-sum-el.is-strong { background: #f3f8ec; box-shadow: 0 0 0 1px rgba(61, 121, 92, 0.22) inset; }
+.sa-sum-el.is-thin { border-style: dashed; border-top-style: solid; }
+
+.sa-sum-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0 0;
+}
+
+.sa-sum-keywords span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #2f4a38;
+  background: #e8f0dc;
+  border: 1px solid #cfdcbd;
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.sa-sum-practice {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px dashed #dbe4cf;
+}
+
+.sa-sum-practice h4 {
+  margin: 0 0 6px;
+  font-size: 0.86rem;
+}
+
+.sa-sum-practice ul {
+  margin: 0;
+  padding-left: 1.05rem;
+  display: grid;
+  gap: 4px;
+}
+
+.sa-sum-practice li {
+  font-size: 0.87rem;
+  line-height: 1.45;
+}
+
+.sa-sum-practice li b {
+  display: inline-block;
+  min-width: 4.3em;
+  color: #2f4a38;
+}
+
+.sa-sum-practice .saju-muted { margin: 8px 0 0; font-size: 0.78rem; }
+
+.sa-result-actions {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.sa-share-bottom { min-height: 46px; }
+
+.sa-result-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+.sa-result-next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 420px) {
+  .sa-summary { padding: 13px 12px; }
+  .sa-sum-elements { gap: 4px; }
+  .sa-sum-el { padding: 6px 1px 5px; }
+  .sa-sum-el b { font-size: 0.6rem; }
+  .sa-sum-el small { font-size: 0.62rem; }
+  .sa-sum-keywords span { font-size: 0.7rem; padding: 3px 8px; }
+  .sa-result-actions { flex-direction: column; align-items: stretch; }
+  .sa-result-next { justify-content: center; }
+}

@@ -58,6 +58,7 @@
   const result = document.getElementById('mbti-result');
   const status = document.getElementById('mbti-status');
   const share = document.getElementById('mbti-share');
+  const copy = document.getElementById('mbti-copy');
   if (!mySelect || !otherSelect) return;
 
   for (const key of TYPE_KEYS) {
@@ -136,12 +137,70 @@
     return card;
   }
 
+  /* Four-letter comparison: same or different, with the pair of letters shown. */
+  function dimsRow(a, b) {
+    const row = el('div', 'mbti-dims');
+    row.setAttribute('aria-label', 'Letter comparison');
+    DIMS.forEach(([x, y, label], i) => {
+      const same = a[i] === b[i];
+      const chip = el('span', same ? 'mbti-dim is-same' : 'mbti-dim is-diff');
+      chip.append(el('b', '', same ? a[i] + a[i] : a[i] + ' / ' + b[i]));
+      chip.append(el('small', '', same ? label + ' · same' : label + ' · differ'));
+      row.append(chip);
+    });
+    return row;
+  }
+
+  /* Conversation openers chosen from the letters that differ first, so the
+     question has something to find out rather than something to confirm. */
+  const OPENER = {
+    EI: 'What does a perfect Saturday look like — a room full of people, or a quiet one just for you?',
+    SN: 'When you remember a trip, is it the details first or the feeling first?',
+    TF: 'When a friend brings a problem, do you want the answer first or the company first?',
+    JP: 'A weekend away: booked by Thursday, or decided on the drive?',
+    N: 'What is an idea you have been circling for months?',
+    S: 'What is the last thing you noticed that nobody else did?',
+    T: 'What is the last decision you changed your mind about — and what changed it?',
+    F: 'What is something small that made your week?',
+    E: 'What is the best room you have been in this year, and who else was in it?',
+    I: 'What do you do to recharge when the day has been too loud?',
+    J: 'What is a plan you keep that other people rely on?',
+    P: 'What is the best thing you found by changing your mind at the last minute?'
+  };
+  function openersFor(a, b) {
+    const out = [];
+    DIMS.forEach(([x, y, label], i) => {
+      if (a[i] !== b[i]) out.push({ why: `${label}: ${a[i]} and ${b[i]}`, text: OPENER[x + y] });
+    });
+    DIMS.forEach(([x, y, label], i) => {
+      if (out.length >= 3) return;
+      if (a[i] === b[i]) out.push({ why: `${label}: both ${a[i]}`, text: OPENER[a[i]] });
+    });
+    return out.slice(0, 3);
+  }
+
+  function openersBox(a, b) {
+    const box = el('section', 'mbti-openers');
+    box.append(el('p', 'mbti-openers-kicker', 'Openers that work for this pair'));
+    const list = el('ul');
+    for (const item of openersFor(a, b)) {
+      const li = el('li');
+      li.append(el('span', 'mbti-opener-text', '“' + item.text + '”'));
+      li.append(el('small', 'mbti-opener-why', item.why));
+      list.append(li);
+    }
+    box.append(list);
+    box.append(el('p', 'mbti-openers-note', 'Pick one, ask it once, and let the other person answer first. Nothing here is saved.'));
+    return box;
+  }
+
   function render() {
     const a = mySelect.value, b = otherSelect.value;
     if (!a || !b) {
       result.hidden = true;
       status.textContent = 'Choose both types to see the pairing.';
       share.hidden = true;
+      if (copy) copy.hidden = true;
       return;
     }
     const { same, grade, tier } = score(a, b);
@@ -227,6 +286,7 @@
     headBody.append(el('p', 'mbti-pair-note', grade[2]));
     head.append(gauge, headBody);
     result.append(head);
+    result.append(dimsRow(a, b));
 
     const cards = el('div', 'mbti-type-cards');
     cards.append(typeCard(a), typeCard(b));
@@ -238,6 +298,8 @@
     spotlight.append(el('strong', 'mbti-spotlight-title', spot.title));
     spotlight.append(el('p', 'mbti-spotlight-body', spot.body));
     result.append(spotlight);
+
+    result.append(openersBox(a, b));
 
     const cols = el('div', 'mbti-pair-cols');
     const click = el('section', 'mbti-pair-col');
@@ -257,7 +319,13 @@
     result.append(who);
     result.append(el('p', 'mbti-pair-foot', 'This is a conversation aid built on the four letter pairs, not a verdict on two people. The Myers & Briggs Foundation itself does not rank type pairings, and no score here predicts whether a friendship or a relationship will work.'));
     result.append(el('p', 'mbti-pair-privacy', 'A shared link carries the two type codes only — no name, birthday or contact details.'));
+    const preview = el('p', 'mbti-link-preview');
+    preview.append(document.createTextNode('Invite link: '));
+    const code = el('code', '', `${location.host}/en/mbti/?a=${a}&b=${b}`);
+    preview.append(code);
+    result.append(preview);
 
+    if (copy) copy.hidden = false;
     status.textContent = '';
     share.hidden = false;
   }
@@ -272,6 +340,17 @@
 
   mySelect.addEventListener('change', render);
   otherSelect.addEventListener('change', render);
+  if (copy) copy.addEventListener('click', async () => {
+    const a = mySelect.value, b = otherSelect.value;
+    if (!a || !b) return;
+    const url = `${location.origin}/en/mbti/?a=${a}&b=${b}#match`;
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Link copied. It carries the two types and nothing else.';
+    } catch (e) {
+      status.textContent = url;
+    }
+  });
   share.addEventListener('click', async () => {
     const a = mySelect.value, b = otherSelect.value;
     if (!a || !b) return;

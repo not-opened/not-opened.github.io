@@ -82,6 +82,24 @@
   .mbti-options details{transition:border-color .15s ease,box-shadow .15s ease}
   .mbti-options details:hover{border-color:#b9c6b4;box-shadow:0 6px 16px rgba(24,57,46,.06)}
 }
+/* ---------------------------------------- Chemistry chips · openers · link preview (2026-12-09) */
+.mbti-dims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.mbti-dim{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border:1px solid var(--line,#ddd);border-radius:9px;background:#fff;min-width:0;text-align:center}
+.mbti-dim b{font-size:.78rem;font-weight:850;letter-spacing:.04em;color:#204a39;white-space:nowrap}
+.mbti-dim small{font-size:.62rem;color:#586b5f;line-height:1.25}
+.mbti-dim.is-same{background:#eef5e8;border-color:#c9dcc0}
+.mbti-dim.is-diff{background:#fdf4e6;border-color:#ecd6ae}
+.mbti-dim.is-diff b{color:#a84824}
+.mbti-openers{margin:0 0 12px;padding:12px 14px;border:1px solid #d8dfcd;border-radius:.85rem;background:#fbfaf4}
+.mbti-openers-kicker{margin:0 0 7px;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;font-weight:850;color:#586b5f}
+.mbti-openers ul{margin:0;padding-left:1.1rem;display:grid;gap:8px}
+.mbti-openers li{margin:0}
+.mbti-opener-text{display:block;font-size:.93rem;line-height:1.45}
+.mbti-opener-why{display:block;margin-top:2px;font-size:.72rem;color:#586b5f}
+.mbti-openers-note{margin:9px 0 0;font-size:.76rem;color:#586b5f}
+.mbti-link-preview{margin:6px 0 0;font-size:.74rem;color:#4a6156;overflow-wrap:anywhere}
+.mbti-link-preview code{font-size:.72rem;background:#eef5e8;border:1px solid #d8dfcd;border-radius:6px;padding:1px 5px}
+@media(max-width:420px){.mbti-dims{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script defer src="./mbti.js"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
@@ -143,7 +161,7 @@
 <form class="mbti-match-form" id="mbti-match-form">
 <div><label for="mbti-you">Your type</label><select id="mbti-you" autocomplete="off"><option value="">Choose a type</option></select></div>
 <div><label for="mbti-them">Their type</label><select id="mbti-them" autocomplete="off"><option value="">Choose a type</option></select></div>
-<div class="mbti-match-actions"><button class="button" type="button" id="mbti-example">Try ENFP and INTJ</button><button class="button ghost" type="button" id="mbti-share" hidden>Invite a friend to try</button></div>
+<div class="mbti-match-actions"><button class="button" type="button" id="mbti-example">Try ENFP and INTJ</button><button class="button ghost" type="button" id="mbti-share" hidden>Invite a friend to try</button><button class="button ghost" type="button" id="mbti-copy" hidden>Copy link</button></div>
 </form>
 <p class="mbti-status" id="mbti-status" role="status">Choose both types to see the pairing.</p>
 <p class="mbti-hint">Not sure of your own type? The four letters describe preferences, not abilities — answer with what feels like your default, then try the pairing the other way round.</p>

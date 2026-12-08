@@ -259,6 +259,41 @@
     return `<svg class="sa-radar" viewBox="0 0 200 200" role="img" aria-label="Five-element balance: ${ELEMENTS.map(e => `${e} ${balance[e]} of ${totalChars}`).join(', ')}">${rings}${axes}<polygon points="${shape}" fill="rgba(61,121,92,0.22)" stroke="#3d795c" stroke-width="2" stroke-linejoin="round"/>${dots}${labels}</svg>`;
   }
 
+  /* At-a-glance card: the chart's shape, its keywords, and three practices
+     for today. All of it is derived from the same eight characters the table
+     above already shows, so nothing new is claimed about the reader. */
+  function summaryCard(chart, balance) {
+    const totalChars = chart.pillars.length * 2;
+    const sorted = ELEMENTS.slice().sort((a, b) => balance[b] - balance[a]);
+    const strong = sorted[0], thin = sorted[sorted.length - 1];
+    const stem = STEMS[chart.pillars[2].s];
+    const info = DAY_MASTER[stem[1]];
+    const advice = ELEMENT_ADVICE[thin];
+    const box = el('section', 'sa-summary');
+    box.setAttribute('aria-label', 'Your chart at a glance');
+    const elements = ELEMENTS.map((element) => {
+      const count = balance[element];
+      const cls = ['sa-sum-el'];
+      if (element === strong) cls.push('is-strong');
+      if (element === thin) cls.push('is-thin');
+      return `<span class="${cls.join(' ')}" style="--el:${ELEMENT_META[element].color}">`
+        + `<i aria-hidden="true">${ELEMENT_META[element].hanja}</i>`
+        + `<b>${element}</b><small>${count}/${totalChars}</small></span>`;
+    }).join('');
+    const keywords = [...info.keywords, `${strong.toLowerCase()}-forward`, `needs ${thin.toLowerCase()}`]
+      .map((k) => `<span>${k}</span>`).join('');
+    box.innerHTML = `<p class="sa-sum-kicker">Your chart at a glance</p>`
+      + `<p class="sa-sum-headline">A <strong>${strong}-leaning</strong> chart with the least <strong>${thin}</strong>.</p>`
+      + `<div class="sa-sum-elements" aria-label="Element counts out of ${totalChars} characters">${elements}</div>`
+      + `<div class="sa-sum-keywords" aria-label="Keywords">${keywords}</div>`
+      + `<div class="sa-sum-practice"><h4>Three small things for today</h4><ul>`
+      + `<li><b>Colour</b> reach for ${advice.color}.</li>`
+      + `<li><b>Number</b> the tradition pairs ${thin} with ${advice.number}.</li>`
+      + `<li><b>One habit</b> ${advice.habit}.</li></ul>`
+      + `<p class="saju-muted">A light suggestion from the element that is thinnest here — not a forecast, and nothing is sent anywhere.</p></div>`;
+    return box;
+  }
+
   function dayMasterCard(chart) {
     const stem = STEMS[chart.pillars[2].s];
     const info = DAY_MASTER[stem[1]];
@@ -333,6 +368,7 @@
     const dayMaster = el('p', 'saju-takeaway');
     dayMaster.textContent = `Day master: ${STEMS[chart.pillars[2].s][0]} ${STEMS[chart.pillars[2].s][1]}, a ${STEMS[chart.pillars[2].s][2]} stem. Many readers start here, then read the other seven characters against it.`;
     result.append(dayMaster);
+    result.append(summaryCard(chart, balance));
     result.append(dayMasterCard(chart));
 
     const balanceBox = el('div', 'sa-balance');
@@ -397,6 +433,18 @@
     const foot = el('p', 'saju-muted sa-privacy');
     foot.textContent = '🔒 Your date is kept in this browser only (localStorage), so it is here when you come back, and it is never put in the page address. “Share my type” copies a link with your day master and two elements — no date, no hour, no name.';
     result.append(foot);
+
+    const shareAgain = el('button', 'button sa-share-bottom', 'Share my type');
+    shareAgain.type = 'button';
+    shareAgain.addEventListener('click', shareType);
+    const nextStrip = el('nav', 'sa-result-next');
+    nextStrip.setAttribute('aria-label', 'Next on this site');
+    nextStrip.innerHTML = '<a href="/en/mbti/">MBTI chemistry pairing →</a>'
+      + '<a href="/en/janggi/">One janggi move →</a>'
+      + '<a href="/en/daily/">Five Korea questions today →</a>';
+    const actions = el('div', 'sa-result-actions');
+    actions.append(shareAgain, nextStrip);
+    result.append(actions);
     status.textContent = '';
     shareButton.hidden = false;
   }
@@ -466,7 +514,7 @@
       + `<a class="sa-shared-cta" href="#calculator">Read your own chart →</a>`;
   }
 
-  if (shareButton) shareButton.addEventListener('click', async () => {
+  async function shareType() {
     const value = birthInput.value;
     if (!value) {
       status.textContent = 'Read a chart first — then you can share its type.';
@@ -494,7 +542,9 @@
     } catch (e) {
       status.textContent = url;
     }
-  });
+  }
+
+  if (shareButton) shareButton.addEventListener('click', shareType);
 
   try {
     const saved = JSON.parse(localStorage.getItem('notopened-en-saju') || 'null');
