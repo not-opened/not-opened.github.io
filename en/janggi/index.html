@@ -115,7 +115,36 @@
   .next-routes a,.next-routes button{min-height:80px}
 }
 </style>
-<script defer src="./practice.js?v=4"></script>
+<style id="janggi-r7-1209">/* 2026-12-09 7차: 연속 정답 스트릭 시각 강조, 풀이 뒤 단계·전체 진행 미니 바 */
+.round-summary .rs-streak.is-hot{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#ffe6b0;border:1px solid #d99b1c;color:#7a5109;font-weight:850;white-space:nowrap;animation:streakPulse 1.8s ease-in-out infinite}
+.round-summary .rs-streak.is-hot b{font-variant-numeric:tabular-nums;font-size:.94rem}
+@keyframes streakPulse{0%,100%{box-shadow:0 0 0 0 rgba(217,155,28,.42)}50%{box-shadow:0 0 0 5px rgba(217,155,28,0)}}
+.mini-progress{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fbfaf4;display:grid;gap:6px}
+.mini-progress[hidden]{display:none!important}
+.mp-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+.mp-label{font-size:.7rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap;max-width:9.5rem;overflow:hidden;text-overflow:ellipsis}
+.mp-track{height:8px;border-radius:99px;background:#e5e7da;overflow:hidden}
+.mp-track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#3d795c,#7aa982);transition:width .45s ease}
+.mp-row.all .mp-track i{background:linear-gradient(90deg,#b8860b,#e0b34e)}
+.mp-num{font-size:.74rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:380px){
+  .round-summary{gap:8px;padding:10px 11px}
+  .round-summary .rs-streak.is-hot{font-size:.82rem;padding:3px 8px}
+  .mp-label{max-width:7rem;font-size:.66rem}
+}
+@media (max-width:430px){
+  /* 360px: 불꽃 칩이 붙어도 'POSITIONS CLEARED'가 세 줄로 쪼개지지 않게 한 줄 흐름으로 */
+  .round-summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+  .round-summary > span:first-child{flex:1 1 auto;min-width:0}
+  .round-summary .rs-label{white-space:nowrap}
+  .round-summary .round-meter{flex:1 1 100%;grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .round-summary .rs-streak.is-hot{animation:none}
+  .mp-track i{transition:none}
+}
+</style>
+<script defer src="./practice.js?v=5"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <link rel="stylesheet" href="/en/assets/content-share.css">
@@ -161,6 +190,10 @@
 <div id="pick-buttons" class="pick-buttons" aria-label="Move options"></div>
 <div class="reveal coach" id="coach" role="status"></div>
 <div class="solve-meta" id="solve-meta" aria-live="polite" hidden></div>
+<div class="mini-progress" id="mini-progress" hidden aria-label="Progress after this position">
+<div class="mp-row"><span class="mp-label" id="mp-stage-label">Stage</span><span class="mp-track" aria-hidden="true"><i id="mp-stage-fill"></i></span><span class="mp-num" id="mp-stage-num">0/0</span></div>
+<div class="mp-row all"><span class="mp-label" id="mp-all-label">All 25</span><span class="mp-track" aria-hidden="true"><i id="mp-all-fill"></i></span><span class="mp-num" id="mp-all-num">0/25</span></div>
+</div>
 <div class="next-routes" id="next-routes" hidden aria-labelledby="next-routes-title">
 <h3 id="next-routes-title">Keep going</h3>
 <div class="route-grid" id="route-grid"></div>

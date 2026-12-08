@@ -145,7 +145,8 @@
       const same = a[i] === b[i];
       const chip = el('span', same ? 'mbti-dim is-same' : 'mbti-dim is-diff');
       chip.append(el('b', '', same ? a[i] + a[i] : a[i] + ' / ' + b[i]));
-      chip.append(el('small', '', same ? label + ' · same' : label + ' · differ'));
+      chip.append(el('small', '', same ? label + ' · both ' + a[i] : label + ' · differ'));
+      chip.setAttribute('aria-label', same ? `${label}, both ${a[i]}` : `${label}, ${a[i]} versus ${b[i]}`);
       row.append(chip);
     });
     return row;

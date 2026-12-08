@@ -30,11 +30,39 @@ function renderSummary() {
   const clearedEl = by('round-cleared');
   if (clearedEl) clearedEl.textContent = `${cleared.size} / ${puzzles.length || 25}`;
   const sEl = by('round-streak');
-  if (sEl) sEl.textContent = `Streak ${streak}`;
+  if (sEl) {
+    /* 2026-12-09 7차: 두 문제 이상 연속으로 맞히면 불꽃 칩으로 눈에 띄게. */
+    const hot = streak >= 2;
+    sEl.classList.toggle('is-hot', hot);
+    sEl.innerHTML = hot ? `🔥 <b>${streak}</b> in a row` : `Streak ${streak}`;
+    sEl.setAttribute('aria-label', hot ? `${streak} correct answers in a row` : `Correct streak ${streak}`);
+  }
   const bEl = by('round-best');
   if (bEl) bEl.textContent = `Best ${bestStreak}`;
   const fill = by('round-meter-fill');
   if (fill && puzzles.length) fill.style.width = Math.round((cleared.size / puzzles.length) * 100) + '%';
+}
+
+/* 풀이 뒤 현재 단계와 전체 진행률을 나란한 미니 바로 보여 줍니다. */
+function renderMiniProgress(p) {
+  const box = by('mini-progress');
+  if (!box) return;
+  if (!p || !puzzles.length) { box.hidden = true; return; }
+  const stageItems = puzzles.filter(x => x.stage === p.stage);
+  const clearedStage = stageItems.filter(x => cleared.has(x.id)).length;
+  const stageLabel = by('mp-stage-label');
+  if (stageLabel) { stageLabel.textContent = p.stage; stageLabel.title = p.stage; }
+  const stageNum = by('mp-stage-num');
+  if (stageNum) stageNum.textContent = `${clearedStage}/${stageItems.length}`;
+  const stageFill = by('mp-stage-fill');
+  if (stageFill) stageFill.style.width = Math.round((clearedStage / stageItems.length) * 100) + '%';
+  const allLabel = by('mp-all-label');
+  if (allLabel) allLabel.textContent = `All ${puzzles.length}`;
+  const allNum = by('mp-all-num');
+  if (allNum) allNum.textContent = `${cleared.size}/${puzzles.length}`;
+  const allFill = by('mp-all-fill');
+  if (allFill) allFill.style.width = Math.round((cleared.size / puzzles.length) * 100) + '%';
+  box.hidden = false;
 }
 function hintFor(p) {
   const piece = p.actor && p.actor[3] ? p.actor[3] : 'piece';
@@ -229,6 +257,8 @@ function draw(focus) {
   tries = 0;
   const meta = by('solve-meta');
   if (meta) { meta.hidden = true; meta.replaceChildren(); }
+  const mini = by('mini-progress');
+  if (mini) mini.hidden = true;
   by('finish').hidden = true;
   by('lesson').hidden = false;
   by('continue').hidden = true;
@@ -309,6 +339,7 @@ function attempt(j, target) {
   if (!hinted.has(p.id)) { streak += 1; bestStreak = Math.max(bestStreak, streak); saveStreak(); }
   renderSummary();
   renderSolveMeta({ firstTry, usedHint: hinted.has(p.id) });
+  renderMiniProgress(p);
   for (const b of document.querySelectorAll('#board button, #pick-buttons button')) b.disabled = true;
   const board = by('board');
   board.replaceChildren(grid(),

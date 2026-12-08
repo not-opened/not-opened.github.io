@@ -100,6 +100,17 @@
 .mbti-link-preview{margin:6px 0 0;font-size:.74rem;color:#4a6156;overflow-wrap:anywhere}
 .mbti-link-preview code{font-size:.72rem;background:#eef5e8;border:1px solid #d8dfcd;border-radius:6px;padding:1px 5px}
 @media(max-width:420px){.mbti-dims{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 2026-12-09 7차: 360px에서도 네 축 칩·오프너 보조문이 읽히게, 결과 하단 링크 터치 높이 44px */
+@media(max-width:430px){
+  .mbti-dims{gap:5px}
+  .mbti-dim{padding:8px 3px}
+  .mbti-dim b{font-size:.82rem}
+  .mbti-dim small{font-size:.68rem;line-height:1.3}
+  .mbti-openers{padding:12px}
+  .mbti-opener-text{font-size:.95rem;line-height:1.5}
+  .mbti-opener-why{font-size:.76rem}
+}
+#try-next-mbti .try-next-more a{display:inline-flex;align-items:center;min-height:44px;padding:0 3px}
 </style>
 <script defer src="./mbti.js"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
