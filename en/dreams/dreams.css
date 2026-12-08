@@ -103,6 +103,29 @@
   main.dream-detail > .dream-related .dream-related-more a{font-size:.9rem;color:var(--green);text-decoration:underline;text-underline-offset:.2em;padding:4px 8px}
 }
 
+/* 2026-12-09 round 4: recently viewed dreams + continue-reading block */
+.dream-recent{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.dream-recent h2{font-size:1.1rem;margin:0 0 4px}
+.dream-recent-lede{margin:0 0 10px;color:var(--muted);font-size:.9rem;line-height:1.5}
+.dream-recent .recent-strip{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media (min-width:480px){.dream-recent .recent-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){.dream-recent .recent-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.recent-card-link{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);text-decoration:none;color:inherit;font-size:.92rem;line-height:1.35;transition:border-color .15s ease,background-color .15s ease}
+.recent-card-link:hover,.recent-card-link:focus-visible{border-color:#47775c;background:#fffdf7}
+.recent-card-link strong{font-weight:700;overflow-wrap:anywhere}
+.recent-cat{font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.dream-recent-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:9px;font-size:.82rem;color:var(--muted)}
+.dream-recent-status{margin:6px 0 0;font-size:.85rem;color:var(--green)}
+.dream-next{margin:26px 0 8px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.dream-next h2{font-size:1.12rem;margin:0 0 4px}
+.dream-next-lede{margin:0 0 10px;color:var(--muted);font-size:.92rem;line-height:1.5}
+.dream-next-guides{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.dream-next-guides .recent-card-link{background:var(--paper)}
+.dream-next-links{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.dream-next-links a{display:inline-flex;align-items:center;min-height:38px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--paper);text-decoration:none;font-size:.88rem;font-weight:700}
+.dream-next-links a:hover{border-color:#47775c}
+@media (max-width:420px){.dream-recent{padding:12px}.dream-next{padding:14px}.dream-next-links a{width:100%;justify-content:center}}
+
 /* 2026-12-08 5차: 상세 78편 공통 브레드크럼 (허브 테마 필터와 이어지는 동선) */
 .dream-crumbs{margin:8px 0 0;font-size:.88rem;color:var(--muted)}
 .dream-crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;list-style:none;margin:0;padding:0}

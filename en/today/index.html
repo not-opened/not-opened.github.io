@@ -19,6 +19,21 @@
 .en-archive-guide p,.en-archive-guide li{color:var(--muted);font-size:.92rem;line-height:1.65}
 .en-archive-guide ul{margin:.3rem 0 0;padding-left:1.2rem}
 .en-archive-guide li+li{margin-top:.4rem}
+/* 2026-12-09 round 4: play a round after reading */
+.en-today-play{margin:.2rem 0 1.1rem;padding:.95rem 1rem;border:1px solid var(--line);border-radius:1rem;background:linear-gradient(160deg,#16243b,#111a2c)}
+.en-today-play h2{margin:0 0 .25rem;font-size:.95rem;letter-spacing:-.01em}
+.en-today-play .play-lede{margin:0 0 .7rem;font-size:.85rem;line-height:1.55;color:var(--muted)}
+.en-today-play ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.en-today-play a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6rem;min-height:58px;padding:.55rem .7rem;border:1px solid var(--line);border-radius:.85rem;background:#0f1829;text-decoration:none;transition:border-color .18s ease,background-color .18s ease}
+.en-today-play a:hover,.en-today-play a:focus-visible{border-color:rgba(255,229,145,.6);background:#152136}
+.en-today-play .play-icon{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:.6rem;background:rgba(255,229,145,.12);font-size:1.05rem}
+.en-today-play .play-body{display:block;min-width:0}
+.en-today-play .play-body strong{display:block;font-size:.92rem;line-height:1.35;color:var(--ink)}
+.en-today-play .play-body small{display:block;margin-top:.1rem;font-size:.78rem;line-height:1.4;color:var(--muted)}
+.en-today-play .play-go{font-size:.78rem;font-weight:800;color:var(--accent);white-space:nowrap}
+@media (min-width:560px){.en-today-play ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){.en-today-play ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:999px){.archive-tools{grid-template-columns:1fr}.archive-toggles{justify-content:flex-start}}
 </style>
 </head>
 <body class="archive-page"><main>
@@ -31,6 +46,16 @@
 <label class="archive-unread"><input type="checkbox" id="archive-unread-only"> Unread only</label>
 <a class="archive-continue" id="archive-continue" href="#" hidden>Continue →</a>
 </div>
+</section>
+<section class="en-today-play" aria-labelledby="en-today-play-title">
+<h2 id="en-today-play-title">Play a round after reading</h2>
+<p class="play-lede">Each one runs in your browser — no app, no sign-up.</p>
+<ul>
+<li><a href="/en/daily/"><span class="play-icon" aria-hidden="true">🧠</span><span class="play-body"><strong>Daily Korea Quiz</strong><small>Five new questions a day</small></span><span class="play-go">Play →</span></a></li>
+<li><a href="/en/janggi/"><span class="play-icon" aria-hidden="true">⚫</span><span class="play-body"><strong>Janggi in one move</strong><small>Practice positions, level by level</small></span><span class="play-go">Play →</span></a></li>
+<li><a href="/en/saju/"><span class="play-icon" aria-hidden="true">🔮</span><span class="play-body"><strong>Saju in five elements</strong><small>Your chart and a lucky colour</small></span><span class="play-go">Try →</span></a></li>
+<li><a href="/en/mbti/"><span class="play-icon" aria-hidden="true">💬</span><span class="play-body"><strong>MBTI chemistry</strong><small>Two type codes, one score</small></span><span class="play-go">Try →</span></a></li>
+</ul>
 </section>
 <ol class="archive">
 <!-- CARD_LIST_START -->
