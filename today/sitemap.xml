@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://notopened.com/today/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://notopened.com/today/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://notopened.com/today/2026-12-01/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://notopened.com/today/2026-12-02/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://notopened.com/today/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
@@ -9,4 +9,5 @@
   <url><loc>https://notopened.com/today/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://notopened.com/today/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://notopened.com/today/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://notopened.com/today/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>
