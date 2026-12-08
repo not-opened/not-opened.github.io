@@ -6,7 +6,7 @@
 <meta name="description" content="Play five questions about Korea daily: a landmark photo, food, travel, language and culture. A rotating bank of 150 questions, with exact-set sharing.">
 <link rel="canonical" href="https://notopened.com/en/daily/">
 <meta property="og:type" content="website"><meta property="og:title" content="Daily Korea Quiz"><meta property="og:description" content="Five quick questions: one photo, plus food, travel, language and culture."><meta property="og:url" content="https://notopened.com/en/daily/">
-<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="./daily.css?v=3"><script defer src="./bank.js"></script><script defer src="./tips-v2.js"></script><script defer src="./questions-food-v2.js"></script><script defer src="./questions-travel-v2.js"></script><script defer src="./questions-everyday-v2.js"></script><script defer src="./questions-culture-v2.js"></script><script defer src="./bank-v2.js"></script><script defer src="./daily-v2.js?v=4"></script>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="./daily.css?v=4"><script defer src="./bank.js"></script><script defer src="./tips-v2.js"></script><script defer src="./questions-food-v2.js"></script><script defer src="./questions-travel-v2.js"></script><script defer src="./questions-everyday-v2.js"></script><script defer src="./questions-culture-v2.js"></script><script defer src="./bank-v2.js"></script><script defer src="./daily-v2.js?v=5"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <style>.quiz-guide{margin-top:26px}.quiz-guide h2{margin-top:0}.quiz-guide h3{font-size:1.02rem;margin:16px 0 6px;letter-spacing:-.02em}.quiz-guide p,.quiz-guide li{color:var(--ink)}.quiz-guide ul{margin:6px 0 0;padding-left:1.15em}.quiz-guide li+li{margin-top:6px}</style>
@@ -30,17 +30,22 @@
 <div class="reveal" id="reveal" hidden><p><strong id="verdict"></strong></p><p id="explanation"></p><p id="tip" hidden></p><div class="daily-sources"><a id="reference" href="">Learn more</a><a id="image-license" href="" hidden>Photo license</a><a id="place-info" href="" hidden>Place guide</a></div></div>
 <p id="feedback" class="sr" role="status"></p>
 <div class="actions"><button class="button" type="button" id="next" hidden>Next question</button></div>
+<div class="dl-review-bar" id="review-bar" hidden>
+<span class="rb-top"><span id="review-pos">Reviewing a missed question</span><span id="review-score-tag"></span></span>
+<div class="actions"><button class="button ghost" type="button" id="review-next-miss">Next missed</button><button class="button" type="button" id="review-back">Back to my score</button></div>
+</div>
 </section>
 <section class="quiz-panel" id="results" aria-labelledby="result-title" hidden>
 <h2 id="result-title" tabindex="-1">Your Daily Korea score</h2><p class="score" id="score"></p>
 <p class="dl-grade" id="daily-grade"></p>
 <ul class="dl-stats"><li><span id="dl-best-label">Best today</span><strong id="dl-best">0 / 5</strong></li><li><span>Best run</span><strong id="dl-maxrun">0</strong></li><li><span>Day streak</span><strong id="dl-daystreak-result">0</strong></li></ul>
+<p class="dl-streak-note" id="dl-streak-note"></p>
 <div class="daily-pick" id="daily-pick"><strong id="daily-pick-title">Today’s pick</strong> <span id="daily-pick-text"></span></div>
 <ul id="breakdown" class="summary"></ul>
-<div class="actions"><button class="button" type="button" id="share">Send this quiz to a friend</button><button class="button ghost" type="button" id="replay">Play again</button></div>
+<div class="actions"><button class="button" type="button" id="share">Send this quiz to a friend</button><button class="button ghost" type="button" id="copy-challenge">Copy challenge</button><button class="button ghost" type="button" id="replay">Play again</button></div>
 <p class="challenge-result" id="challenge-result" hidden></p>
 <p id="share-status" role="status" class="status"></p><input id="share-url" class="daily-share-url" type="url" aria-label="Copy this challenge link" readonly hidden>
-<div class="daily-sources"><a href="../guess-korea/?region=all">Try the landmark photo quiz</a><a href="../travel/">Explore the travel guides</a></div>
+<div class="daily-sources"><a href="../guess-korea/?region=all">Try the landmark photo quiz</a><a href="../janggi/">Practice a Janggi position</a><a href="../travel/">Explore the travel guides</a></div>
 <section class="try-next" id="try-next-daily" aria-labelledby="try-next-daily-title">
 <h2 id="try-next-daily-title">Keep going</h2>
 <p class="try-next-lede">Three more browser games and guides on this site — no sign-up.</p>
@@ -54,6 +59,7 @@
 <section class="card daily-archive" id="archive" aria-labelledby="archive-title">
 <h2 id="archive-title">Past daily sets</h2>
 <p class="daily-archive-lede">Each date keeps its own five questions. Open any of the last seven days and play that exact set. A score appears here once this browser has played that day.</p>
+<p class="archive-summary" id="archive-summary"></p>
 <ol class="archive-list" id="archive-list"></ol>
 </section>
 <p class="credit daily-note">At midnight in Korea (KST), five questions open from our 30-day cycle of 150 prompts. Questions repeat after one full cycle. No account needed. Your best daily scores and streak are saved only in this browser when storage is available. A challenge link you share carries your score for that day’s five questions and nothing else. <a href="./photo-credits/">Photo credits</a></p>

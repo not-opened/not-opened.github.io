@@ -9,7 +9,7 @@
       const url = new URL('/en/janggi/', origin);
       url.searchParams.set('puzzle', id);
       url.hash = 'lesson';
-      return { title: 'Try this Janggi puzzle | Notopened', url: url.href };
+      return { title: 'Try this Janggi puzzle | Notopened', url: url.href, text: control.dataset.shareText || '' };
     }
     const node = document.querySelector('link[rel="canonical"]');
     if (!node) return null;
@@ -17,7 +17,7 @@
     if (url.origin !== origin || !/^\/en\/dreams\/(?:[a-z-]+\/)?$/.test(url.pathname)) return null;
     url.search = '';
     url.hash = '';
-    return { title: document.querySelector('h1')?.textContent.trim() || 'Notopened Dream Guide', url: url.href };
+    return { title: document.querySelector('h1')?.textContent.trim() || 'Notopened Dream Guide', url: url.href, text: '' };
   }
   for (const control of document.querySelectorAll('[data-share-kind]')) {
     const share = control.querySelector('[data-share-native]');
@@ -45,8 +45,8 @@
       clear();
       try {
         if (!navigator.clipboard?.writeText) return showManual(data);
-        await navigator.clipboard.writeText(data.url);
-        if (getLink(control)?.url === data.url) status.textContent = 'Link copied.';
+        await navigator.clipboard.writeText(data.text ? data.text + '\n' + data.url : data.url);
+        if (getLink(control)?.url === data.url) status.textContent = data.text ? 'Challenge text and link copied.' : 'Link copied.';
       } catch {
         if (getLink(control)?.url === data.url) showManual(data);
       }

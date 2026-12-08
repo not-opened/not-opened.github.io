@@ -93,11 +93,33 @@
   .lesson h2{max-width:34ch}
 }
 </style>
-<script defer src="./practice.js?v=3"></script>
+<style id="janggi-r3-1209">/* 2026-12-09 3차: 첫 시도·힌트 메타, 다음 미해결 CTA, 이 문제 공유, 360/673 배치 */
+.solve-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.solve-meta[hidden]{display:none!important}
+.sm{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#f8faf3;font-size:.76rem;font-weight:800;color:var(--muted)}
+.sm.ok{background:#e7f5e8;border-color:#4d8968;color:#245c40}
+.sm.warn{background:#fdf3d7;border-color:#e0b34e;color:#7a5109}
+.sm.hot{background:#ffe6b0;border-color:#d99b1c;color:#7a5109}
+.next-routes .route-primary{background:var(--gold);border-color:#d8a52f;font-weight:850}
+.next-routes .route-primary:hover,.next-routes .route-primary:focus-visible{background:#f6c04f;border-color:#b8860b}
+.share-controls{flex-wrap:wrap;align-items:center;gap:8px}
+.share-controls .share-label{flex:1 1 100%;margin:0 0 2px;font-size:.72rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.share-controls .share-status{font-size:.82rem;color:var(--muted)}
+@media (max-width:380px){
+  .lesson .actions .button{flex:1 1 100%;justify-content:center}
+  .pick-buttons .button{flex:1 1 0;min-height:44px}
+  .next-routes a,.next-routes button{min-height:54px}
+}
+@media (min-width:673px) and (max-width:999px){
+  .board{width:min(100%,420px)}
+  .next-routes a,.next-routes button{min-height:80px}
+}
+</style>
+<script defer src="./practice.js?v=4"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <link rel="stylesheet" href="/en/assets/content-share.css">
-<script defer src="/en/assets/content-share.js"></script>
+<script defer src="/en/assets/content-share.js?v=2"></script>
 </head>
 <body>
 <header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a href="/go-chess/" class="lang" lang="ko">한국어 퍼즐</a></header>
@@ -138,11 +160,13 @@
 <div aria-label="Practice board" id="board" class="board" role="group"></div>
 <div id="pick-buttons" class="pick-buttons" aria-label="Move options"></div>
 <div class="reveal coach" id="coach" role="status"></div>
+<div class="solve-meta" id="solve-meta" aria-live="polite" hidden></div>
 <div class="next-routes" id="next-routes" hidden aria-labelledby="next-routes-title">
 <h3 id="next-routes-title">Keep going</h3>
 <div class="route-grid" id="route-grid"></div>
 </div>
 <div class="share-controls actions" id="puzzle-share" data-share-kind="puzzle" role="group" aria-label="Share this puzzle" hidden>
+  <p class="share-label">Challenge a friend with this position</p>
   <button class="button ghost" type="button" data-share-native hidden>Share</button>
   <button class="button ghost" type="button" data-share-copy>Copy link</button>
   <input class="share-manual" type="url" readonly aria-label="Link to copy" data-share-manual hidden>

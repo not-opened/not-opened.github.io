@@ -107,12 +107,14 @@ let i=0,answers=[],streak=0,maxRun=0,dayStreak=0,bestToday=0;
 function renderArchive(){
  const list=$('archive-list');if(!list)return;
  const v1=records(OLD_STORE),v2=records(NEW_STORE),items=[];
+ let played=0,best=0;
  for(let k=0;k<7;k++){
   const n=current()-k;
   if(n<EPOCH)break;
   const version=liveVersion(n);
   const store=version==='2'?v2:v1;
   const score=Object.hasOwn(store,key(n))?store[key(n)]:null;
+  if(score!==null){played++;best=Math.max(best,score);}
   const date=new Date(n*86400000);
   const a=document.createElement('a');
   a.className='archive-day';
@@ -126,6 +128,8 @@ function renderArchive(){
   const li=document.createElement('li');li.append(a);items.push(li);
  }
  list.replaceChildren(...items);
+ const summary=$('archive-summary');
+ if(summary)summary.textContent=played?`Last 7 days: ${played} set${played>1?'s':''} played · best ${best}/5${best===5?' (a clean sweep)':''}.`:'No sets played yet — today’s five are waiting.';
 }
 
 function buildQueue(){
@@ -180,12 +184,14 @@ function draw(moveFocus=false){
  }));
  if(moveFocus)$('question').focus();
 }
-function answer(k){
- if(answers.length!==i)return;
- const q=deck[i],right=k===q.correct;answers.push(right);
- if(right){streak++;maxRun=Math.max(maxRun,streak);}else{streak=0;}
- [...$('choices').children].forEach((b,n)=>{b.disabled=true;if(n===q.correct)b.classList.add('correct');else if(n===k)b.classList.add('wrong');});
- $('verdict').textContent=(right?'Correct: ':'Not quite. The answer is ')+q.label+'.';
+function revealQuestion(k,chosen){
+ const q=deck[k];
+ [...$('choices').children].forEach((b,n)=>{
+  b.disabled=true;
+  if(n===q.correct)b.classList.add('correct');
+  else if(typeof chosen==='number'&&n===chosen)b.classList.add('wrong');
+ });
+ $('verdict').textContent=chosen===null||chosen===undefined?'Answer: '+q.label+'.':((chosen===q.correct?'Correct: ':'Not quite. The answer is ')+q.label+'.');
  $('explanation').textContent=q.description;
  $('tip').hidden=!q.takeaway;$('tip').textContent=q.takeaway?'Try it: '+q.takeaway:'';
  $('reference').href=q.reference;
@@ -199,11 +205,68 @@ function answer(k){
   $('image-license').textContent=!lic||lic==='0'?'CC0 1.0':(/^[0-9]+\.[0-9]+$/.test(lic)?'CC BY-SA '+lic:lic);
  }
  $('reveal').hidden=false;$('feedback').textContent=$('verdict').textContent;
+}
+function answer(k){
+ if(reviewing)return;
+ if(answers.length!==i)return;
+ const q=deck[i],right=k===q.correct;answers.push(right);
+ if(right){streak++;maxRun=Math.max(maxRun,streak);}else{streak=0;}
+ revealQuestion(i,k);
  comboUpdate();sideUpdate();
  $('next').textContent=i+1===deck.length?'See my score':'Next question';$('next').hidden=false;$('next').focus();
 }
+
+/* 2026-12-09 3차: 틀린 문제 바로 복기 (답만 보여 주고 점수·저장은 그대로) */
+let reviewing=false,reviewIdx=-1;
+function missingIndexes(){
+ const out=[];
+ deck.forEach((q,k)=>{if(!answers[k])out.push(k);});
+ return out;
+}
+function startReview(k){
+ if(!Number.isInteger(k)||k<0||k>=deck.length)return;
+ if(answers[k])return;
+ reviewing=true;reviewIdx=k;i=k;
+ draw(true);
+ revealQuestion(k,null);
+ $('next').hidden=true;
+ $('review-bar').hidden=false;
+ const missed=missingIndexes();
+ const pos=missed.indexOf(k)+1;
+ $('review-pos').textContent=missed.length>1?'Reviewing a missed question · '+pos+' of '+missed.length:'Reviewing your missed question';
+ $('review-score-tag').textContent='Your score '+answers.filter(Boolean).length+' / '+deck.length;
+ $('count').textContent='Review · '+pos+' of '+missed.length+' missed';
+ $('review-next-miss').hidden=missed.length<2;
+ $('question').focus();
+}
+function backToScore(){
+ reviewing=false;reviewIdx=-1;
+ $('review-bar').hidden=true;
+ $('round').hidden=true;$('results').hidden=false;
+ $('result-title').focus();
+}
+function nextMissed(){
+ const missed=missingIndexes();
+ if(!missed.length)return;
+ const at=missed.indexOf(reviewIdx);
+ startReview(missed[(at+1)%missed.length]);
+}
+function bdRow(q,k,right){
+ const row=right?el('div'):el('button');
+ row.className='bd-item '+(right?'ok':'missed');
+ if(!right){row.type='button';row.addEventListener('click',()=>startReview(k));row.setAttribute('aria-label','Review this missed question: '+q.prompt);}
+ const main=el('span');main.className='bd-main';
+ const cat=el('span',q.category);cat.className='bd-cat';
+ const lab=el('strong',q.label);lab.className='bd-label';
+ main.append(cat,lab);
+ const state=el('span',right?'✓ Correct':'Missed · review →');state.className='bd-state';
+ row.append(main,state);
+ const li=el('li');li.append(row);return li;
+}
 function result(){
  const score=answers.filter(Boolean).length;saveScore(score);
+ reviewing=false;reviewIdx=-1;
+ $('review-bar').hidden=true;
  $('round').hidden=true;$('results').hidden=false;
  $('score').textContent=score+' / '+deck.length;
  $('daily-grade').textContent=score===5?'Five out of five — a clean sweep. 🏆':
@@ -216,9 +279,15 @@ function result(){
  $('dl-best').textContent=Math.max(records(VERSION==='2'?NEW_STORE:OLD_STORE)[key(chosen)]??0,bestToday,score)+' / 5';
  $('dl-maxrun').textContent=maxRun;
  $('dl-daystreak-result').textContent=dayStreak;
+ const streakNote=$('dl-streak-note');
+ if(streakNote){
+  streakNote.textContent=dayStreak>=2?`🔥 ${dayStreak}-day streak — play tomorrow to keep it going.`:
+   dayStreak===1?'Day 1 of your streak — come back tomorrow to make it 2.':
+   'Play tomorrow to start a day streak.';
+ }
  renderPick();
  sideUpdate();
- $('breakdown').replaceChildren(...deck.map((q,k)=>el('li',q.category+' · '+(answers[k]?'Correct':'Missed')+' · '+q.label)));
+ $('breakdown').replaceChildren(...deck.map((q,k)=>bdRow(q,k,!!answers[k])));
  renderArchive();
  $('share-status').textContent='';$('share-url').hidden=true;$('result-title').focus();
  const box=$('challenge-result');
@@ -229,14 +298,27 @@ function result(){
  }else box.hidden=true;
  $('friend').hidden=true;
 }
-$('next').addEventListener('click',()=>{if(answers.length!==i+1)return;if(++i===deck.length)result();else draw(true);});
-$('replay').addEventListener('click',()=>{i=0;answers=[];streak=0;maxRun=0;draw(true);renderFriend();});
-$('share').addEventListener('click',async()=>{
+$('next').addEventListener('click',()=>{if(reviewing)return;if(answers.length!==i+1)return;if(++i===deck.length)result();else draw(true);});
+$('replay').addEventListener('click',()=>{reviewing=false;reviewIdx=-1;$('review-bar').hidden=true;i=0;answers=[];streak=0;maxRun=0;draw(true);renderFriend();});
+$('review-back').addEventListener('click',backToScore);
+$('review-next-miss').addEventListener('click',nextMissed);
+function challengeUrl(){
+ const u=new URL(location.pathname,location.origin);
+ u.searchParams.set('day',key(chosen));u.searchParams.set('v',VERSION);u.searchParams.set('s',answers.filter(Boolean).length);
+ return u.href;
+}
+function challengeText(){
  const score=answers.filter(Boolean).length;
- const u=new URL(location.pathname,location.origin);u.searchParams.set('day',key(chosen));u.searchParams.set('v',VERSION);u.searchParams.set('s',score);
- const url=u.href, title='Daily Korea Quiz';
  const when=chosen===current()?'today’s':nice.format(new Date(chosen*86400000))+'’s';
- const text='I scored '+score+'/5 on '+when+' Daily Korea Quiz. Can you beat it?';
+ return 'I scored '+score+'/5 on '+when+' Daily Korea Quiz. Can you beat it?';
+}
+$('copy-challenge').addEventListener('click',async()=>{
+ const url=challengeUrl(),text=challengeText();
+ try{await navigator.clipboard.writeText(text+'\n'+url);$('share-status').textContent='Challenge text and link copied — paste it into a message.';}
+ catch{const f=$('share-url');f.value=url;f.hidden=false;f.focus();f.select();$('share-status').textContent='Copy this link to send the exact same quiz.';}
+});
+$('share').addEventListener('click',async()=>{
+ const url=challengeUrl(), title='Daily Korea Quiz', text=challengeText();
  if(navigator.share)try{await navigator.share({title,text,url});return;}catch(e){if(e.name==='AbortError')return;}
  try{await navigator.clipboard.writeText(url);$('share-status').textContent='Challenge link copied.';}
  catch{const f=$('share-url');f.value=url;f.hidden=false;f.focus();f.select();$('share-status').textContent='Copy this link to send the exact same quiz.';}

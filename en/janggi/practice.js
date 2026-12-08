@@ -14,6 +14,8 @@ const STREAK_KEY = 'notopened-janggi-streak-v1';
 let streak = 0;
 let bestStreak = 0;
 let hinted = new Set();
+/* 2026-12-09 3차: 이번 문제에서 몇 번 만에 맞혔는지 (첫 시도 표시용) */
+let tries = 0;
 function loadStreak() {
   try {
     const raw = JSON.parse(localStorage.getItem(STREAK_KEY) || '{}');
@@ -220,9 +222,13 @@ function draw(focus) {
   const share = by('puzzle-share');
   if (share) {
     share.dataset.sharePuzzle = p.id;
+    share.dataset.shareText = `Can you find the winning move? ${p.name} — ${p.stage}.`;
     share.dispatchEvent(new Event('notopened:share-reset'));
   }
   done = false;
+  tries = 0;
+  const meta = by('solve-meta');
+  if (meta) { meta.hidden = true; meta.replaceChildren(); }
   by('finish').hidden = true;
   by('lesson').hidden = false;
   by('continue').hidden = true;
@@ -268,17 +274,41 @@ function draw(focus) {
   renderStages();
 }
 
+function renderSolveMeta(info) {
+  const box = by('solve-meta');
+  if (!box) return;
+  const chips = [];
+  if (info.usedHint) {
+    chips.push('<span class="sm ok">✓ Solved</span>');
+    if (!info.firstTry) chips.push(`<span class="sm">${tries} ${tries === 1 ? 'try' : 'tries'}</span>`);
+    chips.push('<span class="sm warn">Hint used</span>');
+  } else {
+    chips.push(info.firstTry ? '<span class="sm ok">✓ First try</span>' : `<span class="sm">${tries} ${tries === 1 ? 'try' : 'tries'}</span>`);
+    if (streak >= 2) chips.push(`<span class="sm hot">🔥 ${streak} in a row</span>`);
+  }
+  box.innerHTML = chips.join('');
+  box.hidden = chips.length === 0;
+}
+
 function attempt(j, target) {
   if (done) return;
   const p = puzzles[i], c = p.choices[j];
-  by('coach').textContent = (c.ok ? 'Correct. ' : 'Try again. ') + c.tip;
-  by('coach').className = 'reveal coach ' + (c.ok ? 'good' : 'bad');
-  if (!c.ok) { target.classList.add('no'); return; }
+  if (!c.ok) {
+    tries += 1;
+    by('coach').textContent = `Not quite — try again. ${c.tip}`;
+    by('coach').className = 'reveal coach bad';
+    target.classList.add('no');
+    return;
+  }
+  const firstTry = tries === 0;
+  by('coach').textContent = 'Correct. ' + c.tip;
+  by('coach').className = 'reveal coach good';
   done = true;
   cleared.add(p.id);
   saveCleared();
   if (!hinted.has(p.id)) { streak += 1; bestStreak = Math.max(bestStreak, streak); saveStreak(); }
   renderSummary();
+  renderSolveMeta({ firstTry, usedHint: hinted.has(p.id) });
   for (const b of document.querySelectorAll('#board button, #pick-buttons button')) b.disabled = true;
   const board = by('board');
   board.replaceChildren(grid(),
@@ -338,18 +368,47 @@ function routeItem(label, sub, meta) {
   el.append(span, m);
   return el;
 }
+function nextUnsolvedFrom(p) {
+  const n = puzzles.length;
+  const start = puzzles.indexOf(p);
+  if (start < 0) return null;
+  for (let k = 1; k <= n; k++) {
+    const q = puzzles[(start + k) % n];
+    if (q.id !== p.id && !cleared.has(q.id)) return q;
+  }
+  return null;
+}
 function renderNextRoutes(p) {
   const wrap = by('next-routes'), grid = by('route-grid');
   if (!wrap || !grid) return;
   grid.replaceChildren();
   if (!p) { wrap.hidden = true; return; }
   const { nextSame, nextStage } = routeTargets(p);
-  if (nextSame) {
+  const nextUnsolved = nextUnsolvedFrom(p);
+  const remaining = puzzles.filter(x => !cleared.has(x.id)).length;
+  if (nextUnsolved) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'route-primary';
+    const span = document.createElement('span');
+    span.className = 'route-label';
+    span.textContent = 'Next unsolved position';
+    const small = document.createElement('small');
+    small.textContent = nextUnsolved.name;
+    span.append(small);
+    const meta = document.createElement('span');
+    meta.className = 'route-meta';
+    meta.textContent = nextUnsolved.stage + ' · ' + remaining + ' left';
+    btn.append(span, meta);
+    btn.addEventListener('click', () => { i = puzzles.indexOf(nextUnsolved); draw(true); });
+    grid.append(btn);
+  }
+  if (nextSame && nextSame !== nextUnsolved) {
     const btn = document.createElement('button');
     btn.type = 'button';
     const span = document.createElement('span');
     span.className = 'route-label';
-    span.textContent = 'Next puzzle';
+    span.textContent = 'Next in this stage';
     const small = document.createElement('small');
     small.textContent = nextSame.name;
     span.append(small);
@@ -359,14 +418,14 @@ function renderNextRoutes(p) {
     btn.append(span, meta);
     btn.addEventListener('click', advance);
     grid.append(btn);
-  } else if (i + 1 >= puzzles.length) {
+  } else if (!nextUnsolved && i + 1 >= puzzles.length) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.textContent = 'See your progress';
     btn.addEventListener('click', advance);
     grid.append(btn);
   }
-  if (nextStage) {
+  if (nextStage && nextStage !== nextUnsolved) {
     const btn = routeItem('Try another level', nextStage.name, nextStage.stage);
     btn.addEventListener('click', (e) => { e.preventDefault(); i = puzzles.indexOf(nextStage); draw(true); });
     grid.append(btn);

@@ -72,3 +72,27 @@
 .archive-score.done{background:#dcebdc;border-radius:999px;padding:2px 8px}
 @media(max-width:400px){.archive-day{gap:3px 8px;padding:8px 10px}.archive-date{font-size:.85rem}.archive-meta{font-size:.72rem}}
 #results .try-next{margin-top:20px}
+
+/* 2026-12-09 3차: 점수 요약·연속 도전 안내, 틀린 문제 복기, 도전장 복사 */
+.dl-streak-note{margin:0 0 14px;font-size:.92rem;font-weight:720;color:#245c40}
+#breakdown{display:grid;gap:6px;margin:0 0 4px}
+#breakdown li{display:block;margin:0}
+.bd-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#f8faf3;color:inherit;font:inherit;text-align:left}
+.bd-item .bd-main{display:block;min-width:0}
+.bd-item .bd-cat{display:block;font-size:.74rem;color:var(--muted);font-weight:650}
+.bd-item .bd-label{display:block;font-size:.9rem;font-weight:720;line-height:1.35}
+.bd-item .bd-state{flex:0 0 auto;font-size:.78rem;font-weight:820;color:#245c40;white-space:nowrap}
+.bd-item.missed{border-color:#e3c7ba;background:#fdf6f2;cursor:pointer}
+.bd-item.missed .bd-state{color:#9b341f}
+.bd-item.missed:hover,.bd-item.missed:focus-visible{border-color:#b7654e;background:#faece5}
+.dl-review-bar{display:grid;gap:8px;margin:12px 0 0;padding:10px 12px;border:1px dashed #b9c8b2;border-radius:11px;background:#fbfaf1}
+.dl-review-bar[hidden]{display:none!important}
+.dl-review-bar .rb-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.85rem;font-weight:750;color:#245c40;flex-wrap:wrap}
+.dl-review-bar .rb-top span:last-child{color:var(--muted);font-size:.8rem;font-weight:650}
+.dl-review-bar .actions{margin-top:0}
+.archive-summary{margin:0 0 10px;font-size:.86rem;font-weight:720;color:#245c40}
+@media(max-width:400px){
+  .bd-item{min-height:52px;padding:8px 10px}
+  .bd-item .bd-label{font-size:.86rem}
+  .dl-review-bar .actions .button{flex:1 1 100%}
+}
