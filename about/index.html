@@ -237,6 +237,7 @@
     table.storage tr:last-child td { border-bottom: 0; }
     table.storage th { font-size: 0.76rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: #101a2d; }
     table.storage td strong { color: #fff; font-weight: 700; }
+    table.storage .tbl-sub { display: block; margin-top: 1px; font-size: 0.76rem; color: var(--muted); overflow-wrap: anywhere; }
     .note-box {
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -422,13 +423,14 @@
             <caption>2026-12-10 기준, 각 페이지가 쓰는 브라우저 저장소</caption>
             <thead><tr><th scope="col">페이지</th><th scope="col">브라우저에 남는 것</th><th scope="col">밖으로 보내나</th></tr></thead>
             <tbody>
-              <tr><td><strong>상식 퀴즈</strong></td><td>푼 문제와 정답 기록, 누적 오답 노트(맞히면 삭제), 연속 정답</td><td>아니오</td></tr>
+              <tr><td><strong>상식 퀴즈</strong></td><td>푼 문제와 정답 기록, 누적 오답 노트(맞히면 삭제), 오늘의 챌린지 점수, 연속 정답</td><td>아니오</td></tr>
               <tr><td><strong>사진 퀴즈</strong></td><td>마친 묶음과 최고 기록, 받은 도장</td><td>아니오</td></tr>
-              <tr><td><strong>바둑·체스·장기</strong></td><td>틀린 문제 목록(복기용)</td><td>아니오</td></tr>
-              <tr><td><strong>사주</strong></td><td>직접 저장을 고른 생년월일·시</td><td>아니오 — 공유 링크에도 넣지 않음</td></tr>
+              <tr><td><strong>바둑·체스·장기</strong></td><td>틀린 문제 목록(복기용), 최근 7일 동안 푼 문제 수, 오늘 푼 문제 표시</td><td>아니오</td></tr>
+              <tr><td><strong>사주</strong></td><td>직접 저장을 고른 생년월일·시, ‘오늘 실천했어요’ 체크 표시, 방문한 날</td><td>아니오 — 공유 링크에도 넣지 않음</td></tr>
               <tr><td><strong>MBTI 궁합</strong></td><td>마지막으로 고른 두 유형</td><td>아니오 — 링크에는 유형 코드만</td></tr>
-              <tr><td><strong>꿈풀이</strong></td><td>없음(검색은 화면 안에서만)</td><td>아니오</td></tr>
+              <tr><td><strong>꿈풀이</strong></td><td>최근에 본 꿈 몇 편(국문·영문), 검색은 화면 안에서만</td><td>아니오</td></tr>
               <tr><td><strong>지난 카드</strong></td><td>읽은 카드 표시, 방문 연속 일수</td><td>아니오</td></tr>
+              <tr><td><strong>영문 놀이</strong><br><span class="tbl-sub">/en/daily/ · /en/janggi/ · /en/guess-korea/ · /en/travel/</span></td><td>점수와 오답 목록, 푼 문제, 여행 체크리스트</td><td>아니오</td></tr>
             </tbody>
           </table>
         </div>

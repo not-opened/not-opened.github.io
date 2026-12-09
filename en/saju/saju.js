@@ -21,7 +21,7 @@
   const ELEMENT_ADVICE = {
     Wood: { color: 'green and mint', number: '3 and 8', habit: 'a short walk after lunch' },
     Fire: { color: 'coral and burgundy', number: '2 and 7', habit: 'one message you have been putting off' },
-    Earth: { color: 'beige and mustard', number: '5 and 0', habit: 'ten minutes of tidying one surface' },
+    Earth: { color: 'beige and mustard', number: '5 and 10', habit: 'ten minutes of tidying one surface' },
     Metal: { color: 'silver and white', number: '4 and 9', habit: 'a list of three things, not ten' },
     Water: { color: 'navy and pale blue', number: '1 and 6', habit: 'a glass of water and five quiet minutes' }
   };
