@@ -238,6 +238,21 @@
     table.storage th { font-size: 0.76rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: #101a2d; }
     table.storage td strong { color: #fff; font-weight: 700; }
     table.storage .tbl-sub { display: block; margin-top: 1px; font-size: 0.76rem; color: var(--muted); overflow-wrap: anywhere; }
+    /* 2026-12-10 7차: 560px 미만에서는 저장 표를 카드형으로 펼쳐 가로 스크롤 없이 읽게 */
+    @media (max-width: 559px) {
+      .table-wrap { overflow-x: visible; border: 0; border-radius: 0; margin: 8px 0 8px; }
+      table.storage { display: block; min-width: 0; background: transparent; font-size: 0.86rem; }
+      table.storage caption { display: block; width: auto; padding: 0 2px 8px; text-align: left; }
+      table.storage thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+      table.storage tbody { display: grid; gap: 8px; }
+      table.storage tr { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+      table.storage td { display: block; padding: 0; border: 0; }
+      table.storage td + td { margin-top: 7px; padding-top: 7px; border-top: 1px dashed rgba(148, 163, 184, 0.24); }
+      table.storage td::before { display: block; margin-bottom: 1px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+      table.storage td:nth-child(2)::before { content: "브라우저에 남는 것"; }
+      table.storage td:nth-child(3)::before { content: "밖으로 보내나"; }
+      table.storage td:first-child strong { font-size: 1rem; }
+    }
     .note-box {
       border: 1px solid var(--line);
       border-radius: 14px;
