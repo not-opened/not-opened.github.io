@@ -85,6 +85,17 @@
 #more-cards .card,#traditions .guide{padding-top:15px}
 @media(min-width:641px) and (max-width:899px){.pick-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.pick-card .button{max-width:340px}.pick-card h3{font-size:1.32rem}}
 @media(min-width:900px){.pick-card{padding:22px}}
+/* 2026-12-09 CBDO: Pick up where you left off — progress already kept in this browser. */
+.resume-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.resume-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:var(--white);text-decoration:none;transition:border-color .18s ease,box-shadow .18s ease}
+.resume-row:hover,.resume-row:focus-visible{border-color:#47775c;box-shadow:0 6px 16px rgba(32,74,57,.08)}
+.resume-ic{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e4eddf;font-size:1rem;line-height:1}
+.resume-copy strong{display:block;font-size:.98rem;line-height:1.3}
+.resume-copy small{display:block;color:var(--muted);font-size:.85rem;line-height:1.45;margin-top:2px}
+.resume-go{color:#2f6b4f;font-weight:800;font-size:.88rem;white-space:nowrap}
+.resume-note{margin:12px 0 0;font-size:.78rem;line-height:1.5;color:var(--muted)}
+@media(max-width:430px){.resume-row{grid-template-columns:32px minmax(0,1fr)}.resume-go{grid-column:2;margin-top:3px}}
+@media(min-width:900px){.resume-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 </head>
@@ -93,6 +104,11 @@
 <main class="wrap">
 <section class="hero" aria-labelledby="intro"><div class="hero-copy"><p class="eyebrow">A little more Korea</p><h1 id="intro">Explore Korea by playing</h1><p class="lede">Five Korea questions a day, 24 landmark photos with a hint when you need one, Janggi one move at a time, and 78 dream guides you can search.</p><div class="action-row"><a class="button gold" href="./daily/">Play the Daily Korea Quiz</a><a class="button gold" href="./guess-korea/?region=all24">Play all 24 photos</a></div></div><img src="./assets/wolji.webp" alt="Donggung Palace and Wolji Pond: a traditional Korean pavilion reflected in the water" fetchpriority="high" decoding="async"></section>
 <p class="credit">Cover photo: Bernard Gagnon, <a href="https://commons.wikimedia.org/wiki/File:Donggung_Palace_01.jpg">Wikimedia Commons (CC0)</a>.</p>
+<section class="route-section card" id="resume" aria-labelledby="resume-title" hidden>
+<div class="route-title"><h2 id="resume-title">Pick up where you left off</h2><span class="subdued" id="resume-sub">This browser only</span></div>
+<ul class="resume-list" id="resume-list"></ul>
+<p class="resume-note">These lines are read from what the games on this site already remember in your browser — a score, a finished theme, a ticked item. This page adds nothing to that and sends none of it anywhere.</p>
+</section>
 <section class="start-here" id="start-here" aria-labelledby="start-title">
 <div class="card">
 <p class="eyebrow">Start here · about 10 minutes</p>
@@ -168,7 +184,7 @@
 <ul>
 <li>Guides name their sources, and links go to the original museum, government or reference page wherever one exists.</li>
 <li>Saju readings, dream lore and MBTI pairings are entertainment and reflection, not medical, legal or financial advice.</li>
-<li>Games remember only what they need to, and only in your browser: a best score, a streak, a finished theme, a ticked checklist.</li>
+<li>Games remember only what they need to, and only in your browser: a best score, a streak, a finished theme, a ticked checklist. The home page reads those numbers back so you can carry on where you stopped; it keeps nothing of its own and sends none of it anywhere.</li>
 <li>Advertising is kept in labelled slots. It does not decide what the guides say.</li>
 <li>If you find a mistake, write to us through the <a href="/en/contact/">contact page</a> and we will correct the page.</li>
 </ul>
@@ -197,6 +213,7 @@
     <a href="https://ktrip-notes.blogspot.com/" target="_blank" rel="noopener noreferrer">K-Trip Notes</a>
   </nav>
 </footer>
+<script defer src="./assets/resume.js?v=1"></script>
 <script>/* Today's pick — chosen by Korea date only, links only to pages on this site, and stores nothing about the reader. */
 (function () {
   var picks = [
