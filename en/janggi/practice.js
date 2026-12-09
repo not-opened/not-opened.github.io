@@ -66,11 +66,19 @@ function renderMiniProgress(p) {
 }
 function hintFor(p) {
   const piece = p.actor && p.actor[3] ? p.actor[3] : 'piece';
-  if (p.note) return 'Hint: ' + p.note;
-  if (p.mode === 'escape') return `Hint: your general is in check. Find the point that takes it out of the attack — or blocks the line.`;
-  if (p.mode === 'mate') return `Hint: look for the point where the ${piece} attacks the general and also covers the squares it could step to.`;
-  if (p.mode === 'fork' || p.mode === 'double') return `Hint: one point can attack two enemy pieces at once. Check what the ${piece} reaches from each letter.`;
-  return `Hint: trace the ${piece} one step at a time. Only one letter matches how it is allowed to move.`;
+  if (p.note) return p.note;
+  if (p.mode === 'escape') return 'Your general is in check. Find the point that takes it out of the attack — or blocks the line.';
+  if (p.mode === 'mate') return `Look for the point where the ${piece} attacks the general and also covers the squares it could step to.`;
+  if (p.mode === 'fork' || p.mode === 'double') return `One point can attack two enemy pieces at once. Check what the ${piece} reaches from each letter.`;
+  return `Trace the ${piece} one step at a time. Only one letter matches how it is allowed to move.`;
+}
+
+/* 힌트 첫 문장(핵심 포인터)과 나머지를 나눈다 — 국문 /go-chess/의 '첫 수 포인터'와 같은 역할. */
+function splitFirstSentence(text) {
+  const t = String(text || '').trim();
+  const m = t.match(/^([^.?!]+[.?!])\s+([\s\S]+)$/);
+  if (!m) return { key: t, rest: '' };
+  return { key: m[1].trim(), rest: m[2].trim() };
 }
 
 /* 힌트와 함께 보여 주는 '먼저 볼 것' 3단계 — 국문 /go-chess/의 관찰 순서를 장기 판에 맞춰 옮겼습니다. */
@@ -114,9 +122,22 @@ function renderHintBox(p) {
   if (!box) return;
   box.replaceChildren();
   if (!p) { box.hidden = true; return; }
-  const lead = document.createElement('p');
-  lead.className = 'hint-lead';
-  lead.textContent = hintFor(p);
+  const parts = splitFirstSentence(hintFor(p));
+  const first = document.createElement('p');
+  first.className = 'hint-first';
+  const firstLabel = document.createElement('span');
+  firstLabel.className = 'hint-first-label';
+  firstLabel.textContent = 'Key point';
+  const keyStrong = document.createElement('strong');
+  keyStrong.className = 'hint-key';
+  keyStrong.textContent = parts.key;
+  first.append(firstLabel, keyStrong);
+  if (parts.rest) {
+    const rest = document.createElement('span');
+    rest.className = 'hint-rest';
+    rest.textContent = ' ' + parts.rest;
+    first.append(rest);
+  }
   const kicker = document.createElement('p');
   kicker.className = 'hint-watch';
   kicker.textContent = 'What to check first';
@@ -130,7 +151,7 @@ function renderHintBox(p) {
   const why = document.createElement('p');
   why.className = 'hint-why';
   why.textContent = 'The answer is still up to you — the checklist only tells you where to look. Your streak resets for this position.';
-  box.append(lead, kicker, ol, why);
+  box.append(first, kicker, ol, why);
   box.hidden = false;
 }
 
@@ -304,17 +325,26 @@ function draw(focus) {
   renderStages();
 }
 
+function attemptChip(n) {
+  const suffix = n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th';
+  return n === 1
+    ? '<span class="sm ok">✓ First try</span>'
+    : `<span class="sm">${n}${suffix} try</span>`;
+}
+function escapeHtml(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
 function renderSolveMeta(info) {
   const box = by('solve-meta');
   if (!box) return;
   const chips = [];
+  chips.push(attemptChip(tries + 1));
   if (info.usedHint) {
     chips.push('<span class="sm ok">✓ Solved</span>');
-    if (!info.firstTry) chips.push(`<span class="sm">${tries} ${tries === 1 ? 'try' : 'tries'}</span>`);
-    chips.push('<span class="sm warn">Hint used</span>');
+    chips.push('<span class="sm warn">Hint used · streak paused</span>');
   } else {
-    chips.push(info.firstTry ? '<span class="sm ok">✓ First try</span>' : `<span class="sm">${tries} ${tries === 1 ? 'try' : 'tries'}</span>`);
     if (streak >= 2) chips.push(`<span class="sm hot">🔥 ${streak} in a row</span>`);
+    if (streak >= 1 && bestStreak > streak) chips.push(`<span class="sm">Best ${bestStreak}</span>`);
   }
   box.innerHTML = chips.join('');
   box.hidden = chips.length === 0;
@@ -325,13 +355,16 @@ function attempt(j, target) {
   const p = puzzles[i], c = p.choices[j];
   if (!c.ok) {
     tries += 1;
-    by('coach').textContent = `Not quite — try again. ${c.tip}`;
+    by('coach').innerHTML = `<strong class="coach-lead">Not quite — attempt ${tries + 1}.</strong> <span class="exp-lead">${escapeHtml(c.tip)}</span>`;
     by('coach').className = 'reveal coach bad';
     target.classList.add('no');
     return;
   }
   const firstTry = tries === 0;
-  by('coach').textContent = 'Correct. ' + c.tip;
+  const tipParts = splitFirstSentence(c.tip);
+  by('coach').innerHTML = '<strong class="coach-lead">Correct.</strong> '
+    + '<span class="exp-lead">' + escapeHtml(tipParts.key) + '</span>'
+    + (tipParts.rest ? ' ' + escapeHtml(tipParts.rest) : '');
   by('coach').className = 'reveal coach good';
   done = true;
   cleared.add(p.id);

@@ -139,12 +139,26 @@
     @media(min-width:740px) {
       .wrap { max-width:1000px; }
       .title-block { margin:24px 0 14px; }
-      .home-grid { grid-template-columns:minmax(0,1.28fr) minmax(0,1fr); grid-template-rows:auto 1fr; gap:14px 18px; align-items:start; }
+      .home-grid { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); grid-template-rows:auto 1fr; gap:14px 18px; align-items:start; }
       #today-story { grid-row:1 / span 2; align-self:stretch; }
       .services { grid-column:2; grid-row:1; margin:0; }
-      .today-pick { grid-column:2; grid-row:2; }
+      .today-pick { grid-column:2; grid-row:2; align-self:stretch; display:flex; flex-direction:column; }
+      .today-pick .pick-foot { margin-top:auto; padding-top:9px; border-top:1px solid rgba(250,204,21,.18); }
+      .service-grid { gap:9px; }
       .service-grid a { min-height:64px; padding-inline:12px; }
       .intro { max-width:70ch; }
+    }
+    /* 2026-12-10 새벽 3차: 폰에서 카드 항목을 한 줄에 몰아넣지 않아 문장이 잘리지 않게, 폴더블은 폭을 조금 더 쓴다. */
+    @media(min-width:600px) and (max-width:739px) {
+      .wrap { max-width:640px; }
+      .home-grid { gap:16px; }
+      .service-grid a { min-height:62px; }
+    }
+    @media(max-width:479px) {
+      .story-facts { grid-template-columns:minmax(0,1fr); gap:1px; }
+      .story-facts dt { margin-top:7px; font-size:.79rem; letter-spacing:.01em; }
+      .story-facts dt:first-child { margin-top:0; }
+      .story-facts dd { margin:0; }
     }
     @media(max-width:330px) { .service-grid a { font-size:.90rem; } .story-copy { font-size:.9rem; } }
   </style>

@@ -67,6 +67,14 @@
 #hint-box .hint-steps{margin:0;padding-left:1.25em}
 #hint-box .hint-steps li{margin:.28rem 0;font-size:.89rem;line-height:1.55;color:var(--ink)}
 #hint-box .hint-steps li::marker{color:#b98a2f;font-weight:850}
+/* 2026-12-10 새벽 3차: 힌트 첫 문장(핵심 포인터) 강조, 해설 첫 문장 강조, 시도 칩 */
+#hint-box .hint-first{display:block;margin:0 0 .55rem;padding:9px 11px;border-left:3px solid #d8a52f;border-radius:0 10px 10px 0;background:#fdf7e3;font-size:.94rem;line-height:1.55;color:var(--ink)}
+#hint-box .hint-first-label{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:999px;background:#f0d78d;color:#5c3d05;font-size:.66rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase;vertical-align:1px}
+#hint-box .hint-key{font-weight:850;color:#1c3b2c}
+#hint-box .hint-rest{color:var(--ink)}
+.coach .coach-lead{display:block;font-weight:850;letter-spacing:-.01em}
+.coach .exp-lead{font-weight:750;color:#1c3b2c}
+.coach.bad .exp-lead{color:#7a2e1c}
 #hint-box .hint-why{margin:.5rem 0 0;font-size:.82rem;color:var(--muted)}
 .next-routes{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line)}
 .next-routes[hidden]{display:none!important}
@@ -144,7 +152,7 @@
   .mp-track i{transition:none}
 }
 </style>
-<script defer src="./practice.js?v=5"></script>
+<script defer src="./practice.js?v=6"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <link rel="stylesheet" href="/en/assets/content-share.css">

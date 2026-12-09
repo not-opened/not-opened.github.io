@@ -291,6 +291,41 @@ function bdRow(q,k,right){
  row.append(main,state);
  const li=el('li');li.append(row);return li;
 }
+/* 2026-12-10 새벽 3차: 결과에서 약점 주제 안내 + 틀린 문제 모아 다시 풀기 */
+function renderWeakness(){
+ const box=$('dl-weak');if(!box)return;
+ box.replaceChildren();
+ if(drill){box.hidden=true;return;}
+ const rows=[];
+ deck.forEach((q,k)=>{
+  let r=rows.find(x=>x.cat===q.category);
+  if(!r){r={cat:q.category,right:0,total:0};rows.push(r);}
+  r.total+=1;if(answers[k])r.right+=1;
+ });
+ const weak=rows.filter(r=>r.right<r.total).sort((a,b)=>(a.right/a.total)-(b.right/b.total)||b.total-a.total)[0];
+ box.hidden=false;
+ if(!weak){
+  const strong=el('strong','Every topic cleared.');
+  box.append(strong,document.createTextNode(' Nothing to revisit today — try '),linkEl('../guess-korea/?region=all24','the 24-photo place quiz'),document.createTextNode(' or come back for tomorrow’s new set.'));
+  return;
+ }
+ const strong=el('strong','Weakest topic: '+weak.cat);
+ const score=el('span',weak.right+' of '+weak.total+' correct');
+ score.className='dl-weak-score';
+ const more=(weak.cat==='Landmark photo')
+  ?linkEl('../guess-korea/?region=all24','Try more landmark photos →')
+  :linkEl('?cat='+encodeURIComponent(weak.cat),'Try three more in '+weak.cat+' →');
+ box.append(strong,document.createTextNode(' · '),score,document.createTextNode(' '),more);
+}
+function linkEl(href,text){
+ const a=document.createElement('a');a.href=href;a.textContent=text;return a;
+}
+function renderRetryAll(){
+ const btn=$('review-all');if(!btn)return;
+ const missed=missingIndexes();
+ btn.hidden=drill||!missed.length;
+ btn.textContent='Retry '+missed.length+' missed question'+(missed.length===1?'':'s');
+}
 function result(){
  const score=answers.filter(Boolean).length;saveScore(score);
  reviewing=false;reviewIdx=-1;
@@ -320,6 +355,7 @@ function result(){
  renderPick();
  sideUpdate();
  $('breakdown').replaceChildren(...deck.map((q,k)=>bdRow(q,k,!!answers[k])));
+ renderWeakness();renderRetryAll();
  renderArchive();
  $('share-status').textContent='';$('share-url').hidden=true;$('result-title').focus();
  const box=$('challenge-result');
@@ -334,6 +370,8 @@ $('next').addEventListener('click',()=>{if(reviewing)return;if(answers.length!==
 $('replay').addEventListener('click',()=>{reviewing=false;reviewIdx=-1;$('review-bar').hidden=true;i=0;answers=[];streak=0;maxRun=0;draw(true);renderFriend();});
 $('review-back').addEventListener('click',backToScore);
 $('review-next-miss').addEventListener('click',nextMissed);
+const retryAll=$('review-all');
+if(retryAll)retryAll.addEventListener('click',()=>{const missed=missingIndexes();if(missed.length)startReview(missed[0]);});
 function challengeUrl(){
  const u=new URL(location.pathname,location.origin);
  u.searchParams.set('day',key(chosen));u.searchParams.set('v',VERSION);u.searchParams.set('s',answers.filter(Boolean).length);
