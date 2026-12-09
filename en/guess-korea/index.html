@@ -6,7 +6,7 @@
 <meta name="description" content="Explore Korea in 24 photos. Play a six-photo theme, discover each place on the map, and send a friend the same challenge.">
 <link rel="canonical" href="https://notopened.com/en/guess-korea/">
 <meta property="og:type" content="website"><meta property="og:title" content="Guess Where in Korea: 24 Photo Challenges"><meta property="og:description" content="Play 24 photos across four themes, from Seoul street markets to the coast of Jeju."><meta property="og:url" content="https://notopened.com/en/guess-korea/"><meta property="og:image" content="https://notopened.com/en/assets/namsan.webp">
-<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=28"></script>
+<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=29"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <style>.quiz-guide{margin-top:26px}.quiz-guide h2{margin-top:0}.quiz-guide h3{font-size:1.02rem;margin:16px 0 6px;letter-spacing:-.02em}.quiz-guide p,.quiz-guide li{color:var(--ink)}.quiz-guide ul{margin:6px 0 0;padding-left:1.15em}.quiz-guide li+li{margin-top:6px}
@@ -79,7 +79,8 @@
 .try-next a strong{display:block;font-size:.92rem;text-decoration:underline;text-underline-offset:.2em}
 .try-next a small{color:var(--muted);font-size:.81rem;line-height:1.4}
 .try-next a:hover,.try-next a:focus-visible{border-color:#47775c;background:#eef3e8}
-@media (min-width:640px){.try-next .try-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:640px){.try-next .try-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+.try-next .try-lede{margin:0 0 8px;font-size:.86rem;color:var(--muted);line-height:1.5}
 /* 2026-12-09 새벽 2차: 결과 성취감·공유 문구·테마 진행 배지 */
 .gk-hero{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#f1f6ea,#e7efe0)}
 .gk-medal{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;font-size:2.3rem;line-height:1;filter:drop-shadow(0 3px 8px rgba(24,57,46,.18))}
@@ -140,10 +141,12 @@
 <div class="reveal"><strong>Plan the real trip</strong><br><a id="trip-link" href="../travel/">Find a K-Trip Notes guide →</a></div>
 <div class="try-next" id="try-next">
 <strong>Try next</strong>
+<p class="try-lede">You have seen the photo — here is how to stand there yourself, or a light Korean reading for the day.</p>
 <div class="try-grid">
 <a id="next-theme" href="?region=palaces"><strong>Next theme →</strong><small id="next-theme-note">Six more photos in another part of Korea.</small></a>
+<a href="../travel/"><strong>Plan the real trip</strong><small>First-trip checklist, T-money and eSIM notes, city guides.</small></a>
+<a href="../saju/"><strong>Today’s Saju</strong><small>A free Korean four-pillars reading — no sign-up.</small></a>
 <a href="../daily/"><strong>Daily Korea Quiz</strong><small>Five new questions every midnight KST.</small></a>
-<a href="../travel/"><strong>Korea travel guides</strong><small>First-trip checklist and city guides.</small></a>
 </div>
 </div>
 <div class="actions"><button class="button" id="share" type="button">Challenge a friend</button><button class="button ghost" id="reset" type="button">Play again</button></div>
@@ -158,7 +161,7 @@
 <h3>Sending a challenge</h3>
 <p>At the end of a round you can copy a challenge link. The link carries the theme and the exact set of photos, and nothing else — no name, no score, no location. The friend who opens it plays the same set of photos.</p>
 <h3>Hints and saving your progress</h3>
-<p>If a photo could be one of two places, the hint button removes one wrong choice so you can decide between the rest. Using a hint does not change your score. Each theme you finish is remembered in this browser, with your best result shown on the theme tabs and in the round panel; nothing is sent to a server and there is no sign-in.</p>
+<p>If a photo could be one of two places, the hint button removes one wrong choice and adds a one-line note on the Korean culture or history behind the photo, so you can decide between the rest. Using a hint does not change your score. Each theme you finish is remembered in this browser, with your best result shown on the theme tabs and in the round panel; nothing is sent to a server and there is no sign-in.</p>
 <h3>Where to go next</h3>
 <ul>
 <li><a href="../daily/">Daily Korea Quiz</a> — five new questions every day at midnight KST, with the answer explained.</li>

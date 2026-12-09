@@ -45,6 +45,33 @@ const packs = {
  coast:themed('Coast & Islands','beyond',['haeundae','haenyeo','gwangalli','gam','sea','mokpo']),
 };
 packs.all24={name:'Around Korea', guide:'all', items:[...packs.city.items,...packs.coast.items,...packs.heritage.items,...packs.palaces.items]};
+/* 사진마다 한 줄 한국 문화·배경 힌트 — 힌트 버튼에서 오답 하나 제거와 함께 보여 준다 (2026-12-10) */
+const culture = {
+ wolji:'“Wolji” means moon pond. Silla kings once watched the moon reflected here from a secondary palace.',
+ observatory:'Built in the 7th century, this is often called the oldest surviving astronomical observatory in East Asia.',
+ pagoda:'This pagoda copies a wooden pavilion in stone — note the stairways and stone railings.',
+ gw:'This is the main gate of Gyeongbokgung, opening toward the square that carries its name.',
+ inj:'This throne hall sits behind a raised stone terrace with two rows of rank markers.',
+ geun:'The king held court in this hall, and the courtyard in front is lined with rank stones.',
+ heung:'Its name means “gate of rising benevolence”. This was the east gate of the walled capital.',
+ sung:'Korea’s National Treasure No. 1, rebuilt after a fire in 2008. It was the great south gate.',
+ gam:'A hillside neighborhood built in the 1950s that artists began painting in 2009.',
+ sea:'A tuff cone left by a volcanic eruption in shallow water, with a wide crater at the top.',
+ jeong:'A Baekje-period stone pagoda in Buyeo, one of the oldest of its kind in Korea.',
+ buseok:'One of Korea’s oldest wooden halls, held up by bracket sets fitted without nails.',
+ namsan:'The tower opened in 1980 as a broadcast tower; the hill below it is a city park.',
+ gwangjang:'A market that opened in 1905, known for mung bean pancakes and mayak gimbap.',
+ bukchon:'These hanok lanes sit between Gyeongbokgung and Changdeokgung palaces.',
+ seokjo:'Completed in 1910, this was the first Western-style stone building inside a Korean palace.',
+ gyeonghoeru:'A royal banquet pavilion whose name means “a joyous meeting”.',
+ bunhwangsa:'Built in 634, this pagoda imitates brickwork using cut stone blocks.',
+ jinju:'A riverside pavilion inside Jinju Fortress, tied to the siege of 1592.',
+ jeonju:'The village grew around Gyeonggijeon, the shrine that keeps a royal portrait.',
+ haeundae:'Korea’s best-known beach, named after the pen name of a Silla scholar.',
+ haenyeo:'Jeju’s women free divers were listed by UNESCO as intangible heritage in 2016.',
+ gwangalli:'The illuminated bridge is about 7.4 km long and links the city to an island.',
+ mokpo:'A treaty port opened in 1897, so consulates and warehouses once lined this shore.'
+};
 const tips = {
  wolji:'Try a stroll along the pond after dusk for reflections of the lit pavilions.',
  observatory:'Pair this stop with a walk past the nearby royal tomb mounds.',
@@ -237,8 +264,9 @@ at('hint').addEventListener('click',()=>{
  btn.classList.add('hinted');btn.disabled=true;
  hintThis=true;hintUsed++;
  at('hint').disabled=true;at('hint').textContent='Hint used';
- at('hint-status').textContent='One wrong choice is out. Pick from the rest — your score stays the same.';
- at('feedback').textContent='Hint: one wrong choice removed.';
+ const note=culture[p.image]||'';
+ at('hint-status').textContent=(note?note+' ':'')+'One wrong choice is out — your score stays the same.';
+ at('feedback').textContent='Hint: one wrong choice removed.'+(note?' '+note:'');
 });
 at('reset').addEventListener('click',()=>{index=0;answers=[];streak=0;best=0;hintUsed=0;draw(true);});
 at('share').addEventListener('click',async()=>{
