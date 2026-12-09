@@ -141,10 +141,10 @@
 }
 
 /* 2026-12-10 2차: 인기 키워드 칩 — 처음 들어왔을 때·결과가 적을 때 바로 검색 */
-.dream-pop{margin:.7rem 0 .2rem;padding:10px 12px;border:1px solid var(--line,#2a3a52);border-radius:.9rem;background:rgba(255,255,255,.03)}
-.dream-pop-label{margin:0 0 .45rem;font-size:.78rem;font-weight:800;letter-spacing:.03em;color:var(--sub,#9fb0c8)}
+.dream-pop{margin:.7rem 0 .2rem;padding:10px 12px;border:1px solid #dbe4da;border-radius:.9rem;background:#f7faf4}
+.dream-pop-label{margin:0 0 .45rem;font-size:.78rem;font-weight:800;letter-spacing:.03em;color:#586b5f}
 .dream-pop-row{display:flex;flex-wrap:wrap;gap:.4rem}
-.dream-pop-chip{min-height:38px;padding:.25rem .8rem;border:1px solid var(--line,#2a3a52);border-radius:999px;background:#101c31;color:var(--ink,#f7f8fc);font:inherit;font-size:.9rem;font-weight:750;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
-.dream-pop-chip:hover{border-color:var(--accent,#fde68a);background:#17263d}
-.dream-pop-chip:focus-visible{outline:2px solid var(--accent,#fde68a);outline-offset:2px}
+.dream-pop-chip{min-height:38px;padding:.25rem .8rem;border:1px solid #cfdcd2;border-radius:999px;background:#fff;color:#1c2b24;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.dream-pop-chip:hover{border-color:#204a39;background:#eef6ea}
+.dream-pop-chip:focus-visible{outline:2px solid #204a39;outline-offset:2px}
 @media(max-width:420px){.dream-pop-chip{min-height:42px;font-size:.95rem}}

@@ -155,7 +155,7 @@ html[lang="en"] .archive-page .archive li:first-child::before{content:'Latest ca
 .archive-search input{flex:1 1 auto;min-width:0;min-height:44px;padding:.45rem .8rem;border:1px solid var(--line);border-radius:.75rem;background:#0f1829;color:var(--ink);font:inherit;font-size:.9rem}
 .archive-search input::placeholder{color:#8494ad}
 .archive-search input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.archive-search button{min-height:44px;padding:.2rem .8rem;border:1px solid var(--line);border-radius:.75rem;background:#0f1829;color:var(--muted);font:inherit;font-size:.84rem;font-weight:750;cursor:pointer}
+.archive-search button{flex:0 0 auto;white-space:nowrap;min-height:44px;padding:.2rem .8rem;border:1px solid var(--line);border-radius:.75rem;background:#0f1829;color:var(--muted);font:inherit;font-size:.84rem;font-weight:750;cursor:pointer}
 .archive-search button[hidden]{display:none}
 .archive-search button:hover{border-color:rgba(255,229,145,.55);color:var(--ink)}
 
