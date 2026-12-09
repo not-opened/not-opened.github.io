@@ -195,6 +195,62 @@
     return box;
   }
 
+  /* 2026-12-10 2차: 이 조합이 같이 해보면 좋은 활동 3 — 축이 다른지 같은지로 고른다. */
+  const TOGETHER = {
+    EI_diff: 'One loud hour, then one quiet hour — a market first, a café after.',
+    EI_E: 'A night market or a festival: for both of you, more people is more energy.',
+    EI_I: 'A café with no timetable. Bring one thing each to read and leave in silence.',
+    SN_diff: 'A museum where one of you reads the labels and the other retells the story afterwards.',
+    SN_S: 'A cooking class with a clear recipe you can finish and then eat.',
+    SN_N: 'A bookshop, then two hours of “what if” over the one book you each picked.',
+    TF_diff: 'Cook together: one of you decides the recipe, the other decides the table.',
+    TF_T: 'A board game with a scoreboard. Whatever the argument is, it stays on the board.',
+    TF_F: 'A photo walk, then a shared album with one line under each photo.',
+    JP_diff: 'Agree one fixed time and place, and leave everything after it open.',
+    JP_J: 'Plan a day trip on paper and tick it off together.',
+    JP_P: 'Pick a neighbourhood and wander without a plan until dinner.'
+  };
+
+  function togetherFor(a, b) {
+    const out = [];
+    const axis = [0, 1, 2, 3];
+    for (const i of axis) {
+      if (a[i] !== b[i]) out.push(TOGETHER[['EI', 'SN', 'TF', 'JP'][i] + '_diff']);
+    }
+    for (const i of axis) {
+      if (a[i] === b[i]) out.push(TOGETHER[['EI', 'SN', 'TF', 'JP'][i] + '_' + a[i]]);
+    }
+    return out.filter(Boolean).slice(0, 3);
+  }
+
+  function togetherBox(a, b) {
+    const box = el('section', 'mbti-together');
+    box.append(el('p', 'mbti-together-kicker', 'Try one of these together'));
+    const list = el('ul', 'mbti-together-list');
+    for (const text of togetherFor(a, b)) list.append(el('li', '', text));
+    box.append(list);
+    box.append(el('p', 'mbti-together-note', 'Picked from the four letters only — not from anything you told us about yourselves.'));
+
+    const sub = el('div', 'mbti-korean');
+    sub.append(el('h3', 'mbti-korean-title', 'One Korean thing to do with this pair'));
+    const links = el('div', 'mbti-korean-grid');
+    [
+      ['/en/guess-korea/', 'Photo quiz', 'Guess the place together', 'Six photos per round — take turns being the judge.'],
+      ['/en/dreams/', 'Dream guide', 'Read one dream guide each', '78 guides; compare which one fits last night.'],
+      ['/en/daily/', 'Daily quiz', 'Five Korea questions', 'The same five for both of you — compare scores after.']
+    ].forEach(([href, kicker, title, desc]) => {
+      const card = el('a', 'mbti-korean-card');
+      card.href = href;
+      card.append(el('span', 'mbti-korean-kicker', kicker));
+      card.append(el('strong', 'mbti-korean-name', title));
+      card.append(el('small', 'mbti-korean-desc', desc));
+      links.append(card);
+    });
+    sub.append(links);
+    box.append(sub);
+    return box;
+  }
+
   function render() {
     const a = mySelect.value, b = otherSelect.value;
     if (!a || !b) {
@@ -301,6 +357,7 @@
     result.append(spotlight);
 
     result.append(openersBox(a, b));
+    result.append(togetherBox(a, b));
 
     const cols = el('div', 'mbti-pair-cols');
     const click = el('section', 'mbti-pair-col');

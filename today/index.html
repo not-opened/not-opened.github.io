@@ -11,8 +11,8 @@
 <meta property="og:title" content="지난 카드">
 <meta property="og:description" content="낫오픈드 ‘오늘 왜 이게 뜨지?’에서 소개한 여행·생활·AI 소식을 날짜순으로 찾아보세요.">
 <meta property="og:url" content="https://notopened.com/today/">
-<link rel="stylesheet" href="/today/archive.css">
-<script defer src="/today/archive.js"></script>
+<link rel="stylesheet" href="/today/archive.css?v=2">
+<script defer src="/today/archive.js?v=2"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <style>
 .today-guide{margin-top:1.4rem;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.9rem,4vw,1.35rem)}
@@ -45,6 +45,10 @@
 <p class="lede">‘오늘 왜 이게 뜨지?’에 소개한 소식을 최신순으로 모았어요.</p>
 <section class="archive-tools" id="archive-tools" hidden aria-label="카드 찾기와 읽음 표시">
 <p class="archive-status" id="archive-status" role="status"></p>
+<div class="archive-search">
+<input id="archive-query" type="search" autocomplete="off" aria-label="카드 검색" placeholder="제목·주제로 찾기 (예: 장학금, 축제, 돌봄)">
+<button type="button" id="archive-query-clear" hidden>지우기</button>
+</div>
 <div class="archive-filters" id="archive-filters" role="group" aria-label="주제로 거르기"></div>
 <div class="archive-toggles">
 <label class="archive-unread"><input type="checkbox" id="archive-unread-only"> 안 읽은 카드만 보기</label>

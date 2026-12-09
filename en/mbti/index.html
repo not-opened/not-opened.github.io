@@ -111,8 +111,24 @@
   .mbti-opener-why{font-size:.76rem}
 }
 #try-next-mbti .try-next-more a{display:inline-flex;align-items:center;min-height:44px;padding:0 3px}
+
+/* 2026-12-10 2차: 함께 해볼 활동 · 한국 콘텐츠 연결 */
+.mbti-together{margin:12px 0;padding:14px 15px;border:1px solid var(--line,#ddd);border-radius:1rem;background:linear-gradient(140deg,#fbfaf3,#f3f7f0)}
+.mbti-together-kicker{margin:0 0 7px;font-size:.76rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase;color:#204a39}
+.mbti-together-list{margin:0;padding-left:1.15rem;display:grid;gap:5px}
+.mbti-together-list li{font-size:.94rem;line-height:1.6;color:#22302a}
+.mbti-together-note{margin:7px 0 0;font-size:.76rem;color:#586b5f}
+.mbti-korean{margin-top:12px;padding-top:11px;border-top:1px dashed #cdd8ca}
+.mbti-korean-title{margin:0 0 7px;font-size:.9rem;font-weight:850;color:#204a39}
+.mbti-korean-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mbti-korean-card{display:flex;flex-direction:column;gap:1px;min-height:88px;padding:9px 10px;border:1px solid #d6e0d3;border-radius:.8rem;background:#fff;text-decoration:none;color:inherit}
+.mbti-korean-card:hover,.mbti-korean-card:focus-visible{border-color:#204a39;background:#f7fbf5}
+.mbti-korean-kicker{font-size:.64rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase;color:#6b7f72}
+.mbti-korean-name{font-size:.9rem;font-weight:800;line-height:1.35;color:#1c2b24}
+.mbti-korean-desc{font-size:.76rem;line-height:1.45;color:#586b5f}
+@media(max-width:640px){.mbti-korean-grid{grid-template-columns:1fr}.mbti-together-list li{font-size:.97rem}}
 </style>
-<script defer src="./mbti.js"></script>
+<script defer src="./mbti.js?v=2"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 </head>

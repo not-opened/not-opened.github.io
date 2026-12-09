@@ -17,7 +17,8 @@
     readFlag: '✓ 읽음',
     next: (title) => `이어 읽기: ${title} →`,
     allRead: '모든 카드를 다 읽었어요 · 최신 카드 다시 보기 →',
-    empty: '이 조건에 맞는 카드가 아직 없어요. 필터를 ‘전체’로 바꿔 보세요.'
+    empty: '이 조건에 맞는 카드가 아직 없어요. 필터를 ‘전체’로 바꿔 보세요.',
+    noQuery: (q) => `‘${q}’에 맞는 카드가 없어요. 다른 낱말로 찾아보거나 검색어를 지워 보세요.`
   } : {
     all: 'All',
     unread: 'Unread only',
@@ -26,7 +27,8 @@
     readFlag: '✓ Read',
     next: (title) => `Continue: ${title} →`,
     allRead: 'You have read every card · open the latest again →',
-    empty: 'No cards match this filter yet. Switch back to All.'
+    empty: 'No cards match this filter yet. Switch back to All.',
+    noQuery: (q) => `No cards match “${q}”. Try another word, or clear the search.`
   };
   const list = document.querySelector('ol.archive');
   const tools = document.getElementById('archive-tools');
@@ -60,6 +62,7 @@
       date: time ? time.getAttribute('datetime').slice(0, 10) : li.dataset.cardDate || '',
       title: link ? link.textContent.trim() : '',
       href: link ? link.getAttribute('href') : '',
+      desc: (li.querySelector('p') ? li.querySelector('p').textContent : '').trim(),
       anchor: link,
     };
   }).filter((c) => c.date);
@@ -117,6 +120,35 @@
   const continueLink = document.getElementById('archive-continue');
   if (unreadOnly) unreadOnly.addEventListener('change', render);
 
+  /* 2026-12-10 2차: 제목·주제·요약 검색 — 필터와 함께 걸러진다. */
+  const queryInput = document.getElementById('archive-query');
+  const queryClear = document.getElementById('archive-query-clear');
+  let query = '';
+  const normalizeQuery = (value) => String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  function searchText(c) {
+    return normalizeQuery([c.title, c.desc, c.tags.join(' ')].join(' '));
+  }
+  function syncQuery() {
+    query = queryInput ? normalizeQuery(queryInput.value) : '';
+    if (queryClear) queryClear.hidden = !query;
+  }
+  if (queryInput) {
+    queryInput.addEventListener('input', () => { syncQuery(); render(); });
+    queryInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && queryInput.value) { e.preventDefault(); queryInput.value = ''; syncQuery(); render(); }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const first = cards.find((c) => !c.li.hidden && c.anchor);
+        if (first) first.anchor.click();
+      }
+    });
+  }
+  if (queryClear) queryClear.addEventListener('click', () => {
+    if (queryInput) queryInput.value = '';
+    syncQuery(); render();
+    if (queryInput) queryInput.focus();
+  });
+
   function render() {
     const read = loadRead();
     let readCount = 0;
@@ -145,16 +177,17 @@
     for (const c of cards) {
       const byTag = activeTag === T.all || c.tags.includes(activeTag);
       const byRead = !onlyUnread || !read[c.date];
-      const visible = byTag && byRead;
+      const byQuery = !query || searchText(c).includes(query);
+      const visible = byTag && byRead && byQuery;
       c.li.hidden = !visible;
       if (visible) shown += 1;
     }
     let text = T.streak(days, bestDays, readCount, cards.length);
-    if (onlyUnread || activeTag !== T.all) text += T.showing(shown);
+    if (onlyUnread || activeTag !== T.all || query) text += T.showing(shown);
     if (status) status.textContent = text;
-    list.classList.toggle('is-filtered', onlyUnread || activeTag !== T.all);
+    list.classList.toggle('is-filtered', onlyUnread || activeTag !== T.all || !!query);
 
-    const nextCard = cards.find((c) => !read[c.date] && (activeTag === T.all || c.tags.includes(activeTag)));
+    const nextCard = cards.find((c) => !read[c.date] && (activeTag === T.all || c.tags.includes(activeTag)) && (!query || searchText(c).includes(query)));
     if (continueLink) {
       if (nextCard && readCount < cards.length) {
         continueLink.hidden = false;
@@ -172,8 +205,10 @@
       const p = document.createElement('p');
       p.id = 'archive-empty';
       p.className = 'archive-empty';
-      p.textContent = T.empty;
+      p.textContent = query ? T.noQuery(query) : T.empty;
       list.after(p);
+    } else if (!shown && empty) {
+      empty.textContent = query ? T.noQuery(query) : T.empty;
     } else if (shown && empty) {
       empty.remove();
     }

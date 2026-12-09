@@ -319,6 +319,21 @@
     return box;
   }
 
+  /* 2026-12-10 2차: 균형/보완 팁 — 얇은 오행을 '부족'이 아니라 '채울 자리'로 읽도록 색 대비와 문장을 정리 */
+  function thinCallout(thin, strong, advice, totalChars, thinCount) {
+    const meta = ELEMENT_META[thin];
+    return `<section class="sa-thin" style="--thin:${meta.color}" aria-label="Balancing the thin element">`
+      + `<p class="sa-thin-kicker">Where the chart is thin · ${thin}</p>`
+      + `<p class="sa-thin-lede"><strong>${thin}</strong> appears ${thinCount} of ${totalChars} characters, behind <strong>${strong}</strong>. A lean element is read as where to put attention, not as something missing.</p>`
+      + `<div class="sa-thin-grid">`
+      + `<div class="sa-thin-item"><span>Colour</span><strong>${advice.color}</strong></div>`
+      + `<div class="sa-thin-item"><span>Number</span><strong>${advice.number}</strong></div>`
+      + `<div class="sa-thin-item is-wide"><span>One small habit</span><strong>${advice.habit}</strong></div>`
+      + `</div>`
+      + `<p class="saju-muted">Pick one of the three, not all of them — the tradition treats balance as a direction, not a checklist.</p>`
+      + `</section>`;
+  }
+
   function render(chart) {
     const todayInfo = dayInfo(0);
     const userDayStem = chart.pillars[2].s;
@@ -381,7 +396,8 @@
     balanceBox.innerHTML = `<h3>Five-element balance</h3>`
       + `<div class="sa-balance-grid"><div class="sa-radar-wrap">${radarSvg(balance, totalChars)}</div>`
       + `<div class="sa-bars">${barRows}</div></div>`
-      + `<p class="saju-muted">Strongest: ${strong}. Thinnest: ${weak}. A chart is not a score; the counts only say which element has more room to speak.</p>`;
+      + `<p class="saju-muted">Strongest: ${strong}. Thinnest: ${weak}. A chart is not a score; the counts only say which element has more room to speak.</p>`
+      + thinCallout(weak, strong, advice, totalChars, balance[weak]);
     result.append(balanceBox);
 
     const daily = el('div', 'sa-daily');
@@ -437,20 +453,63 @@
     const shareAgain = el('button', 'button sa-share-bottom', 'Share my type');
     shareAgain.type = 'button';
     shareAgain.addEventListener('click', shareType);
+    const copyReading = el('button', 'button ghost sa-copy-bottom', '📋 Copy this reading');
+    copyReading.type = 'button';
+    copyReading.addEventListener('click', () => copyReadingText(copyReading, chart, balance, strong, weak, advice, scoreToday));
     const nextStrip = el('nav', 'sa-result-next');
     nextStrip.setAttribute('aria-label', 'Next on this site');
     nextStrip.innerHTML = '<a href="/en/mbti/">MBTI chemistry pairing →</a>'
       + '<a href="/en/janggi/">One janggi move →</a>'
       + '<a href="/en/daily/">Five Korea questions today →</a>';
     const actions = el('div', 'sa-result-actions');
-    actions.append(shareAgain, nextStrip);
+    actions.append(shareAgain, copyReading, nextStrip);
     result.append(actions);
     status.textContent = '';
     shareButton.hidden = false;
   }
 
-  function readForm() {
-    const value = birthInput.value;
+  /* 결과 텍스트 복사 — 생년월일·출생시간은 문장에 넣지 않는다(오행 개수·일간·팁만). */
+  async function copyReadingText(btn, chart, balance, strong, weak, advice, scoreToday) {
+    const stem = STEMS[chart.pillars[2].s];
+    const totalChars = chart.pillars.length * 2;
+    const lines = [
+      'My saju reading (notopened.com)',
+      `Chart: strongest ${strong} (${balance[strong]}/${totalChars}), thinnest ${weak} (${balance[weak]}/${totalChars})`,
+      `Day master: ${stem[0]} ${stem[1]} — ${stem[2]}`,
+      `Today's score: ${scoreToday}/100`,
+      `To balance ${weak}: colour ${advice.color} · number ${advice.number} · one habit: ${advice.habit}`,
+      'No birth date or hour is included.',
+      'https://notopened.com/en/saju/'
+    ];
+    const text = lines.join('\n');
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (e) {
+      try {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        document.body.appendChild(area);
+        area.select();
+        ok = document.execCommand('copy');
+        area.remove();
+      } catch (err) { ok = false; }
+    }
+    if (btn) {
+      btn.textContent = ok ? '✓ Reading copied' : 'Copy blocked — select the text instead';
+      btn.classList.toggle('is-copied', ok);
+      window.setTimeout(() => {
+        btn.textContent = '📋 Copy this reading';
+        btn.classList.remove('is-copied');
+      }, 2600);
+    }
+  }
+
+  function readForm() {    const value = birthInput.value;
     if (!value) {
       status.textContent = 'Choose a birth date first.';
       return null;

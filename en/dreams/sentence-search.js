@@ -1490,7 +1490,41 @@ function renderSentenceSearch(raw) {
   });
 }
 
+/* 2026-12-10 2차: 처음 들어왔을 때·결과가 적을 때 바로 눌러 검색하는 인기 키워드 칩 */
+const DREAM_POPULAR = [
+  { label: 'teeth', sentence: 'My teeth fell out one by one' },
+  { label: 'snake', sentence: 'A big snake came into my house' },
+  { label: 'water', sentence: 'I was standing in deep clear water' },
+  { label: 'flying', sentence: 'I was flying over the city' },
+  { label: 'chased', sentence: 'Someone was chasing me and I could not run' },
+  { label: 'baby', sentence: 'I was holding a baby' },
+  { label: 'money', sentence: 'I found money on the street' },
+  { label: 'death', sentence: 'Someone in my family died' },
+  { label: 'exam', sentence: 'I was late for an exam' },
+  { label: 'spider', sentence: 'A spider was crawling on me' }
+];
+
+function renderPopularChips() {
+  const row = document.getElementById('dream-pop-row');
+  if (!row) return;
+  row.textContent = '';
+  DREAM_POPULAR.forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dream-pop-chip';
+    btn.textContent = item.label;
+    btn.setAttribute('aria-label', 'Search dreams about ' + item.label);
+    btn.addEventListener('click', () => {
+      sentenceInput.value = item.sentence;
+      renderSentenceSearch(item.sentence);
+      sentenceOut.scrollIntoView({ block: 'nearest' });
+    });
+    row.appendChild(btn);
+  });
+}
+
 if (sentenceForm) {
+  renderPopularChips();
   sentenceForm.addEventListener('submit', event => {
     event.preventDefault();
     const raw = sentenceInput.value.trim();
