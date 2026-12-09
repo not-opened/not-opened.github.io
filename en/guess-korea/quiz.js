@@ -99,7 +99,9 @@ const incoming = entries[0]?.split(',') || [];
 const selected = Object.hasOwn(packs,query.get('region')) ? query.get('region') : 'city';
 const match = entries.length===1 && new Set(incoming).size===incoming.length && Object.keys(packs).find(key=>packs[key].items.length===incoming.length && incoming.every(id=>byId.has(id)&&packs[key].items.includes(byId.get(id))));
 const pack = packs[match || selected];
-const deck = match ? incoming.map(id=>byId.get(id)) : pack.items;
+const themeDeck = match ? incoming.map(id=>byId.get(id)) : pack.items;
+let deck = themeDeck;
+let retryMode = false;
 const at = id => document.getElementById(id);
 const answerName = p => p.name || p.choices[p.correct];
 let index = 0, answers = [], streak = 0, best = 0, hintUsed = 0, hintThis = false;
@@ -220,10 +222,11 @@ function result(){
  at('gk-best').textContent=best;at('gk-total').textContent=deck.length;at('gk-acc').textContent=rate+'%';
  const key=progressKey(), prog=loadProgress(), prev=prog[key];
  const rec={right:right,total:deck.length,done:answers.length===deck.length,best:best,at:new Date().toISOString().slice(0,10)};
- const newBest=!prev||right>prev.right;
+ /* 2026-12-10 새벽 4차: 틀린 곳만 다시 푸는 라운드는 테마 최고 기록을 덮어쓰지 않는다. */
+ const newBest=!retryMode&&(!prev||right>prev.right);
  if(newBest){prog[key]=rec;saveProgress(prog);}
  const nbEl=at('gk-newbest');
- if(nbEl){nbEl.hidden=!newBest;nbEl.textContent=(prev?'↑ Best for this theme: '+right+'/'+deck.length:'↑ First result for this theme');}
+ if(nbEl){nbEl.hidden=retryMode||!newBest;nbEl.textContent=(prev?'↑ Best for this theme: '+right+'/'+deck.length:'↑ First result for this theme');}
  renderPackProgress();
  at('gk-hints').textContent=hintUsed?(hintUsed+' hint'+(hintUsed>1?'s':'')+' used — hints do not change your score.'):'No hints used — every choice was yours.';
  const order=['city','palaces','heritage','coast','all24'];
@@ -245,6 +248,11 @@ function result(){
  at('next-theme-note').textContent=np.items.length+' photos · best '+(prog[nextKey]?prog[nextKey].right+'/'+prog[nextKey].total:'not played yet');
  sideUpdate();
  at('summary').replaceChildren(...deck.map((p,i)=>make('li',(answers[i]?'Correct: ':'Missed: ')+answerName(p))));
+ /* 틀린 랜드마크만 다시 도전 버트 */
+ const missedCount=answers.filter(a=>a===false).length;
+ const retryBtn=at('retry-missed');
+ if(retryBtn){retryBtn.hidden=!missedCount;retryBtn.textContent='Retry missed places ('+missedCount+')';}
+ if(retryMode) at('result-title').textContent='Missed places: your round';
  at('sharing').textContent='';at('share-url').hidden=true;at('result-title').focus();
 }
 function link(){
@@ -268,13 +276,23 @@ at('hint').addEventListener('click',()=>{
  at('hint-status').textContent=(note?note+' ':'')+'One wrong choice is out — your score stays the same.';
  at('feedback').textContent='Hint: one wrong choice removed.'+(note?' '+note:'');
 });
-at('reset').addEventListener('click',()=>{index=0;answers=[];streak=0;best=0;hintUsed=0;draw(true);});
+at('reset').addEventListener('click',()=>{retryMode=false;deck=themeDeck;at('result-title').textContent=pack.name+': your score';index=0;answers=[];streak=0;best=0;hintUsed=0;draw(true);});
 at('share').addEventListener('click',async()=>{
  const url=link(), title='Guess Where in Korea: '+pack.name;
  if(navigator.share) try {await navigator.share({title,text:'Can you guess the same '+deck.length+' places?',url});return;} catch(error){if(error.name==='AbortError')return;}
  try {await navigator.clipboard.writeText(url);at('sharing').textContent='Challenge link copied.';} catch {
   const field=at('share-url');field.value=url;field.hidden=false;field.focus();field.select();at('sharing').textContent='Copy this link to send the exact same photos.';
  }
+});
+/* 2026-12-10 새벽 4차: 결과에서 틀린 랜드마크만 바로 다시 풀기 (세션 안에서만, 테마 최고 기록은 그대로) */
+at('retry-missed').addEventListener('click',()=>{
+ const missed=deck.filter((p,i)=>answers[i]===false);
+ if(!missed.length)return;
+ retryMode=true;deck=missed;index=0;answers=[];streak=0;best=0;hintUsed=0;hintThis=false;
+ at('results').hidden=true;at('quiz').hidden=false;
+ at('result-title').textContent='Missed places: your round';
+ draw(true);
+ at('feedback').textContent='Retrying '+missed.length+' missed place'+(missed.length===1?'':'s')+' — your theme best stays as it is.';
 });
 at('copy-result').addEventListener('click',async()=>{
  const right=answers.filter(Boolean).length, rate=Math.round(right/deck.length*100);

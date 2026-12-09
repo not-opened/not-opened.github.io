@@ -18,7 +18,12 @@
     next: (title) => `이어 읽기: ${title} →`,
     allRead: '모든 카드를 다 읽었어요 · 최신 카드 다시 보기 →',
     empty: '이 조건에 맞는 카드가 아직 없어요. 필터를 ‘전체’로 바꿔 보세요.',
-    noQuery: (q) => `‘${q}’에 맞는 카드가 없어요. 다른 낱말로 찾아보거나 검색어를 지워 보세요.`
+    noQuery: (q) => `‘${q}’에 맞는 카드가 없어요. 다른 낱말로 찾아보거나 검색어를 지워 보세요.`,
+    copySummary: '요약 복사',
+    copyLink: '링크 복사',
+    copiedSummary: '요약을 복사했어요.',
+    copiedLink: '링크를 복사했어요.',
+    copyFail: '복사가 안 됐어요. 제목을 길게 눌러 직접 복사해 주세요.'
   } : {
     all: 'All',
     unread: 'Unread only',
@@ -28,7 +33,12 @@
     next: (title) => `Continue: ${title} →`,
     allRead: 'You have read every card · open the latest again →',
     empty: 'No cards match this filter yet. Switch back to All.',
-    noQuery: (q) => `No cards match “${q}”. Try another word, or clear the search.`
+    noQuery: (q) => `No cards match “${q}”. Try another word, or clear the search.`,
+    copySummary: 'Copy summary',
+    copyLink: 'Copy link',
+    copiedSummary: 'Summary copied — paste it anywhere.',
+    copiedLink: 'Link copied.',
+    copyFail: 'Copy failed — long-press the title to copy it yourself.'
   };
   const list = document.querySelector('ol.archive');
   const tools = document.getElementById('archive-tools');
@@ -67,6 +77,51 @@
     };
   }).filter((c) => c.date);
   if (!cards.length) return;
+
+  /* 2026-12-10 새벽 4차: 카드 요약·링크 복사 버튼 (국문·영문 동일) */
+  const absolute = (href) => { try { return new URL(href, location.origin).href; } catch { return href || location.href; } };
+  function copyFallback(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch { return false; }
+  }
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch { /* fall through to the textarea fallback */ }
+    return copyFallback(text);
+  }
+  function addCopyRow(c) {
+    const row = document.createElement('div');
+    row.className = 'card-copy';
+    const status = document.createElement('span');
+    status.className = 'card-copy-status';
+    status.setAttribute('role', 'status');
+    const makeBtn = (label, build, doneText) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'card-copy-btn'; b.textContent = label;
+      b.addEventListener('click', async (e) => {
+        e.preventDefault(); e.stopPropagation();
+        const ok = await copyText(build());
+        status.textContent = ok ? doneText : T.copyFail;
+        if (ok) window.setTimeout(() => { if (status.textContent === doneText) status.textContent = ''; }, 4000);
+      });
+      return b;
+    };
+    row.append(
+      makeBtn(T.copySummary, () => `${c.title} — ${c.desc}\n${absolute(c.href)}`, T.copiedSummary),
+      makeBtn(T.copyLink, () => absolute(c.href), T.copiedLink),
+      status
+    );
+    c.li.append(row);
+  }
+  for (const c of cards) if (c.href) addCopyRow(c);
 
   /* --- 읽음 기록 --- */
   function loadRead() { return safeGet(READ_KEY, {}); }

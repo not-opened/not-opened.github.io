@@ -6,7 +6,7 @@
 <meta name="description" content="Play five questions about Korea daily: a landmark photo, food, travel, language and culture. A rotating bank of 150 questions, with exact-set sharing.">
 <link rel="canonical" href="https://notopened.com/en/daily/">
 <meta property="og:type" content="website"><meta property="og:title" content="Daily Korea Quiz"><meta property="og:description" content="Five quick questions: one photo, plus food, travel, language and culture."><meta property="og:url" content="https://notopened.com/en/daily/">
-<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="./daily.css?v=4"><script defer src="./bank.js"></script><script defer src="./tips-v2.js"></script><script defer src="./questions-food-v2.js"></script><script defer src="./questions-travel-v2.js"></script><script defer src="./questions-everyday-v2.js"></script><script defer src="./questions-culture-v2.js"></script><script defer src="./bank-v2.js"></script><script defer src="./daily-v2.js?v=7"></script>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="./daily.css?v=5"><script defer src="./bank.js"></script><script defer src="./tips-v2.js"></script><script defer src="./questions-food-v2.js"></script><script defer src="./questions-travel-v2.js"></script><script defer src="./questions-everyday-v2.js"></script><script defer src="./questions-culture-v2.js"></script><script defer src="./bank-v2.js"></script><script defer src="./daily-v2.js?v=8"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <style>.quiz-guide{margin-top:26px}.quiz-guide h2{margin-top:0}.quiz-guide h3{font-size:1.02rem;margin:16px 0 6px;letter-spacing:-.02em}.quiz-guide p,.quiz-guide li{color:var(--ink)}.quiz-guide ul{margin:6px 0 0;padding-left:1.15em}.quiz-guide li+li{margin-top:6px}
@@ -17,6 +17,14 @@
 .dl-weak a{color:#2f6b4f;font-weight:750;text-decoration:underline;text-underline-offset:3px}
 .dl-weak .dl-weak-score{color:var(--muted);font-variant-numeric:tabular-nums}
 #review-all{font-weight:800}
+/* 2026-12-10 새벽 4차: 세션 간 누적 오답 노트 */
+.dl-saved{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:0 0 13px;padding:11px 14px;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:13px;background:var(--white)}
+.dl-saved[hidden]{display:none!important}
+.dl-saved-copy{min-width:0}
+.dl-saved-copy strong{display:block;font-size:.95rem;color:var(--ink)}
+.dl-saved-copy span{display:block;margin-top:2px;font-size:.84rem;line-height:1.45;color:var(--muted)}
+.dl-saved .button{white-space:nowrap}
+@media(max-width:430px){.dl-saved .button{width:100%;justify-content:center}}
 @media(max-width:430px){#review-all{width:100%;justify-content:center}}</style>
 </head>
 <body>
@@ -29,6 +37,7 @@
 <noscript><p>This quiz needs JavaScript. You can still <a href="../travel/">browse the travel guides</a>.</p></noscript>
 <div class="dl-layout"><div class="dl-main">
 <div class="daily-banner" id="banner" hidden><div><strong id="day"></strong><span id="streak"></span></div><a id="today" href="./" hidden>Play today’s quiz</a></div>
+<div class="dl-saved" id="saved-bank" hidden><div class="dl-saved-copy"><strong>Saved missed questions</strong><span id="saved-note"></span></div><button class="button" type="button" id="saved-retry">Retry saved missed (0)</button></div>
 <div class="friend-challenge" id="friend" hidden><p class="eyebrow" id="friend-badge">Challenge from a friend</p><p id="friend-text"></p><a class="button gold" id="friend-play" href="./">Play the same five questions</a></div>
 <section class="quiz-panel" id="round" aria-labelledby="question" hidden>
 <div class="progress"><span id="count"></span><span class="dl-combo" id="combo" hidden></span><div class="meter" aria-hidden="true"><span id="meter"></span></div></div>
@@ -51,7 +60,7 @@
 <div class="daily-pick" id="daily-pick"><strong id="daily-pick-title">Today’s pick</strong> <span id="daily-pick-text"></span></div>
 <p class="dl-weak" id="dl-weak" hidden></p>
 <ul id="breakdown" class="summary"></ul>
-<div class="actions"><button class="button" type="button" id="review-all" hidden>Retry missed questions</button><button class="button" type="button" id="share">Send this quiz to a friend</button><button class="button ghost" type="button" id="copy-challenge">Copy challenge</button><button class="button ghost" type="button" id="replay">Play again</button></div>
+<div class="actions"><button class="button" type="button" id="review-all" hidden>Retry missed questions</button><button class="button" type="button" id="saved-retry-result" hidden>Retry saved missed (0)</button><button class="button" type="button" id="share">Send this quiz to a friend</button><button class="button ghost" type="button" id="copy-challenge">Copy challenge</button><button class="button ghost" type="button" id="replay">Play again</button></div>
 <p class="challenge-result" id="challenge-result" hidden></p>
 <p id="share-status" role="status" class="status"></p><input id="share-url" class="daily-share-url" type="url" aria-label="Copy this challenge link" readonly hidden>
 <div class="daily-sources"><a href="../guess-korea/?region=all">Try the landmark photo quiz</a><a href="../janggi/">Practice a Janggi position</a><a href="../travel/">Explore the travel guides</a></div>

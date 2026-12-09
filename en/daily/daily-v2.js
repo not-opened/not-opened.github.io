@@ -47,8 +47,70 @@ const drillDeck=drillCat?(()=>{
  }
  return out;
 })():null;
-const deck=drillDeck||dailyDeck;
+let deck=drillDeck||dailyDeck;
 const drill=!!drillDeck;
+
+/* 2026-12-10 새벽 4차: 세션 간 누적 오답 노트.
+   틀린 문제를 이 브라우저에만 쌓아 두고(문제 ID·문장·선택지 스냅숏), 다시 맞히면 지운다.
+   친구 도전 링크에는 아무것도 실리지 않는다. */
+const BANK_KEY='notopened-en-daily-bank-v1';
+const BANK_MAX=40;
+let savedMode=false;
+const questionId=q=>q.category+'|'+q.prompt;
+function loadBank(){
+ try{
+  const raw=JSON.parse(localStorage.getItem(BANK_KEY)||'[]');
+  if(!Array.isArray(raw))return [];
+  return raw.filter(x=>x&&typeof x.id==='string'&&typeof x.prompt==='string'&&Array.isArray(x.choices)&&Number.isInteger(x.correct)&&x.correct>=0&&x.correct<x.choices.length);
+ }catch{return [];}
+}
+function saveBank(list){
+ try{localStorage.setItem(BANK_KEY,JSON.stringify(list.slice(-BANK_MAX)));}catch{}
+ renderSaved();
+}
+function bankAdd(q){
+ if(drill||savedMode)return;
+ const id=questionId(q),list=loadBank();
+ if(list.some(x=>x.id===id))return;
+ list.push({
+  id,category:q.category,prompt:q.prompt,choices:[...q.choices],correct:q.correct,label:q.label,
+  description:q.description,reference:q.reference,takeaway:q.takeaway||'',
+  photo:q.photo?{image:q.photo.image,alt:q.photo.alt,author:q.photo.author||'',cropped:!!q.photo.cropped,license:q.photo.license||'',licenseUrl:q.photo.licenseUrl||'',factUrl:q.photo.factUrl||''}:null
+ });
+ saveBank(list);
+}
+function bankRemove(id){
+ const list=loadBank();
+ const next=list.filter(x=>x.id!==id);
+ if(next.length!==list.length)saveBank(next);
+}
+function savedDeckFromBank(){
+ return loadBank().map(x=>({category:x.category,prompt:x.prompt,choices:[...x.choices],correct:x.correct,label:x.label,
+  description:x.description,reference:x.reference,takeaway:x.takeaway||'',photo:x.photo?{...x.photo}:null}));
+}
+function renderSaved(){
+ const bar=$('saved-bank');if(!bar)return;
+ const n=loadBank().length;
+ const label='Retry saved missed ('+n+')';
+ const btn=$('saved-retry');
+ if(btn){btn.textContent=label;btn.disabled=!n;}
+ const resBtn=$('saved-retry-result');
+ if(resBtn){resBtn.hidden=!n||savedMode;resBtn.textContent=label;}
+ bar.hidden=!n;
+ const note=$('saved-note');
+ if(note)note.textContent=n+(n===1?' question you answered wrong stays here':' questions you answered wrong stay here')+' until you get them right.';
+}
+function startSaved(){
+ const list=savedDeckFromBank();
+ if(!list.length){showStatus('No saved questions yet — play a daily set and anything you miss lands here.');return;}
+ savedMode=true;deck=list;i=0;answers=[];streak=0;maxRun=0;
+ $('review-bar').hidden=true;reviewing=false;reviewIdx=-1;
+ buildQueue();updateBanner();draw(true);
+ showStatus('Practice round: '+list.length+' saved question'+(list.length===1?'':'s')+' — no daily score is saved.');
+}
+function showStatus(text){
+ const el=$('share-status');if(el)el.textContent=text||'';
+}
 const active=()=>chosen===current()&&VERSION===liveVersion(chosen);
 const nice=new Intl.DateTimeFormat('en',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
 const WEEKDAYS_LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -70,6 +132,11 @@ function records(store){
  }catch{return {};}
 }
 function updateBanner(){
+ if(savedMode){
+  $('banner').hidden=false;$('day').textContent='Saved missed questions';
+  $('streak').textContent=deck.length+' question'+(deck.length===1?'':'s')+' to clear · saved only in this browser';
+  $('today').hidden=true;sideUpdate();return;
+ }
  if(drill){
   $('banner').hidden=false;$('day').textContent='Practice · '+drillCat;
   $('streak').textContent='3 questions from this theme · not saved to your daily score';
@@ -115,7 +182,7 @@ function renderFriend(){
 }
 function saveScore(value){
  // 지난 날짜의 세트를 골라 풀어도 그날 점수로 저장해 Past daily sets 목록에 남긴다.
- if(drill)return;
+ if(drill||savedMode)return;
  const store=VERSION==='2'?NEW_STORE:OLD_STORE;
  const data=records(store);const p=key(chosen);
  try {localStorage.setItem(store,JSON.stringify({...data,[p]:Math.max(data[p]??0,value)}));}catch{}
@@ -231,6 +298,8 @@ function answer(k){
  if(reviewing)return;
  if(answers.length!==i)return;
  const q=deck[i],right=k===q.correct;answers.push(right);
+ /* 누적 오답 노트: 틀린 문제는 저장하고, 다시 맞히면 지운다. */
+ if(right)bankRemove(questionId(q));else bankAdd(q);
  if(right){streak++;maxRun=Math.max(maxRun,streak);}else{streak=0;}
  revealQuestion(i,k);
  comboUpdate();sideUpdate();
@@ -328,13 +397,17 @@ function renderRetryAll(){
 }
 function result(){
  const score=answers.filter(Boolean).length;saveScore(score);
+ renderSaved();
  reviewing=false;reviewIdx=-1;
  $('review-bar').hidden=true;
  const more=$('review-more');if(more)more.hidden=true;
  $('round').hidden=true;$('results').hidden=false;
  $('score').textContent=score+' / '+deck.length;
- const statBox=document.querySelector('#results .dl-stats');if(statBox)statBox.hidden=drill;
- $('daily-grade').textContent=drill?`Practice set · ${drillCat} — ${score} of ${deck.length}. This one is not saved to your daily score.`:
+ const statBox=document.querySelector('#results .dl-stats');if(statBox)statBox.hidden=drill||savedMode;
+ $('result-title').textContent=savedMode?'Saved missed questions: this round':'Your Daily Korea score';
+ const stillSaved=loadBank().length;
+ $('daily-grade').textContent=savedMode?`Saved round — ${score} of ${deck.length}. Right answers were cleared from your list${stillSaved?' · '+stillSaved+' still saved':' · your list is empty'}.`:
+  drill?`Practice set · ${drillCat} — ${score} of ${deck.length}. This one is not saved to your daily score.`:
   score===5?'Five out of five — a clean sweep. 🏆':
   score===4?'Four of five — very close. 🥇':
   score===3?'Three of five — a solid daily. 🥈':
@@ -367,7 +440,14 @@ function result(){
  $('friend').hidden=true;
 }
 $('next').addEventListener('click',()=>{if(reviewing)return;if(answers.length!==i+1)return;if(++i===deck.length)result();else draw(true);});
-$('replay').addEventListener('click',()=>{reviewing=false;reviewIdx=-1;$('review-bar').hidden=true;i=0;answers=[];streak=0;maxRun=0;draw(true);renderFriend();});
+$('replay').addEventListener('click',()=>{
+ reviewing=false;reviewIdx=-1;$('review-bar').hidden=true;
+ savedMode=false;deck=drillDeck||dailyDeck;i=0;answers=[];streak=0;maxRun=0;
+ buildQueue();updateBanner();draw(true);renderFriend();showStatus('');
+});
+const savedRetry=$('saved-retry'),savedRetryResult=$('saved-retry-result');
+if(savedRetry)savedRetry.addEventListener('click',startSaved);
+if(savedRetryResult)savedRetryResult.addEventListener('click',startSaved);
 $('review-back').addEventListener('click',backToScore);
 $('review-next-miss').addEventListener('click',nextMissed);
 const retryAll=$('review-all');
@@ -404,4 +484,4 @@ document.addEventListener('keydown',e=>{
   if(button&&!button.disabled){e.preventDefault();button.click();}
  }else if(answers.length===i+1&&e.key==='Enter'&&!(e.target.closest&&e.target.closest('button,a,input,textarea,select'))){e.preventDefault();$('next').click();}
 });
-updateBanner();renderFriend();renderArchive();draw();
+updateBanner();renderFriend();renderArchive();renderSaved();draw();

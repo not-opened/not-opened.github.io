@@ -187,3 +187,11 @@ html[lang="en"] .archive-page .archive li:first-child::before{content:'Latest ca
   .day-page article{padding:clamp(1.6rem,2.2vw,2.4rem)}
   .day-page article .lede{font-size:1.12rem}
 }
+
+/* 2026-12-10 새벽 4차: 카드 요약·링크 복사 */
+.card-copy{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .45rem;margin:.5rem 0 0}
+.card-copy-btn{min-height:36px;padding:.2rem .65rem;border:1px solid var(--line);border-radius:.6rem;background:#131f33;color:var(--muted);font:inherit;font-size:.8rem;font-weight:750;cursor:pointer}
+.card-copy-btn:hover,.card-copy-btn:focus-visible{border-color:rgba(255,229,145,.55);color:var(--ink)}
+.card-copy-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.card-copy-status{font-size:.78rem;color:#8fd6b5;line-height:1.4}
+.card-copy-status:empty{display:none}
