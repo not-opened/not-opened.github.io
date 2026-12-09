@@ -124,6 +124,18 @@
 .dream-next-links{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:10px}
 .dream-next-links a{display:inline-flex;align-items:center;min-height:38px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--paper);text-decoration:none;font-size:.88rem;font-weight:700}
 .dream-next-links a:hover{border-color:#47775c}
+/* 2026-12-10 새벽 5차: 다음 코너 카드(Today's Saju · Daily Quiz · Dream Hub) */
+.dream-next-corners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.dream-next-corners a{display:flex;align-items:flex-start;gap:8px;min-height:66px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none;color:inherit}
+.dream-next-corners a:hover{border-color:#47775c;background:var(--white)}
+.dream-next-corners a:focus-visible{outline:3px solid #a84824;outline-offset:2px}
+.dream-next-corners .corner-emoji{font-size:1.15rem;line-height:1.45}
+.dream-next-corners .corner-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dream-next-corners strong{font-size:.94rem;line-height:1.35;color:var(--ink)}
+.dream-next-corners small{font-size:.78rem;line-height:1.4;color:var(--muted)}
+.dream-next-more{margin:8px 0 0;font-size:.86rem;color:var(--muted)}
+.dream-next-more a{color:var(--green);font-weight:700}
+@media(max-width:640px){.dream-next-corners{grid-template-columns:1fr}.dream-next-corners a{align-items:center;min-height:60px}}
 @media (max-width:420px){.dream-recent{padding:12px}.dream-next{padding:14px}.dream-next-links a{width:100%;justify-content:center}}
 
 /* 2026-12-08 5차: 상세 78편 공통 브레드크럼 (허브 테마 필터와 이어지는 동선) */

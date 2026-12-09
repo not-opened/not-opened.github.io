@@ -66,6 +66,7 @@ function renderMiniProgress(p) {
 }
 function hintFor(p) {
   const piece = p.actor && p.actor[3] ? p.actor[3] : 'piece';
+  if (p.hint) return p.hint;
   if (p.note) return p.note;
   if (p.mode === 'escape') return 'Your general is in check. Find the point that takes it out of the attack — or blocks the line.';
   if (p.mode === 'mate') return `Look for the point where the ${piece} attacks the general and also covers the squares it could step to.`;

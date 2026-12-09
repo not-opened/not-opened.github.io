@@ -5,6 +5,7 @@
   "stageNo": 1,
   "name": "The chariot (차 / 車)",
   "task": "Move your Han chariot straight ahead without jumping a piece.",
+  "hint": "Your chariot has a clear run two points straight up its file — nothing stands between.",
   "mode": "only",
   "actor": [
    4,
@@ -49,6 +50,7 @@
   "stageNo": 1,
   "name": "The horse (마 / 馬)",
   "task": "Which L-shaped move has an open first step?",
+  "hint": "The first step upward is blocked, so look for the L-move whose first step goes right.",
   "mode": "only",
   "actor": [
    4,
@@ -93,6 +95,7 @@
   "stageNo": 1,
   "name": "The cannon (포 / 包)",
   "task": "Capture a Cho soldier by jumping exactly one piece.",
+  "hint": "The green soldier on your file is the one screen — the cannon jumps it and takes the red soldier beyond.",
   "mode": "only",
   "actor": [
    4,
@@ -161,6 +164,7 @@
   "stageNo": 1,
   "name": "The general (궁 / 漢 · 楚)",
   "task": "Which marked point is a legal one-point move for the general?",
+  "hint": "A general moves one point inside its nine-point palace; follow the palace line down the file.",
   "mode": "only",
   "actor": [
    4,
@@ -196,6 +200,7 @@
   "stageNo": 1,
   "name": "The elephant (상 / 象)",
   "task": "The elephant steps one point straight, then two points diagonally. Which route is clear?",
+  "hint": "Only one route has both diagonal points open — the one that starts with a step to the right.",
   "mode": "only",
   "actor": [
    4,
@@ -248,6 +253,7 @@
   "stageNo": 1,
   "name": "The guard (사 / 士)",
   "task": "Choose the one-point diagonal move that keeps the guard inside its palace.",
+  "hint": "A guard steps one point along a palace line — the corner and the palace centre are joined by one.",
   "mode": "only",
   "actor": [
    3,
@@ -292,6 +298,7 @@
   "stageNo": 1,
   "name": "The soldier (병 / 兵 · 卒)",
   "task": "The Han side (漢) moves toward the top of the board. Which move is legal for this soldier?",
+  "hint": "Han soldiers march up the board, but unlike a chess pawn one may also step sideways.",
   "mode": "only",
   "actor": [
    4,
@@ -327,6 +334,7 @@
   "stageNo": 2,
   "name": "Step off the chariot’s file",
   "task": "The general is in check. Which marked move gets it out of check?",
+  "hint": "A chariot only sweeps the file it stands on, so one file across is out of its line.",
   "mode": "escape",
   "actor": [
    4,
@@ -379,6 +387,7 @@
   "stageNo": 2,
   "name": "Leave the cannon’s line",
   "task": "The general is in check. Which marked move gets it out of check?",
+  "hint": "A cannon needs a screen to shoot; leaving its file ends the check.",
   "mode": "escape",
   "actor": [
    4,
@@ -439,6 +448,7 @@
   "stageNo": 2,
   "name": "Take the piece that checks",
   "task": "The general is in check. Which marked move ends the check?",
+  "hint": "The checking horse is undefended — your chariot can take it off the board.",
   "mode": "escape",
   "actor": [
    0,
@@ -499,6 +509,7 @@
   "stageNo": 2,
   "name": "Put a piece in the way",
   "task": "The general is in check. Which marked move stops the check?",
+  "hint": "Put a second piece on the file so the cannon's shot stops at it before reaching the general.",
   "mode": "escape",
   "actor": [
    0,
@@ -567,6 +578,7 @@
   "stageNo": 2,
   "name": "Two checks at once",
   "task": "The general is in check from two pieces. Which marked move escapes both?",
+  "hint": "You must leave both lines at once — the corner is off the chariot's file and off the cannon's rank.",
   "mode": "escape",
   "actor": [
    4,
@@ -635,6 +647,7 @@
   "stageNo": 3,
   "name": "Chariot mate",
   "task": "Han (漢) to move. Deliver checkmate in one move.",
+  "hint": "Check down the file; the four soldiers already cover every square beside the general.",
   "mode": "mate",
   "actor": [
    0,
@@ -711,6 +724,7 @@
   "stageNo": 3,
   "name": "Cannon mate",
   "task": "Han (漢) to move. Deliver checkmate in one move.",
+  "hint": "Use the soldier on the fourth rank as the screen and check with the cannon — the chariots hold the side files.",
   "mode": "mate",
   "actor": [
    6,
@@ -787,6 +801,7 @@
   "stageNo": 3,
   "name": "Horse mate",
   "task": "Han (漢) to move. Deliver checkmate in one move.",
+  "hint": "One horse jump covers the corner square the general would step to.",
   "mode": "mate",
   "actor": [
    1,
@@ -847,6 +862,7 @@
   "stageNo": 3,
   "name": "Boxed in by its own guards",
   "task": "Han (漢) to move. Deliver checkmate in one move.",
+  "hint": "The general's own guards block its side steps, so a check along the file is enough.",
   "mode": "mate",
   "actor": [
    8,
@@ -907,6 +923,7 @@
   "stageNo": 3,
   "name": "Soldier mate",
   "task": "Han (漢) to move. Deliver checkmate in one move.",
+  "hint": "Step the soldier in front of the general to check; the cannon covers the file beside the palace and the chariot guards the soldier.",
   "mode": "mate",
   "actor": [
    3,
@@ -975,6 +992,7 @@
   "stageNo": 3,
   "name": "Two horses and a chariot",
   "task": "Han (漢) to move. Deliver checkmate in one move.",
+  "hint": "Check on the file while the two horses cover both corner squares and the soldiers cover the steps beside them.",
   "mode": "mate",
   "actor": [
    0,
@@ -1051,6 +1069,7 @@
   "stageNo": 3,
   "name": "Chariot on the first rank",
   "task": "Han (漢) to move. Deliver checkmate in one move.",
+  "hint": "Swing the chariot to the first rank to check; the second rank is held and the soldier closes the square in front.",
   "mode": "mate",
   "actor": [
    8,
@@ -1111,6 +1130,7 @@
   "stageNo": 3,
   "name": "Horse mate from the right",
   "task": "Han (漢) to move. Deliver checkmate in one move.",
+  "hint": "The horse covers the corner — one chariot sweeps the second rank and the other holds the fourth file.",
   "mode": "mate",
   "actor": [
    7,
@@ -1171,6 +1191,7 @@
   "stageNo": 4,
   "name": "Horse fork",
   "task": "Han (漢) to move. Find the move that checks the general and attacks the chariot at the same time.",
+  "hint": "Find the point where the horse checks the general and also attacks the chariot on the fifth file.",
   "mode": "fork",
   "actor": [
    3,
@@ -1223,6 +1244,7 @@
   "stageNo": 4,
   "name": "Chariot double attack",
   "task": "Han (漢) to move. Find the move that checks the general and attacks the horse at the same time.",
+  "hint": "From the fourth file the chariot checks the general and hits the horse along the rank.",
   "mode": "fork",
   "actor": [
    0,
@@ -1275,6 +1297,7 @@
   "stageNo": 4,
   "name": "Open the chariot’s line",
   "task": "Han (漢) to move. Move the soldier so that the chariot behind it gives check.",
+  "hint": "Step the soldier aside so the chariot behind it checks down the file.",
   "mode": "discover",
   "actor": [
    4,
@@ -1327,6 +1350,7 @@
   "stageNo": 4,
   "name": "Cannon switch",
   "task": "Han (漢) to move. Find the move that checks the general and lines up on the chariot too.",
+  "hint": "The soldier below is the screen: the cannon checks the file and also reaches the chariot through the soldier on the rank.",
   "mode": "fork",
   "actor": [
    6,
@@ -1395,6 +1419,7 @@
   "stageNo": 4,
   "name": "Soldier fork in the palace",
   "task": "Han (漢) to move. One soldier step checks the general and attacks the cannon.",
+  "hint": "One soldier step forward checks the general, and its sideways reach also covers the cannon.",
   "mode": "fork",
   "actor": [
    3,

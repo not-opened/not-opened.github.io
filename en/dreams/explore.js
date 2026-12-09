@@ -70,14 +70,38 @@
         sec.append(ul);
       }
       const row = document.createElement('div');
-      row.className = 'dream-next-links';
-      [['/en/saju/', 'Saju in five elements'], ['/en/daily/', 'Daily Korea Quiz'], ['/en/mbti/', 'MBTI chemistry'], ['/en/today/', 'Korea Today']].forEach(([href, text]) => {
+      row.className = 'dream-next-corners';
+      [['/en/saju/', '🔮', "Today's Saju", 'Five elements, today’s colour and direction'],
+        ['/en/daily/', '🧠', 'Daily Quiz', 'Five questions, plus a review of what you miss'],
+        ['/en/dreams/', '🌙', 'Dream Hub', 'All 78 guides, searchable by a sentence']].forEach(([href, emoji, label, sub]) => {
         const a = document.createElement('a');
         a.href = href;
-        a.textContent = text;
+        const em = document.createElement('span');
+        em.className = 'corner-emoji';
+        em.setAttribute('aria-hidden', 'true');
+        em.textContent = emoji;
+        const body = document.createElement('span');
+        body.className = 'corner-body';
+        const strong = document.createElement('strong');
+        strong.textContent = label;
+        const small = document.createElement('small');
+        small.textContent = sub;
+        body.append(strong, small);
+        a.append(em, body);
         row.append(a);
       });
       sec.append(row);
+      const more = document.createElement('p');
+      more.className = 'dream-next-more';
+      more.append(document.createTextNode('More English corners: '));
+      [['/en/mbti/', 'MBTI chemistry'], ['/en/today/', 'Korea Today']].forEach(([href, text], idx) => {
+        if (idx) more.append(document.createTextNode(' · '));
+        const a = document.createElement('a');
+        a.href = href;
+        a.textContent = text;
+        more.append(a);
+      });
+      sec.append(more);
       article.append(sec);
 
       /* 2026-12-09 round 6: recently viewed dreams on detail pages (max 4). */
