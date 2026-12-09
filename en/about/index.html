@@ -19,6 +19,19 @@
 .prose th,.prose td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
 .prose th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .prose td strong{color:var(--ink)}
+/* 2026-12-10 8차: 560px 미만에서는 저장 표를 카드형으로 펼쳐 가로 스크롤 없이 읽게 */
+@media (max-width:559px){
+  .prose table{display:block;min-width:0;font-size:.86rem}
+  .prose table thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .prose table tbody{display:grid;gap:8px}
+  .prose table tr{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+  .prose table td{display:block;padding:0;border:0}
+  .prose table td+td{margin-top:7px;padding-top:7px;border-top:1px dashed rgba(148,163,184,.3)}
+  .prose table td::before{display:block;margin-bottom:1px;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .prose table td:nth-child(2)::before{content:"Kept in this browser"}
+  .prose table td:nth-child(3)::before{content:"Sent anywhere?"}
+  .prose table td:first-child strong{font-size:1rem}
+}
 
 /* ---------------------------------------------------- Desktop layout + trust cards (2026-12-07, 2026-12-08 4차) */
 .about-layout{width:min(100% - 32px,700px);margin-inline:auto;display:block}
@@ -172,6 +185,7 @@
 <h2 id="recent">What changed recently</h2>
 <p>The last review added these, with the question counts unchanged (24 photo questions, 25 Janggi positions, 78 dream guides).</p>
 <ul>
+<li><strong>English home (10 Dec 2026)</strong> — the <em>Pick up where you left off</em> block now says how many daily-quiz questions are waiting in your saved list, and <em>Retry N saved</em> opens that review directly.</li>
 <li><strong>Daily quiz (10 Dec 2026)</strong> — missed questions are now saved between visits, with a <em>Retry saved missed (N)</em> button on the first screen and on the result; a right answer removes the question from the saved list.</li>
 <li><strong>Photo quiz (10 Dec 2026)</strong> — the result screen can replay only the places you missed, and your theme best is left untouched by that replay.</li>
 <li><strong>Korea Today (10 Dec 2026)</strong> — search across card titles, topics and summaries, plus <em>Copy summary</em> and <em>Copy link</em> buttons on each card.</li>

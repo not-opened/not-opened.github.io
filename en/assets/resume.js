@@ -28,6 +28,13 @@
 
   var rows = [];
 
+  /* Saved missed questions — the daily quiz's own review list (round 4).
+     Read-only: the home page only counts them and links to the retry. */
+  var bank = read('notopened-en-daily-bank-v1', []);
+  var due = Array.isArray(bank) ? bank.filter(function (x) {
+    return isObject(x) && typeof x.id === 'string' && typeof x.prompt === 'string';
+  }).length : 0;
+
   /* Daily Korea Quiz — records are { 'YYYY-MM-DD': 0..5 } per version store. */
   (function () {
     var merged = {};
@@ -42,7 +49,7 @@
       });
     });
     var days = Object.keys(merged);
-    if (!days.length) return;
+    if (!days.length && !due) return;
     var today = merged[dayKey(0)];
     var start = (today == null) ? 1 : 0;
     var streak = 0;
@@ -50,15 +57,16 @@
     var best = days.reduce(function (m, d) { return Math.max(m, merged[d]); }, 0);
     var parts = [];
     if (today != null) parts.push(today + ' of 5 today');
-    else parts.push('Best ' + best + ' of 5');
+    else if (days.length) parts.push('Best ' + best + ' of 5');
     if (streak >= 2) parts.push(streak + '-day streak');
-    else if (today == null) parts.push(days.length + ' ' + plural(days.length, 'day') + ' played');
+    else if (today == null && days.length) parts.push(days.length + ' ' + plural(days.length, 'day') + ' played');
+    if (due) parts.push(due + ' to review');
     rows.push({
-      href: './daily/',
+      href: due ? './daily/?saved=1' : './daily/',
       icon: '📅',
       name: 'Daily Korea Quiz',
       detail: parts.join(' · '),
-      go: (today != null ? 'See your result' : 'Play today’s set')
+      go: due ? 'Retry ' + due + ' saved' : (today != null ? 'See your result' : 'Play today’s set')
     });
   })();
 

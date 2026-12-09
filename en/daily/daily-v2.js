@@ -491,3 +491,9 @@ document.addEventListener('keydown',e=>{
  }else if(answers.length===i+1&&e.key==='Enter'&&!(e.target.closest&&e.target.closest('button,a,input,textarea,select'))){e.preventDefault();$('next').click();}
 });
 updateBanner();renderFriend();renderArchive();renderSaved();draw();
+/* 2026-12-10 새벽 8차: 영문 허브 'Pick up where you left off'의 'Retry N saved'가 복습을 바로 열도록 ?saved=1을 받는다.
+   저장된 오답이 있을 때만 시작하고, 주소에서는 값을 지워 새로고침이 복습을 다시 열지 않게 한다. */
+if(query.get('saved')==='1'&&loadBank().length){
+ startSaved();
+ try{const u=new URL(location.href);u.searchParams.delete('saved');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch{}
+}
