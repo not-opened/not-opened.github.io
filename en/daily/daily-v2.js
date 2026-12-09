@@ -99,6 +99,12 @@ function renderSaved(){
  bar.hidden=!n;
  const note=$('saved-note');
  if(note)note.textContent=n+(n===1?' question you answered wrong stays here':' questions you answered wrong stay here')+' until you get them right.';
+ /* 복습 중에 오답 목록이 줄면 상단 안내 숫자도 바로 맞춘다. */
+ if(savedMode){
+  const streakEl=$('streak'), dayEl=$('day');
+  if(dayEl)dayEl.textContent='Saved missed questions';
+  if(streakEl)streakEl.textContent=n?n+' saved question'+(n===1?'':'s')+' to clear · saved only in this browser':'All saved questions cleared — your list is empty.';
+ }
 }
 function startSaved(){
  const list=savedDeckFromBank();
@@ -420,7 +426,7 @@ function result(){
  $('dl-daystreak-result').textContent=dayStreak;
  const streakNote=$('dl-streak-note');
  if(streakNote){
-  streakNote.hidden=drill;
+  streakNote.hidden=drill||savedMode;
   streakNote.textContent=dayStreak>=2?`🔥 ${dayStreak}-day streak — play tomorrow to keep it going.`:
    dayStreak===1?'Day 1 of your streak — come back tomorrow to make it 2.':
    'Play tomorrow to start a day streak.';
