@@ -337,7 +337,9 @@ function draw(focus) {
   renderReviewButton();
   const clearedHere = puzzles.filter(x => x.stage === p.stage && cleared.has(x.id)).length;
   const stageTotal = puzzles.filter(x => x.stage === p.stage).length;
-  by('meter').style.width = (clearedHere / stageTotal * 100) + '%';
+  by('meter').style.width = review
+    ? ((reviewIdx + 1) / review.length * 100) + '%'
+    : (clearedHere / stageTotal * 100) + '%';
   by('stage-note').textContent = `${p.stage}: ${clearedHere} of ${stageTotal} cleared`;
   by('lesson-title').textContent = p.name;
   by('task').textContent = p.task;
@@ -620,13 +622,14 @@ const reviewBtn = by('review-missed');
 if (reviewBtn) reviewBtn.addEventListener('click', startReview);
 const reviewExit = by('review-exit');
 if (reviewExit) reviewExit.addEventListener('click', exitReview);
-by('again').addEventListener('click', () => { i = 0; draw(true); });
+by('again').addEventListener('click', () => { review = null; reviewIdx = 0; i = 0; draw(true); });
 for (const id of ['quick-start', 'quick-start-2']) {
   const quick = by(id);
   if (!quick) continue;
   quick.addEventListener('click', event => {
     if (!puzzles.length) return; // anchor fallback while positions load
     event.preventDefault();
+    review = null; reviewIdx = 0;
     const first = puzzles.findIndex(p => !cleared.has(p.id));
     i = first === -1 ? 0 : first;
     draw(true);
@@ -634,6 +637,7 @@ for (const id of ['quick-start', 'quick-start-2']) {
   });
 }
 by('restart-stage').addEventListener('click', () => {
+  review = null; reviewIdx = 0;
   const stage = puzzles[i].stage;
   const first = puzzles.findIndex(p => p.stage === stage);
   i = first === -1 ? 0 : first;
