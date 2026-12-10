@@ -6,9 +6,30 @@
     el.hidden = !(today > el.dataset.eventEnd);
   }
 
+  /* 2026-12-11 새벽 3차: 카드 상세의 주제(‘여행 ·’)를 눌러 같은 주제 카드만 모아 보게 한다. */
+  const KO = document.documentElement.lang === 'ko';
+  function linkDayTopic() {
+    const meta = document.querySelector('article .meta, article > .meta');
+    if (!meta) return;
+    const first = meta.firstChild;
+    if (!first || first.nodeType !== 3) return;
+    const m = String(first.nodeValue || '').match(/^\s*([^·]+?)\s*·\s*(.*)$/);
+    if (!m) return;
+    const topic = m[1].trim();
+    if (!topic) return;
+    const a = document.createElement('a');
+    a.className = 'topic-link';
+    a.href = (KO ? '/today/' : '/en/today/') + '?tag=' + encodeURIComponent(topic);
+    a.textContent = topic;
+    a.setAttribute('aria-label', KO ? topic + ' 카드만 모아 보기' : 'See only ' + topic + ' cards');
+    a.title = a.getAttribute('aria-label');
+    const tail = document.createTextNode(' · ' + m[2]);
+    first.replaceWith(a, tail);
+  }
+  if (!document.body.classList.contains('archive-page')) { linkDayTopic(); return; }
+
   /* 2026-12-08 새벽 2차: 지난 카드 읽음 표시 · 연속 방문 · 주제 필터 (국문 목록에서만, 브라우저 저장 전용) */
   if (!document.body.classList.contains('archive-page')) return;
-  const KO = document.documentElement.lang === 'ko';
   const T = KO ? {
     all: '전체',
     unread: '안 읽은 카드만 보기',
@@ -156,6 +177,10 @@
   const counts = new Map();
   for (const c of cards) for (const t of c.tags) counts.set(t, (counts.get(t) || 0) + 1);
   let activeTag = T.all;
+  /* 2026-12-11 새벽 3차: /today/?tag=여행 처럼 주제·검색을 주소로 공유할 수 있게 한다. */
+  const startParams = new URLSearchParams(location.search);
+  const startTag = startParams.get('tag');
+  if (startTag && counts.has(startTag)) activeTag = startTag;
   const filters = document.getElementById('archive-filters');
   const chip = (label, count) => {
     const b = document.createElement('button');
@@ -203,6 +228,8 @@
     syncQuery(); render();
     if (queryInput) queryInput.focus();
   });
+  const startQuery = startParams.get('q');
+  if (startQuery && queryInput) { queryInput.value = startQuery; syncQuery(); }
 
   function render() {
     const read = loadRead();
@@ -254,6 +281,13 @@
         if (readCount) continueLink.textContent = T.allRead;
         if (readCount && cards[0]) continueLink.href = cards[0].href;
       }
+    }
+    if (window.history && history.replaceState) {
+      const params = new URLSearchParams();
+      if (activeTag !== T.all) params.set('tag', activeTag);
+      if (query) params.set('q', query);
+      const qs = params.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     }
     const empty = document.getElementById('archive-empty');
     if (!shown && !empty) {

@@ -42,6 +42,14 @@
 .faq h3{font-size:1rem;margin:14px 0 2px}
 .faq p{margin:0 0 6px}
 </style>
+<style id="janggi-review-1211">/* 2026-12-11 새벽 3차: 틀린 문제만 모아 다시 풀기 */
+.review-missed{margin:8px 0 0;width:100%;justify-content:center;font-weight:800}
+.review-missed[hidden]{display:none}
+.review-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;padding:8px 10px;border:1px solid #cbb87a;border-radius:12px;background:#fdf8e5;font-size:.85rem;font-weight:750;color:#5c4a1a}
+.review-bar[hidden]{display:none}
+.review-bar #review-pos{min-width:0}
+.review-bar .button{margin:0;padding:6px 10px;font-size:.8rem;min-height:36px}
+</style>
 <style id="janggi-r2">/* 2026-12-07: streak summary, hint toggle, piece score card, desktop sidebar layout. */
 .practice-layout{display:block}
 .round-summary{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:0 0 12px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#eef4e6,#fffdf7)}
@@ -152,7 +160,7 @@
   .mp-track i{transition:none}
 }
 </style>
-<script defer src="./practice.js?v=7"></script>
+<script defer src="./practice.js?v=8"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <link rel="stylesheet" href="/en/assets/content-share.css">
@@ -187,11 +195,13 @@
 </div>
 <h2 id="stages-title-2" style="font-size:1rem;margin:4px 0 8px">Four stages</h2>
 <div id="stages"></div>
+<button class="button ghost review-missed" id="review-missed" type="button" hidden>Review the positions you missed</button>
 <p class="stage-total">Progress is saved in this browser only. <span id="total"></span></p>
 </section>
 <p class="stage-note" id="stage-note"></p>
 <section class="lesson" id="lesson" aria-labelledby="lesson-title" hidden>
 <div class="progress"><span id="count"></span><div class="meter" aria-hidden="true"><span id="meter"></span></div></div>
+<div class="review-bar" id="review-bar" hidden><span id="review-pos" role="status"></span><button class="button ghost" id="review-exit" type="button">Exit review</button></div>
 <h2 id="lesson-title" tabindex="-1"></h2><p id="task"></p><p id="note" hidden></p>
 <div id="hint-box" hidden></div>
 <div aria-label="Practice board" id="board" class="board" role="group"></div>

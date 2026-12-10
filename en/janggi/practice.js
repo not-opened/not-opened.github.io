@@ -16,6 +16,11 @@ let bestStreak = 0;
 let hinted = new Set();
 /* 2026-12-09 3차: 이번 문제에서 몇 번 만에 맞혔는지 (첫 시도 표시용) */
 let tries = 0;
+/* 2026-12-11 새벽 3차: 틀린 문제를 모아 두고 다시 푸는 복습 목록 (브라우저에만 저장) */
+const MISSED_KEY = 'notopened-janggi-missed-v1';
+let missed = new Set();
+let review = null;   // 복습 중이면 다시 풀 문제 id 목록
+let reviewIdx = 0;
 function loadStreak() {
   try {
     const raw = JSON.parse(localStorage.getItem(STREAK_KEY) || '{}');
@@ -156,6 +161,38 @@ function renderHintBox(p) {
   box.hidden = false;
 }
 
+function loadMissed() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(MISSED_KEY) || '[]');
+    missed = new Set(Array.isArray(raw) ? raw.filter(x => typeof x === 'string') : []);
+  } catch (e) {
+    missed = new Set();
+  }
+}
+function saveMissed() {
+  try {
+    localStorage.setItem(MISSED_KEY, JSON.stringify([...missed].slice(-50)));
+  } catch (e) { /* private mode: the list just will not persist */ }
+}
+function renderReviewButton() {
+  const btn = by('review-missed');
+  if (!btn) return;
+  const n = missed.size;
+  btn.hidden = n === 0 || !!review;
+  btn.textContent = n === 1 ? 'Review the 1 position you missed' : `Review the ${n} positions you missed`;
+  btn.setAttribute('aria-label', n === 1
+    ? 'Review the one position you answered wrong'
+    : `Review the ${n} positions you answered wrong`);
+}
+function renderReviewBar() {
+  const bar = by('review-bar');
+  if (!bar) return;
+  if (!review) { bar.hidden = true; return; }
+  bar.hidden = false;
+  const pos = by('review-pos');
+  if (pos) pos.textContent = `Reviewing missed positions · ${reviewIdx + 1} of ${review.length}`;
+}
+
 function loadCleared() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
@@ -250,6 +287,7 @@ function renderStages() {
     b.innerHTML = `<span>${stage}</span><span class="stage-count">${clearedCount}/${items.length}</span>`;
     b.setAttribute('aria-label', `Practice ${stage}, ${clearedCount} of ${items.length} cleared`);
     b.addEventListener('click', () => {
+      review = null; reviewIdx = 0; renderReviewBar(); renderReviewButton();
       const target = puzzles.findIndex(p => p.stage === stage && !cleared.has(p.id));
       i = target === -1 ? puzzles.indexOf(items[0]) : target;
       draw(true);
@@ -292,7 +330,11 @@ function draw(focus) {
   renderSummary();
   by('coach').textContent = 'Choose A, B or C on the board or below.';
   by('coach').className = 'reveal coach';
-  by('count').textContent = `${p.stage} · ${i + 1} of ${puzzles.length}`;
+  by('count').textContent = review
+    ? `Review · ${reviewIdx + 1} of ${review.length}`
+    : `${p.stage} · ${i + 1} of ${puzzles.length}`;
+  renderReviewBar();
+  renderReviewButton();
   const clearedHere = puzzles.filter(x => x.stage === p.stage && cleared.has(x.id)).length;
   const stageTotal = puzzles.filter(x => x.stage === p.stage).length;
   by('meter').style.width = (clearedHere / stageTotal * 100) + '%';
@@ -356,6 +398,9 @@ function attempt(j, target) {
   const p = puzzles[i], c = p.choices[j];
   if (!c.ok) {
     tries += 1;
+    missed.add(p.id);
+    saveMissed();
+    renderReviewButton();
     by('coach').innerHTML = `<strong class="coach-lead">Not quite — attempt ${tries + 1}.</strong> <span class="exp-lead">${escapeHtml(c.tip)}</span>`;
     by('coach').className = 'reveal coach bad';
     target.classList.add('no');
@@ -370,6 +415,7 @@ function attempt(j, target) {
   done = true;
   cleared.add(p.id);
   saveCleared();
+  if (missed.delete(p.id)) { saveMissed(); renderReviewButton(); }
   if (!hinted.has(p.id)) { streak += 1; bestStreak = Math.max(bestStreak, streak); saveStreak(); }
   renderSummary();
   renderSolveMeta({ firstTry, usedHint: hinted.has(p.id) });
@@ -383,9 +429,20 @@ function attempt(j, target) {
   more.textContent = i + 1 === puzzles.length ? 'See your progress' : 'Next puzzle';
   more.hidden = true;
   renderNextRoutes(p);
-  const firstRoute = document.querySelector('#route-grid a, #route-grid button');
-  if (firstRoute) firstRoute.focus();
-  else { more.hidden = false; more.focus(); }
+  if (review) {
+    /* 복습 중에는 다음 동선 대신 복습 목록의 다음 문제로만 이어진다. */
+    by('next-routes').hidden = true;
+    const left = review.length - reviewIdx - 1;
+    more.hidden = false;
+    more.textContent = left > 0
+      ? `Next missed position (${left} left)`
+      : 'Finish review';
+    more.focus();
+  } else {
+    const firstRoute = document.querySelector('#route-grid a, #route-grid button');
+    if (firstRoute) firstRoute.focus();
+    else { more.hidden = false; more.focus(); }
+  }
   renderStages();
 }
 
@@ -502,8 +559,49 @@ function renderNextRoutes(p) {
 }
 function advance() {
   if (!done) return;
+  if (review) {
+    reviewIdx += 1;
+    if (reviewIdx >= review.length) { endReview(); return; }
+    const nextId = review[reviewIdx];
+    const at = puzzles.findIndex(x => x.id === nextId);
+    i = at === -1 ? 0 : at;
+    draw(true);
+    return;
+  }
   if (++i === puzzles.length) { by('lesson').hidden = true; by('finish').hidden = false; by('finish-title').focus(); }
   else draw(true);
+}
+
+/* 2026-12-11 새벽 3차: 틀린 문제만 모아 다시 풀기 */
+function startReview() {
+  const list = puzzles.filter(p => missed.has(p.id)).map(p => p.id);
+  if (!list.length) { renderReviewButton(); return; }
+  review = list;
+  reviewIdx = 0;
+  i = puzzles.findIndex(x => x.id === review[0]);
+  draw(true);
+  by('lesson').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function endReview() {
+  const doneCount = review ? review.length : 0;
+  review = null;
+  reviewIdx = 0;
+  renderReviewBar();
+  renderReviewButton();
+  const next = puzzles.findIndex(p => !cleared.has(p.id));
+  i = next === -1 ? 0 : next;
+  draw(true);
+  const note = by('stage-note');
+  if (note) note.textContent = missed.size
+    ? `Review finished · ${doneCount} position${doneCount === 1 ? '' : 's'} revisited, ${missed.size} still saved.`
+    : `Review finished · ${doneCount} position${doneCount === 1 ? '' : 's'} revisited. Nothing is left in the review list.`;
+}
+function exitReview() {
+  review = null;
+  reviewIdx = 0;
+  renderReviewBar();
+  renderReviewButton();
+  draw(true);
 }
 const shareResult = by('share-result');
 if (shareResult) shareResult.addEventListener('click', () => {
@@ -518,6 +616,10 @@ if (shareResult) shareResult.addEventListener('click', () => {
   }
 });
 by('continue').addEventListener('click', advance);
+const reviewBtn = by('review-missed');
+if (reviewBtn) reviewBtn.addEventListener('click', startReview);
+const reviewExit = by('review-exit');
+if (reviewExit) reviewExit.addEventListener('click', exitReview);
 by('again').addEventListener('click', () => { i = 0; draw(true); });
 for (const id of ['quick-start', 'quick-start-2']) {
   const quick = by(id);
@@ -541,6 +643,10 @@ by('reset-progress').addEventListener('click', () => {
   if (!window.confirm('Clear the puzzles you have already solved on this device?')) return;
   cleared = new Set();
   saveCleared();
+  missed = new Set();
+  saveMissed();
+  review = null;
+  reviewIdx = 0;
   i = 0;
   by('finish').hidden = true;
   draw(true);
@@ -558,6 +664,9 @@ fetch('./puzzles.json', { cache: 'no-cache' })
   .then(data => {
     if (!Array.isArray(data) || !data.length) throw new Error('empty');
     puzzles = data;
+    loadMissed();
+    missed = new Set([...missed].filter(id => puzzles.some(p => p.id === id)));
+    renderReviewButton();
     const keys = new URLSearchParams(window.location.search).getAll('puzzle');
     const sharedIndex = keys.length === 1 ? puzzles.findIndex(p => p.id === keys[0]) : -1;
     if (sharedIndex >= 0) i = sharedIndex;

@@ -423,24 +423,44 @@
     }
     const nextAvg = Math.round(nextDays.reduce((a, b) => a + b, 0) / nextDays.length);
 
-    const grid = el('div', 'sa-scores');
-    for (const [label, value, note] of [
-      ['Today', scoreToday, `${STEMS[todayInfo.stem][2]} day · thinning ${weak}`],
-      ['This week', weekAvg, `best: ${labelOf(best.info.label)} (${best.score})`],
-      ['Next week', nextAvg, 'seven days from today']
-    ]) {
-      const cell = el('div', 'sa-score-card');
-      cell.append(el('span', 'sa-score-label', label));
-      cell.append(el('strong', 'sa-score-value', String(value)));
-      const bar = el('div', 'sa-score-bar');
-      const fill = el('span');
-      fill.style.width = value + '%';
-      bar.append(fill);
-      cell.append(bar);
-      cell.append(el('small', '', note));
-      grid.append(cell);
-    }
+    /* 2026-12-11 새벽 3차: 오늘 카드 하나에 이어, 앞으로 엿새를 날짜별로 한 줄에 보여 준다.
+       같은 달력 놀이(60일 주기)를 쓰는 값이라 새로 저장하는 정보는 없다. */
+    const grid = el('div', 'sa-scores is-single');
+    const todayCell = el('div', 'sa-score-card');
+    todayCell.append(el('span', 'sa-score-label', 'Today'));
+    todayCell.append(el('strong', 'sa-score-value', String(scoreToday)));
+    const bar = el('div', 'sa-score-bar');
+    const fill = el('span');
+    fill.style.width = scoreToday + '%';
+    bar.append(fill);
+    todayCell.append(bar);
+    todayCell.append(el('small', '', `${STEMS[todayInfo.stem][2]} day · thinning ${weak}`));
+    grid.append(todayCell);
     daily.append(grid);
+
+    const weekBox = el('div', 'sa-week');
+    weekBox.append(el('p', 'sa-week-title', 'Next six days'));
+    const strip = el('div', 'sa-week-grid');
+    strip.setAttribute('role', 'list');
+    const bestKey = best.info.key;
+    for (const d of weekDays) {
+      const dow = WEEKDAYS[d.info.label.getDay()].slice(0, 3);
+      const element = STEMS[d.info.stem][2];
+      const cell = el('div', 'sa-week-day' + (d.info.key === bestKey ? ' is-best' : ''));
+      cell.setAttribute('role', 'listitem');
+      cell.setAttribute('aria-label', `${WEEKDAYS[d.info.label.getDay()]} ${labelOf(d.info.label)}: ${element} day, ${d.score}`);
+      if (d.info.key === bestKey) cell.title = `Best day this week: ${labelOf(d.info.label)} (${d.score})`;
+      cell.append(el('span', 'sa-week-dow', dow));
+      cell.append(el('span', 'sa-week-date', String(d.info.label.getDate())));
+      const dot = el('span', 'sa-week-el');
+      dot.style.background = ELEMENT_META[element].color;
+      cell.append(dot);
+      cell.append(el('span', 'sa-week-score', String(d.score)));
+      strip.append(cell);
+    }
+    weekBox.append(strip);
+    weekBox.append(el('p', 'sa-week-sum', `This week averages ${weekAvg} · best ${labelOf(best.info.label)} (${best.score}) · next week ${nextAvg}.`));
+    daily.append(weekBox);
     const adj = el('p', 'sa-advice');
     adj.textContent = `This week, the chart is short on ${weak}. The traditional ways to top it up are ${advice.color}, the number ${advice.number}, and ${advice.habit}. Treat the score as a game with a calendar, not a forecast.`;
     daily.append(adj);

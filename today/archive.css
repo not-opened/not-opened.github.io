@@ -195,3 +195,7 @@ html[lang="en"] .archive-page .archive li:first-child::before{content:'Latest ca
 .card-copy-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .card-copy-status{font-size:.78rem;color:#8fd6b5;line-height:1.4}
 .card-copy-status:empty{display:none}
+
+/* 2026-12-11 새벽 3차: 카드 상세 주제 → 같은 주제 카드 목록(?tag=) 링크 */
+.day-page .meta .topic-link{display:inline-flex;align-items:center;min-height:28px;padding:0 .1rem;color:inherit;font-weight:700;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:rgba(255,229,145,.55);text-underline-offset:.22em}
+.day-page .meta .topic-link:hover,.day-page .meta .topic-link:focus-visible{color:var(--accent);text-decoration-color:var(--accent)}
