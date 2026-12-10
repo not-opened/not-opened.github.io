@@ -6,6 +6,7 @@
   const fields = get('birth-fields'), birth = get('birth-date');
   const known = get('time-known'), clock = get('birth-clock');
   const time = get('birth-time'), zone = get('birth-zone'), payload = get('form-question');
+  const DREAM_PREFILL = 'Last night I dreamed that ';
   const dreamHint = hint.textContent;
   const dayMs = 86400000;
   const stems = '甲乙丙丁戊己庚辛壬癸', branches = '子丑寅卯辰巳午未申酉戌亥';
@@ -81,7 +82,27 @@
 
   const isSaju = () => form.elements.askTopic.value === 'saju';
   const isPersonal = () => isSaju() && form.elements.sajuStyle.value === 'personal';
-  if (new URLSearchParams(location.search).get('topic') === 'saju') form.elements.askTopic.value = 'saju';
+  /* 2026-12-11 새벽 5차: /en/dreams/?topic=dream 처럼 주제만 주소로 넘겨 받아 첫 선택지를 맞춘다.
+     주소에는 주제 이름만 들어가고 생년월일·출생시간·이름은 담지 않는다. */
+  const presetNote = get('topic-preset');
+  function applyTopicPreset() {
+    const preset = new URLSearchParams(location.search).get('topic');
+    if (preset !== 'dream' && preset !== 'saju') return;
+    const radio = form.querySelector('input[name="askTopic"][value="' + preset + '"]');
+    if (!radio) return;
+    radio.checked = true;
+    if (presetNote) {
+      presetNote.hidden = false;
+      presetNote.textContent = preset === 'dream'
+        ? 'You came from a dream page, so a dream question is already selected. Change it below if you like.'
+        : 'You came from the Saju pages, so a Saju question is already selected. Change it below if you like.';
+    }
+    if (preset === 'dream' && !question.value.trim()) {
+      question.value = DREAM_PREFILL;
+      question.setSelectionRange(question.value.length, question.value.length);
+    }
+  }
+  applyTopicPreset();
   function update() {
     const saju = isSaju(), personal = isPersonal(), hasTime = personal && known.checked;
     sajuChoice.hidden = sajuOptions.disabled = !saju;
@@ -96,6 +117,7 @@
     birth.setCustomValidity('');
     question.setCustomValidity('');
     if (!saju) form.elements.sajuStyle.value = 'general';
+    if (saju && question.value === DREAM_PREFILL) question.value = '';
     if (!personal) { birth.value = ''; known.checked = false; }
     if (!hasTime) { time.value = ''; zone.value = ''; }
   }
@@ -105,9 +127,11 @@
   form.addEventListener('submit', event => {
     payload.value = '';
     const q = question.value.trim();
-    if (!q || q.length > question.maxLength) {
+    if (!q || q.length > question.maxLength || q === DREAM_PREFILL.trim()) {
       event.preventDefault();
-      question.setCustomValidity('Enter a question of one to ' + question.maxLength + ' characters.');
+      question.setCustomValidity(!q || q === DREAM_PREFILL.trim()
+        ? 'Write your dream or question in a few words first.'
+        : 'Enter a question of one to ' + question.maxLength + ' characters.');
       question.reportValidity();
       return;
     }

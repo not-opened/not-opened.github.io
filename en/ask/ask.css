@@ -16,3 +16,29 @@
 .ask #birth-clock{display:grid;gap:.55rem;min-width:0}
 .ask input[type=date],.ask input[type=time],.ask select{display:block;max-width:100%;width:100%;box-sizing:border-box;min-height:44px;padding:.55rem;font:inherit;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#9ba1aa);border-radius:.5rem}
 .ask select:focus-visible{outline:3px solid #785ac7;outline-offset:3px}
+
+/* 2026-12-11 새벽 5차: 신청 전 안내·익명 답변 예시 (국문 /fortune/consult/ 수준으로 맞춤) */
+.ask .ask-goal{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:-.4rem 0 .9rem;padding:0;list-style:none;font-size:.92rem;color:var(--muted,#4a6156)}
+.ask .ask-goal li{display:inline-flex;align-items:center;gap:.3rem}
+.ask .ask-samples{margin:1.1rem 0 1.4rem;padding:clamp(.85rem,3.6vw,1.2rem);border:1px solid var(--line,#d4d8de);border-radius:1rem;background:var(--white,#fffdf7)}
+.ask .ask-samples-eyebrow{margin:0 0 .15rem;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#4a6156)}
+.ask .ask-samples h2{margin:0 0 .3rem;font-size:1.05rem;line-height:1.3}
+.ask .ask-samples-lede{margin:0 0 .8rem;font-size:.86rem;line-height:1.55;color:var(--muted,#4a6156)}
+.ask .ask-sample-grid{display:grid;gap:.7rem}
+@media (min-width:560px){.ask .ask-sample-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ask .ask-sample{padding:.75rem .85rem;border:1px solid var(--line,#d4d8de);border-radius:.75rem;background:var(--paper,#f7f4e9);min-width:0}
+.ask .ask-sample-q{margin:0 0 .45rem;font-size:.9rem;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.ask .ask-sample-k{display:inline-block;margin-right:.4rem;padding:.02rem .4rem;border-radius:999px;background:var(--green,#204a39);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.02em}
+.ask .ask-sample-a{margin:0;padding-left:1.1rem;font-size:.86rem;line-height:1.6;color:var(--ink,#18392e)}
+.ask .ask-sample-a li+li{margin-top:.25rem}
+.ask .ask-sample-tip{margin:.5rem 0 0;font-size:.82rem;line-height:1.5;color:var(--muted,#4a6156);font-weight:650}
+.ask .ask-samples-note{margin:.8rem 0 0;font-size:.82rem;line-height:1.5;color:var(--muted,#4a6156)}
+.ask #topic-preset{margin:.1rem 0 0;font-size:.86rem;line-height:1.5;color:var(--green,#204a39);font-weight:650}
+.ask p,.ask li{overflow-wrap:anywhere}
+@media (max-width:400px){
+  .ask{padding-inline:1rem}
+  .ask .ask-goal{font-size:.88rem;gap:.35rem .8rem}
+  .ask .ask-sample{padding:.65rem .7rem}
+  .ask .ask-sample-a{font-size:.84rem}
+  .ask .ask-sample-q{font-size:.87rem}
+}

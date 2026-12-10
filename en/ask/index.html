@@ -7,19 +7,51 @@
 <meta name="referrer" content="no-referrer">
 <title>Ask Notopened | Dreams and Saju</title>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="./ask.css?v=2">
-<script src="./ask.js?v=3" defer></script>
+<link rel="stylesheet" href="./ask.css?v=3">
+<script src="./ask.js?v=4" defer></script>
 </head>
 <body>
 <main class="ask">
 <nav aria-label="Back to Notopened"><a href="/en/">Notopened</a> · <a href="/en/dreams/">Dreams</a> · <a href="/en/saju/">Saju</a></nav>
 <h1>Ask Notopened</h1>
 <p>Send one question about a dream or Korean saju. Once you verify your email address, Notopened’s AI will write a short reply in English. It’s free and replies may take time.</p>
+<ul class="ask-goal" aria-label="Before you send">
+<li>✅ Free</li>
+<li>🙅 No account, no phone number</li>
+<li>⏳ One reply by email — it may take a few days</li>
+</ul>
+<section class="ask-samples" aria-labelledby="ask-samples-title">
+<p class="ask-samples-eyebrow">Sample replies</p>
+<h2 id="ask-samples-title">What a reply looks like</h2>
+<p class="ask-samples-lede">Both samples are anonymised and rewritten. Your reply is written for the question or dream you actually send.</p>
+<div class="ask-sample-grid">
+<article class="ask-sample">
+<p class="ask-sample-q"><span class="ask-sample-k">Saju</span>I’m about to change jobs — should I stay where I am?</p>
+<ol class="ask-sample-a">
+<li>Read as a chart, your wood element is strong and earth is thin, so you tend to find energy when you build something new rather than staying in one place.</li>
+<li>This year, though, the metal element is moving in: deciding what you carry with you matters more than whether you go.</li>
+<li>Before choosing, name one thing you want to have gained three months from now.</li>
+</ol>
+<p class="ask-sample-tip">One step for today: write down the three results you would put on a new application.</p>
+</article>
+<article class="ask-sample">
+<p class="ask-sample-q"><span class="ask-sample-k">Dream</span>On a rainy day I got lost in front of an old house.</p>
+<ol class="ask-sample-a">
+<li>Rain is a scene of feeling running over; an old house points to a memory you have not finished putting away.</li>
+<li>Being lost reads less as a bad omen and more as a sign that a decision is waiting.</li>
+<li>It is closer to “not chosen yet” than to “lost for good”.</li>
+</ol>
+<p class="ask-sample-tip">One step for today: send the one message you have been putting off.</p>
+</article>
+</div>
+<p class="ask-samples-note">Free · personal details deleted after reply — sample answers are AI-written notes for reflection, not a prediction.</p>
+</section>
 <form id="ask-form" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSfYGp4fer4MfNVwglR6U1l9LuCfDng6cvHTYV2OD0I5p558pw/formResponse?hl=en" accept-charset="UTF-8">
 <fieldset>
 <legend>What would you like to ask about?</legend>
 <label class="choice"><input type="radio" name="askTopic" value="dream" checked> Ask About a Dream</label>
 <label class="choice"><input type="radio" name="askTopic" value="saju"> Ask About Saju</label>
+<p class="hint" id="topic-preset" role="status" hidden></p>
 </fieldset>
 <div id="saju-choice" hidden>
 <fieldset id="saju-options" disabled>
