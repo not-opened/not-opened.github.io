@@ -12,6 +12,64 @@ const dreamCards = [...document.querySelectorAll('[data-dream-card]')].map(card 
 }));
 let activeCategory = 'all';
 
+/* 2026-12-11 새벽 7차: 테마별 연관 검색어 — 좁힌 목록에서 옆 주제로 넘어가는 짧은 길.
+   data-terms에 실제로 들어 있는 낱말만 골라 검색이 빈손으로 끝나지 않게 한다. */
+const REL_KEYWORDS = {
+  'Animals': ['snake', 'dog', 'cat', 'fish']
+  , 'Nature': ['water', 'fire', 'mountain', 'flower']
+  , 'Body': ['blood', 'nails', 'teeth']
+  , 'People and events': ['baby', 'wedding', 'exam', 'death']
+  , 'Everyday things': ['house', 'stairs', 'train', 'door']
+  , 'Food': ['fruit', 'food', 'rice']
+  , 'Money and luck': ['money', 'lottery', 'poop', 'wallet']
+  , 'Dream reflection': ['falling', 'flying', 'chased', 'crying']
+  , 'Korean folklore': ['dragon', 'tiger', 'pig', 'ghost']
+  , 'Taemong': ['dragon', 'tiger', 'pig', 'fruit']
+};
+function renderRelatedSearches() {
+  const wrap = document.getElementById('dream-rel');
+  const row = document.getElementById('dream-rel-row');
+  const label = document.getElementById('dream-rel-label');
+  if (!wrap || !row) return;
+  const visible = dreamCards.filter(item => !item.card.hidden);
+  const q = dreamQuery ? dreamQuery.value.toLowerCase().normalize('NFC').trim() : '';
+  const seen = new Set(q ? q.split(/\s+/).filter(Boolean) : []);
+  const themes = activeCategory === 'all' ? [...new Set(visible.map(item => item.category))] : [activeCategory];
+  const picks = [];
+  /* 테마를 가로질러 한 낱말씩 돌아가며 고른다 (테마를 고른 경우에는 그 테마 안에서). */
+  for (let round = 0; round < 4 && picks.length < 5; round++) {
+    for (const theme of themes) {
+      const kw = (REL_KEYWORDS[theme] || [])[round];
+      if (!kw || seen.has(kw)) continue;
+      seen.add(kw);
+      picks.push(kw);
+      if (picks.length >= 5) break;
+    }
+  }
+  if (!visible.length || picks.length < 2) {
+    wrap.hidden = true;
+    row.replaceChildren();
+    return;
+  }
+  if (label) label.textContent = activeCategory === 'all'
+    ? (q ? 'Other topics to try' : 'Related searches')
+    : (q ? 'More in ' + categoryLabel(activeCategory) : 'Related searches in ' + categoryLabel(activeCategory));
+  row.replaceChildren(...picks.map(kw => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'dream-rel-chip';
+    button.textContent = kw;
+    button.setAttribute('aria-label', 'Search dream guides for ' + kw);
+    button.addEventListener('click', () => {
+      dreamQuery.value = kw;
+      filterDreams();
+      dreamQuery.focus({ preventScroll: true });
+    });
+    return button;
+  }));
+  wrap.hidden = false;
+}
+
 function categoryLabel(cat) {
   if (cat === 'all') return 'All themes';
   const chip = dreamFilters ? dreamFilters.querySelector('button[data-cat="' + cat + '"]') : null;
@@ -36,6 +94,7 @@ function filterDreams() {
   if (dreamEmpty) dreamEmpty.hidden = matches !== 0;
   const clear = document.getElementById('dream-query-clear');
   if (clear) clear.hidden = query === '';
+  renderRelatedSearches();
   return matches;
 }
 

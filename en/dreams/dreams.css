@@ -160,3 +160,20 @@
 .dream-pop-chip:hover{border-color:#204a39;background:#eef6ea}
 .dream-pop-chip:focus-visible{outline:2px solid #204a39;outline-offset:2px}
 @media(max-width:420px){.dream-pop-chip{min-height:42px;font-size:.95rem}}
+
+/* 2026-12-11 새벽 7차: 360/390px 칩 터치 영역 44px·가독성, 테마별 연관 검색 칩 */
+.dream-rel{margin:2px 0 10px}
+.dream-rel[hidden]{display:none}
+.dream-rel-label{margin:0 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.03em;color:#586b5f}
+.dream-rel-row{display:flex;flex-wrap:wrap;gap:8px}
+.dream-rel-chip{min-height:38px;padding:6px 13px;border:1px solid #c3cfba;border-radius:999px;background:#eef4e6;color:#2f6b4f;font:inherit;font-size:.86rem;font-weight:750;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.dream-rel-chip:hover,.dream-rel-chip:focus-visible{border-color:#47775c;background:#e4eddf}
+.dream-rel-chip:focus-visible{outline:2px solid #204a39;outline-offset:2px}
+@media(max-width:430px){
+  .dream-filters{gap:7px}
+  .dream-filters .chip{min-height:44px;padding:8px 13px;font-size:.92rem}
+  .dream-sentence .chip{min-height:44px;padding:8px 13px;font-size:.92rem}
+  .dream-pop-chip{min-height:44px;font-size:.92rem}
+  .dream-rel-chip{min-height:44px;font-size:.9rem}
+  .dream-query-try .linkish{padding:7px 2px}
+}

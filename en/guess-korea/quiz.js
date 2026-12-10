@@ -268,6 +268,29 @@ function result(){
  at('next-theme').href='?region='+nextKey;
  at('next-theme').querySelector('strong').textContent=(np===pack?'Play this theme again →':'Next theme: '+np.name+' →');
  at('next-theme-note').textContent=np.items.length+' photos · best '+(prog[nextKey]?prog[nextKey].right+'/'+prog[nextKey].total:'not played yet');
+ /* 2026-12-11 새벽 7차: '틀린 곳 다시 풀기' 결과의 다음 동선을 복습 결과에 맞춘다.
+    복습에서 남은 곳이 있으면 저장된 오답 복습(/en/daily/?saved=1)으로, 다 맞했으면 원래 테마 재도전으로.
+    일반 결과는 위에서 정한 '다음 테마' 동작을 그대로 둔다. */
+ const retryLeft=answers.filter(a=>a===false).length;
+ const tryTitle=at('try-next-title'), tryLede=at('try-next-lede'), dailyCard=at('daily-card');
+ if(dailyCard) dailyCard.hidden=false;
+ if(tryTitle) tryTitle.textContent=retryMode?'Next after this review':'Try next';
+ if(tryLede) tryLede.textContent=retryMode
+  ?'Read the list above once more, then keep the habit going somewhere else on the site.'
+  :'You have seen the photo — here is how to stand there yourself, or a light Korean reading for the day.';
+ if(retryMode&&retryLeft){
+  at('next-theme').href='../daily/?saved=1';
+  at('next-theme').querySelector('strong').textContent='Review saved questions →';
+  at('next-theme-note').textContent=retryLeft+(retryLeft===1?' place is':' places are')+' still missed. Read the list above once more, then clear your saved Daily Korea questions.';
+  /* 같은 목적지(/en/daily/) 카드는 하나만 남긴다. */
+  if(dailyCard) dailyCard.hidden=true;
+ }else if(retryMode){
+  const themeKey=match||selected, qs=new URLSearchParams({region:themeKey});
+  if(match) qs.set('set',themeDeck.map(p=>p.id).join(','));
+  at('next-theme').href='?'+qs.toString();
+  at('next-theme').querySelector('strong').textContent='Review complete — play '+pack.name+' again →';
+  at('next-theme-note').textContent=themeDeck.length+' photos · clear them all in one pass this time.';
+ }
  sideUpdate();
  at('summary').replaceChildren(...deck.map((p,i)=>summaryRow(p,i,!!answers[i])));
  /* 틀린 랜드마크만 다시 도전 버트 */
