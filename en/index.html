@@ -77,6 +77,11 @@
 .pick-card h3{font-size:1.2rem;letter-spacing:-.025em}
 .pick-card p#pick-desc{margin-bottom:14px}
 .pick-note{margin:10px 0 0;font-size:.76rem;line-height:1.5;color:var(--muted)}
+/* 2026-12-11 4차: 오늘의 추천에서 다른 코너로 넘겨 보는 버튼(국문 홈의 ‘다른 코너 보기’와 같은 역할) */
+.pick-another{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:10px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.pick-another:hover,.pick-another:focus-visible{border-color:#47775c;color:var(--ink)}
+.pick-another span{font-weight:600;font-variant-numeric:tabular-nums;opacity:.85}
+.ask-hint a{font-weight:750;color:#2f6b4f}
 .pick-stats{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
 .pick-stats strong{display:block;font-size:1.16rem;font-weight:850;letter-spacing:-.03em;color:#204a39;line-height:1.25}
 .pick-stats span{display:block;margin-top:1px;font-size:.74rem;line-height:1.4;color:var(--muted)}
@@ -126,6 +131,7 @@
 <p id="pick-desc">One landmark photo and four culture questions, the same set for everyone in Korea today.</p>
 <a class="button gold" id="pick-link" href="./daily/">Open today’s quiz →</a>
 <p class="pick-note" id="pick-note">A new pick each day at midnight KST. About a minute.</p>
+<p><button class="pick-another" id="pick-another" type="button">Show another pick <span id="pick-count" aria-hidden="true">1 / 6</span></button></p>
 <ul class="pick-stats" aria-label="What is inside">
 <li><strong>5</strong><span>questions a day</span></li>
 <li><strong>24</strong><span>photo places</span></li>
@@ -155,7 +161,8 @@
 <a class="guide" href="./saju/" data-pick-key="saju"><span class="badge gold">New · 5-axis radar</span><strong>What is Saju?</strong><small>Learn Korea’s Four Pillars tradition, then try the five-element calculator and today’s reading.</small></a>
 <a class="guide" href="./dreams/" data-pick-key="dreams"><span class="badge">78 guides · sentence search</span><strong>Dream Guides</strong><small>78 guides, from teeth and being chased to spiders, dragons and the lucky pig — search a keyword or describe your dream in a sentence.</small></a>
 <a class="guide" href="./mbti/" data-pick-key="mbti"><span class="badge">16 × 16 chemistry</span><strong>Why do Koreans ask for your MBTI?</strong><small>Learn why the question comes up, then try the 16 × 16 pairing matcher.</small></a>
-</div></section>
+</div>
+<p class="theme-hint ask-hint"><strong>Want your own reading?</strong> Send one question about a dream or saju and get a free, AI-written reply by email — <a href="./ask/">ask Notopened</a>. No account, and replies take time.</p></section>
 <section class="route-section" id="more-cards-wrap" aria-labelledby="more"><h2 id="more">More Korean games and travel guides</h2><div class="cards" id="more-cards">
 <article class="card" data-pick-key="janggi"><p class="eyebrow">Play · Korean chess</p><h2>Your first Janggi moves</h2>
 <div class="tag-row"><span>2.5D hanja pieces</span><span>25 positions</span><span>3-step hint</span><span>Streak</span></div>
@@ -233,6 +240,7 @@
   var weeks = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var marked = null, markedText = null;
+  var shownIndex = 0;
 
   function clearToday() {
     if (!marked) return;
@@ -260,9 +268,11 @@
     var t = document.getElementById('pick-title')
     var d = document.getElementById('pick-desc')
     var a = document.getElementById('pick-link')
+    var c = document.getElementById('pick-count')
     if (t) t.textContent = p.t
     if (d) d.textContent = p.d
     if (a) { a.textContent = p.b; a.href = p.h }
+    if (c) c.textContent = (shownIndex + 1) + ' / ' + picks.length
     markToday(p.k)
   }
   try {
@@ -275,8 +285,14 @@
       stamp.textContent = weeks[kst.getDay()] + ', ' + day + ' ' + months[m];
       stamp.setAttribute('datetime', y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + day).slice(-2));
     }
-    render(picks[n % picks.length]);
+    shownIndex = n % picks.length;
+    render(picks[shownIndex]);
   } catch (e) { render(picks[0]) }
+  var another = document.getElementById('pick-another');
+  if (another) another.addEventListener('click', function () {
+    shownIndex = (shownIndex + 1) % picks.length;
+    render(picks[shownIndex]);
+  });
 })();
 </script>
 </body></html>

@@ -1439,6 +1439,7 @@ const sentenceStatus = document.getElementById('dream-sentence-status');
 const sentenceChips = document.getElementById('dream-sentence-chips');
 const sentenceMatches = document.getElementById('dream-sentence-matches');
 const sentenceClear = document.getElementById('dream-sentence-clear');
+const sentenceAsk = document.getElementById('dream-sentence-ask');
 const guideQuery = document.getElementById('dream-query');
 
 function setGuideFilter(word) {
@@ -1456,8 +1457,10 @@ function renderSentenceSearch(raw) {
   sentenceMatches.textContent = '';
   if (!results.length) {
     sentenceStatus.textContent = 'No guide matched that sentence. Try naming an animal, an object, or an action — snake, teeth, water, stairs, baby — or describe where you were and who was there.';
+    if (sentenceAsk) sentenceAsk.hidden = false;
     return;
   }
+  if (sentenceAsk) sentenceAsk.hidden = true;
   const shown = results.slice(0, 5);
   sentenceStatus.textContent = shown.length + (shown.length === 1 ? ' guide matches' : ' guides match') + ' your dream. Tap a guide to read the full reading.';
   const seen = [];
@@ -1482,7 +1485,21 @@ function renderSentenceSearch(raw) {
     p.textContent = r.entry.d;
     const meta = document.createElement('p');
     meta.className = 'sentence-match-meta';
-    meta.textContent = r.entry.c + ' · matched ' + r.hits.map(h => h.label).join(', ');
+    /* 2026-12-11 4차: 결과의 주제를 누르면 같은 주제의 허브 목록만 남겨, 검색→목록→상세로 이어집니다. */
+    const cat = document.createElement('button');
+    cat.type = 'button';
+    cat.className = 'sentence-cat';
+    cat.textContent = r.entry.c;
+    cat.setAttribute('aria-label', 'Show the ' + r.entry.c + ' guides in the hub list');
+    cat.addEventListener('click', () => {
+      const chip = Array.from(document.querySelectorAll('#dream-filters button[data-cat]'))
+        .find(b => b.dataset.cat === r.entry.c);
+      if (!chip) return;
+      chip.click();
+      const guides = document.getElementById('dream-guides');
+      if (guides) guides.scrollIntoView({ block: 'start' });
+    });
+    meta.append(cat, document.createTextNode(' · matched ' + r.hits.map(h => h.label).join(', ')));
     li.appendChild(a);
     li.appendChild(p);
     li.appendChild(meta);
@@ -1553,6 +1570,7 @@ if (sentenceForm) {
       sentenceInput.value = '';
       sentenceOut.hidden = true;
       sentenceClear.hidden = true;
+      if (sentenceAsk) sentenceAsk.hidden = true;
       if (guideQuery) { guideQuery.value = ''; guideQuery.dispatchEvent(new Event('input', { bubbles: true })); }
       sentenceInput.focus();
     });

@@ -7,12 +7,19 @@
 <link rel="canonical" href="https://notopened.com/en/dreams/">
 <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="dreams.css?v=4">
 <script src="browse.js" defer></script>
-<script src="sentence-search.js?v=2" defer></script>
+<script src="sentence-search.js?v=3" defer></script>
 <script src="explore.js?v=3" defer></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <link rel="stylesheet" href="/en/assets/content-share.css">
 <script defer src="/en/assets/content-share.js"></script>
+<style id="dream-ask-r4">/* 2026-12-11 4차: 문장 검색 결과의 주제를 눌러 허브 목록을 좁히고, 0건에서는 무료 질문 길을 안내합니다. */
+.sentence-cat{display:inline-flex;align-items:center;min-height:26px;padding:1px 9px;border:1px solid #c3cfba;border-radius:999px;background:#eef4e6;color:#2f6b4f;font:inherit;font-size:.74rem;font-weight:800;letter-spacing:.02em;cursor:pointer}
+.sentence-cat:hover,.sentence-cat:focus-visible{border-color:#47775c;background:#e4eddf}
+.dream-ask-note{margin:10px 0 0;padding:11px 13px;border-left:3px solid #c9a227;border-radius:0 10px 10px 0;background:#fbf7e6;color:var(--ink);font-size:.9rem;line-height:1.55}
+.dream-ask-note a{font-weight:750;color:#2f6b4f}
+.dream-ask-note small{display:block;margin-top:3px;color:var(--muted);font-size:.8rem;font-weight:500}
+</style>
 </head>
 <body class="dreams-hub">
 <header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a href="/fortune/?tab=dream" class="lang" lang="ko">한국어 꿈풀이</a></header>
@@ -41,6 +48,7 @@
 <p id="dream-sentence-status" class="dream-sentence-status" role="status"></p>
 <div id="dream-sentence-chips" class="dream-sentence-chips" aria-label="Keywords found in your dream"></div>
 <ol id="dream-sentence-matches" class="dream-sentence-matches"></ol>
+<p id="dream-sentence-ask" class="dream-ask-note" hidden>Still no match? <a href="/en/ask/?topic=dream">Send the dream to Notopened</a> and get one free, AI-written reading by email.<small>No account, and replies take time. Do not include names, phone numbers or other private details.</small></p>
 </div>
 </section>
 <section class="dream-recent" id="dreamRecent" hidden aria-labelledby="dreamRecentTitle">
@@ -163,7 +171,7 @@
 <article class="guide" data-dream-card data-category="Taemong" data-terms="gold jewel jewelry ring necklace bracelet diamond geum banji boseok 금·보석·반지 태몽"><p class="eyebrow">Taemong</p><h2><a href="taemong-jewelry/">Gold, Jewelry and Ring Taemong: Something Precious</a></h2><p>Gold and jewelry taemong read as a child who is valued — preciousness before money.</p></article>
 <article class="guide" data-dream-card data-category="Taemong" data-terms="flower butterfly bird blossom petal kkot nabi sae taemong flower 꽃·나비·새 태몽"><p class="eyebrow">Taemong</p><h2><a href="taemong-flower-butterfly-bird/">Flower, Butterfly and Bird Taemong: The Gentle Child</a></h2><p>Flower, butterfly and bird taemong tell a gentle child — temperament symbols rather than money or status.</p></article>
 </div>
-<p id="dream-empty" class="dream-note" hidden>No matches. Try a broader word like “fall”, pick another theme, or clear the search to see all 78 guides. <button type="button" class="linkish" id="dream-reset">Show all 78 guides</button> <span aria-hidden="true">·</span> <a href="#dream-sentence">Describe your dream in a sentence instead</a></p>
+<p id="dream-empty" class="dream-note" hidden>No matches. Try a broader word like “fall”, pick another theme, or clear the search to see all 78 guides. <button type="button" class="linkish" id="dream-reset">Show all 78 guides</button> <span aria-hidden="true">·</span> <a href="#dream-sentence">Describe your dream in a sentence instead</a> <span aria-hidden="true">·</span> <a href="/en/ask/?topic=dream">ask about your own dream</a> <small>(free, AI-written reply by email)</small></p>
 <p class="dream-backtop"><a href="#dream-guides">↑ Back to the search and themes</a></p>
 <aside class="dream-note"><h2>What is <span lang="ko">해몽</span>?</h2><p><i>Haemong</i> means interpreting a dream. <a href="https://encykorea.aks.ac.kr/Article/E0011278">The Academy of Korean Studies</a> describes <i>haemong</i> (<span lang="ko">해몽</span>) as the reading of dreams and records how older stories sorted them into <i>gilmong</i> (auspicious) and <i>hyungmong</i> (inauspicious). Those labels explain how stories were told and understood. They do not tell you what will happen.</p></aside>
 <p><a href="/en/ask/?topic=dream">Ask about your own dream</a> <small>· Free AI-written reply by email</small></p>
