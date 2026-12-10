@@ -501,4 +501,8 @@ updateBanner();renderFriend();renderArchive();renderSaved();draw();
 if(query.get('saved')==='1'&&loadBank().length){
  startSaved();
  try{const u=new URL(location.href);u.searchParams.delete('saved');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch{}
+} else if(query.get('saved')==='1'){
+ /* 2026-12-11 새벽 7차: 사진 퀴즈 복습 결과에서 넘어왔는데 저장된 오답이 없을 때 — 빈 화면 대신 다음 걸음을 알린다. */
+ showStatus('No saved questions yet — anything you miss in a daily set lands here, ready for a short review.');
+ try{const u=new URL(location.href);u.searchParams.delete('saved');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch{}
 }
