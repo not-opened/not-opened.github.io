@@ -42,8 +42,13 @@ const drillDeck=drillCat?(()=>{
  const j=banks.findIndex(b=>b.category===drillCat);
  const items=banks[j].items,out=[];
  for(let k=0;k<3;k++){
-  const [prompt,first,second,third,description,reference]=items[mod(chosen+k*3+1,items.length)];
-  out.push({category:drillCat,prompt,choices:[first,second,third],correct:0,label:first,description,reference,takeaway:''});
+  const idx=mod(chosen+k*3+1,items.length);
+  const [prompt,first,second,third,description,reference]=items[idx];
+  /* 2026-12-11 2차: 연습 세트도 정답이 항상 첫 번째 버튼이 되지 않게 날짜·순번으로 선택지를 돌린다.
+     문항마다 회전량이 달라져 하루 세 문항의 정답 위치가 서로 겹치지 않는다. */
+  const options=[first,second,third];
+  const turn=mod(chosen+k+1,options.length);
+  out.push({category:drillCat,prompt,choices:options.slice(turn).concat(options.slice(0,turn)),correct:mod(-turn,options.length),label:first,description,reference,takeaway:''});
  }
  return out;
 })():null;

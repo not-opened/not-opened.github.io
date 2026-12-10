@@ -6,7 +6,7 @@
 <meta name="description" content="Explore Korea in 24 photos. Play a six-photo theme, discover each place on the map, and send a friend the same challenge.">
 <link rel="canonical" href="https://notopened.com/en/guess-korea/">
 <meta property="og:type" content="website"><meta property="og:title" content="Guess Where in Korea: 24 Photo Challenges"><meta property="og:description" content="Play 24 photos across four themes, from Seoul street markets to the coast of Jeju."><meta property="og:url" content="https://notopened.com/en/guess-korea/"><meta property="og:image" content="https://notopened.com/en/assets/namsan.webp">
-<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=30"></script>
+<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=31"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <style>.quiz-guide{margin-top:26px}.quiz-guide h2{margin-top:0}.quiz-guide h3{font-size:1.02rem;margin:16px 0 6px;letter-spacing:-.02em}.quiz-guide p,.quiz-guide li{color:var(--ink)}.quiz-guide ul{margin:6px 0 0;padding-left:1.15em}.quiz-guide li+li{margin-top:6px}
@@ -109,6 +109,21 @@
   #results .actions{display:grid;gap:8px}
   #results .actions .button{width:100%}
 }
+/* 2026-12-11 새벽 2차: 결과 라운드의 장소별 요약(한글 이름·지역·지도 링크) */
+.sum-title{margin:18px 0 4px;font-size:1.02rem;letter-spacing:-.02em}
+.sum-lede{margin:0 0 10px;font-size:.86rem;line-height:1.5;color:var(--muted)}
+.gk-summary{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.gk-summary li.sum-row{border:1px solid var(--line);border-radius:11px;background:#f8faf3;padding:8px 10px}
+.gk-summary li.sum-row.missed{border-color:#e0c4b6;background:#fdf6f1}
+.gk-summary .sum-top{display:flex;align-items:center;gap:9px;min-width:0}
+.gk-summary .sum-tick{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:.8rem;font-weight:900;background:#e4eddf;color:#245c40}
+.gk-summary li.sum-row.missed .sum-tick{background:#f4ded3;color:#8f3722}
+.gk-summary .sum-body{min-width:0;flex:1 1 auto;display:flex;flex-direction:column}
+.gk-summary .sum-name{font-size:.93rem;font-weight:760;line-height:1.3;overflow-wrap:anywhere}
+.gk-summary .sum-meta{font-size:.79rem;color:var(--muted);font-weight:650}
+.gk-summary .sum-map{flex:0 0 auto;display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:.8rem;font-weight:780;text-decoration:none;white-space:nowrap}
+.gk-summary .sum-map:hover,.gk-summary .sum-map:focus-visible{border-color:#47775c;background:#eef3e8}
+@media (max-width:400px){.gk-summary .sum-name{font-size:.9rem}.gk-summary .sum-map{padding:4px 8px;font-size:.76rem}}
 </style>
 </head>
 <body>
@@ -140,7 +155,9 @@
 <ul class="gk-stats"><li><span>Best streak</span><strong id="gk-best">0</strong></li><li><span>Photos</span><strong id="gk-total">0</strong></li><li><span>Accuracy</span><strong id="gk-acc">0%</strong></li></ul>
 <ul class="gk-themes" id="gk-themes" aria-label="Theme progress"></ul>
 <p class="gk-hints" id="gk-hints"></p>
-<ul id="summary" class="summary"></ul>
+<h3 class="sum-title">This round, place by place</h3>
+<p class="sum-lede" id="sum-lede">Every photo in the round with its Korean name, the region and a map link — handy for planning the real trip.</p>
+<ul id="summary" class="summary gk-summary"></ul>
 <div class="reveal"><strong>Plan the real trip</strong><br><a id="trip-link" href="../travel/">Find a K-Trip Notes guide →</a></div>
 <div class="try-next" id="try-next">
 <strong>Try next</strong>

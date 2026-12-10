@@ -104,6 +104,11 @@ let deck = themeDeck;
 let retryMode = false;
 const at = id => document.getElementById(id);
 const answerName = p => p.name || p.choices[p.correct];
+/* 지역 표기: 결과 요약과 지도 링크가 같은 이름을 쓰도록 한 곳에 모은다 (2026-12-11 2차) */
+const cityEN = {'서울':'Seoul','부산':'Busan','제주':'Jeju','부여':'Buyeo','영주':'Yeongju','경주':'Gyeongju','진주':'Jinju','전주':'Jeonju','목포':'Mokpo','인천':'Incheon','수원':'Suwon','강릉':'Gangneung'};
+const cityKo = p => p.city || '경주';
+const cityLabel = p => cityEN[cityKo(p)] || p.city || 'Korea';
+const mapHref = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.ko + ' ' + cityKo(p));
 let index = 0, answers = [], streak = 0, best = 0, hintUsed = 0, hintThis = false;
 const make = (tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 const STORE_PROGRESS = 'gk.progress.v1';
@@ -194,7 +199,7 @@ function answer(i){
  at('verdict').textContent=(correct?'Correct: ':'Not quite. It’s ')+answerName(p)+' ('+p.ko+').';
  at('detail').textContent=p.fact;
  at('tip').textContent=p.tip || tips[p.image];
- at('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.ko+' '+(p.city||'경주'));
+ at('map').href=mapHref(p);
  const credit=at('credit'), license=at('license');
  credit.href=GUIDE+encodeURIComponent(p.file.replaceAll(' ','_'));
  credit.textContent='Photo: '+(p.author||'Bernard Gagnon')+' (resized; display may crop)';
@@ -207,6 +212,23 @@ function answer(i){
  at('hint-status').textContent='';
  comboUpdate();sideUpdate();
  at('next').textContent=index+1===deck.length?'See my score':'Next photo';at('next').hidden=false;at('next').focus();
+}
+/* 2026-12-11 새벽 2차: 결과를 장소 목록으로 — 영어 이름·한글 이름·지역·지도 링크.
+   틀린 곳은 붉은 배경으로 남겨 바로 다시 볼 수 있게 한다. */
+function summaryRow(p,i,right){
+ const li=make('li','');
+ li.className='sum-row'+(right?'':' missed');
+ const top=make('div','');top.className='sum-top';
+ const tick=make('span',right?'✓':'✗');tick.className='sum-tick';tick.setAttribute('aria-hidden','true');
+ const body=make('div','');body.className='sum-body';
+ const name=make('strong',answerName(p));name.className='sum-name';
+ const meta=make('span',p.ko+' · '+cityLabel(p)+(p.name&&p.choices[p.correct]!==p.name?' · '+p.choices[p.correct]:''));meta.className='sum-meta';
+ body.append(name,meta);
+ const map=make('a','Map');map.className='sum-map';map.href=mapHref(p);map.target='_blank';map.rel='noopener noreferrer';
+ map.setAttribute('aria-label','Open '+answerName(p)+' on a map in a new tab');
+ top.append(tick,body,map);
+ li.append(top);
+ return li;
 }
 function result(){
  at('quiz').hidden=true;at('results').hidden=false;
@@ -247,7 +269,7 @@ function result(){
  at('next-theme').querySelector('strong').textContent=(np===pack?'Play this theme again →':'Next theme: '+np.name+' →');
  at('next-theme-note').textContent=np.items.length+' photos · best '+(prog[nextKey]?prog[nextKey].right+'/'+prog[nextKey].total:'not played yet');
  sideUpdate();
- at('summary').replaceChildren(...deck.map((p,i)=>make('li',(answers[i]?'Correct: ':'Missed: ')+answerName(p))));
+ at('summary').replaceChildren(...deck.map((p,i)=>summaryRow(p,i,!!answers[i])));
  /* 틀린 랜드마크만 다시 도전 버트 */
  const missedCount=answers.filter(a=>a===false).length;
  const retryBtn=at('retry-missed');
