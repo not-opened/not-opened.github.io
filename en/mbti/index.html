@@ -127,8 +127,26 @@
 .mbti-korean-name{font-size:.9rem;font-weight:800;line-height:1.35;color:#1c2b24}
 .mbti-korean-desc{font-size:.76rem;line-height:1.45;color:#586b5f}
 @media(max-width:640px){.mbti-korean-grid{grid-template-columns:1fr}.mbti-together-list li{font-size:.97rem}}
+
+/* 2026-12-11 1차: 자주 묻는 궁합 칩 · 결과에서 여행·사주로 이어지는 동선 */
+.mbti-try-pairs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0}
+.mbti-try-pairs-label{font-size:.78rem;font-weight:750;color:#586b5f}
+.mbti-pair-chip{display:inline-flex;align-items:center;min-height:38px;padding:6px 11px;border:1px solid #cfdac8;border-radius:999px;background:#fff;color:#204a39;font:inherit;font-size:.79rem;font-weight:800;letter-spacing:.02em;cursor:pointer}
+.mbti-pair-chip:hover{border-color:#47775c;background:#f4f7ee}
+.mbti-pair-chip:focus-visible{outline:2px solid #204a39;outline-offset:2px}
+.mbti-pair-chip[aria-pressed="true"]{border-color:#204a39;background:#e6efe0;box-shadow:inset 0 0 0 1px #204a39}
+.mbti-next{margin:12px 0 0;padding:13px 15px;border:1px dashed #c3cfb8;border-radius:.9rem;background:#fbfaf4}
+.mbti-next-kicker{margin:0 0 5px;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;font-weight:850;color:#586b5f}
+.mbti-next-note{margin:0 0 9px;font-size:.9rem;line-height:1.5;color:#2f4034;word-break:keep-all}
+.mbti-next-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mbti-next-card{display:flex;flex-direction:column;gap:2px;padding:10px 11px;border:1px solid #d6e0d3;border-radius:.8rem;background:#fff;text-decoration:none;color:inherit;min-height:76px}
+.mbti-next-card:hover,.mbti-next-card:focus-visible{border-color:#204a39;background:#f7fbf5}
+.mbti-next-card strong{font-size:.88rem;line-height:1.35}
+.mbti-next-card small{font-size:.76rem;line-height:1.45;color:#586b5f}
+.mbti-next-foot{margin:8px 0 0;font-size:.74rem;color:#586b5f}
+@media(max-width:430px){.mbti-pair-chip{flex:1 1 calc(50% - 6px);justify-content:center;min-height:42px}.mbti-next-grid{grid-template-columns:1fr}}
 </style>
-<script defer src="./mbti.js?v=2"></script>
+<script defer src="./mbti.js?v=3"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 </head>
@@ -190,6 +208,13 @@
 <div><label for="mbti-them">Their type</label><select id="mbti-them" autocomplete="off"><option value="">Choose a type</option></select></div>
 <div class="mbti-match-actions"><button class="button" type="button" id="mbti-example">Try ENFP and INTJ</button><button class="button ghost" type="button" id="mbti-share" hidden>Invite a friend to try</button><button class="button ghost" type="button" id="mbti-copy" hidden>Copy link</button></div>
 </form>
+<div class="mbti-try-pairs" role="group" aria-label="Popular pairs to try">
+<span class="mbti-try-pairs-label">Pairs people ask about:</span>
+<button type="button" class="mbti-pair-chip" data-pair="ENFP-INTJ" aria-pressed="false">ENFP + INTJ</button>
+<button type="button" class="mbti-pair-chip" data-pair="ISFJ-ESTP" aria-pressed="false">ISFJ + ESTP</button>
+<button type="button" class="mbti-pair-chip" data-pair="INFJ-ENTP" aria-pressed="false">INFJ + ENTP</button>
+<button type="button" class="mbti-pair-chip" data-pair="ENFJ-ISTP" aria-pressed="false">ENFJ + ISTP</button>
+</div>
 <p class="mbti-status" id="mbti-status" role="status">Choose both types to see the pairing.</p>
 <p class="mbti-hint">Not sure of your own type? The four letters describe preferences, not abilities — answer with what feels like your default, then try the pairing the other way round.</p>
 </div>

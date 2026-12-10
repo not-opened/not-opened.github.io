@@ -251,6 +251,31 @@
     return box;
   }
 
+  /* 2026-12-11 1차: 결과에서 사이트의 다른 코너로 이어지는 동선 — 여행 체크리스트(여행 축에 따라 문구가 달라짐)와 사주. */
+  function nextBox(a, b) {
+    const box = el('section', 'mbti-next');
+    box.append(el('p', 'mbti-next-kicker', 'Take it off the screen'));
+    const note = a[3] !== b[3]
+      ? 'One of you plans and one improvises, so split the list before you fly: eight items, four each, then swap.'
+      : a[3] === 'J'
+        ? 'You both like a list, so divide it instead of each writing your own — one booking, one packing.'
+        : 'Neither of you will write the list by default. One of you takes it now and names the day you check it.';
+    box.append(el('p', 'mbti-next-note', note));
+    const grid = el('div', 'mbti-next-grid');
+    const travel = el('a', 'mbti-next-card');
+    travel.href = '/en/travel/';
+    travel.append(el('strong', '', 'First-trip checklist'));
+    travel.append(el('small', '', 'Eight items to settle before flying, saved in this browser only.'));
+    const saju = el('a', 'mbti-next-card');
+    saju.href = '/en/saju/';
+    saju.append(el('strong', '', 'Read a saju chart together'));
+    saju.append(el('small', '', 'Two birthdays in, compare element balances — it takes a minute.'));
+    grid.append(travel, saju);
+    box.append(grid);
+    box.append(el('p', 'mbti-next-foot', 'Both pages run in your browser with no sign-up.'));
+    return box;
+  }
+
   function render() {
     const a = mySelect.value, b = otherSelect.value;
     if (!a || !b) {
@@ -358,6 +383,7 @@
 
     result.append(openersBox(a, b));
     result.append(togetherBox(a, b));
+    result.append(nextBox(a, b));
 
     const cols = el('div', 'mbti-pair-cols');
     const click = el('section', 'mbti-pair-col');
@@ -396,8 +422,8 @@
     if (TYPES[b]) otherSelect.value = b;
   }
 
-  mySelect.addEventListener('change', render);
-  otherSelect.addEventListener('change', render);
+  mySelect.addEventListener('change', () => { markPairChips(); render(); });
+  otherSelect.addEventListener('change', () => { markPairChips(); render(); });
   if (copy) copy.addEventListener('click', async () => {
     const a = mySelect.value, b = otherSelect.value;
     if (!a || !b) return;
@@ -435,10 +461,31 @@
   if (example) example.addEventListener('click', () => {
     mySelect.value = 'ENFP';
     otherSelect.value = 'INTJ';
+    markPairChips();
     render();
   });
 
+  // 2026-12-11 1차: 자주 묻는 궁합 칩 — 누르면 두 유형이 선택되고 결과가 바로 열린다.
+  const pairChips = Array.prototype.slice.call(document.querySelectorAll('.mbti-pair-chip'));
+  function markPairChips() {
+    const now = `${mySelect.value}-${otherSelect.value}`;
+    const reversed = `${otherSelect.value}-${mySelect.value}`;
+    pairChips.forEach(chip => {
+      const pair = chip.getAttribute('data-pair');
+      chip.setAttribute('aria-pressed', pair === now || pair === reversed ? 'true' : 'false');
+    });
+  }
+  pairChips.forEach(chip => chip.addEventListener('click', () => {
+    const pair = (chip.getAttribute('data-pair') || '').split('-');
+    if (!TYPES[pair[0]] || !TYPES[pair[1]]) return;
+    mySelect.value = pair[0];
+    otherSelect.value = pair[1];
+    markPairChips();
+    render();
+  }));
+
   prefill();
+  markPairChips();
   if (mySelect.value && otherSelect.value) render();
   else status.textContent = 'Choose both types to see the pairing.';
 })();

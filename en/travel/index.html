@@ -122,6 +122,33 @@
   .travel-page .checklist-card { padding: 20px 22px 18px; }
   .travel-page .checklist-list { gap: 6px 18px; }
 }
+/* 2026-12-11 1차: 여행 일수별 읽기 순서 (2 / 3–4 / 5–7일) */
+.travel-page .plan-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 10px; }
+.travel-page .plan-btn {
+  min-height: 44px; padding: 9px 16px; border: 1px solid #b9c9ae; border-radius: 999px;
+  background: var(--white); color: #24402f; font: inherit; font-size: .9rem; font-weight: 750; cursor: pointer;
+}
+.travel-page .plan-btn:hover { border-color: #47775c; background: #f4f7ee; }
+.travel-page .plan-btn:focus-visible { outline: 2px solid #3d795c; outline-offset: 2px; }
+.travel-page .plan-btn[aria-pressed="true"] { border-color: #3d795c; background: #e6efe0; box-shadow: inset 0 0 0 1px #3d795c; }
+.travel-page .plan-out { margin: 4px 0 0; padding: 15px 16px 6px; border: 1px solid #4d8968; border-radius: 14px; background: #f8faf3; }
+.travel-page .plan-out[hidden] { display: none; }
+.travel-page .plan-head { margin: 0 0 8px; font-size: .92rem; line-height: 1.5; color: #2f4034; }
+.travel-page .plan-head strong { display: block; }
+.travel-page .plan-head span { display: block; margin-top: 2px; color: #586b5f; }
+.travel-page .plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.travel-page .plan-list li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 2px 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid #dde6d6; }
+.travel-page .plan-list li:first-child { border-top: 0; padding-top: 2px; }
+.travel-page .plan-day { font-size: .72rem; font-weight: 850; letter-spacing: .05em; text-transform: uppercase; color: #3d795c; }
+.travel-page .plan-link { font-weight: 750; text-decoration: underline; text-underline-offset: .2em; color: #1d4d36; }
+.travel-page .plan-why { grid-column: 2; display: block; font-size: .83rem; line-height: 1.45; color: #4c6350; }
+.travel-page .plan-foot { margin: 8px 0 10px; font-size: .8rem; color: #586b5f; }
+@media (max-width: 420px) {
+  .travel-page .plan-btn { flex: 1 1 auto; padding: 9px 8px; font-size: .82rem; }
+  .travel-page .plan-list li { grid-template-columns: 54px minmax(0, 1fr); }
+  .travel-page .plan-why { font-size: .85rem; }
+}
+@media (min-width: 1000px) { .travel-page .plan-list { grid-template-columns: 1fr 1fr; gap: 8px 22px; } .travel-page .plan-list li:nth-child(2) { border-top: 0; padding-top: 2px; } }
 </style>
 </head>
 <body class="travel-page">
@@ -147,6 +174,18 @@
 <div class="checklist-foot"><div class="checklist-next"><p id="trip-progress-note">Nothing checked yet — start with the passport.</p><button type="button" id="trip-next-item" class="trip-next-item" hidden>Next: —</button></div><div class="checklist-actions"><button type="button" id="trip-copy" class="primary">Copy checklist</button><button type="button" id="trip-reset">Reset checklist</button></div></div>
 </div>
 <p class="trip-next" id="trip-next" hidden>All eight ticked — nice. Warm up for the trip: <a href="../guess-korea/?region=all">name 24 Korean places</a>, <a href="../daily/">answer today's five questions</a>, or <a href="../today/">read today's Korea card</a>.</p></section>
+<section aria-labelledby="days"><h2 id="days">How many days do you have?</h2>
+<p class="section-hint">Pick your trip length and the guides below sort themselves into an order you can follow. Nothing is saved — choose again any time.</p>
+<div class="plan-picker" role="group" aria-label="Trip length">
+<button class="plan-btn" type="button" data-days="2" aria-pressed="false">2 days</button>
+<button class="plan-btn" type="button" data-days="4" aria-pressed="false">3–4 days</button>
+<button class="plan-btn" type="button" data-days="7" aria-pressed="false">5–7 days</button>
+</div>
+<div class="plan-out" id="trip-plan" hidden aria-live="polite">
+<p class="plan-head"><strong id="trip-plan-title"></strong> <span id="trip-plan-note"></span></p>
+<ol class="plan-list" id="trip-plan-list"></ol>
+<p class="plan-foot">Each stop opens an English guide. Travelling with someone? <a href="../mbti/">Compare your MBTI types first</a> — then split these days between the planner and the wanderer.</p>
+</div></section>
 <section aria-labelledby="first"><h2 id="first">Korea travel essentials for a first visit</h2>
 <p class="section-hint">Arrival, transit and food — the four things people ask about before their first day in Seoul.</p>
 <div class="guide-list">
@@ -314,6 +353,92 @@
     }, 9000);
   });
   render();
+})();
+</script>
+<script>
+/* 2026-12-11 1차: 여행 일수별 읽기 순서 — 링크는 모두 K-Trip Notes 영문 가이드와 사이트 내부 코너 */
+(function () {
+  var K = 'https://ktrip-notes.blogspot.com/2026/11/';
+  var PLANS = {
+    '2': {
+      title: 'Two days, Seoul only',
+      note: 'One neighbourhood a day, with the transfer decided before you land.',
+      items: [
+        ['Before', K + 'how-to-get-from-incheon-airport-to-seoul.html', 'Incheon Airport to Seoul', 'Choose AREX or the limousine bus now, so arrival is calm.'],
+        ['Day 1', K + 'best-areas-to-stay-in-seoul-for-first.html', 'Where to stay in Seoul', 'Book a base on a subway line you will actually use.'],
+        ['Day 1', K + 'how-to-use-seoul-subway-as-tourist.html', 'How to use the Seoul subway', 'One T-money card covers both days of riding.'],
+        ['Day 2', K + 'korean-food-menu-guide-for-foreigners.html', 'How to read a Korean menu', 'Order without pointing at pictures.'],
+        ['Day 2', K + 'blog-post_27.html', 'Seoul street food markets', 'Six markets with what to eat, hours and subway exits.'],
+        ['Evening', '../daily/', 'Daily Korea quiz', 'Five questions a day — the context behind what you just saw.']
+      ]
+    },
+    '4': {
+      title: 'Three to four days: Seoul plus one historic day',
+      note: 'Seoul first, then a KTX day trip — Gyeongju works even if you come back the same evening.',
+      items: [
+        ['Before', K + 'first-time-in-korea-15-things-you.html', 'First time in Korea?', 'Fifteen practical things to know before you go.'],
+        ['Day 1', K + 'how-to-get-from-incheon-airport-to-seoul.html', 'Incheon Airport to Seoul', 'Settle in, then walk your own neighbourhood.'],
+        ['Day 2', K + 'how-to-use-seoul-subway-as-tourist.html', 'How to use the Seoul subway', 'The fastest way to feel local in Seoul.'],
+        ['Day 2', K + 'blog-post_27.html', 'Seoul street food markets', 'Pick one market and stay for dinner.'],
+        ['Day 3', K + 'gyeongju-in-2-days-easy-autumn.html', 'Gyeongju in two days', 'Temple grounds and royal tombs — use the first half if it is a day trip.'],
+        ['Day 4', '../guess-korea/?region=all', 'Photo place quiz', 'Name the places you visited from one photo each.'],
+        ['Any day', '../today/', 'Korea Today archive', 'Seasonal events and changed rules, one card a day.']
+      ]
+    },
+    '7': {
+      title: 'Five to seven days: two bases and a slower pace',
+      note: 'Seoul, then either Busan or Jeju — keep one day unplanned for weather and rest.',
+      items: [
+        ['Before', K + 'first-time-in-korea-15-things-you.html', 'First time in Korea?', 'Rules, money and manners in one read.'],
+        ['Day 1–2', K + 'best-areas-to-stay-in-seoul-for-first.html', 'Where to stay in Seoul', 'Two nights in one area beats moving hotels.'],
+        ['Day 2', K + 'how-to-use-seoul-subway-as-tourist.html', 'How to use the Seoul subway', 'Transfers, exits and the apps that work in Korea.'],
+        ['Day 3', K + 'gyeongju-in-2-days-easy-autumn.html', 'Gyeongju in two days', 'A quiet counterweight to Seoul, by KTX.'],
+        ['Day 4–5', K + 'busan-with-kids-family-day-at-lotte.html', 'Busan with kids', 'A theme park and an aquarium in one family day.'],
+        ['Day 4–5', K + 'hamdeok-beach-jeju-with-toddler-emerald.html', 'Hamdeok Beach with a toddler', 'The Jeju alternative: beach, sunset walk, early night.'],
+        ['Evening', '../daily/', 'Daily Korea quiz', 'Five questions a day to keep the trip in context.'],
+        ['Any day', '../mbti/', 'MBTI pair matcher', 'Travelling with someone? Compare types, then divide the days.']
+      ]
+    }
+  };
+  var picker = document.querySelector('.plan-picker');
+  if (!picker) return;
+  var out = document.getElementById('trip-plan');
+  var title = document.getElementById('trip-plan-title');
+  var note = document.getElementById('trip-plan-note');
+  var list = document.getElementById('trip-plan-list');
+  var buttons = Array.prototype.slice.call(picker.querySelectorAll('.plan-btn'));
+  function render(key) {
+    var plan = PLANS[key];
+    if (!plan) return;
+    title.textContent = plan.title;
+    note.textContent = plan.note;
+    list.innerHTML = '';
+    plan.items.forEach(function (row) {
+      var li = document.createElement('li');
+      var day = document.createElement('span');
+      day.className = 'plan-day';
+      day.textContent = row[0];
+      var a = document.createElement('a');
+      a.className = 'plan-link';
+      a.href = row[1];
+      a.textContent = row[2];
+      var why = document.createElement('small');
+      why.className = 'plan-why';
+      why.textContent = row[3];
+      li.appendChild(day);
+      li.appendChild(a);
+      li.appendChild(why);
+      list.appendChild(li);
+    });
+    out.hidden = false;
+  }
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-days');
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      render(key);
+    });
+  });
 })();
 </script>
 </main><footer class="narrow foot"><a href="../">English home</a><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
