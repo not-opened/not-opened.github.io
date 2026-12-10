@@ -484,6 +484,25 @@
     const actions = el('div', 'sa-result-actions');
     actions.append(shareAgain, copyReading, nextStrip);
     result.append(actions);
+
+    /* 2026-12-11 새벽 6차: 결과 하단 맞춤 질문 칩 — 국문 /fortune/ 사주 결과와 같은 흐름.
+       주소에는 주제 이름만 넘기고 생년월일·출생시간·이름은 담지 않는다. */
+    const ask = el('div', 'sa-ask-chips');
+    const askLabel = el('p', 'sa-ask-label', 'More about this chart — pick a question to start');
+    askLabel.id = 'sa-ask-label';
+    const askRow = el('div', 'sa-ask-row');
+    askRow.setAttribute('role', 'group');
+    askRow.setAttribute('aria-labelledby', 'sa-ask-label');
+    [['career', '💼 Career & timing'], ['element', '🌱 Missing element'], ['love', '💞 Love & relationships'], ['dream', '🌙 Dream meaning']]
+      .forEach(([topic, label]) => {
+        const a = el('a', 'sa-ask-chip', label);
+        a.href = '/en/ask/?topic=' + topic;
+        a.setAttribute('data-ask-topic', topic);
+        askRow.append(a);
+      });
+    const askNote = el('p', 'sa-ask-note', 'Free, one AI-written reply by email. Only the topic travels in the link — never your date or hour.');
+    ask.append(askLabel, askRow, askNote);
+    result.append(ask);
     status.textContent = '';
     shareButton.hidden = false;
   }

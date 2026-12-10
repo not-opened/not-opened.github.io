@@ -26,6 +26,8 @@
 .ask .ask-samples-lede{margin:0 0 .8rem;font-size:.86rem;line-height:1.55;color:var(--muted,#4a6156)}
 .ask .ask-sample-grid{display:grid;gap:.7rem}
 @media (min-width:560px){.ask .ask-sample-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 2026-12-11 새벽 6차: 세 번째 예시는 두 칸 폭을 다 써서 마지막 줄을 비우지 않게 */
+@media (min-width:560px){.ask .ask-sample-grid > .ask-sample:nth-child(3):last-child{grid-column:1/-1}}
 .ask .ask-sample{padding:.75rem .85rem;border:1px solid var(--line,#d4d8de);border-radius:.75rem;background:var(--paper,#f7f4e9);min-width:0}
 .ask .ask-sample-q{margin:0 0 .45rem;font-size:.9rem;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
 .ask .ask-sample-k{display:inline-block;margin-right:.4rem;padding:.02rem .4rem;border-radius:999px;background:var(--green,#204a39);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.02em}

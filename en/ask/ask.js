@@ -83,22 +83,43 @@
   const isSaju = () => form.elements.askTopic.value === 'saju';
   const isPersonal = () => isSaju() && form.elements.sajuStyle.value === 'personal';
   /* 2026-12-11 새벽 5차: /en/dreams/?topic=dream 처럼 주제만 주소로 넘겨 받아 첫 선택지를 맞춘다.
+     6차: /en/saju/ 결과의 질문 칩(career·element·love)도 같은 방식으로 받는다.
      주소에는 주제 이름만 들어가고 생년월일·출생시간·이름은 담지 않는다. */
+  const PRESETS = {
+    dream: { topic: 'dream', draft: DREAM_PREFILL },
+    saju: { topic: 'saju', draft: '' },
+    career: {
+      topic: 'saju',
+      draft: 'I am weighing a job change and the timing of it. What should I look at first in my chart?',
+      note: 'You came from the Saju page, so a career and timing question is ready. Rewrite it in your own words.'
+    },
+    element: {
+      topic: 'saju',
+      draft: 'My chart is thin on one element. What does that mean, and how do I bring more of it into everyday life?',
+      note: 'You came from the Saju page, so a missing-element question is ready. Add what you noticed in your chart.'
+    },
+    love: {
+      topic: 'saju',
+      draft: 'I have a question about love and relationships. What in my chart is worth reading first?',
+      note: 'You came from the Saju page, so a love and relationships question is ready. Add a line about your situation.'
+    }
+  };
   const presetNote = get('topic-preset');
   function applyTopicPreset() {
-    const preset = new URLSearchParams(location.search).get('topic');
-    if (preset !== 'dream' && preset !== 'saju') return;
-    const radio = form.querySelector('input[name="askTopic"][value="' + preset + '"]');
+    const preset = PRESETS[new URLSearchParams(location.search).get('topic') || ''];
+    if (!preset) return;
+    const radio = form.querySelector('input[name="askTopic"][value="' + preset.topic + '"]');
     if (!radio) return;
     radio.checked = true;
     if (presetNote) {
       presetNote.hidden = false;
-      presetNote.textContent = preset === 'dream'
-        ? 'You came from a dream page, so a dream question is already selected. Change it below if you like.'
-        : 'You came from the Saju pages, so a Saju question is already selected. Change it below if you like.';
+      presetNote.textContent = preset.note
+        || (preset.topic === 'dream'
+          ? 'You came from a dream page, so a dream question is already selected. Change it below if you like.'
+          : 'You came from the Saju pages, so a Saju question is already selected. Change it below if you like.');
     }
-    if (preset === 'dream' && !question.value.trim()) {
-      question.value = DREAM_PREFILL;
+    if (preset.draft && !question.value.trim()) {
+      question.value = preset.draft;
       question.setSelectionRange(question.value.length, question.value.length);
     }
   }

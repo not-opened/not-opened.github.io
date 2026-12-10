@@ -119,4 +119,24 @@
     status.textContent = (await copy(summaryText())) ? T.textOk : T.fail;
     textBtn.classList.toggle('is-done', status.textContent === T.textOk);
   });
+
+  /* 2026-12-11 새벽 6차: '최근 카드 · 더 놀기' 패널은 1000px 미만에서 접이식.
+     넓은 화면에서는 항상 펼쳐 두고(요약줄 숨김), 좁은 화면에서는 접어 시작한다. */
+  const fold = document.querySelector('.day-side details.day-side-fold');
+  if (fold) {
+    const wide = window.matchMedia('(min-width: 1000px)');
+    const syncFold = () => {
+      fold.open = wide.matches ? true : fold.hasAttribute('data-user-open');
+    };
+    fold.addEventListener('toggle', () => {
+      if (!wide.matches) {
+        if (fold.open) fold.setAttribute('data-user-open', '');
+        else fold.removeAttribute('data-user-open');
+      }
+    });
+    fold.removeAttribute('data-user-open');
+    syncFold();
+    if (wide.addEventListener) wide.addEventListener('change', syncFold);
+    else if (wide.addListener) wide.addListener(syncFold);
+  }
 })();

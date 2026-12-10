@@ -116,6 +116,43 @@ html[lang="en"] .archive-page .archive li:first-child::before{content:'Latest ca
   .day-side .side-links a:hover { background: rgba(255, 229, 145, .1); }
 }
 
+/* 2026-12-11 새벽 6차: '최근 카드 · 더 놀기' 패널을 1000px 미만(모바일·폴더블)에서도 접이식으로 */
+@media (max-width: 999px) {
+  .day-page .day-side { display: block; margin-top: 1.2rem; }
+  .day-page .day-side-fold > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+    min-height: 48px; padding: .72rem .95rem;
+    border: 1px solid var(--line); border-radius: 1rem; background: #0f1829;
+    color: var(--ink); font-size: .92rem; font-weight: 750; cursor: pointer; list-style: none;
+  }
+  .day-page .day-side-fold > summary::-webkit-details-marker { display: none; }
+  .day-page .day-side-fold > summary::after { content: "▾"; color: var(--accent); font-size: .95rem; }
+  .day-page .day-side-fold[open] > summary::after { content: "▴"; }
+  .day-page .day-side-fold[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-color: transparent; }
+  .day-page .day-side .side-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 1rem;
+    padding: 1rem 1.05rem;
+  }
+  .day-page .day-side-fold[open] > .side-card:first-of-type { margin-top: .6rem; }
+  .day-page .day-side .side-card + .side-card { margin-top: .6rem; }
+  .day-page .day-side h2 { margin: 0 0 .55rem; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+  .day-page .day-side ol, .day-page .day-side .side-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .day-page .day-side ol a {
+    display: block; min-height: 44px; padding: .5rem .55rem; border-radius: .55rem;
+    text-decoration: none; font-size: .9rem; line-height: 1.45; color: var(--muted);
+  }
+  .day-page .day-side ol a:active, .day-page .day-side ol a:focus-visible { background: rgba(255, 229, 145, .12); color: var(--ink); }
+  .day-page .day-side ol time { display: block; font-size: .7rem; letter-spacing: .04em; color: var(--muted); }
+  .day-page .day-side .side-links a {
+    display: flex; align-items: center; min-height: 44px; padding: .2rem .55rem; border-radius: .55rem;
+    text-decoration: none; font-size: .92rem; font-weight: 650;
+  }
+  .day-page .day-side .side-links a:active, .day-page .day-side .side-links a:focus-visible { background: rgba(255, 229, 145, .12); }
+}
+@media (min-width: 1000px) {
+  .day-page .day-side-fold > summary { display: none; }
+}
+
 /* 2026-12-08 새벽 2차: 지난 카드 탐색 도구(주제 필터·읽음 표시·연속 방문) */
 .archive-tools{margin:.2rem 0 1.1rem;padding:.85rem .95rem;border:1px solid var(--line);border-radius:1rem;background:linear-gradient(160deg,#16243b,#111a2c)}
 .archive-tools[hidden]{display:none!important}
