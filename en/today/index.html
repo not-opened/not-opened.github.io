@@ -37,6 +37,15 @@
 .en-hint em{font-style:normal;font-weight:700;color:#c7d5ea}
 @media (min-width:760px){.en-hint{grid-column:1/-1;margin-bottom:.5rem}.archive-toggles{justify-content:flex-start}}
 @media (max-width:999px){.archive-tools{grid-template-columns:1fr}.archive-toggles{justify-content:flex-start}}
+/* 2026-12-12 7차: 카드의 주제 태그를 관련 영문 코너로 잇는 링크로 (화살표로 링크임을 표시) */
+.archive-page .archive a.tag{text-decoration:none}
+.archive-page .archive a.tag::after{content:" →";font-weight:800;opacity:.8}
+.archive-page .archive a.tag:hover,.archive-page .archive a.tag:focus-visible{background:rgba(255,229,145,.16);border-color:rgba(255,229,145,.7);color:#fff3c8}
+.archive-page .archive a.tag:focus-visible{outline:2px solid rgba(255,229,145,.8);outline-offset:2px}
+/* 카드 하나가 사진 퀴즈 명소와 겹칠 때 그 자리에서 바로 잇는 한 줄 */
+.card-tie{margin:.35rem 0 0;font-size:.82rem;line-height:1.5}
+.card-tie a{color:var(--accent);font-weight:700;text-decoration:none}
+.card-tie a:hover,.card-tie a:focus-visible{text-decoration:underline}
 </style>
 </head>
 <body class="archive-page"><main>
@@ -63,38 +72,43 @@
 <li><a href="/en/janggi/"><span class="play-icon" aria-hidden="true">⚫</span><span class="play-body"><strong>Janggi in one move</strong><small>Practice positions, level by level</small></span><span class="play-go">Play →</span></a></li>
 <li><a href="/en/saju/"><span class="play-icon" aria-hidden="true">🔮</span><span class="play-body"><strong>Saju in five elements</strong><small>Your chart and a lucky colour</small></span><span class="play-go">Try →</span></a></li>
 <li><a href="/en/mbti/"><span class="play-icon" aria-hidden="true">💬</span><span class="play-body"><strong>MBTI chemistry</strong><small>Two type codes, one score</small></span><span class="play-go">Try →</span></a></li>
+<li><a href="/en/guess-korea/"><span class="play-icon" aria-hidden="true">📸</span><span class="play-body"><strong>Photo place quiz</strong><small>24 landmarks, a hint if you need one</small></span><span class="play-go">Play →</span></a></li>
+<li><a href="/en/dreams/"><span class="play-icon" aria-hidden="true">🌙</span><span class="play-body"><strong>Dream dictionary</strong><small>78 dream guides you can search</small></span><span class="play-go">Read →</span></a></li>
+<li><a href="/en/travel/"><span class="play-icon" aria-hidden="true">🧭</span><span class="play-body"><strong>Travel guides</strong><small>First trip, airport, subway and food</small></span><span class="play-go">Read →</span></a></li>
 </ul>
 </section>
 <ol class="archive">
 <!-- CARD_LIST_START -->
-  <li data-card-date="2026-12-11"><time datetime="2026-12-11">December 11, 2026</time><span class="tag">Travel</span><span class="tag" data-event-end="2027-02-09" hidden>Season ended</span>
+  <li data-card-date="2026-12-11"><time datetime="2026-12-11">December 11, 2026</time><a class="tag" href="/en/travel/" title="Read the travel guides behind these cards">Travel</a><span class="tag" data-event-end="2027-02-09" hidden>Season ended</span>
     <h2><a href="/en/today/2026-12-11/">Skate in Central Seoul for KRW 1,000 from December 18</a></h2><p>Seoul Plaza’s outdoor rink opens December 18. Admission is KRW 1,000 with skates and safety gear included.</p>
   </li>
-  <li data-card-date="2026-12-10"><time datetime="2026-12-10">December 10, 2026</time><span class="tag">Travel</span><span class="tag" data-event-end="2027-03-14" hidden>Event ended</span>
+  <li data-card-date="2026-12-10"><time datetime="2026-12-10">December 10, 2026</time><a class="tag" href="/en/travel/" title="Read the travel guides behind these cards">Travel</a><span class="tag" data-event-end="2027-03-14" hidden>Event ended</span>
     <h2><a href="/en/today/2026-12-10/">Garden of Morning Calm Winter Lights: Check Your Ride Back</a></h2><p>The lights come on at 5 p.m. in Gapyeong. If you’re coming by train and bus, check the return timetable before you go.</p>
   </li>
-  <li data-card-date="2026-12-09"><time datetime="2026-12-09">December 9, 2026</time><span class="tag">Travel</span><span class="tag" data-event-end="2027-02-09" hidden>Event ended</span>
+  <li data-card-date="2026-12-09"><time datetime="2026-12-09">December 9, 2026</time><a class="tag" href="/en/travel/" title="Read the travel guides behind these cards">Travel</a><span class="tag" data-event-end="2027-02-09" hidden>Event ended</span>
     <h2><a href="/en/today/2026-12-09/">A Free Indoor Stop in Seoul: Beauty in Layers at DDP</a></h2><p>Take a break from the cold at Dongdaemun Design Plaza. The interactive beauty exhibition is free and open daily from noon to 8 p.m.</p>
   </li>
-  <li data-card-date="2026-12-08"><time datetime="2026-12-08">December 8, 2026</time><span class="tag">Travel</span><span class="tag" data-event-end="2027-01-10" hidden>Event ended</span>
+  <li data-card-date="2026-12-08"><time datetime="2026-12-08">December 8, 2026</time><a class="tag" href="/en/travel/" title="Read the travel guides behind these cards">Travel</a><span class="tag" data-event-end="2027-01-10" hidden>Event ended</span>
     <h2><a href="/en/today/2026-12-08/">Gwanghwamun Christmas Market Opens Friday: Hours and Subway Exit</a></h2><p>Seoul’s free Christmas market opens December 11. Use Exit 9 at Gwanghwamun Station and go after 5:30 p.m.</p>
+    <p class="card-tie"><a href="/en/guess-korea/?region=palaces">Gwanghwamun Gate is one of the 24 photo-quiz landmarks →</a></p>
   </li>
-  <li data-card-date="2026-12-07"><time datetime="2026-12-07">December 7, 2026</time><span class="tag">Travel</span><span class="tag" data-event-end="2027-01-31" hidden>Event ended</span>
+  <li data-card-date="2026-12-07"><time datetime="2026-12-07">December 7, 2026</time><a class="tag" href="/en/travel/" title="Read the travel guides behind these cards">Travel</a><span class="tag" data-event-end="2027-01-31" hidden>Event ended</span>
     <h2><a href="/en/today/2026-12-07/">Busan’s Gwangbok-ro Winter Lights: When and Where to Go</a></h2><p>See the lights in Nampo from 5:30 to 10:30 p.m. Start at Nampo Station and follow Gwangbok-ro.</p>
   </li>
-  <li data-card-date="2026-12-06"><time datetime="2026-12-06">December 6, 2026</time><span class="tag">Travel</span><span class="tag" data-event-end="2026-12-06" hidden>Event ended</span>
+  <li data-card-date="2026-12-06"><time datetime="2026-12-06">December 6, 2026</time><a class="tag" href="/en/travel/" title="Read the travel guides behind these cards">Travel</a><span class="tag" data-event-end="2026-12-06" hidden>Event ended</span>
     <h2><a href="/en/today/2026-12-06/">Last Day of the Free World Webtoon Festival at COEX</a></h2><p>Visit COEX Hall B on Sunday, December 6. Entry is free, but the doors stop admitting visitors at 5 p.m.</p>
   </li>
-  <li data-card-date="2026-12-05"><time datetime="2026-12-05">December 5, 2026</time><span class="tag">Travel</span><span class="tag" data-event-end="2027-02-21" hidden>Event ended</span>
+  <li data-card-date="2026-12-05"><time datetime="2026-12-05">December 5, 2026</time><a class="tag" href="/en/travel/" title="Read the travel guides behind these cards">Travel</a><span class="tag" data-event-end="2027-02-21" hidden>Event ended</span>
     <h2><a href="/en/today/2026-12-05/">A New Free World’s Fairs Exhibition Near Gyeongbokgung</a></h2><p>See how Korea presented itself in Chicago and Paris, at a new exhibition two minutes from Gyeongbokgung Station.</p>
+    <p class="card-tie"><a href="/en/guess-korea/?region=palaces">Gyeongbokgung’s halls are in the palaces photo set →</a></p>
   </li>
-  <li data-card-date="2026-12-04"><time datetime="2026-12-04">December 4, 2026</time><span class="tag">Travel</span>
+  <li data-card-date="2026-12-04"><time datetime="2026-12-04">December 4, 2026</time><a class="tag" href="/en/travel/" title="Read the travel guides behind these cards">Travel</a>
     <h2><a href="/en/today/2026-12-04/">Landing Late at Incheon? How to Get to Hongdae, Seoul Station or Myeongdong</a></h2><p>Pick the right airport train or night bus for your hotel, and check departures from your own terminal after baggage claim.</p>
   </li>
-  <li data-card-date="2026-12-03"><time datetime="2026-12-03">December 3, 2026</time><span class="tag">Travel</span><span class="tag" data-event-end="2026-12-27" hidden>Event ended</span>
+  <li data-card-date="2026-12-03"><time datetime="2026-12-03">December 3, 2026</time><a class="tag" href="/en/travel/" title="Read the travel guides behind these cards">Travel</a><span class="tag" data-event-end="2026-12-27" hidden>Event ended</span>
     <h2><a href="/en/today/2026-12-03/">Free Winter Screen Shows Near COEX: Times and Subway Directions</a></h2><p>Opening-night times, free outdoor shows and subway directions from Samseong Station.</p>
   </li>
-  <li data-card-date="2026-12-02"><time datetime="2026-12-02">December 2, 2026</time><span class="tag">Travel</span><span class="tag" data-event-end="2027-01-31" hidden>Event ended</span>
+  <li data-card-date="2026-12-02"><time datetime="2026-12-02">December 2, 2026</time><a class="tag" href="/en/travel/" title="Read the travel guides behind these cards">Travel</a><span class="tag" data-event-end="2027-01-31" hidden>Event ended</span>
     <h2><a href="/en/today/2026-12-02/">Seoul Lantern Festival: When to Go and How to Get There</a></h2><p>Free evening lantern displays along Cheonggyecheon, with festival dates and subway directions.</p>
   </li>
 <!-- CARD_LIST_END -->
