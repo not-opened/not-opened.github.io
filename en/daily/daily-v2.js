@@ -101,7 +101,8 @@ function renderSaved(){
  if(btn){btn.textContent=label;btn.disabled=!n;}
  const resBtn=$('saved-retry-result');
  if(resBtn){resBtn.hidden=!n||savedMode;resBtn.textContent=label;}
- bar.hidden=!n;
+ /* 2026-12-12 새벽 6차: 복습 중에는 같은 'Retry saved' 버튼을 또 보여 주지 않는다(진행 중). 안내는 saved-intro가 맡는다. */
+ bar.hidden=!n||savedMode;
  const note=$('saved-note');
  if(note)note.textContent=n+(n===1?' question you answered wrong stays here':' questions you answered wrong stay here')+' until you get them right.';
  /* 복습 중에 오답 목록이 줄면 상단 안내 숫자도 바로 맞춘다. */
@@ -109,6 +110,7 @@ function renderSaved(){
   const streakEl=$('streak'), dayEl=$('day');
   if(dayEl)dayEl.textContent='Saved missed questions';
   if(streakEl)streakEl.textContent=n?n+' saved question'+(n===1?'':'s')+' to clear · saved only in this browser':'All saved questions cleared — your list is empty.';
+  renderSavedIntro();
  }
 }
 function startSaved(){
@@ -116,8 +118,44 @@ function startSaved(){
  if(!list.length){showStatus('No saved questions yet — play a daily set and anything you miss lands here.');return;}
  savedMode=true;deck=list;i=0;answers=[];streak=0;maxRun=0;
  $('review-bar').hidden=true;reviewing=false;reviewIdx=-1;
- buildQueue();updateBanner();draw(true);
+ renderSaved();buildQueue();updateBanner();draw(true);
  showStatus('Practice round: '+list.length+' saved question'+(list.length===1?'':'s')+' — no daily score is saved.');
+}
+/* 2026-12-12 새벽 6차: ?saved=1 복습 모드에 들어왔을 때, 무엇을 하는 중인지와 점수·연속일수에
+   영향이 없다는 것을 문제보다 먼저 보여 준다. 남은 오답 수는 답할 때마다 줄어든다. */
+function renderSavedIntro(){
+ const box=$('saved-intro');if(!box)return;
+ if(!savedMode){box.hidden=true;return;}
+ const total=deck.length,left=loadBank().length;
+ const t=$('saved-intro-title'),p=$('saved-intro-text');
+ if(t)t.textContent=left?('Review mode · '+left+' of '+total+' still to clear'):('Review mode · all '+total+' cleared');
+ if(p)p.textContent=left
+  ?'You had '+total+' saved question'+(total===1?'':'s')+' from earlier sets. Clear them one by one — nothing here is scored.'
+  :'You have cleared every saved question this round. Anything you miss next time lands here again.';
+ box.hidden=false;
+}
+/* 복습이 끝난 결과 화면: 남은 오답 수와 다음 걸음을 한 블록에 모은다.
+   0이면 축하하고 다음 코너로, 남았으면 같은 자리에서 다시 복습할 수 있게 한다. */
+function renderSavedRecap(){
+ const box=$('saved-recap');if(!box)return;
+ if(!savedMode){box.hidden=true;box.replaceChildren();return;}
+ const total=deck.length,left=loadBank().length,cleared=Math.max(0,total-left);
+ const score=answers.filter(Boolean).length;
+ box.hidden=false;
+ if(!left){
+  box.innerHTML='<p class="sr-t">🎉 Saved list cleared — nothing left</p>'
+   +'<p>You answered all '+total+' saved question'+(total===1?'':'s')+' right this round ('+score+' of '+total+'), so none are waiting. Today’s score and streak were left untouched.</p>'
+   +'<div class="sr-links"><a class="button" href="./">Play today’s five questions</a>'
+   +'<a class="button ghost" href="../guess-korea/">Landmark photo quiz</a>'
+   +'<a class="button ghost" href="../janggi/">Janggi in one move</a></div>';
+ }else{
+  box.innerHTML='<p class="sr-t">'+left+' still saved</p>'
+   +'<p>You cleared '+cleared+' of '+total+' this round. A wrong answer stays on your list until you get it right, so you can pick it up another day.</p>'
+   +'<div class="sr-links"><button class="button" type="button" id="saved-recap-retry">Review the '+left+' still saved →</button>'
+   +'<a class="button ghost" href="./">Play today’s five questions</a></div>';
+  const retry=$('saved-recap-retry');
+  if(retry)retry.addEventListener('click',()=>{startSaved();$('question').focus();});
+ }
 }
 function showStatus(text){
  const el=$('share-status');if(el)el.textContent=text||'';
@@ -146,13 +184,13 @@ function updateBanner(){
  if(savedMode){
   $('banner').hidden=false;$('day').textContent='Saved missed questions';
   $('streak').textContent=deck.length+' question'+(deck.length===1?'':'s')+' to clear · saved only in this browser';
-  $('today').hidden=true;sideUpdate();return;
+  $('today').hidden=true;sideUpdate();renderSavedIntro();return;
  }
  if(drill){
   $('banner').hidden=false;$('day').textContent='Practice · '+drillCat;
   $('streak').textContent='3 questions from this theme · not saved to your daily score';
   $('today').hidden=false;$('today').textContent='Play today’s quiz';
-  sideUpdate();return;
+  sideUpdate();renderSavedIntro();return;
  }
  const today=current(), v1=records(OLD_STORE), v2=records(NEW_STORE), data={...v1,...v2};
  let n=Object.hasOwn(data,key(today))?today:today-1;
@@ -166,7 +204,7 @@ function updateBanner(){
  dayStreak=run;
  bestToday=active()&&Object.hasOwn(scored,key(today))?scored[key(today)]:0;
  if($('dl-date')) $('dl-date').textContent=nice.format(new Date(chosen*86400000));
- sideUpdate();
+ sideUpdate();renderSavedIntro();
 }
 function renderFriend(){
  const box=$('friend');
@@ -464,7 +502,7 @@ function result(){
  renderPick();
  sideUpdate();
  $('breakdown').replaceChildren(...deck.map((q,k)=>bdRow(q,k,!!answers[k])));
- renderWeakness();renderRetryAll();renderCarry();
+ renderWeakness();renderRetryAll();renderCarry();renderSavedRecap();
  renderArchive();
  $('share-status').textContent='';$('share-url').hidden=true;$('result-title').focus();
  const box=$('challenge-result');

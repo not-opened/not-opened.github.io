@@ -1,0 +1,10 @@
+/* 2026-12-12 새벽 6차: 카드 하단 이전·다음 카드 이동
+   사이드바 '최근 카드'가 최근 5장만 보여 주던 자리를, 카드마다 앞뒤 한 장씩 이어 읽는 길로 보완한다. */
+.day-pager{display:grid;gap:.6rem;margin:1.1rem 0 0}
+.day-pager a{display:grid;gap:.15rem;min-height:62px;padding:.72rem .88rem;border:1px solid var(--line);border-radius:.9rem;background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .18s ease,background-color .18s ease}
+.day-pager a:hover,.day-pager a:focus-visible{border-color:rgba(255,229,145,.6);background:#192744}
+.dp-kicker{font-size:.74rem;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+.dp-title{font-size:.94rem;font-weight:750;line-height:1.42;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dp-date{font-size:.78rem;line-height:1.4;color:var(--muted)}
+.day-pager .dp-next{text-align:right}
+@media (min-width:640px){.day-pager{grid-template-columns:repeat(2,minmax(0,1fr))}.day-pager>.dp-next:only-child{grid-column:2}}

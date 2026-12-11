@@ -6,7 +6,7 @@
 <meta name="description" content="Play five questions about Korea daily: a landmark photo, food, travel, language and culture. A rotating bank of 150 questions, with exact-set sharing.">
 <link rel="canonical" href="https://notopened.com/en/daily/">
 <meta property="og:type" content="website"><meta property="og:title" content="Daily Korea Quiz"><meta property="og:description" content="Five quick questions: one photo, plus food, travel, language and culture."><meta property="og:url" content="https://notopened.com/en/daily/">
-<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="./daily.css?v=5"><script defer src="./bank.js"></script><script defer src="./tips-v2.js"></script><script defer src="./questions-food-v2.js"></script><script defer src="./questions-travel-v2.js"></script><script defer src="./questions-everyday-v2.js"></script><script defer src="./questions-culture-v2.js"></script><script defer src="./bank-v2.js"></script><script defer src="./daily-v2.js?v=12"></script>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="./daily.css?v=5"><script defer src="./bank.js"></script><script defer src="./tips-v2.js"></script><script defer src="./questions-food-v2.js"></script><script defer src="./questions-travel-v2.js"></script><script defer src="./questions-everyday-v2.js"></script><script defer src="./questions-culture-v2.js"></script><script defer src="./bank-v2.js"></script><script defer src="./daily-v2.js?v=13"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <style>.quiz-guide{margin-top:26px}.quiz-guide h2{margin-top:0}.quiz-guide h3{font-size:1.02rem;margin:16px 0 6px;letter-spacing:-.02em}.quiz-guide p,.quiz-guide li{color:var(--ink)}.quiz-guide ul{margin:6px 0 0;padding-left:1.15em}.quiz-guide li+li{margin-top:6px}
@@ -31,7 +31,22 @@
 .dl-carry[hidden]{display:none}
 .dl-carry strong{font-weight:850;color:var(--ink)}
 .dl-carry a{color:#2f6b4f;font-weight:750;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:430px){.dl-carry{font-size:.95rem;line-height:1.6}}</style>
+@media(max-width:430px){.dl-carry{font-size:.95rem;line-height:1.6}}
+/* 2026-12-12 새벽 6차: ?saved=1 오답 복습 모드 진입 안내와 복습 완료 피드백 */
+.dl-saved-intro{margin:0 0 13px;padding:12px 14px;border:1px solid #d8d0b0;border-left:6px solid var(--gold);border-radius:13px;background:#fdfaf0}
+.dl-saved-intro[hidden]{display:none!important}
+.dl-saved-intro strong{display:block;font-size:.98rem;font-weight:850;color:var(--ink)}
+.dl-saved-intro p{margin:4px 0 0;font-size:.87rem;line-height:1.55;color:var(--ink)}
+.dl-saved-steps{margin:8px 0 0;padding-left:1.15em;font-size:.84rem;line-height:1.5;color:var(--muted)}
+.dl-saved-steps li+li{margin-top:3px}
+.dl-saved-exit{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:.85rem;font-weight:750;color:#2f6b4f;text-decoration:underline;text-underline-offset:3px}
+.dl-saved-recap{margin:14px 0 0;padding:12px 14px;border:1px solid #cfe0c6;border-left:6px solid #2f6b4f;border-radius:13px;background:#f3f8ef}
+.dl-saved-recap[hidden]{display:none!important}
+.dl-saved-recap .sr-t{display:block;margin:0;font-size:1rem;font-weight:850;line-height:1.4;color:var(--ink)}
+.dl-saved-recap p{margin:5px 0 0;font-size:.9rem;line-height:1.55;color:var(--ink)}
+.dl-saved-recap .sr-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.dl-saved-recap .sr-links .button{margin:0}
+@media(max-width:430px){.dl-saved-recap .sr-links .button{width:100%;justify-content:center}}</style>
 </head>
 <body>
 <header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a href="/quiz/" class="lang" lang="ko">한국어 퀴즈</a></header>
@@ -44,6 +59,16 @@
 <div class="dl-layout"><div class="dl-main">
 <div class="daily-banner" id="banner" hidden><div><strong id="day"></strong><span id="streak"></span></div><a id="today" href="./" hidden>Play today’s quiz</a></div>
 <div class="dl-saved" id="saved-bank" hidden><div class="dl-saved-copy"><strong>Saved missed questions</strong><span id="saved-note"></span></div><button class="button" type="button" id="saved-retry">Retry saved missed (0)</button></div>
+<div class="dl-saved-intro" id="saved-intro" hidden>
+<strong id="saved-intro-title">Review mode</strong>
+<p id="saved-intro-text">These are questions you answered wrong before.</p>
+<ul class="dl-saved-steps">
+<li><strong>Right answer</strong> — the question leaves your saved list.</li>
+<li><strong>Wrong answer</strong> — it stays on the list, ready for another try.</li>
+<li><strong>No scoring</strong> — today’s daily score and your day streak do not change.</li>
+</ul>
+<a class="dl-saved-exit" id="saved-exit" href="./">Leave review · play today’s five questions →</a>
+</div>
 <div class="friend-challenge" id="friend" hidden><p class="eyebrow" id="friend-badge">Challenge from a friend</p><p id="friend-text"></p><a class="button gold" id="friend-play" href="./">Play the same five questions</a></div>
 <section class="quiz-panel" id="round" aria-labelledby="question" hidden>
 <div class="progress"><span id="count"></span><span class="dl-combo" id="combo" hidden></span><div class="meter" aria-hidden="true"><span id="meter"></span></div></div>
@@ -66,6 +91,7 @@
 <div class="daily-pick" id="daily-pick"><strong id="daily-pick-title">Today’s pick</strong> <span id="daily-pick-text"></span></div>
 <p class="dl-weak" id="dl-weak" hidden></p>
 <p class="dl-carry" id="dl-carry" hidden></p>
+<div class="dl-saved-recap" id="saved-recap" hidden></div>
 <ul id="breakdown" class="summary"></ul>
 <div class="actions"><button class="button" type="button" id="review-all" hidden>Retry missed questions</button><button class="button" type="button" id="saved-retry-result" hidden>Retry saved missed (0)</button><button class="button" type="button" id="share">Send this quiz to a friend</button><button class="button ghost" type="button" id="copy-challenge">Copy challenge</button><button class="button ghost" type="button" id="replay">Play again</button></div>
 <p class="challenge-result" id="challenge-result" hidden></p>
