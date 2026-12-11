@@ -1458,10 +1458,16 @@ function renderSentenceSearch(raw) {
   if (!results.length) {
     sentenceStatus.textContent = 'No guide matched that sentence. Try naming an animal, an object, or an action — snake, teeth, water, stairs, baby — or describe where you were and who was there.';
     if (sentenceAsk) sentenceAsk.hidden = false;
+    const askMoreEmpty = document.getElementById('dream-sentence-ask-more');
+    if (askMoreEmpty) askMoreEmpty.hidden = true;
     return;
   }
   if (sentenceAsk) sentenceAsk.hidden = true;
+  const askMore = document.getElementById('dream-sentence-ask-more');
+  if (askMore) askMore.hidden = false;
   const shown = results.slice(0, 5);
+  const shownSlugs = new Set(shown.map(r => r.entry.s));
+  const usedSeeSlugs = new Set();
   sentenceStatus.textContent = shown.length + (shown.length === 1 ? ' guide matches' : ' guides match') + ' your dream. Tap a guide to read the full reading.';
   const seen = [];
   results.slice(0, 3).forEach(r => r.hits.forEach(h => {
@@ -1503,6 +1509,27 @@ function renderSentenceSearch(raw) {
     li.appendChild(a);
     li.appendChild(p);
     li.appendChild(meta);
+    /* 2026-12-12 2차: 같은 주제의 다른 꿈 2편을 'See also'로 잇는다 — 한 꿈이 여러 장면일 때 다음 읽을 거리를 좁혀 준다. */
+    const picks = [];
+    for (const entry of DREAM_INDEX) {
+      if (picks.length >= 2) break;
+      if (entry.c !== r.entry.c || shownSlugs.has(entry.s) || usedSeeSlugs.has(entry.s)) continue;
+      picks.push(entry);
+      usedSeeSlugs.add(entry.s);
+    }
+    if (picks.length) {
+      const see = document.createElement('p');
+      see.className = 'sentence-match-see';
+      see.append('See also: ');
+      picks.forEach((entry, index) => {
+        if (index) see.append(' · ');
+        const link = document.createElement('a');
+        link.href = entry.s + '/';
+        link.textContent = String(entry.l).replace(/\s+Dream Meaning$/, '');
+        see.appendChild(link);
+      });
+      li.appendChild(see);
+    }
     sentenceMatches.appendChild(li);
   });
 }

@@ -493,7 +493,7 @@
     const askRow = el('div', 'sa-ask-row');
     askRow.setAttribute('role', 'group');
     askRow.setAttribute('aria-labelledby', 'sa-ask-label');
-    [['career', '💼 Career & timing'], ['element', '🌱 Missing element'], ['love', '💞 Love & relationships'], ['dream', '🌙 Dream meaning']]
+    [['saju', '🔮 Ask about my chart'], ['career', '💼 Career & timing'], ['element', '🌱 Missing element'], ['love', '💞 Love & relationships'], ['dream', '🌙 Dream meaning']]
       .forEach(([topic, label]) => {
         const a = el('a', 'sa-ask-chip', label);
         a.href = '/en/ask/?topic=' + topic;

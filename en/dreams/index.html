@@ -6,8 +6,8 @@
 <meta name="description" content="78 English guides to common dreams — teeth, being chased, snakes, babies and taemong, stairs, whales and more — with Korean folklore, situation readings and reflection prompts. Describe your dream in a sentence to find a guide.">
 <link rel="canonical" href="https://notopened.com/en/dreams/">
 <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="dreams.css?v=5">
-<script src="browse.js?v=2" defer></script>
-<script src="sentence-search.js?v=3" defer></script>
+<script src="browse.js?v=3" defer></script>
+<script src="sentence-search.js?v=4" defer></script>
 <script src="explore.js?v=3" defer></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
@@ -19,6 +19,9 @@
 .dream-ask-note{margin:10px 0 0;padding:11px 13px;border-left:3px solid #c9a227;border-radius:0 10px 10px 0;background:#fbf7e6;color:var(--ink);font-size:.9rem;line-height:1.55}
 .dream-ask-note a{font-weight:750;color:#2f6b4f}
 .dream-ask-note small{display:block;margin-top:3px;color:var(--muted);font-size:.8rem;font-weight:500}
+/* 2026-12-12 2차: 문장 검색 결과마다 같은 주제의 다른 꿈 2편을 'See also'로 잇고, 결과가 있을 때도 무료 질문 길을 둡니다. */
+.sentence-match-see{margin:6px 0 0;font-size:.82rem;line-height:1.5;color:var(--muted)}
+.sentence-match-see a{color:#2f6b4f;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body class="dreams-hub">
@@ -49,6 +52,7 @@
 <div id="dream-sentence-chips" class="dream-sentence-chips" aria-label="Keywords found in your dream"></div>
 <ol id="dream-sentence-matches" class="dream-sentence-matches"></ol>
 <p id="dream-sentence-ask" class="dream-ask-note" hidden>Still no match? <a href="/en/ask/?topic=dream">Send the dream to Notopened</a> and get one free, AI-written reading by email.<small>No account, and replies take time. Do not include names, phone numbers or other private details.</small></p>
+<p id="dream-sentence-ask-more" class="dream-ask-note" hidden>Dream had more than one scene? <a href="/en/ask/?topic=dream">Send the whole dream to Notopened</a> and get one free, AI-written reading by email.<small>Only the topic travels in the link. Do not include names, phone numbers or other private details.</small></p>
 </div>
 </section>
 <section class="dream-recent" id="dreamRecent" hidden aria-labelledby="dreamRecentTitle">
@@ -73,6 +77,7 @@
 <button type="button" class="linkish" data-try="taemong">taemong</button>
 </p>
 <p id="dream-results" role="status" aria-live="polite">78 guides</p>
+<p id="dream-search-ask" class="dream-ask-note" hidden>Your dream has details no guide covers? <a href="/en/ask/?topic=dream">Ask about your own dream</a> — one free, AI-written reply by email.<small>Only the topic travels in the link. Do not include names, phone numbers or other private details.</small></p>
 <div class="dream-rel" id="dream-rel" hidden><p class="dream-rel-label" id="dream-rel-label">Related searches</p><div class="dream-rel-row" id="dream-rel-row" role="group" aria-label="Related searches"></div></div>
 </div>
 <div class="dream-filters" id="dream-filters" aria-label="Filter by theme">

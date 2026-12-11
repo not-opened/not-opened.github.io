@@ -92,6 +92,9 @@ function filterDreams() {
     ? count + ' for “' + query + '” in ' + categoryLabel(activeCategory).toLowerCase()
     : categoryLabel(activeCategory) + ' · ' + count;
   if (dreamEmpty) dreamEmpty.hidden = matches !== 0;
+  /* 2026-12-12 2차: 검색 결과가 있을 때도 무료 질문 길을 함께 둔다 (0건일 때는 #dream-empty 안내가 맡는다). */
+  const searchAsk = document.getElementById('dream-search-ask');
+  if (searchAsk) searchAsk.hidden = !(query && matches > 0);
   const clear = document.getElementById('dream-query-clear');
   if (clear) clear.hidden = query === '';
   renderRelatedSearches();
