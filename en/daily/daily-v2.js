@@ -93,6 +93,36 @@ function savedDeckFromBank(){
  return loadBank().map(x=>({category:x.category,prompt:x.prompt,choices:[...x.choices],correct:x.correct,label:x.label,
   description:x.description,reference:x.reference,takeaway:x.takeaway||'',photo:x.photo?{...x.photo}:null}));
 }
+/* 2026-12-12 새벽 8차: 저장된 오답을 주제별로 세어 많은 순으로 보여 준다.
+   복습을 시작하기 전에 무엇이 밀려 있는지 한눈에 알 수 있게 하는 요약이다. */
+function bankTally(list){
+ const counts=new Map();
+ list.forEach(x=>counts.set(x.category,(counts.get(x.category)||0)+1));
+ return [...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+}
+function bankTallyText(list,cap){
+ const rows=bankTally(list),c=cap||3;
+ const head=rows.slice(0,c).map(([cat,n])=>cat+' '+n).join(' · ');
+ return rows.length>c?head+' · +'+(rows.length-c)+' more':head;
+}
+function fillSavedFocus(el,list,cap){
+ if(!el)return;
+ const rows=bankTally(list),c=cap||4;
+ el.replaceChildren();
+ if(!rows.length){el.hidden=true;return;}
+ rows.slice(0,c).forEach(([cat,n])=>{
+  const chip=document.createElement('span');
+  chip.textContent=cat+' '+n;
+  el.appendChild(chip);
+ });
+ if(rows.length>c){
+  const more=document.createElement('span');
+  more.className='more';
+  more.textContent='+'+(rows.length-c)+' more topic'+((rows.length-c)===1?'':'s');
+  el.appendChild(more);
+ }
+ el.hidden=false;
+}
 function renderSaved(){
  const bar=$('saved-bank');if(!bar)return;
  const n=loadBank().length;
@@ -104,7 +134,9 @@ function renderSaved(){
  /* 2026-12-12 새벽 6차: 복습 중에는 같은 'Retry saved' 버튼을 또 보여 주지 않는다(진행 중). 안내는 saved-intro가 맡는다. */
  bar.hidden=!n||savedMode;
  const note=$('saved-note');
- if(note)note.textContent=n+(n===1?' question you answered wrong stays here':' questions you answered wrong stay here')+' until you get them right.';
+ const savedList=loadBank();
+ if(note)note.textContent=!n?'Nothing saved right now — missed questions land here.'
+  :n+(n===1?' question you answered wrong stays here':' questions you answered wrong stay here')+' until you get them right · '+bankTallyText(savedList,3);
  /* 복습 중에 오답 목록이 줄면 상단 안내 숫자도 바로 맞춘다. */
  if(savedMode){
   const streakEl=$('streak'), dayEl=$('day');
@@ -132,6 +164,7 @@ function renderSavedIntro(){
  if(p)p.textContent=left
   ?'You had '+total+' saved question'+(total===1?'':'s')+' from earlier sets. Clear them one by one — nothing here is scored.'
   :'You have cleared every saved question this round. Anything you miss next time lands here again.';
+ fillSavedFocus($('saved-intro-focus'),loadBank(),4);
  box.hidden=false;
 }
 /* 복습이 끝난 결과 화면: 남은 오답 수와 다음 걸음을 한 블록에 모은다.
@@ -151,6 +184,7 @@ function renderSavedRecap(){
  }else{
   box.innerHTML='<p class="sr-t">'+left+' still saved</p>'
    +'<p>You cleared '+cleared+' of '+total+' this round. A wrong answer stays on your list until you get it right, so you can pick it up another day.</p>'
+   +'<p class="sr-focus">Still saved by topic: <b>'+bankTallyText(loadBank(),3)+'</b></p>'
    +'<div class="sr-links"><button class="button" type="button" id="saved-recap-retry">Review the '+left+' still saved →</button>'
    +'<a class="button ghost" href="./">Play today’s five questions</a></div>';
   const retry=$('saved-recap-retry');
