@@ -1432,6 +1432,9 @@ DREAM_MATCHERS.forEach(item => item.words.forEach(word => {
 
 function analyzeDreamSentence(raw) {
   const norm = dreamNorm(raw);
+  /* 2026-12-12 3차: 태몽 가이드는 임신·태몽 맥락이 있을 때만 앞세운다.
+     "a big snake came into my house" 같은 일반 뱀꿈에서 태몽 풀이가 1위로 오던 것을 바로잡는다. */
+  const taemongContext = /\b(pregnan|taemong|conceiv|expecting|baby|birth|child)|임신|태몽|출산|아기/.test(norm);
   const results = [];
   for (const item of DREAM_MATCHERS) {
     const hits = [];
@@ -1440,7 +1443,8 @@ function analyzeDreamSentence(raw) {
       if (found) hits.push({ label: word.label, primary: word.primary, phrase: word.phrase });
     });
     if (hits.length) {
-      const score = hits.reduce((sum, h) => sum + (h.primary ? 18 : 8) + (h.phrase ? 6 : 0), 0);
+      let score = hits.reduce((sum, h) => sum + (h.primary ? 18 : 8) + (h.phrase ? 6 : 0), 0);
+      if (!taemongContext && item.entry.c === 'Taemong') score -= 12;
       results.push({ entry: item.entry, hits, score });
     }
   }
