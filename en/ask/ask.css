@@ -44,3 +44,9 @@
   .ask .ask-sample-a{font-size:.84rem}
   .ask .ask-sample-q{font-size:.87rem}
 }
+
+/* 2026-12-12: 상담 절차 3단계 안내 · 사람 확인(1+2) 스팸 차단 */
+.ask-steps{margin:14px 0 0;padding:0 0 0 1.2rem;display:grid;gap:6px;font-size:.9rem;line-height:1.5;color:var(--ink)}
+.ask-steps li{padding-left:2px}
+.ask-steps strong{font-weight:760}
+#human{max-width:9rem}

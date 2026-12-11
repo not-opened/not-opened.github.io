@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Ask Notopened | Dreams and Saju</title>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="./ask.css?v=4">
-<script src="./ask.js?v=5" defer></script>
+<link rel="stylesheet" href="./ask.css?v=5">
+<script src="./ask.js?v=6" defer></script>
 </head>
 <body>
 <main class="ask">
@@ -20,6 +20,11 @@
 <li>🙅 No account, no phone number</li>
 <li>⏳ One reply by email — it may take a few days</li>
 </ul>
+<ol class="ask-steps" aria-label="How it works">
+<li><strong>Send one question.</strong> Pick dream or saju, answer the human check and press send.</li>
+<li><strong>Confirm your email.</strong> We email a short code — paste it on the verify page.</li>
+<li><strong>Get one reply.</strong> Notopened’s AI writes one reply in English. It is free and may take a few days.</li>
+</ol>
 <section class="ask-samples" aria-labelledby="ask-samples-title">
 <p class="ask-samples-eyebrow">Sample replies</p>
 <h2 id="ask-samples-title">What a reply looks like</h2>
@@ -91,6 +96,10 @@
 <input id="email" name="emailAddress" type="email" autocomplete="email" maxlength="254" required>
 <input type="hidden" name="fvv" value="1">
 <input type="hidden" name="pageHistory" value="0">
+<label for="human"><strong>Human check: 1 + 2 = ?</strong></label>
+<input id="human" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="Number only" required aria-describedby="human-hint">
+<p class="hint" id="human-hint">This keeps automated spam out of the inbox. Write the answer as a number.</p>
+<input type="hidden" id="form-human" name="entry.348579292">
 <label class="choice"><input type="checkbox" name="entry.488606339" value="신청 정보가 답변 작성과 이메일 회신에 사용되며, 답변은 AI가 작성하는 참고용 풀이임을 확인했어요." required> I agree that Notopened may use my email and question, plus my chart symbols if I choose a personal reading, to verify my address and send one AI-written reply for personal reflection.</label>
 <p class="hint">For adults 18 and older. Do not put names, birth details, phone numbers or other private details in your question. This is not a prediction, counseling, or professional advice. Google Forms processes the submission. <a href="/en/privacy/#consultation">Privacy details</a></p>
 <button id="ask-submit" type="submit" disabled>Send my question</button>

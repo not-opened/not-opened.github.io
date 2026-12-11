@@ -6,6 +6,7 @@
   const fields = get('birth-fields'), birth = get('birth-date');
   const known = get('time-known'), clock = get('birth-clock');
   const time = get('birth-time'), zone = get('birth-zone'), payload = get('form-question');
+  const human = get('human'), humanValue = get('form-human');
   const DREAM_PREFILL = 'Last night I dreamed that ';
   const dreamHint = hint.textContent;
   const dayMs = 86400000;
@@ -144,9 +145,19 @@
   }
   form.addEventListener('change', update);
   question.addEventListener('input', () => question.setCustomValidity(''));
+  human.addEventListener('input', () => human.setCustomValidity(''));
   birth.addEventListener('input', () => birth.setCustomValidity(''));
   form.addEventListener('submit', event => {
     payload.value = '';
+    // Human check: the shared Google Form only accepts 3, so a bot posting
+    // straight to the form endpoint is rejected before a confirmation email.
+    if (human.value.trim() !== '3') {
+      event.preventDefault();
+      human.setCustomValidity('Add the answer to 1 + 2 as a number.');
+      human.reportValidity();
+      return;
+    }
+    humanValue.value = '3';
     const q = question.value.trim();
     if (!q || q.length > question.maxLength || q === DREAM_PREFILL.trim()) {
       event.preventDefault();
