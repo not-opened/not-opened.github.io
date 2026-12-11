@@ -33,6 +33,8 @@
 .en-today-play .play-go{font-size:.78rem;font-weight:800;color:var(--accent);white-space:nowrap}
 @media (min-width:560px){.en-today-play ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:900px){.en-today-play ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 7개 항목이 2·4열에서 한 칸 비지 않게 마지막 항목을 두 칸으로 */
+@media (min-width:560px){.en-today-play li:last-child{grid-column:span 2}}
 .en-hint{margin:.1rem 0 .7rem;font-size:.82rem;line-height:1.55;color:var(--muted)}
 .en-hint em{font-style:normal;font-weight:700;color:#c7d5ea}
 @media (min-width:760px){.en-hint{grid-column:1/-1;margin-bottom:.5rem}.archive-toggles{justify-content:flex-start}}
