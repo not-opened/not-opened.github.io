@@ -151,6 +151,7 @@
 /* 2026-12-12 3차: 지역별 한 줄 여행 팁 · 쓸 수 있는 한국어 한 문장 · 다음 코스 */
 .travel-page .region-grid { display: grid; gap: 10px; margin: 4px 0 6px; }
 .travel-page .region-card { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+.travel-page .region-card[id] { scroll-margin-top: 14px; }
 .travel-page .region-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
 .travel-page .region-card h3 small { margin-left: 6px; font-size: .78rem; font-weight: 650; color: var(--muted); }
 .travel-page .region-card p { margin: 0 0 7px; font-size: .9rem; line-height: 1.55; color: #2f4034; word-break: keep-all; }
@@ -230,25 +231,25 @@
 <section aria-labelledby="regions"><h2 id="regions">Four regions, one line each</h2>
 <p class="section-hint">For the places most first trips cover: one practical tip, one Korean sentence you can use there, and the next guide to read.</p>
 <div class="region-grid">
-<article class="region-card">
+<article class="region-card" id="seoul">
 <h3>🏙️ Seoul <small>서울</small></h3>
 <p>Two nights in one neighbourhood beats three hotel moves — pick a subway line and stay on it.</p>
 <p class="region-phrase"><strong>이거 얼마예요?</strong> <em>igeo eolmayeyo?</em> — “How much is this?” at a market stall.</p>
 <p class="region-next">Next: <a href="../guess-korea/?region=city">name 6 Seoul photos</a> · <a href="https://ktrip-notes.blogspot.com/2026/11/best-areas-to-stay-in-seoul-for-first.html">where to stay in Seoul</a></p>
 </article>
-<article class="region-card">
+<article class="region-card" id="gyeongju">
 <h3>🏯 Gyeongju <small>경주</small></h3>
 <p>Sights are spread out: a taxi between the tombs, Wolji Pond and Bulguksa costs less than losing an afternoon to buses.</p>
 <p class="region-phrase"><strong>사진 찍어 주세요</strong> <em>sajin jjigeo juseyo</em> — “Please take a photo of us.”</p>
 <p class="region-next">Next: <a href="../guess-korea/?region=gyeongju">name 3 Gyeongju photos</a> · <a href="https://ktrip-notes.blogspot.com/2026/11/gyeongju-in-2-days-easy-autumn.html">Gyeongju in two days</a></p>
 </article>
-<article class="region-card">
+<article class="region-card" id="busan">
 <h3>🌉 Busan <small>부산</small></h3>
 <p>Reach Gamcheon before the tour buses, then follow the coast to Gwangalli for the bridge after dark.</p>
 <p class="region-phrase"><strong>여기서 내려 주세요</strong> <em>yeogiseo naeryeo juseyo</em> — “Please let me off here,” in a taxi or bus.</p>
 <p class="region-next">Next: <a href="../guess-korea/?region=coast">name 6 coast photos</a> · <a href="https://ktrip-notes.blogspot.com/2026/11/busan-with-kids-family-day-at-lotte.html">Busan with kids</a></p>
 </article>
-<article class="region-card">
+<article class="region-card" id="jeju">
 <h3>🌋 Jeju <small>제주</small></h3>
 <p>Rent a car or join a day tour — buses between the coast and the crater can eat a whole day.</p>
 <p class="region-phrase"><strong>맵지 않게 해 주세요</strong> <em>maepji anke hae juseyo</em> — “Not spicy, please,” at a restaurant.</p>

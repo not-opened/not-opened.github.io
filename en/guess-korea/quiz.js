@@ -108,6 +108,35 @@ const answerName = p => p.name || p.choices[p.correct];
 const cityEN = {'서울':'Seoul','부산':'Busan','제주':'Jeju','부여':'Buyeo','영주':'Yeongju','경주':'Gyeongju','진주':'Jinju','전주':'Jeonju','목포':'Mokpo','인천':'Incheon','수원':'Suwon','강릉':'Gangneung'};
 const cityKo = p => p.city || '경주';
 const cityLabel = p => cityEN[cityKo(p)] || p.city || 'Korea';
+/* 2026-12-12 4차: 퀴즈 결과 → /en/travel/ 지역 카드(#seoul·#gyeongju·#busan·#jeju)로 되돌아가는 역방향 동선.
+   3차에서 만든 여행 → 퀴즈(지역 카드의 'Next: name 6 photos')와 짝을 이룬다. */
+const TRIP_RETURN = {
+ seoul:{label:'Seoul', anchor:'seoul', line:'Two nights on one subway line · “How much is this?” at a market stall'},
+ gyeongju:{label:'Gyeongju', anchor:'gyeongju', line:'A taxi between the tombs and Wolji Pond · “Please take a photo of us.”'},
+ busan:{label:'Busan', anchor:'busan', line:'Gamcheon before the tour buses, Gwangalli after dark · “Let me off here.”'},
+ jeju:{label:'Jeju', anchor:'jeju', line:'A car or a day tour · “Not spicy, please,” at a restaurant'}
+};
+const CITY_TRIP = {'서울':'seoul','경주':'gyeongju','부산':'busan','제주':'jeju'};
+function tripReturn(){
+ const wrap=at('gk-trip'), listEl=at('gk-trip-list');
+ if(!wrap||!listEl) return;
+ const groups=new Map();
+ deck.forEach((p,i)=>{const slug=CITY_TRIP[cityKo(p)];if(!slug)return;
+  const g=groups.get(slug)||{right:0,total:0};g.total++;if(answers[i])g.right++;groups.set(slug,g);});
+ if(!groups.size){wrap.hidden=true;return;}
+ wrap.hidden=false;
+ listEl.replaceChildren(...[...groups.entries()].map(([slug,g])=>{
+  const r=TRIP_RETURN[slug], li=make('li',''), a=make('a','');
+  a.href='../travel/#'+r.anchor;
+  a.append(make('strong', r.label+' — read the card again →'));
+  a.append(make('small', r.line+' · '+(g.right===g.total?'all '+g.total:g.right+' of '+g.total)+' right in this round'));
+  li.append(a);return li;
+ }));
+ const foot=at('gk-trip-foot');
+ if(foot) foot.textContent=groups.size===1
+  ?'One region in this round. The other three region cards are further down the travel page.'
+  :'Four regions are covered there — Seoul, Gyeongju, Busan and Jeju.';
+}
 const mapHref = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.ko + ' ' + cityKo(p));
 let index = 0, answers = [], streak = 0, best = 0, hintUsed = 0, hintThis = false;
 const make = (tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
@@ -228,6 +257,12 @@ function summaryRow(p,i,right){
  map.setAttribute('aria-label','Open '+answerName(p)+' on a map in a new tab');
  top.append(tick,body,map);
  li.append(top);
+ /* 2026-12-12 4차: 틀린 장소는 기억에 남는 한 줄을 함께 남긴다 */
+ if(!right){
+  const cue=culture[p.image];
+  if(cue){const rev=make('p','');rev.className='sum-review';
+   const b=make('b','Remember it: ');rev.append(b,document.createTextNode(cue));li.append(rev);}
+ }
  return li;
 }
 function result(){
@@ -291,6 +326,7 @@ function result(){
   at('next-theme').querySelector('strong').textContent='Review complete — play '+pack.name+' again →';
   at('next-theme-note').textContent=themeDeck.length+' photos · clear them all in one pass this time.';
  }
+ tripReturn();
  sideUpdate();
  at('summary').replaceChildren(...deck.map((p,i)=>summaryRow(p,i,!!answers[i])));
  /* 틀린 랜드마크만 다시 도전 버트 */

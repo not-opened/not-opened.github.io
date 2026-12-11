@@ -123,6 +123,20 @@
 .gk-summary .sum-meta{font-size:.79rem;color:var(--muted);font-weight:650}
 .gk-summary .sum-map{flex:0 0 auto;display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:.8rem;font-weight:780;text-decoration:none;white-space:nowrap}
 .gk-summary .sum-map:hover,.gk-summary .sum-map:focus-visible{border-color:#47775c;background:#eef3e8}
+/* 2026-12-12 4차: 틀린 장소 한 줄 복습 피드백 */
+.gk-summary .sum-review{margin:5px 0 0 31px;font-size:.8rem;line-height:1.45;color:#7a4a33;word-break:keep-all}
+.gk-summary .sum-review b{color:#8f3722;font-weight:800}
+/* 2026-12-12 4차: 결과 → /en/travel/ 지역 카드로 이어지는 역방향 다음 코스 */
+.gk-trip{margin:14px 0 0;padding:12px 13px;border:1px dashed #c3cfb8;border-radius:12px;background:#fbfaf4}
+.gk-trip-title{margin:0 0 4px;font-size:.92rem;line-height:1.35}
+.gk-trip-lede{margin:0 0 9px;font-size:.83rem;line-height:1.5;color:#586b5f;word-break:keep-all}
+.gk-trip-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.gk-trip-list a{display:block;padding:9px 11px;border:1px solid #d6e0d3;border-radius:10px;background:#fff;text-decoration:none;color:inherit;min-height:48px}
+.gk-trip-list a strong{display:block;font-size:.89rem;line-height:1.3;text-decoration:underline;text-underline-offset:.18em}
+.gk-trip-list a small{display:block;margin-top:2px;font-size:.78rem;line-height:1.4;color:#586b5f}
+.gk-trip-list a:hover,.gk-trip-list a:focus-visible{border-color:#204a39;background:#f7fbf5}
+.gk-trip-foot{margin:8px 0 0;font-size:.76rem;color:#586b5f}
+@media (min-width:640px){.gk-trip-list{grid-template-columns:1fr 1fr}}
 @media (max-width:400px){.gk-summary .sum-name{font-size:.9rem}.gk-summary .sum-map{padding:4px 8px;font-size:.76rem}}
 </style>
 </head>
@@ -159,6 +173,12 @@
 <p class="sum-lede" id="sum-lede">Every photo in the round with its Korean name, the region and a map link — handy for planning the real trip.</p>
 <ul id="summary" class="summary gk-summary"></ul>
 <div class="reveal"><strong>Plan the real trip</strong><br><a id="trip-link" href="../travel/">Find a K-Trip Notes guide →</a></div>
+<div class="gk-trip" id="gk-trip" hidden aria-labelledby="gk-trip-title">
+<h3 class="gk-trip-title" id="gk-trip-title">Next course: the travel card behind these photos</h3>
+<p class="gk-trip-lede" id="gk-trip-lede">The travel page sends readers here for a photo round; this sends you back with the region in mind. Each region you just played has a one-line tip and the Korean sentence you would use there.</p>
+<ul class="gk-trip-list" id="gk-trip-list"></ul>
+<p class="gk-trip-foot" id="gk-trip-foot"></p>
+</div>
 <div class="try-next" id="try-next">
 <strong id="try-next-title">Try next</strong>
 <p class="try-lede" id="try-next-lede">You have seen the photo — here is how to stand there yourself, or a light Korean reading for the day.</p>

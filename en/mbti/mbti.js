@@ -211,6 +211,36 @@
     JP_P: 'Pick a neighbourhood and wander without a plan until dinner.'
   };
 
+  /* 2026-12-12 4차: 결과 맨 위에 'In one line' — 가장 중요한 팁을 결론 칸에 묻지 않고 먼저 읽게 한다. */
+  const ONE_LINE = {
+    E: 'You both refill in company',
+    I: 'You both refill in quiet',
+    EIdiff: 'One of you refills in company and the other in quiet',
+    S: 'you both want the version with details',
+    N: 'you both start from the pattern',
+    SNdiff: 'one wants the details and the other the pattern',
+    T: 'You both reach for the fix first',
+    F: 'You both reach for how it lands',
+    TFdiff: 'One reaches for the fix, the other for how it lands',
+    J: ', and you both keep a plan once it is made.',
+    P: ', and neither of you needs a plan to start.',
+    JPdiff: ', and one wants the plan while the other wants the option.'
+  };
+  function oneLineFor(a, b) {
+    const energy = a[0] === b[0] ? ONE_LINE[a[0]] : ONE_LINE.EIdiff;
+    const info = a[1] === b[1] ? ONE_LINE[a[1]] : ONE_LINE.SNdiff;
+    const decide = a[2] === b[2] ? ONE_LINE[a[2]] : ONE_LINE.TFdiff;
+    const plans = a[3] === b[3] ? ONE_LINE[a[3]] : ONE_LINE.JPdiff;
+    return `${energy} — ${info}. ${decide}${plans}`;
+  }
+
+  function oneLineBox(a, b) {
+    const box = el('p', 'mbti-oneline');
+    box.append(el('strong', '', 'In one line: '));
+    box.append(document.createTextNode(oneLineFor(a, b)));
+    return box;
+  }
+
   function togetherFor(a, b) {
     const out = [];
     const axis = [0, 1, 2, 3];
@@ -273,6 +303,12 @@
     grid.append(travel, saju);
     box.append(grid);
     box.append(el('p', 'mbti-next-foot', 'Both pages run in your browser with no sign-up.'));
+    const ask = el('p', 'mbti-next-ask');
+    ask.append(document.createTextNode('One question left about your own chart? '));
+    const askLink = el('a', '', 'Ask it here — free, one reply by email →');
+    askLink.href = '/en/ask/?topic=saju';
+    ask.append(askLink);
+    box.append(ask);
     return box;
   }
 
@@ -368,6 +404,7 @@
     headBody.append(el('p', 'mbti-pair-note', grade[2]));
     head.append(gauge, headBody);
     result.append(head);
+    result.append(oneLineBox(a, b));
     result.append(dimsRow(a, b));
 
     const cards = el('div', 'mbti-type-cards');
