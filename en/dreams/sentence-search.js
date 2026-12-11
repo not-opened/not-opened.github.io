@@ -1399,19 +1399,35 @@ function dreamNorm(text) {
 /* Words too generic to stand as an extracted keyword on their own. */
 const DREAM_WEAK = new Set('white black red blue green yellow brown gold big small large young old new good bad happy sad scared afraid smile smiling street fell suddenly'.split(' '));
 
+/* 2026-12-12 3차: 기능어(DREAM_STOP — on, in, at, my, the …)는 매칭도 칩도 만들지 않는다.
+   예전에는 이 목록이 정의만 되고 쓰이지 않아 "I was on the bus"가 불 가이드로 잡히고
+   키워드 칩에도 on·house처럼 뜻 없는 단어가 섞였다. */
 const DREAM_MATCHERS = DREAM_INDEX.map(entry => ({
   entry,
   words: entry.k.map((word, index) => {
     const w = String(word).toLowerCase().trim().replace(/[\u2018\u2019]/g, "'");
-    if (!w || DREAM_WEAK.has(w)) return null;
+    if (!w || DREAM_WEAK.has(w) || DREAM_STOP.has(w)) return null;
     const primary = index < 3;
     if (/^[a-z0-9' ]+$/.test(w)) {
       const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const suffix = w.includes(' ') ? '' : '(?:s|es|ed|d|ing)?';
-      return { label: w, primary, phrase: w.includes(' '), re: new RegExp('\\b' + escaped + suffix + '\\b') };
+      const phrase = w.includes(' ');
+      /* 굴절형(-s/-ed/-ing)은 이 꿈이 실제로 그 형태를 키워드로 가진 경우에만 붙인다.
+         전에는 car→cared, star→stared처럼 다른 단어가 우연히 걸려 엉뚱한 결과가 났다. */
+      const inflects = phrase ? false : entry.k.some(k => {
+        const other = String(k).toLowerCase();
+        return other !== w && other.startsWith(w) && (other.endsWith('ing') || other.endsWith('ed'));
+      });
+      const suffix = phrase ? '' : (inflects ? '(?:s|es|ed|d|ing)?' : '(?:s|es)?');
+      return { label: w, primary, phrase, re: new RegExp('\\b' + escaped + suffix + '\\b') };
     }
-    return { label: w, primary, plain: true };
+    return { label: w, primary, phrase: false, plain: true };
   }).filter(Boolean)
+}));
+
+/* 다른 꿈의 대표 단어들 — 결과를 거를 때 '이 꿈의 주제어'와 구별하는 데 쓴다. */
+const DREAM_PRIMARY_LABELS = new Set();
+DREAM_MATCHERS.forEach(item => item.words.forEach(word => {
+  if (word.primary) DREAM_PRIMARY_LABELS.add(word.label);
 }));
 
 function analyzeDreamSentence(raw) {
@@ -1429,7 +1445,11 @@ function analyzeDreamSentence(raw) {
     }
   }
   results.sort((a, b) => b.score - a.score);
-  return results;
+  /* 주제어(primary)나 두 단어 이상 없이, 다른 꿈의 대표 단어 하나만 스친 결과는 뺀다.
+     "I bought a house"가 'house'(집 가이드의 대표어) 하나로 불 가이드까지 끌어오던 잡음을 막는다. */
+  return results.filter(result => result.hits.some(hit => hit.primary || hit.phrase)
+    || result.hits.length > 1
+    || !result.hits.every(hit => DREAM_PRIMARY_LABELS.has(hit.label)));
 }
 
 const sentenceForm = document.getElementById('dream-sentence-form');
