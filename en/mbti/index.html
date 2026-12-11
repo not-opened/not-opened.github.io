@@ -47,6 +47,23 @@
 .mbti-pair-col h3{font-size:.95rem;margin:0 0 4px}
 .mbti-pair-col ul{margin:0;padding-left:1.15rem}
 .mbti-pair-col li{margin:.3rem 0;font-size:.92rem}
+/* 2026-12-12 새벽 5차: Where you click / How to talk / Watch for 세 칸을 접이식으로.
+   넓은 화면(641px+)은 지금처럼 제목+목록만 보이게 하고, 모바일에서만 카드·열고 닫기가 보인다. */
+.mbti-pair-sum{list-style:none;cursor:inherit;display:block;margin:0;padding:0}
+.mbti-pair-sum::-webkit-details-marker{display:none}
+.mbti-pair-sum::marker{content:''}
+.mbti-pair-sum:focus-visible{outline:2px solid #574446;outline-offset:3px;border-radius:6px}
+@media(max-width:640px){
+  .mbti-pair-cols{gap:8px;margin:12px 0}
+  .mbti-pair-col{background:#fff;border:1px solid var(--line,#ddd);border-radius:.8rem;padding:.15rem .85rem .55rem}
+  .mbti-pair-col[open]{border-color:#c9dcc0;background:#fcfdf9}
+  .mbti-pair-sum{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:2.75rem;padding:.35rem 0;cursor:pointer}
+  .mbti-pair-sum h3{margin:0;font-size:.98rem}
+  .mbti-pair-sum::after{content:'▾';flex:0 0 auto;font-size:.82rem;color:#586b5f;transition:transform .15s ease}
+  .mbti-pair-col[open] .mbti-pair-sum::after{transform:rotate(180deg)}
+  .mbti-pair-col ul{padding-bottom:.15rem}
+  .mbti-pair-col li:last-child{margin-bottom:.15rem}
+}
 .mbti-pair-who{margin:8px 0 4px;font-size:.9rem;color:#4a6156}
 .mbti-pair-foot{margin:8px 0 0;font-size:.84rem;color:#4a6156}
 @media(max-width:640px){.mbti-match-form{grid-template-columns:1fr}.mbti-pair-cols{grid-template-columns:1fr}.mbti-type-cards{grid-template-columns:1fr}.mbti-gauge-wrap{flex-basis:92px;width:92px}}

@@ -400,6 +400,31 @@ function renderWeakness(){
 function linkEl(href,text){
  const a=document.createElement('a');a.href=href;a.textContent=text;return a;
 }
+/* 2026-12-12 새벽 5차: 데일리 5문항을 마치면 오늘의 랜드마크 사진을 사진 퀴즈(/en/guess-korea/) 다음 코너로 잇는다.
+   오늘 사진의 도시에 맞는 세트(서울·해안·전체 24장)를 골라 한 가지만 안내한다. */
+const PHOTO_SETS={
+ 서울:{region:'city',label:'6-photo Seoul set'},
+ 부산:{region:'coast',label:'6-photo Coast & Islands set'},
+ 제주:{region:'coast',label:'6-photo Coast & Islands set'},
+ 서귀포:{region:'coast',label:'6-photo Coast & Islands set'}
+};
+function renderCarry(){
+ const box=$('dl-carry');if(!box)return;
+ box.replaceChildren();
+ const photo=deck[0]&&deck[0].photo;
+ if(drill||savedMode||!photo){box.hidden=true;return;}
+ const right=answers[0]===true;
+ const name=photo.name||photo.ko||photo.choices[photo.correct];
+ const suffix=photo.ko&&photo.ko!==name?' ('+photo.ko+')':'';
+ const set=PHOTO_SETS[photo.city]||{region:'all24',label:'24-photo Korea quiz'};
+ box.hidden=false;
+ const strong=el('strong',(right?'Good eye — that was ':'One photo to revisit: ')+name+suffix+'.');
+ const link=linkEl('../guess-korea/?region='+set.region,'Open it →');
+ box.append(strong,
+  document.createTextNode(right
+   ? ' Same kind of place, next: the '+set.label+' runs one landmark photo at a time and names the place once you answer. '
+   : ' The '+set.label+' runs the same kind of photo, one at a time, and names the place once you answer. '),link);
+}
 function renderRetryAll(){
  const btn=$('review-all');if(!btn)return;
  const missed=missingIndexes();
@@ -439,7 +464,7 @@ function result(){
  renderPick();
  sideUpdate();
  $('breakdown').replaceChildren(...deck.map((q,k)=>bdRow(q,k,!!answers[k])));
- renderWeakness();renderRetryAll();
+ renderWeakness();renderRetryAll();renderCarry();
  renderArchive();
  $('share-status').textContent='';$('share-url').hidden=true;$('result-title').focus();
  const box=$('challenge-result');

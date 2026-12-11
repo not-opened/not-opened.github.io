@@ -423,17 +423,16 @@
     result.append(nextBox(a, b));
 
     const cols = el('div', 'mbti-pair-cols');
-    const click = el('section', 'mbti-pair-col');
-    click.append(el('h3', '', 'Where you click'));
-    click.append(list(shared));
-    const talk = el('section', 'mbti-pair-col');
-    talk.append(el('h3', '', 'How to talk'));
-    talk.append(list(tips));
-    const care = el('section', 'mbti-pair-col');
-    care.append(el('h3', '', 'Watch for'));
-    care.append(list(caution.length ? caution : ['Nothing structural — the usual care about time and tone is enough.']));
-    cols.append(click, talk, care);
+    cols.append(
+      pairCol('Where you click', shared),
+      pairCol('How to talk', tips),
+      pairCol('Watch for', caution.length ? caution : ['Nothing structural — the usual care about time and tone is enough.'])
+    );
     result.append(cols);
+    /* 2026-12-12 새벽 5차: 360·390px에서는 세 칸을 세로로 다 펼치면 너무 길어지므로
+       첫 칸만 기본으로 열고 나머지는 접이식으로 둔다. 673px 이상에서는 세 칸 모두 펼친다. */
+    pairColsEl = cols;
+    applyPairColsDefault();
 
     const who = el('p', 'mbti-pair-who');
     who.textContent = `${a} is ${TYPES[a][0]}. ${TYPES[a][1]} ${b} is ${TYPES[b][0]}. ${TYPES[b][1]}`;
@@ -450,6 +449,23 @@
     status.textContent = '';
     share.hidden = false;
   }
+
+  function pairCol(title, items) {
+    const d = el('details', 'mbti-pair-col');
+    const s = el('summary', 'mbti-pair-sum');
+    s.append(el('h3', '', title));
+    d.append(s, list(items));
+    /* 넓은 화면에서는 접힘 상태가 생기지 않도록 열린 채로 고정한다. */
+    d.addEventListener('toggle', () => { if (!narrowCols.matches && !d.open) d.open = true; });
+    return d;
+  }
+  function applyPairColsDefault() {
+    if (!pairColsEl) return;
+    [...pairColsEl.children].forEach((d, i) => { d.open = !narrowCols.matches || i === 0; });
+  }
+  const narrowCols = window.matchMedia('(max-width:640px)');
+  let pairColsEl = null;
+  narrowCols.addEventListener('change', applyPairColsDefault);
 
   function prefill() {
     const params = new URLSearchParams(location.search);

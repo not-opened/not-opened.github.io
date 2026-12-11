@@ -6,7 +6,7 @@
 <meta name="description" content="Play five questions about Korea daily: a landmark photo, food, travel, language and culture. A rotating bank of 150 questions, with exact-set sharing.">
 <link rel="canonical" href="https://notopened.com/en/daily/">
 <meta property="og:type" content="website"><meta property="og:title" content="Daily Korea Quiz"><meta property="og:description" content="Five quick questions: one photo, plus food, travel, language and culture."><meta property="og:url" content="https://notopened.com/en/daily/">
-<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="./daily.css?v=5"><script defer src="./bank.js"></script><script defer src="./tips-v2.js"></script><script defer src="./questions-food-v2.js"></script><script defer src="./questions-travel-v2.js"></script><script defer src="./questions-everyday-v2.js"></script><script defer src="./questions-culture-v2.js"></script><script defer src="./bank-v2.js"></script><script defer src="./daily-v2.js?v=11"></script>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="./daily.css?v=5"><script defer src="./bank.js"></script><script defer src="./tips-v2.js"></script><script defer src="./questions-food-v2.js"></script><script defer src="./questions-travel-v2.js"></script><script defer src="./questions-everyday-v2.js"></script><script defer src="./questions-culture-v2.js"></script><script defer src="./bank-v2.js"></script><script defer src="./daily-v2.js?v=12"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <style>.quiz-guide{margin-top:26px}.quiz-guide h2{margin-top:0}.quiz-guide h3{font-size:1.02rem;margin:16px 0 6px;letter-spacing:-.02em}.quiz-guide p,.quiz-guide li{color:var(--ink)}.quiz-guide ul{margin:6px 0 0;padding-left:1.15em}.quiz-guide li+li{margin-top:6px}
@@ -25,7 +25,13 @@
 .dl-saved-copy span{display:block;margin-top:2px;font-size:.84rem;line-height:1.45;color:var(--muted)}
 .dl-saved .button{white-space:nowrap}
 @media(max-width:430px){.dl-saved .button{width:100%;justify-content:center}}
-@media(max-width:430px){#review-all{width:100%;justify-content:center}}</style>
+@media(max-width:430px){#review-all{width:100%;justify-content:center}}
+/* 2026-12-12 새벽 5차: 데일리 완료 후 오늘의 사진 → 사진 퀴즈 다음 코너 */
+.dl-carry{margin:12px 0 0;padding:11px 13px;border:1px solid var(--line);border-left:4px solid #2f6b4f;border-radius:0 12px 12px 0;background:#f3f8ef;font-size:.93rem;line-height:1.55}
+.dl-carry[hidden]{display:none}
+.dl-carry strong{font-weight:850;color:var(--ink)}
+.dl-carry a{color:#2f6b4f;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:430px){.dl-carry{font-size:.95rem;line-height:1.6}}</style>
 </head>
 <body>
 <header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a href="/quiz/" class="lang" lang="ko">한국어 퀴즈</a></header>
@@ -59,6 +65,7 @@
 <p class="dl-streak-note" id="dl-streak-note"></p>
 <div class="daily-pick" id="daily-pick"><strong id="daily-pick-title">Today’s pick</strong> <span id="daily-pick-text"></span></div>
 <p class="dl-weak" id="dl-weak" hidden></p>
+<p class="dl-carry" id="dl-carry" hidden></p>
 <ul id="breakdown" class="summary"></ul>
 <div class="actions"><button class="button" type="button" id="review-all" hidden>Retry missed questions</button><button class="button" type="button" id="saved-retry-result" hidden>Retry saved missed (0)</button><button class="button" type="button" id="share">Send this quiz to a friend</button><button class="button ghost" type="button" id="copy-challenge">Copy challenge</button><button class="button ghost" type="button" id="replay">Play again</button></div>
 <p class="challenge-result" id="challenge-result" hidden></p>
