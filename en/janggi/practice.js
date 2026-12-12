@@ -618,6 +618,39 @@ if (shareResult) shareResult.addEventListener('click', () => {
   }
 });
 by('continue').addEventListener('click', advance);
+/* 2026-12-13 새벽 1차: 키보드로 풀기 — A/B/C(또는 1/2/3)로 답 고르기, H 힌트, N·→·Enter 다음 문제.
+   입력란·버튼 안에서는 브라우저 기본 동작을 먼저 둔다(포커스된 링크의 Enter는 링크 열기). */
+document.addEventListener('keydown', (event) => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+  const el = event.target;
+  const tag = String((el && el.tagName) || '').toUpperCase();
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
+  const lesson = by('lesson');
+  if (!lesson || lesson.hidden) return;
+  const key = String(event.key || '').toLowerCase();
+  const interactive = tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY';
+  if (!done) {
+    let pos = ['a', 'b', 'c'].indexOf(key);
+    if (pos < 0) pos = ['1', '2', '3'].indexOf(key);
+    if (pos >= 0) {
+      const board = by('board');
+      const target = board ? board.querySelectorAll('button.target')[pos] : null;
+      if (!target) return;
+      event.preventDefault();
+      attempt(pos, target);
+      return;
+    }
+    if (key === 'h' && hintButton) {
+      event.preventDefault();
+      hintButton.click();
+    }
+    return;
+  }
+  if (key === 'n' || key === 'arrowright' || (key === 'enter' && !interactive)) {
+    event.preventDefault();
+    advance();
+  }
+});
 const reviewBtn = by('review-missed');
 if (reviewBtn) reviewBtn.addEventListener('click', startReview);
 const reviewExit = by('review-exit');
