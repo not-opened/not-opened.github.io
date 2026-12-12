@@ -79,7 +79,8 @@
 .travel-page .play-korea strong { display: block; font-size: .96rem; text-decoration: underline; text-underline-offset: .2em; }
 .travel-page .play-korea small { display: block; margin-top: 2px; color: var(--muted); font-size: .85rem; line-height: 1.45; }
 .travel-page .play-korea .play-count { float: right; margin-left: 8px; font-size: .76rem; font-weight: 800; color: #3d795c; }
-@media (min-width: 700px) { .travel-page .play-korea { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 560px) { .travel-page .play-korea { grid-template-columns: repeat(2, minmax(0, 1fr)); } .travel-page .play-korea li:last-child { grid-column: 1 / -1; } }
+@media (min-width: 700px) { .travel-page .play-korea { grid-template-columns: repeat(3, minmax(0, 1fr)); } .travel-page .play-korea li:last-child { grid-column: auto; } }
 @media (min-width: 700px) { .travel-page .checklist-list { grid-template-columns: 1fr 1fr; gap: 4px 14px; } }
 /* 2026-12-10 새벽 1차: 항목별 실용 팁 토글 · 다음 항목 안내 · 좁은 화면 터치 영역 */
 .travel-page .checklist-list .trip-item { display: grid; gap: 2px; }
@@ -150,6 +151,8 @@
 }
 /* 2026-12-12 3차: 지역별 한 줄 여행 팁 · 쓸 수 있는 한국어 한 문장 · 다음 코스 */
 .travel-page .region-grid { display: grid; gap: 10px; margin: 4px 0 6px; }
+/* 2026-12-13 3차: 폴더블·데스크톱에서 네 지역 카드를 2×2로 — 스크롤 길이를 줄이고 같은 높이로 맞춤 */
+@media (min-width: 641px) { .travel-page .region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .travel-page .region-card { height: 100%; } }
 .travel-page .region-card { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
 .travel-page .region-card[id] { scroll-margin-top: 14px; }
 .travel-page .region-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
