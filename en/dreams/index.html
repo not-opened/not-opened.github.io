@@ -6,7 +6,7 @@
 <meta name="description" content="78 English guides to common dreams — teeth, being chased, snakes, babies and taemong, stairs, whales and more — with Korean folklore, situation readings and reflection prompts. Describe your dream in a sentence to find a guide.">
 <link rel="canonical" href="https://notopened.com/en/dreams/">
 <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="dreams.css?v=5">
-<script src="browse.js?v=3" defer></script>
+<script src="browse.js?v=4" defer></script>
 <script src="sentence-search.js?v=5" defer></script>
 <script src="explore.js?v=3" defer></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
@@ -22,6 +22,18 @@
 /* 2026-12-12 2차: 문장 검색 결과마다 같은 주제의 다른 꿈 2편을 'See also'로 잇고, 결과가 있을 때도 무료 질문 길을 둡니다. */
 .sentence-match-see{margin:6px 0 0;font-size:.82rem;line-height:1.5;color:var(--muted)}
 .sentence-match-see a{color:#2f6b4f;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+</style>
+<style id="dream-themes-r4">/* 2026-12-13 새벽 4차: 폰에서는 테마 칩을 한 줄 스와이프로 — 11개 칩이 4줄로 쌓여 78편 목록을 밀어내던 것을 줄입니다. */
+@media(max-width:640px){
+  .dream-filters{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:8px;margin:10px 0 0;padding:2px 2px 6px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .dream-filters::-webkit-scrollbar{display:none}
+  .dream-filters .chip{flex:0 0 auto;scroll-snap-align:start}
+}
+.dream-empty-themes{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:.88rem;line-height:1.5}
+.dream-empty-themes .dream-empty-label{color:var(--muted)}
+.dream-empty-themes a{display:inline-flex;align-items:center;min-height:40px;color:#2f6b4f;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+#dream-empty .dream-empty-label{display:inline-block;margin-inline-start:.15rem;color:var(--muted)}
+#dream-empty a.dream-theme-jump{display:inline-block;padding:6px 2px 6px;margin-inline-end:.35rem;min-height:0;font-weight:750;color:#2f6b4f}
 </style>
 </head>
 <body class="dreams-hub">
@@ -177,7 +189,7 @@
 <article class="guide" data-dream-card data-category="Taemong" data-terms="gold jewel jewelry ring necklace bracelet diamond geum banji boseok 금·보석·반지 태몽"><p class="eyebrow">Taemong</p><h2><a href="taemong-jewelry/">Gold, Jewelry and Ring Taemong: Something Precious</a></h2><p>Gold and jewelry taemong read as a child who is valued — preciousness before money.</p></article>
 <article class="guide" data-dream-card data-category="Taemong" data-terms="flower butterfly bird blossom petal kkot nabi sae taemong flower 꽃·나비·새 태몽"><p class="eyebrow">Taemong</p><h2><a href="taemong-flower-butterfly-bird/">Flower, Butterfly and Bird Taemong: The Gentle Child</a></h2><p>Flower, butterfly and bird taemong tell a gentle child — temperament symbols rather than money or status.</p></article>
 </div>
-<p id="dream-empty" class="dream-note" hidden>No matches. Try a broader word like “fall”, pick another theme, or clear the search to see all 78 guides. <button type="button" class="linkish" id="dream-reset">Show all 78 guides</button> <span aria-hidden="true">·</span> <a href="#dream-sentence">Describe your dream in a sentence instead</a> <span aria-hidden="true">·</span> <a href="/en/ask/?topic=dream">ask about your own dream</a> <small>(free, AI-written reply by email)</small></p>
+<p id="dream-empty" class="dream-note" hidden>No matches. Try a broader word like “fall”, pick another theme, or clear the search to see all 78 guides. <button type="button" class="linkish" id="dream-reset">Show all 78 guides</button> <span aria-hidden="true">·</span> <a href="#dream-sentence">Describe your dream in a sentence instead</a> <span aria-hidden="true">·</span> <a href="/en/ask/?topic=dream">ask about your own dream</a> <small>(free, AI-written reply by email)</small> <span class="dream-empty-label">· Or start from a theme:</span> <a class="dream-theme-jump" href="?theme=Animals#dream-guides">Animals</a> <a class="dream-theme-jump" href="?theme=Nature#dream-guides">Nature</a> <a class="dream-theme-jump" href="?theme=People%20and%20events#dream-guides">People &amp; events</a> <a class="dream-theme-jump" href="?theme=Money%20and%20luck#dream-guides">Money &amp; luck</a> <a class="dream-theme-jump" href="?theme=Taemong#dream-guides">Taemong</a></p>
 <p class="dream-backtop"><a href="#dream-guides">↑ Back to the search and themes</a></p>
 <aside class="dream-note"><h2>What is <span lang="ko">해몽</span>?</h2><p><i>Haemong</i> means interpreting a dream. <a href="https://encykorea.aks.ac.kr/Article/E0011278">The Academy of Korean Studies</a> describes <i>haemong</i> (<span lang="ko">해몽</span>) as the reading of dreams and records how older stories sorted them into <i>gilmong</i> (auspicious) and <i>hyungmong</i> (inauspicious). Those labels explain how stories were told and understood. They do not tell you what will happen.</p></aside>
 <p><a href="/en/ask/?topic=dream">Ask about your own dream</a> <small>· Free AI-written reply by email</small></p>

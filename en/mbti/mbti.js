@@ -390,6 +390,7 @@
 
     result.replaceChildren();
     result.hidden = false;
+    if (openedFromLink) { result.append(sharedNote(a, b)); openedFromLink = false; }
 
     const head = el('div', 'mbti-pair-head');
     head.dataset.tier = String(tier);
@@ -467,12 +468,33 @@
   let pairColsEl = null;
   narrowCols.addEventListener('change', applyPairColsDefault);
 
+  /* 2026-12-13 새벽 4차: 친구가 보낸 궁합 링크(?a=&b=)로 들어온 사람이 긴 글을 지나치지 않도록,
+     결과 맨 위에 한 줄을 붙이고 결과까지 바로 내려간다. 링크에는 두 유형만 실려 있다. */
+  let openedFromLink = false;
   function prefill() {
     const params = new URLSearchParams(location.search);
     const a = (params.get('a') || '').toUpperCase();
     const b = (params.get('b') || '').toUpperCase();
     if (TYPES[a]) mySelect.value = a;
     if (TYPES[b]) otherSelect.value = b;
+    openedFromLink = Boolean(TYPES[a] && TYPES[b]);
+  }
+
+  function sharedNote(a, b) {
+    const box = el('p', 'mbti-shared-note');
+    box.append(el('strong', '', 'You opened a shared pairing: '));
+    box.append(document.createTextNode(`${a} + ${b}. The link carried the two type codes only — nothing about either of you. `));
+    const again = el('button', 'mbti-shared-again');
+    again.type = 'button';
+    again.textContent = 'Pick other types';
+    again.addEventListener('click', () => {
+      box.remove();
+      const form = document.getElementById('mbti-match-form');
+      if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      mySelect.focus({ preventScroll: true });
+    });
+    box.append(again);
+    return box;
   }
 
   mySelect.addEventListener('change', () => { markPairChips(); render(); });
@@ -539,6 +561,14 @@
 
   prefill();
   markPairChips();
+  const arrivedFromLink = openedFromLink;
   if (mySelect.value && otherSelect.value) render();
   else status.textContent = 'Choose both types to see the pairing.';
+  if (arrivedFromLink && location.hash !== '#match') {
+    const target = document.getElementById('mbti-result') || document.getElementById('match');
+    if (target) window.setTimeout(() => {
+      const rect = target.getBoundingClientRect();
+      window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - 12) });
+    }, 60);
+  }
 })();

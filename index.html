@@ -121,6 +121,22 @@
     .pick-shuffle { margin-inline-start:auto; min-height:44px; padding:0 13px; border:1px solid var(--line); border-radius:999px; background:transparent; color:#dbe4f3; font:inherit; font-size:.76rem; font-weight:700; cursor:pointer; }
     .pick-shuffle:hover, .pick-shuffle:focus-visible { border-color:var(--gold); color:#fff; }
     .intro { margin:19px 0 11px; color:var(--muted); font-size:.89rem; }
+    /* 2026-12-13 새벽 4차: 홈에서 지난 카드 세 장으로 바로 들어가는 줄 — /today/ 목록을 그 자리에서 읽어 채웁니다(관리 없이 늘 최신). */
+    .recent-cards { margin-top:18px; padding:clamp(14px,4vw,20px); border:1px solid var(--line); border-radius:18px; background:var(--card); }
+    .recent-cards[hidden] { display:none; }
+    .recent-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 12px; margin-bottom:9px; }
+    .recent-cards h2 { font-size:1rem; letter-spacing:-.03em; }
+    .recent-head small { color:var(--muted); font-size:.76rem; }
+    .recent-list { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+    .recent-list a { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 8px; min-height:54px; padding:9px 11px; border:1px solid var(--line); border-radius:12px; background:#131c30; text-decoration:none; transition:border-color .18s ease, background-color .18s ease; }
+    .recent-list a:hover, .recent-list a:focus-visible { border-color:var(--gold); background:#17223a; }
+    .recent-list time { grid-area:1/1; color:var(--muted); font-size:.74rem; font-weight:700; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
+    .recent-list strong { grid-area:2/1/3/3; font-size:.93rem; font-weight:750; line-height:1.4; letter-spacing:-.02em; }
+    .recent-list .recent-tag { grid-area:1/2; justify-self:end; color:var(--gold); font-size:.73rem; font-weight:750; }
+    .recent-more { display:inline-flex; align-items:center; min-height:44px; margin-top:4px; color:#ffe591; font-size:.87rem; font-weight:700; text-underline-offset:3px; }
+    @media(min-width:740px) {
+      .recent-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
     /* 가운뎃점으로 묶은 코너 이름이 줄바꿈으로 갈라지지 않게 합니다. */
     .nb { white-space:nowrap; }
     .intro p + p { margin-top:6px; }
@@ -238,6 +254,14 @@
           </div>
         </aside>
       </div>
+      <section class="recent-cards" id="recent-cards" aria-labelledby="recent-cards-title" hidden>
+        <div class="recent-head">
+          <h2 id="recent-cards-title">지난 카드 세 장</h2>
+          <small>목록에서 가장 최근 카드</small>
+        </div>
+        <ol class="recent-list" id="recent-list"></ol>
+        <a class="recent-more" href="/today/">지난 카드 전체 보기 →</a>
+      </section>
       <section class="intro" aria-label="사이트 안내">
         <p>홈에는 오늘의 카드 한 장, 바로 열기 여섯 칸과 무료 상담 한 줄, 오늘의 추천 한 판이 놓여 있어요. 카드는 하루 한 장씩 새로 올라가고, 칸을 누르면 그 코너가 바로 열립니다.</p>
         <p>무엇부터 할지 고르기 어려우면 추천 한 판부터 눌러 보세요. 날짜로만 정해지고, ‘다른 코너 보기’를 누르면 나머지 코너도 볼 수 있습니다.</p>
@@ -370,6 +394,51 @@
 
   var shuffle = document.getElementById('pick-shuffle')
   if (shuffle) shuffle.addEventListener('click', function () { render(shown + 1) })
+})();
+</script>
+<script>/* 지난 카드 세 장 — /today/ 목록을 그대로 읽어 최근 세 장만 보여 줍니다. 저장하거나 보내는 값은 없습니다. */
+(function () {
+  var box = document.getElementById('recent-cards')
+  var list = document.getElementById('recent-list')
+  if (!box || !list || !window.fetch || !window.DOMParser) return
+  var week = ['일', '월', '화', '수', '목', '금', '토']
+  fetch('/today/', { credentials: 'same-origin' })
+    .then(function (r) { return r.ok ? r.text() : '' })
+    .then(function (html) {
+      if (!html) return
+      var doc = new DOMParser().parseFromString(html, 'text/html')
+      var items = [].slice.call(doc.querySelectorAll('ol.archive > li')).slice(0, 3)
+      items.forEach(function (li) {
+        var a = li.querySelector('h2 a')
+        if (!a) return
+        var t = li.querySelector('time[datetime]')
+        var tag = li.querySelector('.tag:not([data-event-end])')
+        var row = document.createElement('li')
+        var link = document.createElement('a')
+        link.href = a.getAttribute('href')
+        var time = document.createElement('time')
+        if (t) {
+          var iso = t.getAttribute('datetime')
+          time.setAttribute('datetime', iso)
+          var d = new Date(iso + 'T12:00:00')
+          time.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + week[d.getDay()] + ')'
+        }
+        var title = document.createElement('strong')
+        title.textContent = a.textContent.trim()
+        link.appendChild(time)
+        link.appendChild(title)
+        if (tag && tag.textContent.trim()) {
+          var chip = document.createElement('span')
+          chip.className = 'recent-tag'
+          chip.textContent = tag.textContent.trim()
+          link.appendChild(chip)
+        }
+        row.appendChild(link)
+        list.appendChild(row)
+      })
+      if (list.children.length) box.hidden = false
+    })
+    .catch(function () { /* 목록을 못 읽으면 이 줄만 숨김 */ })
 })();
 </script>
 </body>

@@ -36,6 +36,22 @@
 .today-play .play-go{font-size:.78rem;font-weight:800;color:var(--accent);white-space:nowrap}
 @media (min-width:900px){.today-play ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:999px){.archive-tools{grid-template-columns:1fr}.archive-toggles{justify-content:flex-start}}
+/* 2026-12-13 새벽 4차: 카드마다 그 소식에서 이어지는 코너 한 줄 (영문 /en/today/ card-tie와 같은 자리) */
+.archive-page .archive .card-tie{margin:.35rem 0 0;font-size:.86rem;line-height:1.5}
+.archive-page .archive .card-tie a{display:inline-flex;align-items:center;gap:.2rem;min-height:36px;color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:rgba(255,229,145,.55);text-underline-offset:.22em}
+.archive-page .archive .card-tie a:hover,.archive-page .archive .card-tie a:focus-visible{text-decoration-style:solid;text-decoration-color:var(--accent)}
+@media (min-width:673px){.archive-page .archive .card-tie{font-size:.9rem}}
+/* 2026-12-13 새벽 4차: 360px 카드 여백·터치, 673~759px 폴더블 읽기 폭 */
+@media (max-width:400px){
+  .archive-page .archive li{padding:.85rem .9rem}
+  .archive-page .archive li h2,.archive-page .archive li p{flex-basis:100%}
+  .archive-page .archive .card-tie a{min-height:40px}
+}
+@media (min-width:673px) and (max-width:759px){
+  .archive-page main{max-width:42rem}
+  .archive-page .archive li{padding:1.1rem 1.25rem}
+  .archive-page .archive p{font-size:.94rem;line-height:1.65}
+}
 </style>
 </head>
 <body class="archive-page">
@@ -68,41 +84,53 @@
 <!-- CARD_LIST_START -->
   <li data-card-date="2026-12-12"><time datetime="2026-12-12">2026년 12월 12일</time><span class="tag">AI</span><span class="tag" data-event-end="2026-12-13" hidden>행사 종료</span>
     <h2><a href="/today/2026-12-12/">이번 주말 DDP에서 AI를 직접 써보세요</a></h2><p>전국민 AI 페스티벌이 일요일까지 열려요. 주간 전시와 체험은 무료이고, 사전등록을 못 했어도 현장에서 신청할 수 있어요.</p>
+    <p class="card-tie"><a href="/quiz/">가기 전에 AI·IT 상식 5문항으로 몸풀기 →</a></p>
   </li>
   <li data-card-date="2026-12-11"><time datetime="2026-12-11">2026년 12월 11일</time><span class="tag">생활</span><span class="tag" data-event-end="2027-01-07" hidden>상반기 신청 종료</span>
     <h2><a href="/today/2026-12-11/">산림복지바우처 10만 원, 1월 7일까지 신청하세요</a></h2><p>등록된 자연휴양림이나 숲 체험 시설에서 쓸 수 있는 산림복지바우처가 접수 중이에요. 선정되면 1인당 10만 원을 받아요.</p>
+    <p class="card-tie"><a href="/fortune/?tab=dream&amp;q=산">숲에서 꾼 ‘산’ 꿈은 어떻게 읽을까 →</a></p>
   </li>
   <li data-card-date="2026-12-10"><time datetime="2026-12-10">2026년 12월 10일</time><span class="tag">여행</span><span class="tag" data-event-end="2026-12-13" hidden>행사 종료</span>
     <h2><a href="/today/2026-12-10/">논산 양촌곶감축제, 이번 주말 양촌체육공원에서 열려요</a></h2><p>금요일부터 일요일까지 양촌에서 곶감을 고르고 겨울 먹거리도 즐길 수 있어요. 입장은 무료예요.</p>
+    <p class="card-tie"><a href="/quiz/places/">다른 여행지는 사진 한 장으로, ‘여기 어디게?’ →</a></p>
   </li>
   <li data-card-date="2026-12-09"><time datetime="2026-12-09">2026년 12월 9일</time><span class="tag">생활</span><span class="tag" data-event-end="2027-01-07" hidden>1차 신청 종료</span>
     <h2><a href="/today/2026-12-09/">2027년 1학기 국가장학금, 대학이 정해지기 전에도 신청하세요</a></h2><p>국가장학금 1차 신청은 1월 7일 오후 6시까지예요. 서류 제출과 가구원 동의 마감은 일주일 뒤예요.</p>
+    <p class="card-tie"><a href="/fortune/?tab=dream&amp;q=시험">시험 꿈을 꿨다면, ‘시험’ 풀이부터 →</a></p>
   </li>
   <li data-card-date="2026-12-08"><time datetime="2026-12-08">2026년 12월 8일</time><span class="tag">AI</span>
     <h2><a href="/today/2026-12-08/">대답을 넘어 일을 맡기는 AI, 비서 경쟁이 시작됐다</a></h2><p>그록봇·ChatGPT 도트·피클을 써본 소감과 AI 기차표 예매가 어디까지 왔는지 정리했어요.</p>
+    <p class="card-tie"><a href="/go-chess/">AI가 두는 시대에도 직접 한 수, 바둑·체스·장기 →</a></p>
   </li>
   <li data-card-date="2026-12-07"><time datetime="2026-12-07">2026년 12월 7일</time><span class="tag">생활</span>
     <h2><a href="/today/2026-12-07/">겨울방학 초등돌봄, 정부24에서 찾고 신청하세요</a></h2><p>학교돌봄과 동네 돌봄시설을 한곳에서 찾을 수 있어요. 방학 전에 운영 시간과 모집 여부부터 확인하세요.</p>
+    <p class="card-tie"><a href="/quiz/places/">아이와 기다리는 시간에 사진 퀴즈 한 판 →</a></p>
   </li>
   <li data-card-date="2026-12-06"><time datetime="2026-12-06">2026년 12월 6일</time><span class="tag">여행</span><span class="tag" data-event-end="2026-12-09" hidden>일정 종료</span>
     <h2><a href="/today/2026-12-06/">1~2월 국립공원 야영장 추첨, 12월 7일 오전 10시 마감</a></h2><p>겨울 캠핑을 계획한다면 오늘 운영표를 보고 원하는 야영장과 날짜를 신청하세요.</p>
+    <p class="card-tie"><a href="/fortune/?tab=dream&amp;q=불">모닥불 꿈은 어떻게 읽을까 →</a></p>
   </li>
   <li data-card-date="2026-12-05"><time datetime="2026-12-05">2026년 12월 5일</time><span class="tag">생활</span>
     <h2><a href="/today/2026-12-05/">겨울 난방비 에너지바우처, 12월 말까지 신청</a></h2><p>기초생활수급 가구라면 세대원 요건과 신청 방법을 확인해 보세요.</p>
+    <p class="card-tie"><a href="/today/?tag=생활">생활 카드만 모아 보기 →</a></p>
   </li>
   <li data-card-date="2026-12-04"><time datetime="2026-12-04">2026년 12월 4일</time><span class="tag">AI</span>
     <h2><a href="/today/2026-12-04/">Neon 이후, 제미나이로 음악과 영상을 만들어보니</a></h2><p>곡을 만들 때 제미나이와 Flow Music을 써보고 느낀 차이를 정리했어요.</p>
+    <p class="card-tie"><a href="/quiz/">음악·AI 상식 5문항 풀어 보기 →</a></p>
   </li>
   <li data-card-date="2026-12-03"><time datetime="2026-12-03">2026년 12월 3일</time><span class="tag">여행</span><span class="tag" data-event-end="2026-12-27" hidden>행사 종료</span>
     <h2><a href="/today/2026-12-03/">삼성역 전광판이 겨울 영화관으로, 오늘 6시 개막</a></h2><p>무료 미디어쇼 개막 시간과 삼성역에서 가는 법을 확인하세요.</p>
+    <p class="card-tie"><a href="/quiz/places/">영화 시작 전 사진 퀴즈 한 판 →</a></p>
   </li>
   <li data-card-date="2026-12-02"><time datetime="2026-12-02">2026년 12월 2일</time><span class="tag">생활</span><span class="tag" data-event-end="2027-02-09" hidden>행사 종료</span>
     <h2><a href="/today/2026-12-02/">서울광장 스케이트장, 1천 원에 언제 탈 수 있나?</a></h2><p>서울광장 스케이트장의 개장일, 요금과 첫 예약 시간.</p>
+    <p class="card-tie"><a href="/quiz/">겨울 생활 상식 5문항 →</a></p>
   </li>
   <li data-card-date="2026-12-01">
     <time datetime="2026-12-01">2026년 12월 1일</time><span class="tag">여행</span><span class="tag" data-event-end="2027-01-31" hidden>행사 종료</span>
     <h2><a href="/today/2026-12-01/">청계천 빛초롱, 올해는 언제 켜질까?</a></h2>
     <p>12월 11일 시작하는 서울빛초롱축제의 관람 기간, 운영 시간과 청계천 가는 법.</p>
+    <p class="card-tie"><a href="/quiz/places/">빛초롱 산책 전, 서울 명소 사진 퀴즈 →</a></p>
   </li>
 <!-- CARD_LIST_END -->
 </ol>

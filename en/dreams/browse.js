@@ -70,6 +70,18 @@ function renderRelatedSearches() {
   wrap.hidden = false;
 }
 
+/* 2026-12-13 새벽 4차: 폰에서는 테마 칩이 한 줄로 넘어가므로, 고른 칩이 화면 안으로 들어오게 맞춘다. */
+function revealChip(chip) {
+  if (!chip) return;
+  const box = chip.parentElement;
+  if (!box) return;
+  if (box.scrollWidth <= box.clientWidth + 2) return;
+  const r = chip.getBoundingClientRect();
+  const br = box.getBoundingClientRect();
+  const target = box.scrollLeft + (r.left - br.left) - (box.clientWidth - r.width) / 2;
+  try { box.scrollTo({ left: Math.max(0, target), behavior: 'smooth' }); } catch (e) { box.scrollLeft = Math.max(0, target); }
+}
+
 function categoryLabel(cat) {
   if (cat === 'all') return 'All themes';
   const chip = dreamFilters ? dreamFilters.querySelector('button[data-cat="' + cat + '"]') : null;
@@ -108,6 +120,7 @@ function resetAll() {
     for (const chip of dreamFilters.querySelectorAll('button[data-cat]')) {
       chip.setAttribute('aria-pressed', String(chip.dataset.cat === 'all'));
     }
+    revealChip(dreamFilters.querySelector('button[data-cat="all"]'));
   }
   filterDreams();
 }
@@ -120,6 +133,7 @@ if (dreamFilters) {
     for (const chip of dreamFilters.querySelectorAll('button[data-cat]')) {
       chip.setAttribute('aria-pressed', String(chip === button));
     }
+    revealChip(button);
     filterDreams();
   });
 }
@@ -176,6 +190,7 @@ function applyUrlState() {
       for (const chip of dreamFilters.querySelectorAll('button[data-cat]')) {
         chip.setAttribute('aria-pressed', String(chip === target));
       }
+      revealChip(target);
       touched = true;
     }
   }
