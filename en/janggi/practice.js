@@ -21,6 +21,67 @@ const MISSED_KEY = 'notopened-janggi-missed-v1';
 let missed = new Set();
 let review = null;   // 복습 중이면 다시 풀 문제 id 목록
 let reviewIdx = 0;
+/* 2026-12-13 새벽 2차: 마지막으로 풀던 위치 기억 (브라우저에만 저장, 위치 id만) */
+const LAST_KEY = 'notopened-janggi-last-v1';
+const BADGES = [
+  { n: 1, ico: '🌱', label: 'First' },
+  { n: 5, ico: '🔥', label: '5' },
+  { n: 10, ico: '♟️', label: '10' },
+  { n: 15, ico: '🏅', label: '15' },
+  { n: 25, ico: '👑', label: 'All 25' }
+];
+let lastId = null;
+let resumeDismissed = false;
+function loadLast() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LAST_KEY) || 'null');
+    lastId = raw && typeof raw.id === 'string' ? raw.id : null;
+  } catch (e) { lastId = null; }
+}
+function saveLast(id) {
+  if (!id) return;
+  lastId = id;
+  try { localStorage.setItem(LAST_KEY, JSON.stringify({ id, at: Date.now() })); } catch (e) { /* ignore */ }
+}
+function renderResume() {
+  const card = by('resume-card');
+  if (!card) return;
+  const p = lastId ? puzzles.find(x => x.id === lastId) : null;
+  const current = puzzles[i];
+  const show = !!p && !review && !resumeDismissed && (!current || current.id !== p.id);
+  if (!show) { card.hidden = true; return; }
+  const at = puzzles.indexOf(p) + 1;
+  const clearedLast = cleared.has(p.id);
+  by('resume-name').textContent = `Position ${at} · ${p.name}`;
+  by('resume-meta').textContent = `${p.stage} — ${clearedLast ? 'this one is already cleared, but you can look again' : 'not cleared yet'}`;
+  by('resume-btn').textContent = clearedLast ? 'Open this position' : 'Resume this position';
+  card.hidden = false;
+}
+/* 연속 클리어 수에 따른 진행 배지 — 잠긴 배지도 보여 주어 다음 목표가 보이게 한다. */
+function renderBadges() {
+  const row = by('badge-row');
+  if (!row) return;
+  row.replaceChildren();
+  const total = puzzles.length || 25;
+  for (const b of BADGES) {
+    const goal = Math.min(b.n, total);
+    const earned = cleared.size >= goal;
+    const chip = document.createElement('span');
+    chip.className = 'progress-badge' + (earned ? ' is-earned' : '');
+    chip.setAttribute('role', 'listitem');
+    chip.innerHTML = `<span aria-hidden="true">${earned ? b.ico : '🔒'}</span><span class="pb-n">${goal === total && b.n === 25 ? '25' : goal}</span>`;
+    chip.setAttribute('aria-label', `${goal} position${goal === 1 ? '' : 's'} cleared badge — ${earned ? 'earned' : 'not earned yet'}`);
+    chip.title = earned ? `Unlocked: ${goal} positions cleared` : `Clear ${goal} position${goal === 1 ? '' : 's'} to unlock`;
+    row.append(chip);
+  }
+  const caption = by('badge-caption');
+  if (caption) {
+    const next = BADGES.map(b => Math.min(b.n, total)).find(n => cleared.size < n);
+    caption.textContent = next
+      ? `Badges unlock as you clear positions — ${cleared.size} of ${total} cleared, ${next - cleared.size} more to the ${next} badge.`
+      : `All ${total} positions cleared — every badge is yours.`;
+  }
+}
 function loadStreak() {
   try {
     const raw = JSON.parse(localStorage.getItem(STREAK_KEY) || '{}');
@@ -46,6 +107,8 @@ function renderSummary() {
   if (bEl) bEl.textContent = `Best ${bestStreak}`;
   const fill = by('round-meter-fill');
   if (fill && puzzles.length) fill.style.width = Math.round((cleared.size / puzzles.length) * 100) + '%';
+  renderBadges();
+  renderResume();
 }
 
 /* 풀이 뒤 현재 단계와 전체 진행률을 나란한 미니 바로 보여 줍니다. */
@@ -367,6 +430,8 @@ function draw(focus) {
     below.addEventListener('click', () => attempt(j, t));
   });
   if (focus) by('lesson-title').focus();
+  if (focus && !review) saveLast(p.id);
+  renderResume();
   renderStages();
 }
 
@@ -417,6 +482,7 @@ function attempt(j, target) {
   done = true;
   cleared.add(p.id);
   saveCleared();
+  saveLast(p.id);
   if (missed.delete(p.id)) { saveMissed(); renderReviewButton(); }
   if (!hinted.has(p.id)) { streak += 1; bestStreak = Math.max(bestStreak, streak); saveStreak(); }
   renderSummary();
@@ -669,8 +735,7 @@ for (const id of ['quick-start', 'quick-start-2']) {
     by('lesson').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 }
-by('restart-stage').addEventListener('click', () => {
-  review = null; reviewIdx = 0;
+by('restart-stage').addEventListener('click', () => {  review = null; reviewIdx = 0;
   const stage = puzzles[i].stage;
   const first = puzzles.findIndex(p => p.stage === stage);
   i = first === -1 ? 0 : first;
@@ -685,8 +750,26 @@ by('reset-progress').addEventListener('click', () => {
   review = null;
   reviewIdx = 0;
   i = 0;
+  lastId = null;
+  try { localStorage.removeItem(LAST_KEY); } catch (e) { /* ignore */ }
   by('finish').hidden = true;
   draw(true);
+});
+/* 2026-12-13 새벽 2차: 이어서 풀기 — 저장된 마지막 위치를 열거나 이 화면에서만 숨긴다. */
+const resumeBtn = by('resume-btn');
+if (resumeBtn) resumeBtn.addEventListener('click', () => {
+  const at = lastId ? puzzles.findIndex(p => p.id === lastId) : -1;
+  if (at < 0) { by('resume-card').hidden = true; return; }
+  review = null;
+  reviewIdx = 0;
+  i = at;
+  draw(true);
+  by('lesson').scrollIntoView({ block: 'start' });
+});
+const resumeDismissBtn = by('resume-dismiss');
+if (resumeDismissBtn) resumeDismissBtn.addEventListener('click', () => {
+  resumeDismissed = true;
+  renderResume();
 });
 
 function showError() {
@@ -696,6 +779,7 @@ function showError() {
 
 loadCleared();
 loadStreak();
+loadLast();
 fetch('./puzzles.json', { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {

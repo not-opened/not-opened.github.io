@@ -512,9 +512,10 @@
 .sa-share-bottom { min-height: 46px; }
 
 .sa-result-next {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  width: 100%;
   font-size: 0.86rem;
   font-weight: 750;
 }
@@ -525,6 +526,28 @@
   min-height: 44px;
 }
 
+/* 2026-12-13 새벽 2차: 결과 하단 전환 동선 카드 — 무료 질문 · 꿈풀이 · MBTI */
+.sa-next-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid #d9e2d6;
+  border-radius: 12px;
+  background: #fbfcf9;
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 52px;
+}
+
+.sa-next-card strong { font-size: 0.92rem; font-weight: 800; line-height: 1.35; }
+.sa-next-card span { font-size: 0.79rem; font-weight: 600; line-height: 1.45; color: var(--muted); }
+.sa-next-card:hover, .sa-next-card:focus-visible { border-color: var(--green); background: #eef3e8; }
+.sa-next-more { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.82rem; font-weight: 700; }
+.sa-next-more a { min-height: 40px; }
+@media (min-width: 640px) { .sa-result-next { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sa-next-more { grid-column: 1 / -1; } }
+
 @media (max-width: 420px) {
   .sa-summary { padding: 13px 12px; }
   .sa-sum-elements { gap: 4px; }
@@ -533,8 +556,7 @@
   .sa-sum-el small { font-size: 0.62rem; }
   .sa-sum-keywords span { font-size: 0.7rem; padding: 3px 8px; }
   .sa-result-actions { flex-direction: column; align-items: stretch; }
-  .sa-result-next { justify-content: center; }
-}
+  .sa-result-next { justify-content: center; }}
 
 /* 2026-12-11 새벽 6차: 결과 하단 맞춤 질문 칩 — 국문 /fortune/ 사주 결과와 같은 흐름 */
 .sa-ask-chips { margin: 14px 0 2px; padding-top: 13px; border-top: 1px solid var(--line); }

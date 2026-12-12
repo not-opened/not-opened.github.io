@@ -283,7 +283,7 @@
     const keywords = [...info.keywords, `${strong.toLowerCase()}-forward`, `needs ${thin.toLowerCase()}`]
       .map((k) => `<span>${k}</span>`).join('');
     box.innerHTML = `<p class="sa-sum-kicker">Your chart at a glance</p>`
-      + `<p class="sa-sum-headline">A <strong>${strong}-leaning</strong> chart with the least <strong>${thin}</strong>.</p>`
+      + `<p class="sa-sum-headline">${/^[AEIOU]/i.test(strong) ? 'An' : 'A'} <strong>${strong}-leaning</strong> chart with the least <strong>${thin}</strong>.</p>`
       + `<div class="sa-sum-elements" aria-label="Element counts out of ${totalChars} characters">${elements}</div>`
       + `<div class="sa-sum-keywords" aria-label="Keywords">${keywords}</div>`
       + `<div class="sa-sum-practice"><h4>Three small things for today</h4><ul>`
@@ -324,7 +324,7 @@
     const meta = ELEMENT_META[thin];
     return `<section class="sa-thin" style="--thin:${meta.color}" aria-label="Balancing the thin element">`
       + `<p class="sa-thin-kicker">Where the chart is thin · ${thin}</p>`
-      + `<p class="sa-thin-lede"><strong>${thin}</strong> appears ${thinCount} of ${totalChars} characters, behind <strong>${strong}</strong>. A lean element is read as where to put attention, not as something missing.</p>`
+      + `<p class="sa-thin-lede"><strong>${thin}</strong> appears in ${thinCount} of ${totalChars} characters, fewer than <strong>${strong}</strong>. A lean element is read as where to put attention, not as something missing.</p>`
       + `<div class="sa-thin-grid">`
       + `<div class="sa-thin-item"><span>Colour</span><strong>${advice.color}</strong></div>`
       + `<div class="sa-thin-item"><span>Number</span><strong>${advice.number}</strong></div>`
@@ -478,9 +478,10 @@
     copyReading.addEventListener('click', () => copyReadingText(copyReading, chart, balance, strong, weak, advice, scoreToday));
     const nextStrip = el('nav', 'sa-result-next');
     nextStrip.setAttribute('aria-label', 'Next on this site');
-    nextStrip.innerHTML = '<a href="/en/mbti/">MBTI chemistry pairing →</a>'
-      + '<a href="/en/janggi/">One janggi move →</a>'
-      + '<a href="/en/daily/">Five Korea questions today →</a>';
+    nextStrip.innerHTML = '<a class="sa-next-card" href="/en/ask/?topic=saju"><strong>💬 Ask about this chart</strong><span>Send one question about your reading — a free reply comes by email.</span></a>'
+      + '<a class="sa-next-card" href="/en/dreams/"><strong>🌙 What a dream means</strong><span>Look up a dream you remember in the guide, then see what it is taken to suggest.</span></a>'
+      + '<a class="sa-next-card" href="/en/mbti/"><strong>💞 MBTI chemistry</strong><span>Pick two type codes and get a score, two cards and a few openers.</span></a>'
+      + '<p class="sa-next-more"><a href="/en/janggi/">One janggi move →</a> <span aria-hidden="true">·</span> <a href="/en/daily/">Five Korea questions today →</a></p>';
     const actions = el('div', 'sa-result-actions');
     actions.append(shareAgain, copyReading, nextStrip);
     result.append(actions);
@@ -511,13 +512,15 @@
   async function copyReadingText(btn, chart, balance, strong, weak, advice, scoreToday) {
     const stem = STEMS[chart.pillars[2].s];
     const totalChars = chart.pillars.length * 2;
+    const strongCount = balance[strong], weakCount = balance[weak];
     const lines = [
-      'My saju reading (notopened.com)',
-      `Chart: strongest ${strong} (${balance[strong]}/${totalChars}), thinnest ${weak} (${balance[weak]}/${totalChars})`,
-      `Day master: ${stem[0]} ${stem[1]} — ${stem[2]}`,
-      `Today's score: ${scoreToday}/100`,
-      `To balance ${weak}: colour ${advice.color} · number ${advice.number} · one habit: ${advice.habit}`,
-      'No birth date or hour is included.',
+      `My saju chart — ${totalChars} characters in ${chart.pillars.length} pillars`,
+      `Day master: ${stem[1]} ${stem[0]} — ${stem[2]}`,
+      `Strongest element: ${strong} (${strongCount} of ${totalChars}) · thinnest: ${weak} (${weakCount} of ${totalChars})`,
+      `Today reads ${scoreToday}/100 — a game with a calendar, not a forecast.`,
+      `A small way to bring in ${weak}: ${advice.color}, the number ${advice.number}, and ${advice.habit}.`,
+      '',
+      'No birth date, hour or name is included.',
       'https://notopened.com/en/saju/'
     ];
     const text = lines.join('\n');
@@ -624,7 +627,7 @@
     const balance = counts(chart.pillars);
     const sorted = ELEMENTS.slice().sort((a, b) => balance[b] - balance[a]);
     const url = `${location.origin}/en/saju/?dm=${stem[1].toLowerCase()}&el=${sorted[0].toLowerCase()}&s=${sorted[sorted.length - 1].toLowerCase()}#calculator`;
-    const text = `My saju type: ${stem[0]} ${stem[1]} ${stem[2]} day master — strongest ${sorted[0]}, thinnest ${sorted[sorted.length - 1]}. What’s yours?`;
+    const text = `My saju type: a ${stem[1]} ${stem[2]} day master, heavy on ${sorted[0]} and light on ${sorted[sorted.length - 1]}. What does your chart say?`;
     if (navigator.share) {
       try {
         await navigator.share({ title: 'My saju type', text, url });
