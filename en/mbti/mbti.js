@@ -564,11 +564,20 @@
   const arrivedFromLink = openedFromLink;
   if (mySelect.value && otherSelect.value) render();
   else status.textContent = 'Choose both types to see the pairing.';
-  if (arrivedFromLink && location.hash !== '#match') {
+  if (arrivedFromLink) {
+    /* 해시(#match)로 들어와도 결과가 보이게 한 번 더 맞춘다 — 브라우저의 해시 이동 뒤에 실행된다. */
+    /* 해시를 먼저 지워 브라우저가 #match로 되돌리는 것을 막고, 결과로 직접 맞춘다. */
+    if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     const target = document.getElementById('mbti-result') || document.getElementById('match');
-    if (target) window.setTimeout(() => {
-      const rect = target.getBoundingClientRect();
-      window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - 12) });
-    }, 60);
+    if (target) {
+      const fit = () => {
+        const rect = target.getBoundingClientRect();
+        window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - 12) });
+      };
+      /* 화면이 다 그려진 뒤 한 번 더 맞춘다 — 해시(#match) 이동이 늦게 와도 결과가 보이게. */
+      window.setTimeout(fit, 60);
+      window.addEventListener('load', () => window.setTimeout(fit, 120));
+      window.setTimeout(fit, 450);
+    }
   }
 })();
