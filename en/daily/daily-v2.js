@@ -410,7 +410,7 @@ function startReview(k){
  $('review-score-tag').textContent='Your score '+answers.filter(Boolean).length+' / '+deck.length;
  const more=$('review-more');
  if(more){
-  if(deck[k].category==='Landmark photo'){more.href='../guess-korea/?region=all';more.textContent='Try more landmark photos →';}
+  if(deck[k].category==='Landmark photo'){more.href='../guess-korea/?region=all24';more.textContent='Try more landmark photos →';}
   else{more.href='?cat='+encodeURIComponent(deck[k].category);more.textContent='Try more in '+deck[k].category+' →';}
   more.hidden=false;
  }

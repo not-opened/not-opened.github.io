@@ -96,3 +96,15 @@
   .bd-item .bd-label{font-size:.86rem}
   .dl-review-bar .actions .button{flex:1 1 100%}
 }
+
+/* 2026-12-13 새벽 5차: 폴더블 펼침(641~999px)에서 사진이 48vw까지 커져 323~385px가 되며
+   질문·선택지가 첫 화면 밖으로 밀리던 것을 줄인다. 1000px 이상 2단에서는 기존 값(300px 안팎) 유지. */
+@media(min-width:641px) and (max-width:999px){
+  .daily-page .dl-main .quiz-photo{height:clamp(220px,38vw,300px)}
+  .daily-page .dl-main .quiz-panel{padding:22px 26px}
+  .daily-page .dl-main .quiz-panel h2{font-size:1.45rem}
+}
+/* 결과 'Keep going' 카드 아래 읽을거리 한 줄 */
+.daily-page .try-next-more{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;margin:11px 0 0;font-size:.88rem;color:var(--muted)}
+.daily-page .try-next-more span:first-child{font-weight:720;color:var(--ink)}
+.daily-page .try-next-more a{font-weight:730;color:var(--ink);text-decoration:underline;text-underline-offset:.18em;min-height:32px;display:inline-flex;align-items:center}
