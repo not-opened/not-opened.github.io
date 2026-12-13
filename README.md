@@ -14,6 +14,13 @@
 
 커스텀 도메인과 HTTPS는 이 저장소의 Pages 설정에서 따로 켭니다.
 
+## 영문 공유 미리보기(OG·Twitter 카드) 전면 적용 (2026-12-13 CBDO 18:15)
+
+- 영문 107개 HTML 가운데 공유 메타가 없던 87편(꿈풀이 78편·`/en/janggi/`·`/en/saju/`·`/en/dreams/`·`/en/mbti/`·`/en/travel/`)과 이미지가 없던 18편에 `og:title`·`og:description`·`og:url`·`og:image`(1200×630)·`og:image:alt`·`twitter:card`를 넣었습니다. 꿈풀이·오늘 카드는 `og:type=article`, 나머지는 `website`. 값은 각 페이지의 `<title>`·`description`·`canonical`에서 그대로 가져와 새 문구를 만들지 않았습니다.
+- 공유 카드 이미지 `en/assets/share-default.jpg`(1200×630, 156KB, 동궁과 월지 사진 + 워드마크, 기존 CC0 사진을 잘라 씀)를 새로 만들고 모든 영문 페이지가 같은 카드를 쓰게 통일했습니다.
+- 제외: `noindex`인 `/en/ask/`·`/en/ask/verify/`, 리디렉트 별칭 `/en/dreams/teeth/`, 사진 출처 부록 `/en/daily/photo-credits/`.
+- 되돌리기 쉽게 `<head>`만 고쳤고 본문·스타일·스크립트는 바꾸지 않았습니다(103파일 +924/−2줄).
+
 ## 영어 데일리·꿈 상세 정비 (2026-12-13 새벽 5차)
 
 - `/en/daily/` 폴더블 펼침(641~999px): 사진 높이를 `clamp(220px, 38vw, 300px)`로 줄이고 패널 여백을 22×26px로 잡았습니다. 673px 실측 사진 587×256(이전 599×323), 질문 시작 701px(이전 770px)로 질문·선택지가 첫 화면 안에 들어옵니다. 1000px 이상 2단 레이아웃은 기존 값 그대로입니다. `daily.css?v=6`.
