@@ -128,6 +128,11 @@
   .mbti-opener-why{font-size:.76rem}
 }
 #try-next-mbti .try-next-more a{display:inline-flex;align-items:center;min-height:44px;padding:0 3px}
+/* 2026-12-14 새벽 6차: 결과 박스의 사주 카드('Read a saju chart together')와 이 정적 줄의 사주 카드가 같은 곳(/en/saju/)을
+   두 번 권하고 있었습니다. 역할을 나눕니다 — 결과 박스는 '두 사람', 이 줄은 '다른 코너'(장기·사진 퀴즈)만 맡습니다.
+   두 장이 남으므로 641px 이상은 3칸이 아니라 2칸으로 채웁니다. */
+#try-next-mbti .try-next-grid{grid-template-columns:1fr}
+@media(min-width:641px){#try-next-mbti .try-next-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* 2026-12-10 2차: 함께 해볼 활동 · 한국 콘텐츠 연결 */
 .mbti-together{margin:12px 0;padding:14px 15px;border:1px solid var(--line,#ddd);border-radius:1rem;background:linear-gradient(140deg,#fbfaf3,#f3f7f0)}
@@ -175,7 +180,7 @@
 .mbti-shared-again:hover,.mbti-shared-again:focus-visible{border-color:#204a39;background:#eef5e8}
 @media(max-width:430px){.mbti-shared-note{font-size:.92rem;line-height:1.6}.mbti-shared-again{width:100%;justify-content:center;min-height:44px}}
 </style>
-<script defer src="./mbti.js?v=6"></script>
+<script defer src="./mbti.js?v=7"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <meta property="og:type" content="website">
@@ -271,9 +276,8 @@
 <div id="mbti-result" aria-live="polite" hidden></div>
 <section class="try-next" id="try-next-mbti" aria-labelledby="try-next-mbti-title">
 <h2 id="try-next-mbti-title">Try another Korean game</h2>
-<p class="try-next-lede">Same site, no sign-up — each one runs in your browser.</p>
+<p class="try-next-lede">Same site, no sign-up — each one runs in your browser. The saju chart for the two of you is in the pairing result above.</p>
 <div class="try-next-grid">
-<a class="try-next-card" href="/en/saju/"><span class="try-next-kicker">Four Pillars</span><strong>Your saju chart</strong><span class="try-next-desc">Type a birth date for a chart, an element balance and a Day Master card.</span><span class="try-next-go">Try saju →</span></a>
 <a class="try-next-card" href="/en/janggi/"><span class="try-next-kicker">Board game</span><strong>Janggi in one move</strong><span class="try-next-desc">Practice positions with hints, so a real board is easier to read.</span><span class="try-next-go">Try Janggi →</span></a>
 <a class="try-next-card" href="/en/guess-korea/"><span class="try-next-kicker">Photo quiz</span><strong>Where is this?</strong><span class="try-next-desc">One photo, four choices — how many Korean and world landmarks can you name?</span><span class="try-next-go">Try the photo quiz →</span></a>
 </div>

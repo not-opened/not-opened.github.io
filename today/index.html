@@ -45,6 +45,10 @@
 .today-play .play-body small{display:block;margin-top:.1rem;font-size:.78rem;line-height:1.4;color:var(--muted)}
 .today-play .play-go{font-size:.78rem;font-weight:800;color:var(--accent);white-space:nowrap}
 @media (min-width:900px){.today-play ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 2026-12-14 새벽 6차: 673·768px(폴더블 펼침)에서 놀이 세 줄이 세로로 쌓여 첫 화면을 다 먹고 카드 목록이 아래로 밀렸습니다.
+   이 폭에서는 두 칸으로 접어 카드 목록이 조금이라도 먼저 보이게 합니다. */
+@media (min-width:520px) and (max-width:899px){.today-play ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:520px) and (max-width:899px){.today-play li:last-child{grid-column:1/-1}}
 @media (max-width:999px){.archive-tools{grid-template-columns:1fr}.archive-toggles{justify-content:flex-start}}
 /* 2026-12-13 새벽 4차: 카드마다 그 소식에서 이어지는 코너 한 줄 (영문 /en/today/ card-tie와 같은 자리) */
 .archive-page .archive .card-tie{margin:.35rem 0 0;font-size:.86rem;line-height:1.5}
