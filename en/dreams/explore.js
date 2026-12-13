@@ -69,32 +69,11 @@
         });
         sec.append(ul);
       }
-      const row = document.createElement('div');
-      row.className = 'dream-next-corners';
-      [['/en/saju/', '🔮', "Today's Saju", 'Five elements, today’s colour and direction'],
-        ['/en/daily/', '🧠', 'Daily Quiz', 'Five questions, plus a review of what you miss'],
-        ['/en/dreams/', '🌙', 'Dream Hub', 'All 78 guides, searchable by a sentence']].forEach(([href, emoji, label, sub]) => {
-        const a = document.createElement('a');
-        a.href = href;
-        const em = document.createElement('span');
-        em.className = 'corner-emoji';
-        em.setAttribute('aria-hidden', 'true');
-        em.textContent = emoji;
-        const body = document.createElement('span');
-        body.className = 'corner-body';
-        const strong = document.createElement('strong');
-        strong.textContent = label;
-        const small = document.createElement('small');
-        small.textContent = sub;
-        body.append(strong, small);
-        a.append(em, body);
-        row.append(a);
-      });
-      sec.append(row);
+      /* 2026-12-14 3차: 사주·데일리·꿈 허브 칩은 정적 'Where to go next' 3칸과 겹쳐 걷어 냄. */
       const more = document.createElement('p');
       more.className = 'dream-next-more';
       more.append(document.createTextNode('More English corners: '));
-      [['/en/mbti/', 'MBTI chemistry'], ['/en/today/', 'Korea Today']].forEach(([href, text], idx) => {
+      [['/en/mbti/', 'MBTI chemistry'], ['/en/daily/', 'Daily quiz'], ['/en/dreams/', 'Dream hub'], ['/en/today/', 'Korea Today']].forEach(([href, text], idx) => {
         if (idx) more.append(document.createTextNode(' · '));
         const a = document.createElement('a');
         a.href = href;

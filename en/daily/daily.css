@@ -108,3 +108,4 @@
 .daily-page .try-next-more{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;margin:11px 0 0;font-size:.88rem;color:var(--muted)}
 .daily-page .try-next-more span:first-child{font-weight:720;color:var(--ink)}
 .daily-page .try-next-more a{font-weight:730;color:var(--ink);text-decoration:underline;text-underline-offset:.18em;min-height:32px;display:inline-flex;align-items:center}
+.daily-page .try-next-more .rn-seg{display:inline-flex;align-items:baseline;gap:9px;min-width:0}
