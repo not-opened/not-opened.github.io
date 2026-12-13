@@ -28,4 +28,6 @@
 .try-next-more a{font-weight:750;color:var(--green)}
 .try-next-more span{margin:0 2px}
 .try-next-more .tn-seg{display:inline-block;white-space:nowrap}
+/* 360px에서는 링크가 한 줄에 하나씩 서므로 구분점 '·'만 줄 끝에 남지 않게 숨긴다 */
+@media(max-width:430px){.try-next-more .tn-seg>span[aria-hidden]{display:none}}
 .mbti-pair-privacy{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
