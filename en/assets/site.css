@@ -24,10 +24,9 @@
 @media(max-width:640px){.try-next{margin-top:14px}.try-next-card{padding:12px}.try-next-desc{font-size:.86rem}}
 
 /* 2026-12-08: 다음 동선 보조 링크 (사주·MBTI 결과 하단) */
-.try-next-more{margin:11px 0 0;font-size:.9rem;line-height:1.6;color:var(--muted)}
+.try-next-more{margin:11px 0 0;font-size:.9rem;line-height:1.6;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center}
 .try-next-more a{font-weight:750;color:var(--green)}
-.try-next-more span{margin:0 2px}
+/* 2026-12-14 5차: 줄이 바뀌는 폭에서 구분점 '·'만 줄 끝/줄 앞에 남던 문제 — 구분점 대신 칸 사이 여백(gap)으로 나눈다 */
 .try-next-more .tn-seg{display:inline-block;white-space:nowrap}
-/* 360px에서는 링크가 한 줄에 하나씩 서므로 구분점 '·'만 줄 끝에 남지 않게 숨긴다 */
-@media(max-width:430px){.try-next-more .tn-seg>span[aria-hidden]{display:none}}
+.try-next-more .tn-seg>span[aria-hidden]{display:none}
 .mbti-pair-privacy{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
