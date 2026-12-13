@@ -27,4 +27,5 @@
 .try-next-more{margin:11px 0 0;font-size:.9rem;line-height:1.6;color:var(--muted)}
 .try-next-more a{font-weight:750;color:var(--green)}
 .try-next-more span{margin:0 2px}
+.try-next-more .tn-seg{display:inline-block;white-space:nowrap}
 .mbti-pair-privacy{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
