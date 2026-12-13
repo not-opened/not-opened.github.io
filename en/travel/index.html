@@ -18,6 +18,12 @@
 .travel-page .promo > small { display: block; color: var(--muted); font-size: .86rem; line-height: 1.55; }
 .travel-page .promo .button { margin-top: 10px; width: 100%; justify-content: center; text-align: center; }
 .travel-page .section-hint { color: var(--muted); font-size: .9rem; margin: -4px 0 10px; max-width: 62ch; }
+/* 2026-12-14 4차: 긴 여행 허브(7개 절)에서 바로 건너뛰는 목차 */
+.travel-page .travel-jumps { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 14px 0 4px; padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+.travel-page .travel-jumps a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; }
+.travel-page .travel-jumps a:hover, .travel-page .travel-jumps a:focus-visible { border-color: #47775c; background: #eef3e8; }
+.travel-page main section { scroll-margin-top: 14px; }
+@media (max-width: 420px) { .travel-page .travel-jumps { gap: 5px 6px; } .travel-page .travel-jumps a { min-height: 38px; padding: 3px 10px; font-size: .84rem; } }
 .travel-page .ktrip-band {
   margin: 26px 0 8px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px;
   background: #f2f4e6; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between;
@@ -183,6 +189,7 @@
 <main class="narrow travel-main">
 <a class="back" href="../">← English home</a><h1 class="page-title">Korea travel guides: plan your trip</h1>
 <p class="lede">Start with the question you need answered next. Every card below opens a full English guide on <a href="https://ktrip-notes.blogspot.com/">K-Trip Notes</a>, our travel notebook.</p>
+<nav class="travel-jumps" aria-label="On this page"><a href="#checklist">Checklist</a><a href="#days">Trip length</a><a href="#first">Essentials</a><a href="#trips">Where to go</a><a href="#regions">Regions</a><a href="#read-next">Read next</a></nav>
 <section aria-labelledby="checklist"><h2 id="checklist">Before you fly: first-trip checklist</h2>
 <p class="section-hint">Eight things worth settling before the flight. Tick them off as you go; the ticks stay in this browser only.</p>
 <div class="checklist-card">

@@ -1,4 +1,5 @@
-/* 2026-12-09 round 4: recently viewed dream guides (localStorage) and a continue-reading block.
+/* 2026-12-09 round 4: recently viewed dream guides (localStorage).
+   2026-12-14 round 4: related-guide list moved to the static dream-related nav, so nothing here repeats it.
    Guide metadata is generated from the hub cards; nothing typed or stored leaves the browser. */
 (() => {
   'use strict';
@@ -42,47 +43,8 @@
 
     const article = document.querySelector('article.dream-article');
     if (article) {
-      const shown = new Set([...document.querySelectorAll('.dream-related a[href^="../"]')]
-        .map(a => (a.getAttribute('href').match(/^\.\.\/([^/]+)\/$/) || [])[1])
-        .filter(Boolean));
-      shown.add(current.slug);
-      const same = GUIDES.filter(g => g.category === current.category && !shown.has(g.slug));
-      const start = Math.max(0, GUIDES.findIndex(g => g.slug === current.slug)) % Math.max(same.length, 1);
-      const picked = same.length ? [...same.slice(start), ...same.slice(0, start)].slice(0, 3) : [];
-      const sec = document.createElement('section');
-      sec.className = 'dream-next';
-      const h = document.createElement('h2');
-      h.textContent = picked.length ? 'More in ' + current.category : 'Keep going after this dream';
-      const p = document.createElement('p');
-      p.className = 'dream-next-lede';
-      p.textContent = picked.length
-        ? 'Another guide or two from the same theme, then a quick game if you want to keep going. No sign-up.'
-        : 'A quick game if you want to keep going. No sign-up.';
-      sec.append(h, p);
-      if (picked.length) {
-        const ul = document.createElement('ul');
-        ul.className = 'dream-next-guides';
-        picked.forEach(g => {
-          const li = document.createElement('li');
-          li.append(card(g));
-          ul.append(li);
-        });
-        sec.append(ul);
-      }
-      /* 2026-12-14 3차: 사주·데일리·꿈 허브 칩은 정적 'Where to go next' 3칸과 겹쳐 걷어 냄. */
-      const more = document.createElement('p');
-      more.className = 'dream-next-more';
-      more.append(document.createTextNode('More English corners: '));
-      [['/en/mbti/', 'MBTI chemistry'], ['/en/daily/', 'Daily quiz'], ['/en/dreams/', 'Dream hub'], ['/en/today/', 'Korea Today']].forEach(([href, text], idx) => {
-        if (idx) more.append(document.createTextNode(' · '));
-        const a = document.createElement('a');
-        a.href = href;
-        a.textContent = text;
-        more.append(a);
-      });
-      sec.append(more);
-      article.append(sec);
-
+      /* 2026-12-14 4차: 'More in {theme}' 3개는 정적 nav.dream-related에 서버 렌더로 옮겨
+         같은 관련 꿈 목록이 두 번 서지 않게 했습니다. 여기서는 이 기기의 '최근 본 꿈'만 덧붙입니다. */
       /* 2026-12-09 round 6: recently viewed dreams on detail pages (max 4). */
       const recent = read().filter(item => item.slug !== current.slug).slice(0, 4);
       if (recent.length) {

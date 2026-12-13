@@ -101,6 +101,10 @@
   main.dream-detail > .dream-related a:hover{background:#eef3e8}
   main.dream-detail > .dream-related .dream-related-more{border-top:1px solid var(--line);padding-top:8px;margin:6px 0 0}
   main.dream-detail > .dream-related .dream-related-more a{font-size:.9rem;color:var(--green);text-decoration:underline;text-underline-offset:.2em;padding:4px 8px}
+  main.dream-detail > .dream-related .dream-related-corners{border-top:0;padding-top:2px;margin-top:2px;font-size:.82rem;line-height:1.55}
+  main.dream-detail > .dream-related .dream-related-corners .rel-seg{display:block}
+  main.dream-detail > .dream-related .dream-related-corners .rel-sep{display:none}
+  main.dream-detail > .dream-related .dream-related-corners a{padding:3px 0}
 }
 
 /* 2026-12-09 round 4: recently viewed dreams + continue-reading block */
@@ -133,8 +137,12 @@
 .dream-next-corners .corner-body{display:flex;flex-direction:column;gap:2px;min-width:0}
 .dream-next-corners strong{font-size:.94rem;line-height:1.35;color:var(--ink)}
 .dream-next-corners small{font-size:.78rem;line-height:1.4;color:var(--muted)}
-.dream-next-more{margin:8px 0 0;font-size:.86rem;color:var(--muted)}
-.dream-next-more a{color:var(--green);font-weight:700}
+/* 2026-12-14 4차: 관련 꿈 목록을 정적 nav.dream-related로 일원화하며, 다른 영문 코너 한 줄을 그 안에 둔다. */
+.dream-related{margin:26px 0 10px}
+.dream-related-corners{margin:10px 0 0;padding-top:9px;border-top:1px dashed #dbe4da;font-size:.86rem;line-height:1.7;color:var(--muted)}
+.dream-related-corners .rel-seg{white-space:nowrap}
+.dream-related-corners a{display:inline-block;padding:3px 0;color:var(--green);font-weight:700;text-decoration:none}
+.dream-related-corners a:hover,.dream-related-corners a:focus-visible{text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:640px){.dream-next-corners{grid-template-columns:1fr}.dream-next-corners a{align-items:center;min-height:60px}}
 @media (max-width:420px){.dream-recent{padding:12px}.dream-next{padding:14px}.dream-next-links a{width:100%;justify-content:center}}
 

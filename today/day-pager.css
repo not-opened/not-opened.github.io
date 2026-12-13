@@ -8,3 +8,7 @@
 .dp-date{font-size:.78rem;line-height:1.4;color:var(--muted)}
 .day-pager .dp-next{text-align:right}
 @media (min-width:640px){.day-pager{grid-template-columns:repeat(2,minmax(0,1fr))}.day-pager>.dp-next:only-child{grid-column:2}}
+/* 2026-12-14 4차: 카드를 다 읽은 자리(본문 바로 아래)에서 이전·다음 날짜 카드로 넘어가도록
+   페이저를 .day-layout 안, article 다음으로 옮겼습니다. */
+.day-layout > .day-pager{min-width:0;margin:1rem 0 0}
+@media (min-width:1000px){.day-layout > .day-pager{grid-column:1;margin:1.15rem 0 0}}
