@@ -14,6 +14,14 @@
 
 커스텀 도메인과 HTTPS는 이 저장소의 Pages 설정에서 따로 켭니다.
 
+## 국문 공유 미리보기(OG·Twitter 카드) + 영문 사진 퀴즈·소개 페이지 정비 (2026-12-14 새벽 1차)
+
+- 국문 대표 페이지에 1200×630 공유 카드를 새로 만들었습니다. `assets/share-default.jpg`(동궁과 월지 사진 + 낫오픈드 워드마크, 147KB)는 홈·소개·문의·개인정보·이용약관이, `assets/share-today.jpg`(북촌 골목, 209KB)는 `/today/`와 날짜 카드 13장이 씁니다. 사진은 저장소에 이미 있던 CC0 사진을 잘라 썼습니다.
+- `/`는 `twitter:card`가 `summary`(작은 카드)라 이미지가 뜨지 않던 것을 `summary_large_image`로 바꾸고 `og:image`·`twitter:image`(1200×630)를 넣었습니다. `/today/`는 og가 title·description·url뿐이었고, 날짜 카드 13장은 `og:type`·이미지·`twitter:*`가 아예 없었습니다 — 값은 각 페이지의 `<title>`·`description`을 그대로 써서 새 문구를 만들지 않았습니다.
+- 소개·문의·개인정보·이용약관(국문) 4장에도 같은 기본 카드를 붙였습니다.
+- `/en/guess-korea/`: 사진 문제 선택지가 3개인데 본문은 ‘four possible places’, 힌트는 ‘Remove one wrong choice’, 키보드 안내는 1–4라 서로 맞지 않던 것을 24문항 모두 4지선다로 맞췄습니다(정답 위치 A~D에 6개씩, `quiz.js?v=33`). 폰 폭(559px 이하)에서는 테마 5칸을 2열로 바꿔 첫 사진이 651px→약 480px에서 시작합니다. `twitter:title/description/image` 보강.
+- `/en/about/`: 목록(TOC)이 숨는 1000px 미만에서 ‘Jump to’ 칩 6개를 넣었고, ‘What changed recently’에 12/13~14 변경 5건을 더하고 최종 검토일을 14 December 2026으로 올렸습니다. `twitter:*` 보강.
+
 ## 영문 공유 미리보기(OG·Twitter 카드) 전면 적용 (2026-12-13 CBDO 18:15)
 
 - 영문 107개 HTML 가운데 공유 메타가 없던 87편(꿈풀이 78편·`/en/janggi/`·`/en/saju/`·`/en/dreams/`·`/en/mbti/`·`/en/travel/`)과 이미지가 없던 18편에 `og:title`·`og:description`·`og:url`·`og:image`(1200×630)·`og:image:alt`·`twitter:card`를 넣었습니다. 꿈풀이·오늘 카드는 `og:type=article`, 나머지는 `website`. 값은 각 페이지의 `<title>`·`description`·`canonical`에서 그대로 가져와 새 문구를 만들지 않았습니다.

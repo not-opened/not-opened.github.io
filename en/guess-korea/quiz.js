@@ -32,6 +32,43 @@ const extra = [
  ['IUv1IaUpmW0','mokpo','A red-brick building with contrasting pale trim','This red-brick building once housed a consulate. Which city is it in?',['Gunsan','Incheon','Mokpo'],2,'목포근대역사관 1관','This is Mokpo Modern History Museum No. 1, in a former Japanese consulate.','Look for the museum’s No. 1 building on the map, not the separate No. 2 site.','목포','Mokpo Modern History Museum (Building 1) 20241005 001.jpg','Mobius6','CC BY-SA 4.0','Mokpo Modern History Museum No. 1']
 ];
 items.push(...extra.map(([id,image,alt,prompt,choices,correct,ko,fact,tip,city,file,author,licenseLabel,name])=>({id,image,alt,prompt,choices,correct,ko,fact,tip,city,file,author,licenseLabel,name})));
+/* 2026-12-14 새벽 1차: 네 번째 선택지를 더해 4지선다로 맞춤 — 본문 안내(‘four possible places’)와 키보드 1–4, 힌트가 오답 하나를 지우는 동작이 모두 네 개를 전제로 한다.
+   정답 위치가 A~D에 고루 퍼지도록 자리를 식으로 정하고, 그만큼 correct 인덱스를 옮긴다. */
+const FOURTH = {
+ wolji:'Hwangnyongsa Temple Site',
+ observatory:'Measuring rainfall',
+ pagoda:'Woljeongsa Octagonal Pagoda',
+ gw:'Honghwamun Gate',
+ inj:'Gyeonghuigung Palace',
+ geun:'Sajeongjeon Hall',
+ heung:'Changuimun Gate',
+ sung:'Heunginjimun Gate',
+ gam:'Ihwa Mural Village',
+ sea:'Yongduam Rock',
+ jeong:'Mireuksa Temple Site',
+ buseok:'Haeinsa Temple',
+ namsan:'Woobang Tower, Daegu',
+ gwangjang:'Jagalchi Market',
+ bukchon:'Seochon',
+ seokjo:'Changgyeonggung Grand Greenhouse',
+ gyeonghoeru:'Hyangwonjeong Pavilion',
+ bunhwangsa:'Jeongnimsa Five-story Stone Pagoda',
+ jinju:'Yeongnamnu Pavilion, Miryang',
+ jeonju:'Andong',
+ haeundae:'Gwangalli Beach',
+ haenyeo:'Nongak dancers',
+ gwangalli:'Songdo Beach',
+ mokpo:'Busan'
+};
+/* 아이템 24개 순서대로 네 번째 선택지를 넣을 자리 — 정답이 A·B·C·D에 6개씩 고루 퍼지게 계산한 값 */
+const FOURTH_SLOT = [2,1,3,2,1,2,1,1,2,0,1,2,2,1,3,2,1,2,1,1,2,0,1,2];
+items.forEach((p,i)=>{
+ const add=FOURTH[p.image];
+ if(!add||p.choices.length>=4) return;
+ const slot=FOURTH_SLOT[i]!==undefined?FOURTH_SLOT[i]:((i*3+1)%4);
+ p.choices.splice(slot,0,add);
+ if(p.correct>=slot) p.correct+=1;
+});
 const extraByImage = Object.fromEntries(items.map(p=>[p.image,p]));
 const themed = (name, guide, images) => ({name,guide,items:images.map(image=>extraByImage[image])});
 const packs = {

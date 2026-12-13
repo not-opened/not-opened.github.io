@@ -22,7 +22,7 @@
 /* 2026-12-10 8차: 560px 미만에서는 저장 표를 카드형으로 펼쳐 가로 스크롤 없이 읽게 */
 @media (max-width:559px){
   .prose table{display:block;min-width:0;font-size:.86rem}
-  .prose table thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .prose table thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;max-width:1px}
   .prose table tbody{display:grid;gap:8px}
   .prose table tr{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
   .prose table td{display:block;padding:0;border:0}
@@ -70,6 +70,14 @@
   .note{padding:18px 20px}
 }
 @media (min-width:1180px){.service-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 2026-12-14 새벽 1차: 목록(toc)이 숨는 폭에서는 짧은 바로가기 줄로 섹션 이동 */
+.about-jump{margin:16px 0 2px}
+.about-jump .about-jump-title{margin:0 0 8px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.about-jump nav{display:flex;flex-wrap:wrap;gap:7px}
+.about-jump a{display:inline-flex;align-items:center;min-height:42px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font-size:.87rem;font-weight:650;text-decoration:none}
+.about-jump a:hover,.about-jump a:focus-visible{border-color:#47775c;background:#eef3e8;text-decoration:underline;text-underline-offset:.18em}
+@media (max-width:400px){.about-jump a{min-height:40px;padding:6px 10px;font-size:.83rem}}
+@media (min-width:1000px){.about-jump{display:none}}
 </style>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <meta property="og:image" content="https://notopened.com/en/assets/share-default.jpg">
@@ -77,6 +85,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="notopened — explore Korea by playing">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About notopened | Who writes it, how it is checked, what we store">
+<meta name="twitter:description" content="Who makes notopened, the English and Korean things you can play, the public sources behind the quizzes and guides, how each page is checked before publishing, and what the site stores in your browser.">
+<meta name="twitter:image" content="https://notopened.com/en/assets/share-default.jpg">
+<meta name="twitter:image:alt" content="notopened — explore Korea by playing">
 </head>
 <body>
 <header class="bar wrap"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a class="lang" href="/about/" lang="ko" hreflang="ko">한국어</a></header>
@@ -105,7 +117,18 @@
 <li><strong>78 dream guides</strong><span>Korean dream folklore, explained in English.</span></li>
 <li><strong>Written and reviewed</strong><span>Drafted with AI tools, checked by a person against public sources before publishing.</span></li>
 </ul>
-<p class="about-meta">Last reviewed: 11 December 2026 · Publisher: notopened AI ENTERPRISE, Republic of Korea</p>
+<p class="about-meta">Last reviewed: 14 December 2026 · Publisher: notopened AI ENTERPRISE, Republic of Korea</p>
+<div class="about-jump">
+<p class="about-jump-title">Jump to</p>
+<nav aria-label="Jump to a section on this page">
+<a href="#play">What you can play</a>
+<a href="#made">How pages are checked</a>
+<a href="#sources">Where the facts come from</a>
+<a href="#data">What is stored</a>
+<a href="#recent">What changed</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
 
 <h2 id="what">What this site is</h2>
 <p>The English section, <em>Explore Korea by Playing</em>, is built for people who are curious about Korea or planning a trip. It holds a five-question daily Korea quiz, 24 photo questions that ask you to name a real landmark, a Janggi (Korean chess) lesson with 25 positions, 78 dream-folklore guides, a Saju explainer with a five-element calculator, an MBTI pairing tool, and travel notes.</p>
@@ -192,8 +215,13 @@
 <h2 id="recent">What changed recently</h2>
 <p>The last review added these, with the question counts unchanged (24 photo questions, 25 Janggi positions, 78 dream guides).</p>
 <ul>
+<li><strong>Photo quiz (14 Dec 2026)</strong> — every photo now has four possible places instead of three, which matches what this page and the quiz guide describe, and the theme buttons sit two to a row on phones so the first photo comes up sooner.</li>
+<li><strong>Share previews (13 Dec 2026)</strong> — every English page now carries a 1200×630 share card, so a link pasted into a chat app shows the page title, its summary and the image instead of a bare address.</li>
+<li><strong>MBTI pairing (13 Dec 2026)</strong> — a shared pairing link now opens with a one-line note that the link carries only the two type codes, and moves straight to the result.</li>
+<li><strong>Dream guides (13 Dec 2026)</strong> — each of the 78 pages ends with <em>Ask about my dream</em> (no birth date needed) and <em>Read your saju chart</em>, and says which of the two uses a birth date.</li>
 <li><strong>Ask Notopened (11 Dec 2026)</strong> — the free question page now shows two anonymous sample replies and a “Free · personal details deleted after reply” note before you write, and a link from a dream or Saju page preselects that topic (the address carries only the topic, never a birth date or time).</li>
-<li><strong>Korea Today (11 Dec 2026)</strong> — every dated card now carries a <em>Recent cards</em> panel on wide screens, so you can move to another day without going back to the archive, plus links to the quiz, photo quiz, Janggi and travel guides.</li>
+<li><strong>Korea Today (13 Dec 2026)</strong> — every dated card now links to the English corner it belongs to: the photo quiz for a landmark, the travel guides for a city, the daily quiz for background reading.</li>
+<li><strong>Korea Today (11 Dec 2026)</strong> — every dated card carries a <em>Recent cards</em> panel on wide screens, so you can move to another day without going back to the archive, plus links to the quiz, photo quiz, Janggi and travel guides.</li>
 <li><strong>English home (10 Dec 2026)</strong> — the <em>Pick up where you left off</em> block now says how many daily-quiz questions are waiting in your saved list, and <em>Retry N saved</em> opens that review directly.</li>
 <li><strong>Daily quiz (10 Dec 2026)</strong> — missed questions are now saved between visits, with a <em>Retry saved missed (N)</em> button on the first screen and on the result; a right answer removes the question from the saved list.</li>
 <li><strong>Photo quiz (10 Dec 2026)</strong> — the result screen can replay only the places you missed, and your theme best is left untouched by that replay.</li>
