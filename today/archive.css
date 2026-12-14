@@ -173,6 +173,8 @@ html[lang="en"] .archive-page .archive li:first-child::before{content:'Latest ca
 .read-flag{display:inline-block;margin:0;border:1px solid rgba(117,223,182,.55);border-radius:1rem;padding:0 .45rem;font-size:.7rem;font-weight:800;letter-spacing:.02em;color:#b8f2da;background:rgba(117,223,182,.1)}
 .read-flag[hidden]{display:none!important}
 .archive-empty{margin:.9rem 0 0;padding:.9rem 1rem;border:1px dashed var(--line);border-radius:.9rem;color:var(--muted);font-size:.9rem}
+.archive-empty-reset{margin-left:.45rem;padding:.32rem .7rem;border:1px solid var(--line);border-radius:.6rem;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.archive-empty-reset:hover,.archive-empty-reset:focus-visible{border-color:#47775c;color:#18392e}
 .archive-page .archive.is-filtered li:first-child::before{display:none}
 @media (min-width:760px){
   .archive-tools{display:grid;grid-template-columns:1fr auto;gap:.2rem .9rem;align-items:center}

@@ -573,6 +573,15 @@ function renderNextRoutes(p) {
   if (!wrap || !grid) return;
   grid.replaceChildren();
   if (!p) { wrap.hidden = true; return; }
+  /* 2026-12-15 새벽 2차: 마지막 수를 두고 나면 남은 문제가 있어도 'See your progress'를
+     늘 첫 번째 동선에 둔다 — 예전에는 남은 문제가 하나라도 있으면 끝 화면으로 갈 길이 없었다. */
+  if (i + 1 >= puzzles.length) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'See your progress';
+    btn.addEventListener('click', advance);
+    grid.append(btn);
+  }
   const { nextSame, nextStage } = routeTargets(p);
   const nextUnsolved = nextUnsolvedFrom(p);
   const remaining = puzzles.filter(x => !cleared.has(x.id)).length;
@@ -608,12 +617,6 @@ function renderNextRoutes(p) {
     btn.append(span, meta);
     btn.addEventListener('click', advance);
     grid.append(btn);
-  } else if (!nextUnsolved && i + 1 >= puzzles.length) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = 'See your progress';
-    btn.addEventListener('click', advance);
-    grid.append(btn);
   }
   if (nextStage && nextStage !== nextUnsolved) {
     const btn = routeItem('Try another level', nextStage.name, nextStage.stage);
@@ -636,8 +639,51 @@ function advance() {
     draw(true);
     return;
   }
-  if (++i === puzzles.length) { by('lesson').hidden = true; by('finish').hidden = false; by('finish-title').focus(); }
+  if (++i === puzzles.length) {
+    by('lesson').hidden = true;
+    const fin = by('finish');
+    fin.hidden = false;
+    renderFinishRecap();
+    by('finish-title').focus();
+    try { fin.scrollIntoView({ block: 'start' }); } catch (e) { /* ignore */ }
+  }
   else draw(true);
+}
+
+/* 2026-12-15 새벽 2차: 'See your progress'를 눌렀을 때 숫자 없는 마무리 문장만 보이던 것을
+   지우고 단계별 진행과 배지 수를 여기서 바로 보여 준다. */
+function renderFinishRecap() {
+  const total = puzzles.length || 25;
+  const num = by('finish-cleared');
+  if (num) num.textContent = `${cleared.size} of ${total}`;
+  const best = by('finish-best');
+  if (best) best.textContent = String(bestStreak);
+  const list = by('finish-stages');
+  if (list) {
+    list.replaceChildren();
+    const stages = [];
+    for (const p of puzzles) if (!stages.includes(p.stage)) stages.push(p.stage);
+    for (const stage of stages) {
+      const items = puzzles.filter(x => x.stage === stage);
+      const count = items.filter(x => cleared.has(x.id)).length;
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.textContent = stage;
+      const n = document.createElement('span');
+      n.className = 'n';
+      n.textContent = `${count}/${items.length}`;
+      li.append(name, n);
+      list.append(li);
+    }
+  }
+  const note = by('finish-note');
+  if (note) {
+    const earned = BADGES.filter(b => cleared.size >= Math.min(b.n, total)).length;
+    const left = total - cleared.size;
+    note.textContent = left > 0
+      ? `${left} position${left === 1 ? '' : 's'} still open — pick a stage in Your progress to fill them in. ${earned} of ${BADGES.length} badges earned.`
+      : `All ${total} positions cleared — every badge is yours.`;
+  }
 }
 
 /* 2026-12-11 새벽 3차: 틀린 문제만 모아 다시 풀기 */
@@ -691,9 +737,37 @@ document.addEventListener('keydown', (event) => {
   const el = event.target;
   const tag = String((el && el.tagName) || '').toUpperCase();
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
+  const key = String(event.key || '').toLowerCase();
+  /* 2026-12-15 새벽 2차: 마무리 화면에서도 키보드가 멈추지 않게 — 화살표로 버튼 사이를 옮기고,
+     N은 다음 한국 놀이 카드로 초점을 보낸다(예전에는 lesson이 숨겨지면 키 입력이 모두 무시됐다). */
+  const finish = by('finish');
+  if (finish && !finish.hidden) {
+    const items = [...finish.querySelectorAll('a[href], button:not([disabled])')]
+      .filter(node => !node.hidden && node.getClientRects().length);
+    if (!items.length) return;
+    const current = items.indexOf(document.activeElement);
+    if (key === 'arrowdown' || key === 'arrowright') {
+      event.preventDefault();
+      items[current < 0 ? 0 : (current + 1) % items.length].focus();
+      return;
+    }
+    if (key === 'arrowup' || key === 'arrowleft') {
+      event.preventDefault();
+      items[current < 0 ? items.length - 1 : (current - 1 + items.length) % items.length].focus();
+      return;
+    }
+    if (key === 'n') {
+      const card = finish.querySelector('.try-next-card');
+      if (card) {
+        event.preventDefault();
+        card.focus();
+        try { card.scrollIntoView({ block: 'center' }); } catch (e) { /* ignore */ }
+      }
+    }
+    return;
+  }
   const lesson = by('lesson');
   if (!lesson || lesson.hidden) return;
-  const key = String(event.key || '').toLowerCase();
   const interactive = tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY';
   if (!done) {
     let pos = ['a', 'b', 'c'].indexOf(key);

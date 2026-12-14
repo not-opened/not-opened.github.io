@@ -162,6 +162,13 @@
 </style>
 <style id="janggi-kb-1213">/* 2026-12-13 새벽 1차: 키보드로 풀기 안내 */
 .kb-tip{margin:8px 0 0;font-size:.82rem;line-height:1.55;color:var(--muted)}
+.finish-recap{margin:10px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#f8faf3}
+.finish-recap-line{margin:0 0 8px;font-size:.98rem}
+.finish-recap-line strong{font-variant-numeric:tabular-nums}
+.finish-recap-stages{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.86rem;color:var(--muted)}
+.finish-recap-stages li{display:flex;justify-content:space-between;gap:10px}
+.finish-recap-stages .n{font-variant-numeric:tabular-nums;font-weight:740;color:var(--ink)}
+.finish-recap-note{margin:8px 0 0;font-size:.86rem;color:var(--muted)}
 .kb-tip kbd{display:inline-block;min-width:1.5em;padding:0 .32em;border:1px solid #bcae8b;border-bottom-width:2px;border-radius:5px;background:#fbf7ea;color:var(--ink);font:inherit;font-size:.78rem;font-weight:800;text-align:center}
 @media (hover:none){.kb-tip{display:none}}
 </style>
@@ -182,7 +189,7 @@
 .badge-caption{margin:4px 0 0;font-size:.76rem;line-height:1.5;color:var(--muted)}
 @media (max-width:380px){.resume-actions .button{flex:1 1 100%;justify-content:center}.progress-badge{font-size:.7rem;padding:3px 8px}}
 </style>
-<script defer src="./practice.js?v=11"></script>
+<script defer src="./practice.js?v=12"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <link rel="stylesheet" href="/en/assets/content-share.css">
@@ -269,6 +276,12 @@
 <section class="lesson" id="finish" hidden aria-labelledby="finish-title">
 <h2 id="finish-title" tabindex="-1">You reached the end of the set.</h2>
 <p>Go back over any stage, or try the photo quiz next. A Janggi board is easier to read once you have seen a cannon’s screen and a horse’s blocked first step.</p>
+<div class="finish-recap" id="finish-recap" aria-live="polite">
+<p class="finish-recap-line"><strong id="finish-cleared">0 of 25</strong> positions cleared · best streak <strong id="finish-best">0</strong></p>
+<ul class="finish-recap-stages" id="finish-stages"></ul>
+<p class="finish-recap-note" id="finish-note"></p>
+</div>
+<p class="kb-tip" id="finish-kb-tip">On a keyboard: <kbd>↑</kbd> <kbd>↓</kbd> move through the buttons, <kbd>N</kbd> jumps to the next Korean game, <kbd>Enter</kbd> opens the focused one.</p>
 <div class="actions"><button class="button" id="again" type="button">Practice again</button><button class="button ghost" id="share-result" type="button">Copy my result</button><button class="button ghost" id="reset-progress" type="button">Clear saved progress</button><a class="button ghost" href="../guess-korea/">Try the photo quiz</a></div>
 <p class="status" id="share-result-status" role="status"></p>
 <section class="try-next" id="try-next-janggi" aria-labelledby="try-next-janggi-title">

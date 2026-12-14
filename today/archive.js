@@ -51,6 +51,7 @@
     allRead: '모든 카드를 다 읽었어요 · 최신 카드 다시 보기 →',
     empty: '이 조건에 맞는 카드가 아직 없어요. 필터를 ‘전체’로 바꿔 보세요.',
     noQuery: (q) => `‘${q}’에 맞는 카드가 없어요. 다른 낱말로 찾아보거나 검색어를 지워 보세요.`,
+    reset: '모두 보기',
     copySummary: '요약 복사',
     copyLink: '링크 복사',
     copiedSummary: '요약을 복사했어요.',
@@ -242,6 +243,16 @@
   const startQuery = startParams.get('q');
   if (startQuery && queryInput) { queryInput.value = startQuery; syncQuery(); }
 
+  function resetAll() {
+    /* 2026-12-15 새벽 2차: 빈 결과 안내의 '모두 보기' — 주제·검색·안 읽은 카드 필터를 한 번에 푼다. */
+    activeTag = T.all;
+    if (queryInput) queryInput.value = '';
+    query = '';
+    if (queryClear) queryClear.hidden = true;
+    if (unreadOnly) unreadOnly.checked = false;
+    render();
+  }
+
   function render() {
     const read = loadRead();
     let readCount = 0;
@@ -300,18 +311,27 @@
       const qs = params.toString();
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     }
-    const empty = document.getElementById('archive-empty');
-    if (!shown && !empty) {
-      const p = document.createElement('p');
-      p.id = 'archive-empty';
-      p.className = 'archive-empty';
-      p.textContent = query ? T.noQuery(query) : T.empty;
-      list.after(p);
-    } else if (!shown && empty) {
-      empty.textContent = query ? T.noQuery(query) : T.empty;
-    } else if (shown && empty) {
-      empty.remove();
+  const empty = document.getElementById('archive-empty');
+  const emptyMessage = query ? T.noQuery(query) : T.empty;
+  if (!shown) {
+    let box = empty;
+    if (!box) {
+      box = document.createElement('p');
+      box.id = 'archive-empty';
+      box.className = 'archive-empty';
+      list.after(box);
     }
+    /* 2026-12-15 새벽 2차: 걸러진 결과가 0장일 때 문장만 두지 않고, 한 번에 풀어 주는 버튼을 둔다. */
+    box.replaceChildren(document.createTextNode(emptyMessage + ' '));
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'archive-empty-reset';
+    resetBtn.textContent = T.reset;
+    resetBtn.addEventListener('click', resetAll);
+    box.append(resetBtn);
+  } else if (empty) {
+    empty.remove();
+  }
   }
 
   tools.hidden = false;

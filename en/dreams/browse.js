@@ -92,16 +92,32 @@ function categoryLabel(cat) {
 function filterDreams() {
   const words = dreamQuery.value.toLowerCase().normalize('NFC').trim().split(/\s+/).filter(Boolean);
   let matches = 0;
+  /* 2026-12-15 새벽 2차: 낱말이 둘 이상일 때 모든 낱말이 들어 있는 카드만 보여 주면
+     "teeth falling"처럼 자연스러운 검색이 0건이 됐다. 그럴 때는 하나라도 걸린 카드를
+     많이 걸린 순서로 몇 장 보여 주고, 문장으로 그 사실을 밝힌다. */
+  const partial = [];
   for (const item of dreamCards) {
     const inCategory = activeCategory === 'all' || item.category === activeCategory;
-    const inSearch = words.every(word => item.terms.includes(word));
-    item.card.hidden = !(inCategory && inSearch);
-    if (!item.card.hidden) matches++;
+    const hits = words.filter(word => item.terms.includes(word)).length;
+    const exact = inCategory && hits === words.length;
+    item.card.hidden = !exact;
+    if (exact) matches++;
+    else if (inCategory && hits > 0) partial.push({ item, hits });
+  }
+  let looseMatch = false;
+  if (!matches && words.length > 1 && partial.length) {
+    partial.sort((a, b) => b.hits - a.hits);
+    const top = partial.slice(0, 8);
+    for (const pick of top) pick.item.card.hidden = false;
+    matches = top.length;
+    looseMatch = true;
   }
   const count = matches + ' ' + (matches === 1 ? 'guide' : 'guides');
   const query = dreamQuery.value.trim();
   dreamResults.textContent = query
-    ? count + ' for “' + query + '” in ' + categoryLabel(activeCategory).toLowerCase()
+    ? (looseMatch
+      ? count + ' closest for “' + query + '” — no guide has every word'
+      : count + ' for “' + query + '” in ' + categoryLabel(activeCategory).toLowerCase())
     : categoryLabel(activeCategory) + ' · ' + count;
   if (dreamEmpty) dreamEmpty.hidden = matches !== 0;
   /* 2026-12-12 2차: 검색 결과가 있을 때도 무료 질문 길을 함께 둔다 (0건일 때는 #dream-empty 안내가 맡는다). */
