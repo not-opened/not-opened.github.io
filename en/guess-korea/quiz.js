@@ -319,8 +319,8 @@ function result(){
  /* 2026-12-10 새벽 4차: 틀린 곳만 다시 푸는 라운드는 테마 최고 기록을 덮어쓰지 않는다. */
  const newBest=!retryMode&&(!prev||right>prev.right);
  if(newBest){prog[key]=rec;saveProgress(prog);}
- const nbEl=at('gk-newbest');
- if(nbEl){nbEl.hidden=retryMode||!newBest;nbEl.textContent=(prev?'↑ Best for this theme: '+right+'/'+deck.length:'↑ First result for this theme');}
+ /* 2026-12-15 새벽 4차: 국문 /quiz/places/와 같은 '내 최고 기록' 비교 줄 — 첫 기록·신기록·동률·남은 문제. */
+ renderRecord(prev,right,deck.length);
  renderPackProgress();
  at('gk-hints').textContent=hintUsed?(hintUsed+' hint'+(hintUsed>1?'s':'')+' used — hints do not change your score.'):'No hints used — every choice was yours.';
  const order=['city','palaces','heritage','coast','all24'];
@@ -372,6 +372,26 @@ function result(){
  if(retryBtn){retryBtn.hidden=!missedCount;retryBtn.textContent='Retry missed places ('+missedCount+')';}
  if(retryMode) at('result-title').textContent='Missed places: your round';
  at('sharing').textContent='';at('share-url').hidden=true;at('result-title').focus();
+}
+/* 2026-12-15 새벽 4차: 결과에서 '내 최고 기록'과 이번 판을 나란히 보여 주고,
+   신기록이면 축하 · 아니면 몇 문제 차이인지 알려 다음 도전 이유를 만든다.
+   국문 /quiz/places/의 같은 줄과 문구 구조를 맞췄다. */
+function renderRecord(prev,right,total){
+ const el=at('gk-record');if(!el)return;
+ el.classList.remove('is-new');
+ if(retryMode){el.hidden=true;el.textContent='';return;}
+ let text='',fresh=false;
+ if(!prev||!prev.done){
+  text='📌 First result for this theme — play it again and beat '+right+'/'+total+'.';
+ }else if(right>Number(prev.right)){
+  text='🏅 New best! Your best was '+prev.right+'/'+prev.total+' → '+right+'/'+total;
+  fresh=true;
+ }else if(right===Number(prev.right)){
+  text='Matching your best '+right+'/'+total+' — one more right answer sets a new record.';
+ }else{
+  text='Your best is '+prev.right+'/'+prev.total+' — '+(Number(prev.right)-right)+' more to beat it.';
+ }
+ el.textContent=text;el.hidden=false;el.classList.toggle('is-new',fresh);
 }
 function link(){
  const url=new URL(location.pathname,location.origin);

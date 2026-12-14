@@ -6,7 +6,7 @@
 <meta name="description" content="Explore Korea in 24 photos. Play a six-photo theme, discover each place on the map, and send a friend the same challenge.">
 <link rel="canonical" href="https://notopened.com/en/guess-korea/">
 <meta property="og:type" content="website"><meta property="og:title" content="Guess Where in Korea: 24 Photo Challenges"><meta property="og:description" content="Play 24 photos across four themes, from Seoul street markets to the coast of Jeju."><meta property="og:url" content="https://notopened.com/en/guess-korea/"><meta property="og:image" content="https://notopened.com/en/assets/share-default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="notopened — explore Korea by playing">
-<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=33"></script>
+<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=34"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <style>.quiz-guide{margin-top:26px}.quiz-guide h2{margin-top:0}.quiz-guide h3{font-size:1.02rem;margin:16px 0 6px;letter-spacing:-.02em}.quiz-guide p,.quiz-guide li{color:var(--ink)}.quiz-guide ul{margin:6px 0 0;padding-left:1.15em}.quiz-guide li+li{margin-top:6px}
@@ -89,7 +89,10 @@
 .gk-score{font-size:2.5rem;font-weight:860;letter-spacing:-.03em;line-height:1.05;margin:0;color:var(--green)}
 .gk-score small{font-size:1.05rem;font-weight:750;color:var(--muted);letter-spacing:0}
 .gk-hero .gk-grade{margin:3px 0 0;font-size:.95rem}
-.gk-newbest{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:2px 9px;border-radius:999px;background:#fdf3d7;border:1px solid var(--gold,#d8b24a);color:#7a5109;font-size:.74rem;font-weight:850}
+/* 2026-12-15 새벽 4차: 국문 /quiz/places/와 같은 '내 최고 기록' 비교 줄 */
+.gk-record{margin:10px 0 2px;padding:9px 12px;border:1px solid #d8c48a;border-radius:12px;background:#fdf6e3;color:#4a3a14;font-size:.88rem;font-weight:680;line-height:1.5}
+.gk-record.is-new{border-color:#9dc9a8;background:#eef8f0;color:#1d4d36}
+.gk-record[hidden]{display:none!important}
 .gk-themes{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:10px 0 0}
 .gk-themes li{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#f8faf3;font-size:.82rem;font-weight:700;color:var(--muted)}
 .gk-themes li.done{border-color:#4d8968;background:#eef5e8;color:#245c40}
@@ -177,7 +180,8 @@
 </section>
 <section class="quiz-panel" id="results" hidden aria-labelledby="result-title">
 <h2 id="result-title" tabindex="-1">Your score</h2>
-<div class="gk-hero"><span class="gk-medal" id="gk-medal" aria-hidden="true">🥉</span><div class="gk-hero-body"><p id="score" class="score gk-score"></p><p class="gk-grade" id="gk-grade"></p><span class="gk-newbest" id="gk-newbest" hidden>↑ New best</span></div></div>
+<div class="gk-hero"><span class="gk-medal" id="gk-medal" aria-hidden="true">🥉</span><div class="gk-hero-body"><p id="score" class="score gk-score"></p><p class="gk-grade" id="gk-grade"></p></div></div>
+<p class="gk-record" id="gk-record" hidden></p>
 <ul class="gk-stats"><li><span>Best streak</span><strong id="gk-best">0</strong></li><li><span>Photos</span><strong id="gk-total">0</strong></li><li><span>Accuracy</span><strong id="gk-acc">0%</strong></li></ul>
 <ul class="gk-themes" id="gk-themes" aria-label="Theme progress"></ul>
 <p class="gk-hints" id="gk-hints"></p>
