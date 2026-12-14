@@ -88,7 +88,14 @@
     copyLink: '링크 복사',
     copiedSummary: '요약을 복사했어요.',
     copiedLink: '링크를 복사했어요.',
-    copyFail: '복사가 안 됐어요. 제목을 길게 눌러 직접 복사해 주세요.'
+    copyFail: '복사가 안 됐어요. 제목을 길게 눌러 직접 복사해 주세요.',
+    period: '기간',
+    periodAll: '전체',
+    running: '진행 중',
+    evergreen: '상시 안내',
+    ended: '종료',
+    periodHint: '진행 중',
+    shownPeriod: (label) => ` · ${label}만`
   } : {
     all: 'All',
     unread: 'Unread only',
@@ -103,7 +110,14 @@
     copyLink: 'Copy link',
     copiedSummary: 'Summary copied — paste it anywhere.',
     copiedLink: 'Link copied.',
-    copyFail: 'Copy failed — long-press the title to copy it yourself.'
+    copyFail: 'Copy failed — long-press the title to copy it yourself.',
+    period: 'By date',
+    periodAll: 'All',
+    running: 'Running',
+    evergreen: 'Evergreen',
+    ended: 'Ended',
+    periodHint: 'Running now',
+    shownPeriod: (label) => ` · ${label.toLowerCase()}`
   };
   const list = document.querySelector('ol.archive');
   const tools = document.getElementById('archive-tools');
@@ -135,8 +149,14 @@
     const tags = [...li.querySelectorAll('.tag')].filter((t) => !t.hasAttribute('data-event-end') && !t.classList.contains('tag-evergreen'));
     const link = li.querySelector('h2 a');
     const time = li.querySelector('time[datetime]');
+    /* 2026-12-15 새벽 5차: 기간 표시를 필터로도 쓸 수 있게 카드마다 상태를 미리 정해 둔다.
+       running = 아직 끝나지 않은 기간 안내 · evergreen = 기간이 없는 상시 안내 · ended = 기간이 지난 카드. */
+    const endEl = li.querySelector('[data-event-end]');
+    const end = endEl ? String(endEl.dataset.eventEnd || '').slice(0, 10) : '';
     return {
       li,
+      end,
+      status: !end ? 'evergreen' : (today > end ? 'ended' : 'running'),
       tags: tags.map((t) => t.textContent.trim()),
       date: time ? time.getAttribute('datetime').slice(0, 10) : li.dataset.cardDate || '',
       title: link ? link.textContent.trim() : '',
@@ -229,6 +249,9 @@
   const startParams = new URLSearchParams(location.search);
   let order = startParams.get('sort') === 'old' ? 'old' : 'new';
   let appliedOrder = '';
+  const PERIODS = ['all', 'running', 'evergreen', 'ended'];
+  const startWhen = startParams.get('when');
+  let activePeriod = PERIODS.includes(startWhen) ? startWhen : 'all';
   const startTag = startParams.get('tag');
   if (startTag && counts.has(startTag)) activeTag = startTag;
   const filters = document.getElementById('archive-filters');
@@ -265,6 +288,33 @@
     return b;
   });
   filters.before(orderBox);
+
+  /* 2026-12-15 새벽 5차: 기간 필터 — 목록 배지('12월 24일까지'·'상시 안내'·'종료')를 그대로 눌러
+     지금 가도 되는 카드만 모아 볼 수 있게 한다. ?when=running|evergreen|ended 로 공유된다. */
+  const periodCounts = { running: 0, evergreen: 0, ended: 0 };
+  for (const c of cards) periodCounts[c.status] += 1;
+  const periodBox = document.createElement('div');
+  periodBox.className = 'archive-order';
+  periodBox.id = 'archive-period';
+  periodBox.setAttribute('role', 'group');
+  periodBox.setAttribute('aria-label', T.period);
+  const periodLabel = document.createElement('span');
+  periodLabel.className = 'archive-order-label';
+  periodLabel.textContent = T.period;
+  periodBox.append(periodLabel);
+  const periodButtons = [['all', T.periodAll, cards.length], ['running', T.running, periodCounts.running], ['evergreen', T.evergreen, periodCounts.evergreen], ['ended', T.ended, periodCounts.ended]]
+    .map(([key, label, count]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'filter-chip';
+      b.dataset.period = key;
+      b.setAttribute('aria-pressed', key === activePeriod ? 'true' : 'false');
+      b.textContent = `${label} ${count}`;
+      b.addEventListener('click', () => { activePeriod = key; render(); });
+      periodBox.append(b);
+      return b;
+    });
+  orderBox.after(periodBox);
 
   const unreadOnly = document.getElementById('archive-unread-only');
   const status = document.getElementById('archive-status');
@@ -309,6 +359,7 @@
     query = '';
     if (queryClear) queryClear.hidden = true;
     if (unreadOnly) unreadOnly.checked = false;
+    activePeriod = 'all';
     render();
   }
 
@@ -338,6 +389,9 @@
     for (const b of orderButtons) {
       b.setAttribute('aria-pressed', b.dataset.order === order ? 'true' : 'false');
     }
+    for (const b of periodButtons) {
+      b.setAttribute('aria-pressed', b.dataset.period === activePeriod ? 'true' : 'false');
+    }
     const ordered = order === 'old' ? [...cards].reverse() : cards;
     if (appliedOrder !== order) {
       for (const c of ordered) list.append(c.li);
@@ -350,16 +404,18 @@
       const byTag = activeTag === T.all || c.tags.includes(activeTag);
       const byRead = !onlyUnread || !read[c.date];
       const byQuery = !query || searchText(c).includes(query);
-      const visible = byTag && byRead && byQuery;
+      const byPeriod = activePeriod === 'all' || c.status === activePeriod;
+      const visible = byTag && byRead && byQuery && byPeriod;
       c.li.hidden = !visible;
       if (visible) shown += 1;
     }
     let text = T.streak(days, bestDays, readCount, cards.length);
-    if (onlyUnread || activeTag !== T.all || query) text += T.showing(shown);
+    if (activePeriod !== 'all') text += T.shownPeriod(T[activePeriod]);
+    if (onlyUnread || activeTag !== T.all || query || activePeriod !== 'all') text += T.showing(shown);
     if (status) status.textContent = text;
-    list.classList.toggle('is-filtered', onlyUnread || activeTag !== T.all || !!query);
+    list.classList.toggle('is-filtered', onlyUnread || activeTag !== T.all || !!query || activePeriod !== 'all');
 
-    const nextCard = ordered.find((c) => !read[c.date] && (activeTag === T.all || c.tags.includes(activeTag)) && (!query || searchText(c).includes(query)));
+    const nextCard = ordered.find((c) => !read[c.date] && (activeTag === T.all || c.tags.includes(activeTag)) && (!query || searchText(c).includes(query)) && (activePeriod === 'all' || c.status === activePeriod));
     if (continueLink) {
       if (nextCard && readCount < cards.length) {
         continueLink.hidden = false;
@@ -377,6 +433,7 @@
       if (activeTag !== T.all) params.set('tag', activeTag);
       if (query) params.set('q', query);
       if (order === 'old') params.set('sort', 'old');
+      if (activePeriod !== 'all') params.set('when', activePeriod);
       const qs = params.toString();
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     }
