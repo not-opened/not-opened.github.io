@@ -287,7 +287,12 @@
     orderBox.append(b);
     return b;
   });
-  filters.before(orderBox);
+  /* 2026-12-15 새벽 6차: 순서·기간 줄을 한 묶음(.archive-rows)으로 담아, 폴드 펼친 폭(673~759px)에서
+     두 줄이 따로 쌓이지 않고 한 줄에 서고 좁은 화면에서는 자연스럽게 줄바꿈되게 한다. */
+  const rowsBox = document.createElement('div');
+  rowsBox.className = 'archive-rows';
+  filters.before(rowsBox);
+  rowsBox.append(orderBox);
 
   /* 2026-12-15 새벽 5차: 기간 필터 — 목록 배지('12월 24일까지'·'상시 안내'·'종료')를 그대로 눌러
      지금 가도 되는 카드만 모아 볼 수 있게 한다. ?when=running|evergreen|ended 로 공유된다. */
@@ -314,7 +319,7 @@
       periodBox.append(b);
       return b;
     });
-  orderBox.after(periodBox);
+  rowsBox.append(periodBox);
 
   const unreadOnly = document.getElementById('archive-unread-only');
   const status = document.getElementById('archive-status');
