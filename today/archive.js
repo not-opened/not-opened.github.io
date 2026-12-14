@@ -117,6 +117,7 @@
     evergreen: 'Evergreen',
     ended: 'Ended',
     periodHint: 'Running now',
+    reset: 'Show all',
     shownPeriod: (label) => ` · ${label.toLowerCase()}`
   };
   const list = document.querySelector('ol.archive');
