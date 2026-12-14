@@ -714,6 +714,12 @@ document.addEventListener('keydown', (event) => {
   }
   if (key === 'n' || key === 'arrowright' || (key === 'enter' && !interactive)) {
     event.preventDefault();
+    /* 2026-12-15 새벽 1차: 화면에 보이는 1순위 다음 동선(보통 'Next unsolved position')과
+       키보드 N이 같은 곳으로 가게 한다 — 예전에는 N이 풀었던 문제로 되돌아갔다. */
+    if (!review) {
+      const primary = document.querySelector('#route-grid a, #route-grid button');
+      if (primary) { primary.click(); return; }
+    }
     advance();
   }
 });

@@ -2,8 +2,19 @@
   const fmt = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
   const parts = Object.fromEntries(fmt.formatToParts(new Date()).map(({ type, value }) => [type, value]));
   const today = [parts.year, parts.month, parts.day].join('-');
+  /* 2026-12-15 새벽 1차: 영문 지난 카드는 끝난 행사뿐 아니라 아직 열려 있는 기간도 적는다.
+     'Until Dec 24'가 보이면 오늘 가도 되는 카드인지 한눈에 판단된다(국문은 기존 표기를 그대로 둔다). */
+  const isKo = document.documentElement.lang === 'ko';
+  const fmtEnd = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Seoul', month: 'short', day: 'numeric' });
   for (const el of document.querySelectorAll('[data-event-end]')) {
-    el.hidden = !(today > el.dataset.eventEnd);
+    const end = el.dataset.eventEnd;
+    if (!end) continue;
+    const over = today > end;
+    el.hidden = !over;
+    if (!over && !isKo) {
+      el.hidden = false;
+      el.textContent = 'Until ' + fmtEnd.format(new Date(end + 'T12:00:00+09:00'));
+    }
   }
 
   /* 2026-12-11 새벽 3차: 카드 상세의 주제(‘여행 ·’)를 눌러 같은 주제 카드만 모아 보게 한다. */
