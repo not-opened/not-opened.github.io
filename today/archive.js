@@ -3,34 +3,50 @@
   const parts = Object.fromEntries(fmt.formatToParts(new Date()).map(({ type, value }) => [type, value]));
   const today = [parts.year, parts.month, parts.day].join('-');
   /* 2026-12-15 새벽 1차: 영문 지난 카드는 끝난 행사뿐 아니라 아직 열려 있는 기간도 적는다.
-     'Until Dec 24'가 보이면 오늘 가도 되는 카드인지 한눈에 판단된다(국문은 기존 표기를 그대로 둔다). */
+     'Until Dec 24'가 보이면 오늘 가도 되는 카드인지 한눈에 판단된다.
+     4차: 국문 목록도 같은 구분을 쓴다 — 아직 열려 있으면 '12월 24일까지', 끝나면 원래의 종료 표기.
+     끝난 뒤에 쓸 표기는 dataset.endLabel에 한 번만 보관해 두었다가 되돌린다. */
   const isKo = document.documentElement.lang === 'ko';
   const fmtEnd = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Seoul', month: 'short', day: 'numeric' });
+  /* 국문은 '12월 31일까지'처럼 한국어 표기를 직접 만든다(Intl의 '12. 31.' 표기보다 읽기 좋다). */
+  const koEnd = (iso) => {
+    const [, m, d] = String(iso).split('-').map(Number);
+    return m && d ? m + '월 ' + d + '일까지' : '';
+  };
   for (const el of document.querySelectorAll('[data-event-end]')) {
     const end = el.dataset.eventEnd;
     if (!end) continue;
     const over = today > end;
     el.hidden = !over;
-    if (!over && !isKo) {
+    if (el.dataset.endLabel == null) el.dataset.endLabel = el.textContent.trim();
+    if (!over) {
       el.hidden = false;
-      el.textContent = 'Until ' + fmtEnd.format(new Date(end + 'T12:00:00+09:00'));
+      const day = fmtEnd.format(new Date(end + 'T12:00:00+09:00'));
+      el.textContent = isKo ? koEnd(end) : 'Until ' + day;
+      el.title = isKo ? '이 날짜까지 이어지는 기간 안내예요. 기간이 끝나면 종료 표시로 바뀝니다.' : 'This notice runs until this date; after it ends the tag changes to an ended label.';
+    } else {
+      el.textContent = el.dataset.endLabel || el.textContent;
+      el.title = '';
     }
   }
 
-  /* 2026-12-15 새벽 3차: 기간(end date)이 없는 상시 안내 카드에 'Evergreen guide' 배지를 붙여,
-     끝난 행사·기간 한정 카드와 한눈에 구분한다(영문 지난 카드 목록). */
-  if (!isKo) {
-    for (const li of document.querySelectorAll('.archive > li[data-card-date]')) {
-      if (li.querySelector('[data-event-end]')) continue;
-      const h2 = li.querySelector('h2');
-      if (!h2) continue;
-      const badge = document.createElement('span');
-      badge.className = 'tag tag-evergreen';
-      badge.textContent = 'Evergreen guide';
-      badge.title = 'No end date — this guide is still useful today';
-      badge.setAttribute('aria-label', 'Evergreen guide: no end date, still useful today');
-      h2.parentNode.insertBefore(badge, h2);
-    }
+  /* 2026-12-15 새벽 3차: 기간(end date)이 없는 상시 안내 카드에 배지를 붙여,
+     끝난 행사·기간 한정 카드와 한눈에 구분한다. 4차: 국문 목록에도 같은 배지('상시 안내'). */
+  const evergreenText = isKo ? '상시 안내' : 'Evergreen guide';
+  const evergreenTitle = isKo
+    ? '기간이 정해지지 않은 안내 — 오늘도 그대로 쓸 수 있어요'
+    : 'No end date — this guide is still useful today';
+  for (const li of document.querySelectorAll('.archive > li[data-card-date]')) {
+    if (li.querySelector('[data-event-end]')) continue;
+    if (li.querySelector('.tag-evergreen')) continue;
+    const h2 = li.querySelector('h2');
+    if (!h2) continue;
+    const badge = document.createElement('span');
+    badge.className = 'tag tag-evergreen';
+    badge.textContent = evergreenText;
+    badge.title = evergreenTitle;
+    badge.setAttribute('aria-label', evergreenText + ': ' + evergreenTitle);
+    h2.parentNode.insertBefore(badge, h2);
   }
 
   /* 2026-12-11 새벽 3차: 카드 상세의 주제(‘여행 ·’)를 눌러 같은 주제 카드만 모아 보게 한다. */
@@ -93,6 +109,10 @@
   const tools = document.getElementById('archive-tools');
   if (!list || !tools) return;
 
+  /* 2026-12-15 새벽 4차: 카드 순서 고르기 — 기본은 최신순, 오래된 것부터 보고 싶으면 '오래된순'.
+     순서는 주소(?sort=old)에 남겨 링크로 공유해도 같은 순서로 열린다. */
+  const T_ORDER = isKo ? { label: '카드 순서', newest: '최신순', oldest: '오래된순' } : { label: 'Card order', newest: 'Newest first', oldest: 'Oldest first' };
+
   const READ_KEY = 'notopened.today.read.v1.' + (KO ? 'ko' : 'en');
   const VISIT_KEY = 'notopened.today.visits.v1.' + (KO ? 'ko' : 'en');
 
@@ -112,7 +132,7 @@
   };
 
   const cards = [...list.querySelectorAll(':scope > li')].map((li) => {
-    const tags = [...li.querySelectorAll('.tag')].filter((t) => !t.hasAttribute('data-event-end'));
+    const tags = [...li.querySelectorAll('.tag')].filter((t) => !t.hasAttribute('data-event-end') && !t.classList.contains('tag-evergreen'));
     const link = li.querySelector('h2 a');
     const time = li.querySelector('time[datetime]');
     return {
@@ -207,6 +227,8 @@
   let activeTag = T.all;
   /* 2026-12-11 새벽 3차: /today/?tag=여행 처럼 주제·검색을 주소로 공유할 수 있게 한다. */
   const startParams = new URLSearchParams(location.search);
+  let order = startParams.get('sort') === 'old' ? 'old' : 'new';
+  let appliedOrder = '';
   const startTag = startParams.get('tag');
   if (startTag && counts.has(startTag)) activeTag = startTag;
   const filters = document.getElementById('archive-filters');
@@ -222,6 +244,27 @@
   };
   filters.append(chip(T.all, cards.length));
   for (const [tag, n] of counts) filters.append(chip(tag, n));
+
+  const orderBox = document.createElement('div');
+  orderBox.className = 'archive-order';
+  orderBox.setAttribute('role', 'group');
+  orderBox.setAttribute('aria-label', T_ORDER.label);
+  const orderLabel = document.createElement('span');
+  orderLabel.className = 'archive-order-label';
+  orderLabel.textContent = T_ORDER.label;
+  orderBox.append(orderLabel);
+  const orderButtons = [['new', T_ORDER.newest], ['old', T_ORDER.oldest]].map(([key, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'filter-chip';
+    b.dataset.order = key;
+    b.setAttribute('aria-pressed', key === order ? 'true' : 'false');
+    b.textContent = label;
+    b.addEventListener('click', () => { order = key; render(); });
+    orderBox.append(b);
+    return b;
+  });
+  filters.before(orderBox);
 
   const unreadOnly = document.getElementById('archive-unread-only');
   const status = document.getElementById('archive-status');
@@ -292,6 +335,15 @@
     for (const b of filters.children) {
       b.setAttribute('aria-pressed', b.dataset.tag === activeTag ? 'true' : 'false');
     }
+    for (const b of orderButtons) {
+      b.setAttribute('aria-pressed', b.dataset.order === order ? 'true' : 'false');
+    }
+    if (appliedOrder !== order) {
+      const ordered = order === 'old' ? [...cards].reverse() : cards;
+      for (const c of ordered) list.append(c.li);
+      list.classList.toggle('is-oldest-first', order === 'old');
+      appliedOrder = order;
+    }
     const onlyUnread = !!(unreadOnly && unreadOnly.checked);
     let shown = 0;
     for (const c of cards) {
@@ -324,6 +376,7 @@
       const params = new URLSearchParams();
       if (activeTag !== T.all) params.set('tag', activeTag);
       if (query) params.set('q', query);
+      if (order === 'old') params.set('sort', 'old');
       const qs = params.toString();
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     }

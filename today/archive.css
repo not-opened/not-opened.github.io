@@ -41,6 +41,9 @@ article .source{margin-top:.35rem}
 /* 2026-12-15 새벽 3차: 기간 없는 상시 안내 카드 표시(영문 목록) + 영문 페이지의 '최신 카드' 리본 */
 .archive-page .archive .tag-evergreen{background:rgba(125,211,252,.12);border-color:rgba(125,211,252,.42);color:#bae6fd}
 html[lang="en"] .archive-page .archive li:first-child::before{content:'Latest card'}
+/* 2026-12-15 새벽 4차: 오래된순으로 보면 맨 위 카드가 최신이 아니므로 '최신 카드' 리본을 걷는다. */
+.archive-page .archive.is-oldest-first li:first-child::before{display:none}
+.archive-page .archive.is-oldest-first li:first-child h2{padding-right:0;font-size:1.08rem}
 .archive-page .archive h2{margin:.1rem 0 0;font-size:1.08rem;line-height:1.4;letter-spacing:-.01em}
 .archive-page .archive h2 a{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .2s ease}
 .archive-page .archive p{font-size:.9rem;line-height:1.6;margin:.1rem 0 0}
@@ -161,6 +164,11 @@ html[lang="en"] .archive-page .archive li:first-child::before{content:'Latest ca
 .archive-tools[hidden]{display:none!important}
 .archive-status{margin:0 0 .6rem;font-size:.88rem;font-weight:700;color:#ffe9a8;line-height:1.5}
 .archive-filters{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.55rem}
+/* 2026-12-15 새벽 4차: 카드 순서(최신순/오래된순) 고르기 */
+.archive-order{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 .55rem}
+.archive-order-label{font-size:.8rem;font-weight:750;color:var(--muted)}
+.archive-order .filter-chip{min-height:42px;padding:.2rem .65rem;font-size:.8rem}
+@media (min-width:760px){.archive-order{grid-column:1/-1;margin-bottom:.5rem}}
 .filter-chip{min-height:44px;padding:.3rem .75rem;border:1px solid var(--line);border-radius:999px;background:#0f1829;color:var(--muted);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
 .filter-chip:hover{border-color:rgba(255,229,145,.55);color:var(--ink)}
 .filter-chip[aria-pressed="true"]{border-color:var(--accent);background:rgba(255,229,145,.15);color:var(--accent)}
