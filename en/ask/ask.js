@@ -111,6 +111,21 @@
       note: 'You came from the English MBTI page, so a question about two people’s fit is ready. Add one line about your situation.'
     }
   };
+  /* 2026-12-15 새벽 5차: /en/saju/ 질문 칩이 이 사주에서 부족한·강한 오행 이름을 sessionStorage로 넘긴다.
+     주소에는 주제 이름과 ?el=strong 역할만 담기므로 링크를 복사해도 오행·날짜가 따라가지 않는다. */
+  const EL_NAMES = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
+  let chartEls = null;
+  try { chartEls = JSON.parse(sessionStorage.getItem('notopened.ask.saju') || 'null'); } catch (e) { chartEls = null; }
+  if (chartEls) {
+    const role = new URLSearchParams(location.search).get('el') === 'strong' ? 'strong' : 'weak';
+    const target = EL_NAMES.includes(chartEls[role]) ? chartEls[role] : '';
+    if (target) {
+      PRESETS.element.draft = role === 'strong'
+        ? 'My chart is heavy on ' + target + '. How does that show up day to day, and how do I work with it instead of against it?'
+        : 'My chart is thin on ' + target + '. What does that mean, and what are small everyday ways to bring more of it in?';
+      PRESETS.element.note = 'You came from the Saju page, so a question about your ' + (role === 'strong' ? 'strong ' : 'thin ') + target + ' element is ready. The element came from that page in this browser only — it is not in the address.';
+    }
+  }
   const presetNote = get('topic-preset');
   function applyTopicPreset() {
     const preset = PRESETS[new URLSearchParams(location.search).get('topic') || ''];

@@ -494,13 +494,26 @@
     const askRow = el('div', 'sa-ask-row');
     askRow.setAttribute('role', 'group');
     askRow.setAttribute('aria-labelledby', 'sa-ask-label');
-    [['saju', '🔮 Ask about my chart'], ['career', '💼 Career & timing'], ['element', '🌱 Missing element'], ['love', '💞 Love & relationships'], ['dream', '🌙 Dream meaning']]
-      .forEach(([topic, label]) => {
-        const a = el('a', 'sa-ask-chip', label);
-        a.href = '/en/ask/?topic=' + topic;
-        a.setAttribute('data-ask-topic', topic);
-        askRow.append(a);
-      });
+    /* 2026-12-15 새벽 5차: 칩을 이 사주에 맞춘다 — 부족한 오행·강한 오행의 이름을 그대로 쓰고,
+       두 번째(강한 오행) 질문은 ?el=strong 역할 이름만 주소에 담는다. 오행 이름은 이 브라우저의
+       sessionStorage로만 넘겨 /en/ask/가 질문을 그 오행으로 채운다(주소에는 날짜·시간·오행 모두 없음). */
+    const chipDefs = [
+      ['saju', '🔮 Ask about my chart', ''],
+      ['career', '💼 Career & timing', ''],
+      ['element', '🌱 Thin on ' + weak, ''],
+      ['element', '⚖️ Strong ' + strong, '&el=strong', strong === weak],
+      ['love', '💞 Love & relationships', ''],
+      ['dream', '🌙 Dream meaning', '']
+    ];
+    for (const [topic, label, extra, hide] of chipDefs) {
+      if (hide) continue;
+      const a = el('a', 'sa-ask-chip', label);
+      a.href = '/en/ask/?topic=' + topic + (extra || '');
+      a.setAttribute('data-ask-topic', topic);
+      if (extra) a.setAttribute('data-ask-el', 'strong');
+      askRow.append(a);
+    }
+    try { sessionStorage.setItem('notopened.ask.saju', JSON.stringify({ weak, strong })); } catch (e) { /* storage blocked: keep the generic draft */ }
     const askNote = el('p', 'sa-ask-note', 'Free, one AI-written reply by email. Only the topic travels in the link — never your date or hour.');
     ask.append(askLabel, askRow, askNote);
     result.append(ask);
