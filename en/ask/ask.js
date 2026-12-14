@@ -102,7 +102,13 @@
     love: {
       topic: 'saju',
       draft: 'I have a question about love and relationships. What in my chart is worth reading first?',
-      note: 'You came from the Saju page, so a love and relationships question is ready. Add a line about your situation.'
+      note: 'A love and relationships question is ready. Add a line about your situation.'
+    },
+    /* 2026-12-15 새벽 4차: 영문 MBTI 결과의 '이 궁합' 칩 — 두 유형 코드는 주소에 담기지 않고 주제 이름만 온다. */
+    pairing: {
+      topic: 'saju',
+      draft: 'Two of us have very different type codes, and it shows when we plan something together. What is worth understanding first?',
+      note: 'You came from the English MBTI page, so a question about two people’s fit is ready. Add one line about your situation.'
     }
   };
   const presetNote = get('topic-preset');

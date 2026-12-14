@@ -303,11 +303,23 @@
     grid.append(travel, saju);
     box.append(grid);
     box.append(el('p', 'mbti-next-foot', 'Both pages run in your browser with no sign-up.'));
-    const ask = el('p', 'mbti-next-ask');
-    ask.append(document.createTextNode('One question left about your own chart? '));
-    const askLink = el('a', '', 'Ask it here — free, one reply by email →');
-    askLink.href = '/en/ask/?topic=saju';
-    ask.append(askLink);
+    /* 2026-12-15 새벽 4차: 결과 아래 무료 질문 칩 — 궁합을 읽은 직후의 질문 두 갈래로 바로 잇는다.
+       주소에는 주제 이름만 담기고 두 유형 코드는 담기지 않는다. */
+    const ask = el('div', 'mbti-next-ask');
+    ask.append(el('p', 'mbti-ask-lead', 'Turn it into a question — free, one AI-written reply by email. Only the topic travels in the link, never the two type codes.'));
+    const askChips = el('div', 'mbti-ask-chips');
+    askChips.setAttribute('role', 'group');
+    askChips.setAttribute('aria-label', 'Free question topics');
+    [
+      ['pairing', '💬 Ask about this pairing'],
+      ['love', '💞 Love and relationships']
+    ].forEach(([topic, label]) => {
+      const a = el('a', 'mbti-ask-chip', label);
+      a.href = '/en/ask/?topic=' + topic;
+      a.setAttribute('data-ask-topic', topic);
+      askChips.append(a);
+    });
+    ask.append(askChips);
     box.append(ask);
     return box;
   }
