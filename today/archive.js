@@ -17,6 +17,22 @@
     }
   }
 
+  /* 2026-12-15 새벽 3차: 기간(end date)이 없는 상시 안내 카드에 'Evergreen guide' 배지를 붙여,
+     끝난 행사·기간 한정 카드와 한눈에 구분한다(영문 지난 카드 목록). */
+  if (!isKo) {
+    for (const li of document.querySelectorAll('.archive > li[data-card-date]')) {
+      if (li.querySelector('[data-event-end]')) continue;
+      const h2 = li.querySelector('h2');
+      if (!h2) continue;
+      const badge = document.createElement('span');
+      badge.className = 'tag tag-evergreen';
+      badge.textContent = 'Evergreen guide';
+      badge.title = 'No end date — this guide is still useful today';
+      badge.setAttribute('aria-label', 'Evergreen guide: no end date, still useful today');
+      h2.parentNode.insertBefore(badge, h2);
+    }
+  }
+
   /* 2026-12-11 새벽 3차: 카드 상세의 주제(‘여행 ·’)를 눌러 같은 주제 카드만 모아 보게 한다. */
   const KO = document.documentElement.lang === 'ko';
   function linkDayTopic() {

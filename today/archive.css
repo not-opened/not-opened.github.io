@@ -38,6 +38,9 @@ article .source{margin-top:.35rem}
 .archive-page .archive time{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
 .archive-page .archive .tag{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.01em;padding:.08rem .5rem;background:rgba(255,229,145,.08);border-color:rgba(255,229,145,.35);color:#ffe9a8}
 .archive-page .archive .tag[data-event-end]{background:rgba(184,196,216,.08);border-color:var(--line);color:var(--muted)}
+/* 2026-12-15 새벽 3차: 기간 없는 상시 안내 카드 표시(영문 목록) + 영문 페이지의 '최신 카드' 리본 */
+.archive-page .archive .tag-evergreen{background:rgba(125,211,252,.12);border-color:rgba(125,211,252,.42);color:#bae6fd}
+html[lang="en"] .archive-page .archive li:first-child::before{content:'Latest card'}
 .archive-page .archive h2{margin:.1rem 0 0;font-size:1.08rem;line-height:1.4;letter-spacing:-.01em}
 .archive-page .archive h2 a{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .2s ease}
 .archive-page .archive p{font-size:.9rem;line-height:1.6;margin:.1rem 0 0}
