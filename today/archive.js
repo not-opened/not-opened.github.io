@@ -289,7 +289,7 @@
       if (e.key === 'Escape' && queryInput.value) { e.preventDefault(); queryInput.value = ''; syncQuery(); render(); }
       if (e.key === 'Enter') {
         e.preventDefault();
-        const first = cards.find((c) => !c.li.hidden && c.anchor);
+        const first = (order === 'old' ? [...cards].reverse() : cards).find((c) => !c.li.hidden && c.anchor);
         if (first) first.anchor.click();
       }
     });
@@ -338,8 +338,8 @@
     for (const b of orderButtons) {
       b.setAttribute('aria-pressed', b.dataset.order === order ? 'true' : 'false');
     }
+    const ordered = order === 'old' ? [...cards].reverse() : cards;
     if (appliedOrder !== order) {
-      const ordered = order === 'old' ? [...cards].reverse() : cards;
       for (const c of ordered) list.append(c.li);
       list.classList.toggle('is-oldest-first', order === 'old');
       appliedOrder = order;
@@ -359,7 +359,7 @@
     if (status) status.textContent = text;
     list.classList.toggle('is-filtered', onlyUnread || activeTag !== T.all || !!query);
 
-    const nextCard = cards.find((c) => !read[c.date] && (activeTag === T.all || c.tags.includes(activeTag)) && (!query || searchText(c).includes(query)));
+    const nextCard = ordered.find((c) => !read[c.date] && (activeTag === T.all || c.tags.includes(activeTag)) && (!query || searchText(c).includes(query)));
     if (continueLink) {
       if (nextCard && readCount < cards.length) {
         continueLink.hidden = false;
