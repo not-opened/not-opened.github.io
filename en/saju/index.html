@@ -8,6 +8,29 @@
 <link rel="canonical" href="https://notopened.com/en/saju/">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="./saju.css?v=5">
+<style id="saju-guide-1216">/* 2026-12-16: stems·branches·elements·Day pillar guide tables */
+.sg-table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:.9rem;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sg-table caption{text-align:left;color:var(--muted);font-size:.86rem;padding:8px 10px 6px}
+.sg-table th,.sg-table td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.sg-table thead th{background:#edf3e8;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:#33513f}
+.sg-table tbody tr:last-child td{border-bottom:0}
+.sg-table .sg-hanja{font-family:"Noto Serif CJK KR",serif;font-size:1.08rem;font-weight:700;white-space:nowrap}
+.sg-table .sg-nowrap{white-space:nowrap}
+.sg-table-scroll{overflow-x:auto}
+.sg-cycle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.sg-cycle>div{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sg-cycle h3{margin:0 0 6px;font-size:.98rem}
+.sg-cycle ul{margin:0;padding-left:1.15rem}
+.sg-cycle li{margin:4px 0;font-size:.9rem}
+.sg-steps{counter-reset:sg;list-style:none;padding:0;margin:10px 0}
+.sg-steps li{counter-increment:sg;position:relative;padding:8px 0 8px 2.2rem;border-bottom:1px dashed var(--line);font-size:.93rem}
+.sg-steps li:last-child{border-bottom:0}
+.sg-steps li::before{content:counter(sg);position:absolute;left:0;top:8px;width:1.55rem;height:1.55rem;display:grid;place-items:center;border-radius:50%;background:var(--green);color:var(--paper);font-weight:800;font-size:.78rem}
+.sg-faq details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:8px 0}
+.sg-faq summary{min-height:40px;display:flex;align-items:center;cursor:pointer;font-weight:750;font-size:.95rem}
+.sg-faq p{margin:6px 0 2px;font-size:.92rem}
+@media (max-width:560px){.sg-cycle{grid-template-columns:1fr}}
+</style>
 <script defer src="./saju.js?v=7"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
@@ -22,6 +45,39 @@
 <meta property="og:image:alt" content="notopened — explore Korea by playing">
 <meta name="twitter:card" content="summary_large_image">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between a Heavenly Stem and an Earthly Branch?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A Heavenly Stem is the top character of a pillar and carries one of the five elements plus a yin or yang quality. An Earthly Branch is the bottom character; each of the twelve branches also names a zodiac animal and a traditional two-hour period. One stem over one branch makes a single pillar." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the five elements always go in the same order?",
+      "acceptedAnswer": { "@type": "Answer", "text": "There are two separate orders. The generating cycle runs wood, fire, earth, metal, water and back to wood. The controlling cycle skips a step: wood controls earth, earth controls water, water controls fire, fire controls metal, and metal controls wood. Both are used when a reader talks about balance." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the Day stem matter more than the year animal?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The Day pillar is the column many readers use as the centre of a chart, and its stem is often called the Day Master. The year animal is only the branch of the year, one of eight characters, so a reading that stops at the animal leaves most of the chart unused." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a missing element a bad sign?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A count of zero is simply a count. The calculator shows how many of the eight characters carry each element, and interpretations of what a low count means differ between readers. A chart is a way of telling a story about timing and temperament, not a diagnosis." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator send my birth date anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The four pillars, element balance, Day Master card and daily line are calculated in your browser tab. Only the element type is placed in a share link, never the birth date or hour." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span> notopened</a><a class="lang" href="/" lang="ko" hreflang="ko">한국어 홈</a></header>
@@ -33,7 +89,7 @@
 <p class="saju-deck">In Korean <i>saju</i> (<span lang="ko">사주</span>), a birth moment becomes four columns of symbols. Here’s how to read the shape of a chart without sharing a single personal detail.</p>
 <div class="saju-hero-keys" aria-label="The four pillars"><span>Year</span><span>Month</span><span>Day</span><span>Hour</span></div>
 </section>
-<nav class="saju-jumps" aria-label="On this page"><a href="#pillars">Four pillars</a><a href="#calculator">Try the calculator</a><a href="#examples">Explore the charts</a><a href="#tradition">The tradition</a></nav>
+<nav class="saju-jumps" aria-label="On this page"><a href="#pillars">Four pillars</a><a href="#elements">Stems &amp; elements</a><a href="#calculator">Try the calculator</a><a href="#examples">Explore the charts</a><a href="#day-pillar">Read the day</a><a href="#faq">FAQ</a></nav>
 <section class="saju-section" id="pillars" aria-labelledby="pillars-title">
 <h2 id="pillars-title">Four pillars, eight characters</h2>
 <p>Each pillar is a pair. A <strong>Heavenly Stem</strong> goes on top and an <strong>Earthly Branch</strong> goes below. The pair comes from a repeating calendar cycle: ten stems and twelve branches form sixty combinations in sequence. Four pairs make eight written characters, also called <i>palja</i> (<span lang="ko">팔자</span>) in Korean.</p>
@@ -44,6 +100,60 @@
 <div><dt><span aria-hidden="true">04</span> Hour</dt><dd>The time-of-birth pair. Its branch marks a traditional two-hour period; it isn’t the minutes on a modern clock.</dd></div>
 </dl>
 <p class="saju-muted">Some charts print the columns right to left. This guide starts at the left with the year.</p>
+</section>
+<section class="saju-section" id="elements" aria-labelledby="elements-title">
+<h2 id="elements-title">The ten stems, the twelve branches and the five elements</h2>
+<p>Two short lists do most of the work in a saju chart. The <strong>ten Heavenly Stems</strong> are the top characters. Each one belongs to a single element, and the list alternates yin and yang: yang wood, yin wood, yang fire, yin fire, and so on through earth, metal and water. The <strong>twelve Earthly Branches</strong> are the bottom characters. Each branch names a zodiac animal and marks a traditional two-hour period, which is why an hour pillar is not read like a clock time.</p>
+<div class="sg-table-scroll">
+<table class="sg-table">
+<caption>The ten Heavenly Stems, in the order they repeat</caption>
+<thead><tr><th scope="col">Stem</th><th scope="col">Element</th><th scope="col">Common keyword</th></tr></thead>
+<tbody>
+<tr><td class="sg-hanja">甲 <small>gap</small></td><td class="sg-nowrap">Yang wood</td><td>a tall tree — straight, outward</td></tr>
+<tr><td class="sg-hanja">乙 <small>eul</small></td><td class="sg-nowrap">Yin wood</td><td>a vine — flexible, adapting</td></tr>
+<tr><td class="sg-hanja">丙 <small>byeong</small></td><td class="sg-nowrap">Yang fire</td><td>the sun — visible, open</td></tr>
+<tr><td class="sg-hanja">丁 <small>jeong</small></td><td class="sg-nowrap">Yin fire</td><td>a lamp — focused, warm</td></tr>
+<tr><td class="sg-hanja">戊 <small>mu</small></td><td class="sg-nowrap">Yang earth</td><td>a mountain — steady, still</td></tr>
+<tr><td class="sg-hanja">己 <small>gi</small></td><td class="sg-nowrap">Yin earth</td><td>a field — nurturing, practical</td></tr>
+<tr><td class="sg-hanja">庚 <small>gyeong</small></td><td class="sg-nowrap">Yang metal</td><td>a blade — decisive, cutting</td></tr>
+<tr><td class="sg-hanja">辛 <small>sin</small></td><td class="sg-nowrap">Yin metal</td><td>a jewel — precise, refined</td></tr>
+<tr><td class="sg-hanja">壬 <small>im</small></td><td class="sg-nowrap">Yang water</td><td>a river — moving, wide</td></tr>
+<tr><td class="sg-hanja">癸 <small>gye</small></td><td class="sg-nowrap">Yin water</td><td>rain — quiet, seeping</td></tr>
+</tbody>
+</table>
+</div>
+<div class="sg-table-scroll">
+<table class="sg-table">
+<caption>The twelve Earthly Branches, with the animal and the two-hour period each marks</caption>
+<thead><tr><th scope="col">Branch</th><th scope="col">Period</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><td class="sg-hanja">子 <small>Rat</small></td><td class="sg-nowrap">23:00–01:00</td><td>the period that straddles midnight</td></tr>
+<tr><td class="sg-hanja">丑 <small>Ox</small></td><td class="sg-nowrap">01:00–03:00</td><td>deep night</td></tr>
+<tr><td class="sg-hanja">寅 <small>Tiger</small></td><td class="sg-nowrap">03:00–05:00</td><td>before dawn</td></tr>
+<tr><td class="sg-hanja">卯 <small>Rabbit</small></td><td class="sg-nowrap">05:00–07:00</td><td>sunrise</td></tr>
+<tr><td class="sg-hanja">辰 <small>Dragon</small></td><td class="sg-nowrap">07:00–09:00</td><td>morning</td></tr>
+<tr><td class="sg-hanja">巳 <small>Snake</small></td><td class="sg-nowrap">09:00–11:00</td><td>late morning</td></tr>
+<tr><td class="sg-hanja">午 <small>Horse</small></td><td class="sg-nowrap">11:00–13:00</td><td>midday</td></tr>
+<tr><td class="sg-hanja">未 <small>Goat</small></td><td class="sg-nowrap">13:00–15:00</td><td>early afternoon</td></tr>
+<tr><td class="sg-hanja">申 <small>Monkey</small></td><td class="sg-nowrap">15:00–17:00</td><td>late afternoon</td></tr>
+<tr><td class="sg-hanja">酉 <small>Rooster</small></td><td class="sg-nowrap">17:00–19:00</td><td>sunset</td></tr>
+<tr><td class="sg-hanja">戌 <small>Dog</small></td><td class="sg-nowrap">19:00–21:00</td><td>evening</td></tr>
+<tr><td class="sg-hanja">亥 <small>Pig</small></td><td class="sg-nowrap">21:00–23:00</td><td>night</td></tr>
+</tbody>
+</table>
+</div>
+<p>Because ten and twelve share only the factor two, the two lists recombine into sixty pairs before repeating. That sixty-pair cycle is the backbone of the calendar: a day is named by one pair, a month by another, a year by another. This is why the same date always produces the same four pillars, and why the calculator on this page can work without asking anyone else for an answer.</p>
+<p class="saju-muted">Note the Rat hour. It begins at 23:00 and ends at 01:00, so a birth at 23:30 belongs to the Rat period of the following day’s count in most conventions — one reason the hour is treated as optional here.</p>
+</section>
+<section class="saju-section" id="element-cycles" aria-labelledby="cycles-title">
+<h2 id="cycles-title">How the five elements support and check each other</h2>
+<p>Elements in a chart are not labels on a personality test. They are a way of describing relationships: one element feeds another, and one element restrains another. Two cycles are used again and again.</p>
+<div class="sg-cycle">
+<div><h3>Generating (상생, sangsaeng)</h3><ul><li>Wood feeds fire.</li><li>Fire leaves earth as ash.</li><li>Earth bears metal.</li><li>Metal carries water — a cold surface gathers it.</li><li>Water grows wood.</li></ul></div>
+<div><h3>Controlling (상극, sanggeuk)</h3><ul><li>Wood roots and breaks earth.</li><li>Earth dams water.</li><li>Water quenches fire.</li><li>Fire melts metal.</li><li>Metal cuts wood.</li></ul></div>
+</div>
+<p>Read the two cycles together and statements about a chart start to make sense. A chart heavy in water and light in fire is described as one where the controlling relation is doing a lot of work; a chart with wood and fire together is described as a generating pair. None of this decides an outcome. It is vocabulary for describing where a chart feels crowded and where it feels thin.</p>
+<p>The calculator counts how many of the eight characters carry each element. A count of three water and zero metal is a description, not a verdict, and readers disagree about how much weight a missing element should get. Treat the radar as a map of the chart, not a score for the person.</p>
 </section>
 <section class="saju-section" id="calculator" aria-labelledby="calc-title">
 <h2 id="calc-title">Try it: your five-element balance</h2>
@@ -120,12 +230,34 @@
 </details>
 <p class="saju-muted">The animal names are labels for the branches, not descriptions of the people who might have them.</p>
 </section>
+<section class="saju-section" id="day-pillar" aria-labelledby="day-title">
+<h2 id="day-title">Reading the Day pillar, step by step</h2>
+<p>The Day pillar is where most explanations start. Its top character is the <strong>Day Master</strong>: the stem that stands for the self in a reading. Its bottom character, the Day branch, is described as the ground the self stands on. Neither one alone decides anything; the pair is read together with the month, the season and the element counts.</p>
+<ol class="sg-steps">
+<li><strong>Find the Day column.</strong> In the charts above it is the third column from the left. Some printed charts order columns right to left, so check the labels first.</li>
+<li><strong>Read the Day stem.</strong> Note its element and polarity. A yang earth Day Master and a yin earth Day Master share an element but are described with different images — a mountain and a field.</li>
+<li><strong>Look at the Day branch.</strong> This is the ground: what the day rests on. It is a branch, not a second Day Master, which is the most common misreading of a chart.</li>
+<li><strong>Add the month.</strong> The month branch carries the season. Wood in spring and wood in autumn are described differently because the surrounding elements differ.</li>
+<li><strong>Count the elements.</strong> The radar shows which of the five appear often and which are missing. Use it as a description of the chart, then read the whole thing as one story.</li>
+</ol>
+<p>One practical note about the hour. Without a birth time, three pillars are enough to describe a chart but the hour column stays empty, and every reading that mentions the hour has to be skipped. That is why the calculator asks for the hour separately and marks it optional instead of guessing.</p>
+<p>If you want a second opinion on your own chart, the English site has a free question form at <a href="/en/ask/?topic=saju">Ask about your saju chart</a>. A written reply comes by email, and the form asks for the question rather than the birth data.</p>
+</section>
 <section class="saju-section" id="tradition" aria-labelledby="tradition-title">
 <h2 id="tradition-title">Where the chart fits in Korean culture</h2>
 <p>Saju belongs to a wider East Asian tradition of interpreting the cycles of time. In a historical Korean wedding custom recorded by the National Folk Museum, a prospective groom’s family sent a <i>sajudanja</i> (<span lang="ko">사주단자</span>): a formal document carrying his birth year, month, day, and hour. The record offered more than a date. It was also part of how the families began the marriage arrangements.</p>
 <aside class="card saju-note" aria-label="How to approach a reading">
 <p><strong>A story, not a verdict.</strong> Think of a reading as one way people have told stories about timing and temperament. A chart does not establish personality, predict an outcome, or tell you whom you should marry. You can explore the tradition without asking it to make decisions for you.</p>
 </aside>
+</section>
+<section class="saju-section sg-faq" id="faq" aria-labelledby="faq-title">
+<h2 id="faq-title">Saju questions, answered</h2>
+<details open><summary>What is the difference between a Heavenly Stem and an Earthly Branch?</summary><p>A Heavenly Stem is the top character of a pillar and carries one of the five elements plus a yin or yang quality. An Earthly Branch is the bottom character; each of the twelve branches also names a zodiac animal and a traditional two-hour period. One stem over one branch makes a single pillar.</p></details>
+<details><summary>Do the five elements always go in the same order?</summary><p>There are two separate orders. The generating cycle runs wood, fire, earth, metal, water and back to wood. The controlling cycle skips a step: wood controls earth, earth controls water, water controls fire, fire controls metal, and metal controls wood. Both are used when a reader talks about balance.</p></details>
+<details><summary>Why does the Day stem matter more than the year animal?</summary><p>The Day pillar is the column many readers use as the centre of a chart, and its stem is often called the Day Master. The year animal is only the branch of the year — one of eight characters — so a reading that stops at the animal leaves most of the chart unused.</p></details>
+<details><summary>Is a missing element a bad sign?</summary><p>A count of zero is simply a count. The calculator shows how many of the eight characters carry each element, and interpretations of what a low count means differ between readers. A chart is a way of telling a story about timing and temperament, not a diagnosis.</p></details>
+<details><summary>Why is the hour of birth optional?</summary><p>The hour branch follows a two-hour period, and the period that straddles midnight creates ambiguity in the day count. Without a reliable birth time, the honest choice is to leave the hour column empty. The calculator marks it optional for that reason.</p></details>
+<details><summary>Does the calculator send my birth date anywhere?</summary><p>No. The four pillars, element balance, Day Master card and daily line are calculated in your browser tab. Only the element type is placed in a share link, never the birth date or hour.</p></details>
 </section>
 <section class="saju-section saju-sources" aria-labelledby="sources-title"><h2 id="sources-title">Saju sources and further reading</h2>
 <ul>
