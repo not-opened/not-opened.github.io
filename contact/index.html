@@ -84,8 +84,16 @@
       margin: 22px 0 8px;
     }
     .prose p { margin-bottom: 12px; color: #e2e8f0; font-size: 0.95rem; }
-    .prose ul { margin: 4px 0 14px; padding-left: 1.2rem; color: #e2e8f0; font-size: 0.95rem; }
+    .prose ul, .prose ol { margin: 4px 0 14px; padding-left: 1.2rem; color: #e2e8f0; font-size: 0.95rem; }
     .prose li { margin: 4px 0; }
+    .prose strong { color: #fff; font-weight: 750; }
+    .prose dl.faq { margin: 6px 0 16px; }
+    .prose dl.faq dt { margin-top: 14px; color: #fff; font-size: 0.95rem; font-weight: 750; }
+    .prose dl.faq dd { margin: 4px 0 0; color: #cbd5e1; font-size: 0.93rem; }
+    .prose ol.steps li { margin: 6px 0; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 6px 0 16px; font-size: 0.9rem; }
+    .prose table th, .prose table td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; color: #e2e8f0; }
+    .prose table th { color: var(--muted); font-weight: 700; white-space: nowrap; }
     .prose a { font-weight: 650; overflow-wrap: anywhere; }
     .prose a:hover { color: #fff; }
     .prose a.contact-mail,
@@ -228,20 +236,55 @@
     </nav>
     <main>
       <h1>문의</h1>
-      <p class="lede">사이트 내용, 오류, 개인정보처리방침에 대한 문의는 이메일로 받습니다.</p>
+      <p class="lede">사이트 내용, 오류, 개인정보처리방침에 대한 문의는 이메일로 받습니다. 문의 종류를 먼저 골라 주시면 확인이 빠릅니다.</p>
       <div class="prose">
-        <p>로그인 계정이 없어서, 비밀번호나 회원 정보를 찾아 드리는 일은 없습니다. 화면이 이상하거나 문장이 틀린 경우, 어느 주소에서 무슨 일이 있었는지를 함께 적어 주세요.</p>
-        <p>빠른 확인을 위해 함께 적어 주시면 좋은 것:</p>
+        <p>낫오픈드는 회원 가입과 로그인이 없는 사이트입니다. 그래서 비밀번호나 회원 정보를 찾아 드리는 일은 없습니다. 대신 화면이 이상하거나 문장이 틀린 경우, 어느 주소에서 무슨 일이 있었는지를 적어 보내 주시면 그 자리에서 확인합니다.</p>
+        <a class="contact-mail" href="mailto:penta309@gmail.com">penta309@gmail.com</a>
+
+        <h2>문의 주제별 안내</h2>
+        <p><strong>오류 제보</strong> — 버튼이 눌리지 않거나, 점수가 저장되지 않거나, 좁은 화면에서 글자가 잘리는 경우가 여기에 해당합니다. 아래 세 가지를 함께 적어 주세요.</p>
         <ul>
           <li>문제가 생긴 페이지 주소(예: notopened.com/quiz/)</li>
           <li>쓴 기기와 브라우저(휴대폰인지 컴퓨터인지, 크롬·사파리 등)</li>
-          <li>틀린 내용이라면 해당 문장과, 확인할 수 있는 자료 링크</li>
+          <li>무엇을 하려 했을 때 무슨 일이 일어났는지(누른 버튼, 화면에 나온 문구)</li>
         </ul>
-        <p>놀이 기록은 서버에 없고 브라우저에만 남기 때문에, 점수나 오답 노트를 대신 찾아 드릴 수는 없습니다. 개인정보 열람·정정 요청도 같은 주소로 받으며, 처리 내용은 <a href="/privacy/">개인정보처리방침</a>에 적혀 있습니다.</p>
-        <p>운세·꿈 고민을 보내고 답장을 받고 싶다면 이 메일 대신 <a href="/fortune/consult/">무료 상담 신청</a>을 이용해 주세요. 질문 하나와 답변 받을 이메일만 적으면 되고, 낫오픈드가 운영하는 AI가 참고용 풀이를 이메일로 보내 드립니다. 답변 신청 기록은 답변 후 정리해 파기합니다. 영어로 묻는 경우에는 <a href="/en/ask/">Ask Notopened(/en/ask/)</a>를 쓰시면 됩니다.</p>
-        <a class="contact-mail" href="mailto:penta309@gmail.com">penta309@gmail.com</a>
+        <p><strong>콘텐츠 정정·제안</strong> — 날짜, 금액, 신청 기간이 실제와 다르거나 설명이 어긋난 경우 알려 주세요. 틀린 문장과 함께 확인할 수 있는 공식 자료 링크를 주시면 원문과 대조해 고칩니다. 지난 카드에서 다뤘으면 하는 주제 제안도 같은 주소로 받습니다. 다만 모든 제안을 글로 옮기지는 못하고, 그날 확인한 자료로 쓸 수 있는 것부터 반영합니다.</p>
+        <p><strong>개인정보 열람·삭제</strong> — 무료 상담 신청으로 보낸 내용이나 이메일로 주고받은 내용의 열람·삭제를 원하시면 같은 주소로 알려 주세요. 놀이 기록(점수·오답 노트·연속 일수)은 서버에 없고 브라우저에만 남기 때문에 저희가 대신 찾아 드릴 수 없습니다. 브라우저 설정에서 저장된 데이터를 지우면 함께 사라지며, 어떤 값이 남는지는 <a href="/privacy/">개인정보처리방침</a>의 ‘브라우저에 저장되는 기록’에 페이지별로 적어 두었습니다.</p>
+        <p><strong>제휴·광고 문의</strong> — 사이트에는 쿠팡 파트너스 링크와 Google AdSense 광고가 붙어 있습니다. 제휴 제안이나 콘텐츠 협업 문의도 위 메일로 받습니다. 어느 자리에 무엇이 들어가는지, 기간과 비용 부담이 누구에게 있는지를 함께 적어 보내 주시면 검토가 빠릅니다.</p>
+
+        <h2>처리 절차</h2>
+        <ol class="steps">
+          <li><strong>접수</strong> — 메일이 도착하면 제목과 문의 종류부터 봅니다. 여러 건이 섞여 있으면 나눠서 답합니다.</li>
+          <li><strong>확인</strong> — 적어 주신 주소를 직접 열어 같은 화면이 나오는지 봅니다. 내용 정정 요청이면 인용한 자료의 원문과 카드에 적힌 문장을 나란히 놓고 대조합니다.</li>
+          <li><strong>조치</strong> — 오류는 고쳐서 다시 올리고, 정정은 해당 카드나 문장에 반영한 뒤 사이트맵의 수정 날짜도 함께 갱신합니다.</li>
+          <li><strong>회신</strong> — 무엇을 확인했고 무엇을 바꿨는지 적어 답합니다. 바꾸지 않았다면 그 이유도 함께 적습니다.</li>
+        </ol>
+        <p>응답 범위에서 분명히 해 두고 싶은 것이 있습니다. 낫오픈드는 개인이 운영하는 사이트이고, 메일로 드리는 답은 사이트 운영과 콘텐츠 확인에 관한 것까지입니다. 진단·법률 판단·투자 판단처럼 자격이 필요한 답은 드리지 않습니다. 운세와 꿈풀이는 참고용 읽을거리이고, 실제 결정은 본인이 확인한 공식 안내를 기준으로 해 주세요. 기차·숙소·행사 예약이나 신청을 대신해 드리는 일도 하지 않습니다.</p>
+
+        <h2>자주 묻는 질문</h2>
+        <dl class="faq">
+          <dt>회원 가입이나 로그인이 있나요?</dt>
+          <dd>없습니다. 이름·전화번호를 입력받는 양식도 두지 않았습니다. 예외는 선택 사항인 무료 상담 신청 하나로, 답변을 받을 이메일만 받습니다.</dd>
+          <dt>점수나 오답 노트가 사라졌어요.</dt>
+          <dd>놀이 기록은 브라우저 저장소에만 남습니다. 시크릿 창을 닫았거나, 브라우저 데이터를 지웠거나, 기기를 바꾸면 이어지지 않습니다. 서버에 사본이 없어 복구해 드릴 수는 없습니다.</dd>
+          <dt>운세·꿈 고민에 답장을 받고 싶어요.</dt>
+          <dd>이 메일 대신 <a href="/fortune/consult/">무료 상담 신청</a>을 이용해 주세요. 질문 하나와 답변 받을 이메일만 적으면 되고, 낫오픈드가 운영하는 AI가 참고용 풀이 한 통을 이메일로 보냅니다. 답변을 마친 신청 기록은 정리해 파기합니다.</dd>
+          <dt>영어로 물어도 되나요?</dt>
+          <dd>됩니다. 영어 문의는 <a href="/en/ask/">Ask Notopened(/en/ask/)</a>로 받고, 사이트 오류나 정정 제보는 위 메일 주소로 영어로 보내셔도 됩니다.</dd>
+          <dt>답장은 얼마나 걸리나요?</dt>
+          <dd>보통 하루나 이틀 안에 답합니다. 주말이나 메일이 몰리는 날에는 조금 늦어질 수 있습니다.</dd>
+          <dt>지난 카드의 내용이 낡았어요.</dt>
+          <dd>신청 기간이나 행사 날짜가 지난 카드는 그대로 남겨 둡니다. 대신 카드 위에 ‘행사 종료’ 같은 표시를 달고, 새 일정은 그날의 새 카드로 다룹니다. 잘못된 정보가 남아 있으면 정정 요청으로 알려 주세요.</dd>
+        </dl>
+
+        <h2>함께 보면 좋은 곳</h2>
+        <ul>
+          <li><a href="/about/">소개</a> — 사이트가 무엇을 다루고 무엇을 다루지 않는지</li>
+          <li><a href="/fortune/">오늘의 운세</a> · <a href="/fortune/?tab=dream">꿈풀이</a> — 사주와 꿈 이야기</li>
+          <li><a href="/quiz/">상식 퀴즈</a> · <a href="/quiz/places/">사진 퀴즈</a> — 다섯 문제로 가볍게 머리 쓰기</li>
+          <li><a href="/today/">지난 카드</a> — 여행·생활·AI 소식을 날짜별로</li>
+        </ul>
         <p>영상은 <a href="https://www.youtube.com/@notopened" target="_blank" rel="noopener noreferrer">유튜브 채널 notopened</a>에서 볼 수 있습니다. 채널의 댓글은 영상 이야기에 쓰고, 사이트 운영에 대한 연락은 위 이메일을 이용해 주세요.</p>
-        <p>메일을 확인하는 대로 답합니다. 주말이나 메일이 몰리는 날에는 조금 늦어질 수 있습니다.</p>
       </div>
     </main>
     <section class="explore" aria-labelledby="explore-title">
