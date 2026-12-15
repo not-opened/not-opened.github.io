@@ -32,6 +32,36 @@ const extra = [
  ['IUv1IaUpmW0','mokpo','A red-brick building with contrasting pale trim','This red-brick building once housed a consulate. Which city is it in?',['Gunsan','Incheon','Mokpo'],2,'목포근대역사관 1관','This is Mokpo Modern History Museum No. 1, in a former Japanese consulate.','Look for the museum’s No. 1 building on the map, not the separate No. 2 site.','목포','Mokpo Modern History Museum (Building 1) 20241005 001.jpg','Mobius6','CC BY-SA 4.0','Mokpo Modern History Museum No. 1']
 ];
 items.push(...extra.map(([id,image,alt,prompt,choices,correct,ko,fact,tip,city,file,author,licenseLabel,name])=>({id,image,alt,prompt,choices,correct,ko,fact,tip,city,file,author,licenseLabel,name})));
+/* 2026-12-16 새벽 6차: 정답 뒤에 읽는 명소 배경 해설 — 국문 /quiz/places/의 23곳 story에 대응하는 영문판 24곳.
+   각 80~120자(합 2,750자), 정답을 고르면 짧은 설명(fact) 아래 'Background' 한 단락으로 이어 읽는다. */
+const stories = {
+ wolji: "Silla dug this pond in 674 for a royal retreat. Long called Anapji, it took the name Wolji from a cup found in 1975.",
+ observatory: "Built under Queen Seondeok in the 7th century, Cheomseongdae has 362 stones, often read as a lunar year's days.",
+ pagoda: "Dabotap and Seokgatap share Bulguksa's courtyard, both from the 8th century. Dabotap's carved stairs set it apart.",
+ gw: "Gwanghwamun is Gyeongbokgung's south gate, first built in 1395 and rebuilt in 1867. Its name speaks of spreading light.",
+ inj: "Injeongjeon is Changdeokgung's throne hall, a UNESCO site. Its stone terrace ranked each official at state ceremonies.",
+ geun: "Geunjeongjeon, Gyeongbokgung's main throne hall, was raised in 1395 and rebuilt in 1867. Its terrace ranked the court.",
+ heung: "Heunginjimun, the east gate of the Seoul wall, dates from 1396 and was rebuilt in 1869. Its small outer gate is rare.",
+ sung: "Sungnyemun, the old south gate, was built in 1398 and restored after a 2008 fire. It stood at the capital's centre.",
+ gam: "Gamcheon began in the 1950s as a hillside district for families displaced by war. Artists painted its alleys after 2009.",
+ sea: "Seongsan Ilchulbong rose from the sea in one eruption about 5,000 years ago. Its tuff cone has a wide crater.",
+ jeong: "The Jeongnimsa pagoda in Buyeo dates to the Baekje period, around the 7th century. Few Baekje stone pagodas survive.",
+ buseok: "Built in the 13th century, Muryangsujeon at Buseoksa is among Korea's oldest wooden halls. Its brackets carry the roof.",
+ namsan: "N Seoul Tower opened in 1980 on Namsan, the hill at Seoul's centre. Joseon-era signal fires here warned the capital.",
+ gwangjang: "Gwangjang Market opened in 1905 as Korea's first permanent market. Its food alleys are known for bindaetteok.",
+ bukchon: "Bukchon lies between two palaces, where officials once lived. Its hanok lanes date from late Joseon and are still homes.",
+ seokjo: "Seokjojeon is a Western hall in Deoksugung, built between 1900 and 1910 for Emperor Gojong. It is now an art museum.",
+ gyeonghoeru: "Gyeonghoeru was built in 1412 for royal banquets and rebuilt in 1867. Its columns lift it above a square pond.",
+ bunhwangsa: "Bunhwangsa's pagoda was built in 634 from stone cut to look like brick. It once had nine stories; three remain.",
+ jinju: "Chokseongnu stands on a cliff above the Jinju Namgang. It served as a command post in the 1592 siege the city remembers.",
+ jeonju: "Jeonju Hanok Village grew around Gyeonggijeon, which keeps a portrait of King Taejo. The city is known for bibimbap.",
+ haeundae: "Haeundae grew from a fishing beach into Busan's best-known resort after the railway arrived. Dongbaekseom has a walk.",
+ haenyeo: "Jeju's haenyeo dive without air tanks, holding their breath about a minute. The Gujwa museum explains their tools.",
+ gwangalli: "Gwangalli faces Gwangan Bridge, opened in 2003 across the bay. The beach is a night spot; the bridge is lit after dark.",
+ mokpo: "This building was a Japanese consulate from 1900 and is now Mokpo's modern history museum."
+};
+items.forEach(p => { if (stories[p.image]) p.story = stories[p.image]; });
+
 /* 2026-12-14 새벽 1차: 네 번째 선택지를 더해 4지선다로 맞춤 — 본문 안내(‘four possible places’)와 키보드 1–4, 힌트가 오답 하나를 지우는 동작이 모두 네 개를 전제로 한다.
    정답 위치가 A~D에 고루 퍼지도록 자리를 식으로 정하고, 그만큼 correct 인덱스를 옮긴다. */
 const FOURTH = {
@@ -241,6 +271,9 @@ function draw(focus=false) {
  at('photo').alt=p.alt;at('photo').src='../assets/'+p.image+'.webp';
  at('question').textContent=p.prompt;
  at('reveal').hidden=true;at('feedback').textContent='';at('next').hidden=true;
+ /* 2026-12-16 6차: 다음 사진으로 넘기면 배경 해설도 지운다 */
+ const storyLine=at('story-line');
+ if(storyLine){storyLine.hidden=true;at('story').textContent='';}
  hintThis=false;
  const hintBtn=at('hint');
  if(hintBtn){hintBtn.hidden=false;hintBtn.disabled=false;hintBtn.textContent='Need a hint? Remove one wrong choice';}
@@ -264,6 +297,9 @@ function answer(i){
  });
  at('verdict').textContent=(correct?'Correct: ':'Not quite. It’s ')+answerName(p)+' ('+p.ko+').';
  at('detail').textContent=p.fact;
+ /* 2026-12-16 6차: 짧은 설명 아래에 명소 배경 해설 한 단락 */
+ const storyLine=at('story-line');
+ if(storyLine){const st=p.story||'';at('story').textContent=st;storyLine.hidden=!st;}
  at('tip').textContent=p.tip || tips[p.image];
  at('map').href=mapHref(p);
  const credit=at('credit'), license=at('license');
