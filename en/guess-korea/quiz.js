@@ -378,20 +378,29 @@ function result(){
    국문 /quiz/places/의 같은 줄과 문구 구조를 맞췄다. */
 function renderRecord(prev,right,total){
  const el=at('gk-record');if(!el)return;
+ const note=at('gk-record-note');
  el.classList.remove('is-new');
+ if(note){note.hidden=true;note.textContent='';}
  if(retryMode){el.hidden=true;el.textContent='';return;}
  let text='',fresh=false;
+ const prevRight=prev?Number(prev.right):0, prevTotal=prev?Number(prev.total):total;
+ const behind=prevRight-right;
  if(!prev||!prev.done){
-  text='📌 First result for this theme — play it again and beat '+right+'/'+total+'.';
- }else if(right>Number(prev.right)){
-  text='🏅 New best! Your best was '+prev.right+'/'+prev.total+' → '+right+'/'+total;
+  text='📌 First result for this theme — '+right+'/'+total+' is your mark. Play the same photos again to beat it.';
+ }else if(right>prevRight){
+  text='🏅 New best — '+prevRight+'/'+prevTotal+' → '+right+'/'+total+'. This is the mark to beat next time.';
   fresh=true;
- }else if(right===Number(prev.right)){
-  text='Matching your best '+right+'/'+total+' — one more right answer sets a new record.';
+ }else if(right===prevRight){
+  text='Level with your best of '+right+'/'+total+' — one more right answer would set a new record.';
  }else{
-  text='Your best is '+prev.right+'/'+prev.total+' — '+(Number(prev.right)-right)+' more to beat it.';
+  text='Your best on this theme is '+prevRight+'/'+prevTotal+'. '+behind+(behind===1?' right answer':' right answers')
+   +' would match it, '+(behind+1)+' would beat it.';
  }
  el.textContent=text;el.hidden=false;el.classList.toggle('is-new',fresh);
+ if(note){
+  note.textContent='Saved on this device only — retry rounds on missed places never overwrite the record.';
+  note.hidden=false;
+ }
 }
 function link(){
  const url=new URL(location.pathname,location.origin);

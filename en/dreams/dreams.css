@@ -194,3 +194,13 @@
 .dream-next-actions{display:flex;flex-wrap:wrap;gap:8px}
 .dream-next-note{margin:10px 0 0;font-size:.84rem;line-height:1.55;color:var(--muted)}
 @media(max-width:420px){.dream-next{padding:14px}.dream-next-actions .button{flex:1 1 100%}}
+
+/* 2026-12-16 새벽 5차: 꿈 허브 하단 — 한국 해몽 읽는 법(길몽·흉몽·태몽·속어·심리) 영문 해설 */
+.dream-culture{margin:22px 0 8px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--white)}
+.dream-culture h2{font-size:1.28rem;margin:0 0 8px}
+.dream-culture-lede{margin:0 0 10px;color:var(--muted);font-size:.97rem;line-height:1.62;overflow-wrap:anywhere}
+.dream-culture h3{font-size:1.02rem;line-height:1.4;margin:18px 0 4px;color:var(--ink)}
+.dream-culture p{margin:6px 0 0;font-size:.95rem;line-height:1.66;overflow-wrap:anywhere}
+.dream-culture-steps{margin:8px 0 0;padding-left:1.2rem}
+.dream-culture-steps li{margin:8px 0;font-size:.95rem;line-height:1.6}
+@media(max-width:430px){.dream-culture{padding:15px 16px}.dream-culture h2{font-size:1.2rem}}
