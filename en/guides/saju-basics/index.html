@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saju Basics: How to Read the Four Pillars (Stems, Branches, Elements, Daeun) | notopened</title>
+<meta name="description" content="A plain-English guide to reading a saju chart in order: the four pillars, why the month starts at a solar term, the ten stems and twelve branches, the five elements, the Day Master, the ten gods, and the ten-year daeun cycles.">
+<link rel="canonical" href="https://notopened.com/en/guides/saju-basics/">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<link rel="stylesheet" href="/assets/trust-footer.css">
+<style>
+.gz-page h2 { margin-top: 30px; }
+.gz-page h3 { margin: 18px 0 6px; font-size: 1.1rem; letter-spacing: -.02em; }
+.gz-page p, .gz-page li { line-height: 1.68; }
+.gz-page .gz-lede { color: var(--muted); max-width: 60ch; font-size: 1.05rem; margin: 10px 0 18px; }
+.gz-page .gz-jumps { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 14px 0 4px; padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+.gz-page .gz-jumps a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; }
+.gz-page .gz-jumps a:hover, .gz-page .gz-jumps a:focus-visible { border-color: #47775c; background: #eef3e8; }
+.gz-page section { scroll-margin-top: 14px; }
+.gz-page .gz-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.gz-page .gz-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .9rem; }
+.gz-page .gz-table th, .gz-page .gz-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.gz-page .gz-table thead th { background: #edf3e8; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #33513f; }
+.gz-page .gz-table tbody tr:last-child td { border-bottom: 0; }
+.gz-page .gz-table .gz-kr { font-weight: 700; white-space: nowrap; }
+.gz-page .gz-table .gz-nowrap { white-space: nowrap; }
+.gz-page .gz-faq details { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; margin: 8px 0; }
+.gz-page .gz-faq summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 750; font-size: .95rem; }
+.gz-page .gz-faq p { margin: 6px 0 2px; font-size: .93rem; }
+.gz-page .gz-note { background: #eef3e8; border-left: 4px solid #3d795c; border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: .93rem; margin: 14px 0; }
+.gz-page .gz-next { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 6px; }
+.gz-page .gz-next a { display: block; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--white); text-decoration: none; }
+.gz-page .gz-next a strong { display: block; text-decoration: underline; text-underline-offset: .2em; }
+.gz-page .gz-next a small { color: var(--muted); font-size: .86rem; }
+.gz-page .gz-next a:hover, .gz-page .gz-next a:focus-visible { border-color: #47775c; }
+.gz-page .gz-steps { padding-left: 1.2rem; }
+.gz-page .gz-steps li { margin: 6px 0; }
+@media (max-width: 640px) { .gz-page .gz-next { grid-template-columns: 1fr; } }
+@media (min-width: 1000px) {
+  body:has(main.gz-main) header.bar, body:has(main.gz-main) main.gz-main, body:has(main.gz-main) footer.narrow { width: min(100% - 48px, 760px); }
+  .gz-page .page-title { font-size: 3.2rem; }
+}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="notopened">
+<meta property="og:title" content="Saju Basics: How to Read the Four Pillars">
+<meta property="og:description" content="The four pillars, the solar-term month, the ten stems and twelve branches, the five elements, the Day Master, the ten gods, and the ten-year daeun cycles — read in order.">
+<meta property="og:url" content="https://notopened.com/en/guides/saju-basics/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://notopened.com/en/assets/share-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="notopened — explore Korea by playing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saju Basics: How to Read the Four Pillars">
+<meta name="twitter:description" content="A reading order for a saju chart: pillars, solar-term month, stems, branches, five elements, Day Master, ten gods and daeun.">
+<meta name="twitter:image" content="https://notopened.com/en/assets/share-default.jpg">
+<meta name="twitter:image:alt" content="notopened — explore Korea by playing">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Saju Basics: How to Read the Four Pillars",
+      "description": "How a saju chart is built, why the month begins at a solar term, the ten heavenly stems and twelve earthly branches, the generating and controlling cycles, the Day Master, the ten gods, and the ten-year daeun cycles.",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://notopened.com/en/guides/saju-basics/",
+      "author": { "@type": "Organization", "name": "notopened" },
+      "publisher": { "@type": "Organization", "name": "notopened", "sameAs": "https://www.youtube.com/@notopened" },
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does a January birthday belong to the previous year's sign?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A saju month begins at a solar term, and the year begins at ipchun (입춘), which falls around February 4. Anyone born before that moment is still counted in the previous year, so January babies and the first days of February get the previous year's branch. The same rule moves the month pillar: the first month of the saju calendar starts at ipchun, not on January 1." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I read a chart without knowing my birth time?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Leave the hour empty and read the year, month and day pillars — six characters instead of eight. You lose the hour pillar, which traditional readings connect with later life, children and private feelings, and the starting age of the daeun cycles becomes less exact. The element balance and the Day Master still work, so most people start there and add the hour later if a family record turns up." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a controlling (상극) element mean a bad chart?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Generating describes one element feeding the next; controlling describes one element checking another so it does not run away. Water that controls fire is doing the same job a thermostat does. Traditional readings treat balance, not abundance, as the thing worth looking at, and interpretations of what counts as balanced differ between readers." }
+        },
+        {
+          "@type": "Question",
+          "name": "How are the ten-year daeun cycles calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The month pillar sets the sequence, which then runs forward or backward depending on the polarity of the birth year and the reader's convention. The starting age (daesu) comes from counting the days between the birth date and the next solar term and dividing by three, because three days are read as one year. That is why two people born a week apart can start their cycles at different ages." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do two people with the same chart share the same life?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The chart describes a starting shape and a rhythm of timing; what someone studies, where they live and what they choose still shape the outcome. Two identical charts are read as two people with a similar starting point, not as a copy of one life. That is also why our readings stop at suggestions for what to prepare, instead of announcing results." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my birth date sent anywhere when I use the calculator?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The four pillars, element balance, Day Master card and daily line are calculated inside your browser tab. A share link carries only the element type, never the date or hour. The one exception is the optional question form, which sends the question you typed and your email address so a reply can be written." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+</head>
+<body class="travel-page gz-page">
+<header class="bar narrow"><a class="brand" href="../../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a href="/" class="lang" lang="ko" hreflang="ko">한국어 홈</a></header>
+<main class="narrow gz-main">
+<a class="back" href="../../">← English home</a>
+<h1 class="page-title">Saju basics: how to read the four pillars</h1>
+<p class="gz-lede">A saju chart looks like eight characters and a wall of element counts. It becomes readable when you know which part to look at first. This guide walks through the chart in the order a reader reads it — how the pillars are built, why the month begins at a solar term, what the ten stems and twelve branches mean, how the five elements check each other, and how the ten-year <em>daeun</em> cycle is counted.</p>
+<nav class="gz-jumps" aria-label="On this page">
+<a href="#what">Four pillars</a><a href="#month">Solar-term month</a><a href="#stems">Ten stems</a><a href="#branches">Twelve branches</a><a href="#elements">Five elements</a><a href="#day">Day Master</a><a href="#gods">Ten gods</a><a href="#daeun">Daeun</a><a href="#mistakes">Misreadings</a><a href="#faq">FAQ</a><a href="#next">Read next</a>
+</nav>
+
+<section aria-labelledby="what">
+<h2 id="what">What a saju chart is</h2>
+<p>Saju (사주) means “four pillars”. A birth moment is written as four pairs: the year, the month, the day and the hour of birth. Each pair has a <strong>Heavenly Stem</strong> on top and an <strong>Earthly Branch</strong> below, so four pairs give eight characters, which Koreans also call <em>palja</em> (팔자, “eight characters”).</p>
+<p>The stems and branches are not invented for each person. They come from a repeating calendar: ten stems and twelve branches cycle together and produce sixty combinations before repeating. Because the count is fixed, one date and time always gives the same four pairs — no table lookup by a specialist is needed to know what your pillars are, only to interpret them.</p>
+<div class="gz-note"><strong>Read in this order.</strong> ① Count the eight characters and find the Day column. ② Look at the element balance: which elements are crowded, which are thin. ③ Read the Day Master as the centre of the chart. ④ Then look at the daeun cycle to see which decade you are in. Jumping straight to a single element count is the usual reason a chart feels confusing.</div>
+</section>
+
+<section aria-labelledby="month">
+<h2 id="month">The month starts at a solar term, not on January 1</h2>
+<p>This is the part that surprises most people. A saju month does not begin on the first of a calendar month. It begins when the sun passes a <strong>solar term</strong> (절기, <em>jeolgi</em>) — the same 24 markers that traditional East Asian calendars used to divide the farming year. The year itself begins at <em>ipchun</em> (입춘, “start of spring”), around February 4.</p>
+<p>So a person born on January 20 is still counted in the previous year for the year pillar, and January babies are often described with the previous year's zodiac animal. Someone born on February 1 or 2 usually falls on the same side of the line. Our zodiac and saju pages use February 4 as the boundary; the real <em>ipchun</em> moment moves between February 3 and 5 from year to year, so a birth within a day of it can land on either side depending on the year.</p>
+<div class="gz-table-scroll">
+<table class="gz-table">
+<caption class="gz-kr" style="text-align:left;padding:8px 10px;">The twelve saju months and the solar term that opens each</caption>
+<thead><tr><th>Month branch</th><th>Season</th><th>Opening solar term</th><th>Usual date</th></tr></thead>
+<tbody>
+<tr><td class="gz-kr">寅 Tiger (인월)</td><td>Early spring</td><td>입춘 ipchun</td><td class="gz-nowrap">Feb 4</td></tr>
+<tr><td class="gz-kr">卯 Rabbit (묘월)</td><td>Mid spring</td><td>경칩 gyeongchip</td><td class="gz-nowrap">Mar 5</td></tr>
+<tr><td class="gz-kr">辰 Dragon (진월)</td><td>Late spring</td><td>청명 cheongmyeong</td><td class="gz-nowrap">Apr 5</td></tr>
+<tr><td class="gz-kr">巳 Snake (사월)</td><td>Early summer</td><td>입하 ipha</td><td class="gz-nowrap">May 5</td></tr>
+<tr><td class="gz-kr">午 Horse (오월)</td><td>Mid summer</td><td>망종 mangjong</td><td class="gz-nowrap">Jun 6</td></tr>
+<tr><td class="gz-kr">未 Goat (미월)</td><td>Late summer</td><td>소서 soseo</td><td class="gz-nowrap">Jul 7</td></tr>
+<tr><td class="gz-kr">申 Monkey (신월)</td><td>Early autumn</td><td>입추 ipchu</td><td class="gz-nowrap">Aug 7</td></tr>
+<tr><td class="gz-kr">酉 Rooster (유월)</td><td>Mid autumn</td><td>백로 baengno</td><td class="gz-nowrap">Sep 8</td></tr>
+<tr><td class="gz-kr">戌 Dog (술월)</td><td>Late autumn</td><td>한로 hallo</td><td class="gz-nowrap">Oct 8</td></tr>
+<tr><td class="gz-kr">亥 Pig (해월)</td><td>Early winter</td><td>입동 ipdong</td><td class="gz-nowrap">Nov 7</td></tr>
+<tr><td class="gz-kr">子 Rat (자월)</td><td>Mid winter</td><td>대설 daeseol</td><td class="gz-nowrap">Dec 7</td></tr>
+<tr><td class="gz-kr">丑 Ox (축월)</td><td>Late winter</td><td>소한 sohan</td><td class="gz-nowrap">Jan 6</td></tr>
+</tbody>
+</table>
+</div>
+<p>The dates above slide by a day in some years, which is why a birthday that sits on one of them can be read as either month. The practical consequence is simple: a saju month is about the season the sun was in, so “born in April” and “born in the Dragon month” are not the same statement.</p>
+</section>
+
+<section aria-labelledby="stems">
+<h2 id="stems">The ten Heavenly Stems</h2>
+<p>The stems are the top characters. There are ten, and each one belongs to exactly one of the five elements, alternating yin and yang — yang wood, yin wood, yang fire, yin fire, and so on. The image in the last column is the one traditional readings use to describe the stem.</p>
+<div class="gz-table-scroll">
+<table class="gz-table">
+<caption class="gz-kr" style="text-align:left;padding:8px 10px;">The ten stems in the order they repeat</caption>
+<thead><tr><th>Stem</th><th>Element</th><th>Yin / Yang</th><th>Image</th></tr></thead>
+<tbody>
+<tr><td class="gz-kr">甲 gap</td><td>Wood</td><td>Yang</td><td>A tall tree — straight, outward</td></tr>
+<tr><td class="gz-kr">乙 eul</td><td>Wood</td><td>Yin</td><td>A vine — flexible, adapting</td></tr>
+<tr><td class="gz-kr">丙 byeong</td><td>Fire</td><td>Yang</td><td>The sun — visible, open</td></tr>
+<tr><td class="gz-kr">丁 jeong</td><td>Fire</td><td>Yin</td><td>A lamp — focused, warm</td></tr>
+<tr><td class="gz-kr">戊 mu</td><td>Earth</td><td>Yang</td><td>A mountain — steady, still</td></tr>
+<tr><td class="gz-kr">己 gi</td><td>Earth</td><td>Yin</td><td>A field — nurturing, practical</td></tr>
+<tr><td class="gz-kr">庚 gyeong</td><td>Metal</td><td>Yang</td><td>A blade — decisive</td></tr>
+<tr><td class="gz-kr">辛 sin</td><td>Metal</td><td>Yin</td><td>A jewel — precise, refined</td></tr>
+<tr><td class="gz-kr">壬 im</td><td>Water</td><td>Yang</td><td>A river — moving, wide</td></tr>
+<tr><td class="gz-kr">癸 gye</td><td>Water</td><td>Yin</td><td>Rain — quiet, seeping</td></tr>
+</tbody>
+</table>
+</div>
+<p>Because a stem carries both an element and a polarity, two stems of the same element are not read the same way. Yang earth is described as a mountain and yin earth as a field: the same material, a different job. When a reading says someone is “a mountain” or “a lamp”, it is naming the stem, not making a claim about character.</p>
+</section>
+
+<section aria-labelledby="branches">
+<h2 id="branches">The twelve Earthly Branches</h2>
+<p>The branches are the bottom characters. Each of the twelve also names a zodiac animal, a season and a two-hour period of the day. That is why a moon sign comparison in the West and a “what is your tti (띠)?” question in Korea are answering different questions: the branch tells you the season of the year and the two hours of the day, not a sun-sign slot.</p>
+<div class="gz-table-scroll">
+<table class="gz-table">
+<caption class="gz-kr" style="text-align:left;padding:8px 10px;">The twelve branches — animal, element, season, two-hour period</caption>
+<thead><tr><th>Branch</th><th>Element</th><th>Season</th><th>Period</th></tr></thead>
+<tbody>
+<tr><td class="gz-kr">子 Rat</td><td>Water</td><td>Mid winter</td><td class="gz-nowrap">23:00–01:00</td></tr>
+<tr><td class="gz-kr">丑 Ox</td><td>Earth</td><td>Late winter</td><td class="gz-nowrap">01:00–03:00</td></tr>
+<tr><td class="gz-kr">寅 Tiger</td><td>Wood</td><td>Early spring</td><td class="gz-nowrap">03:00–05:00</td></tr>
+<tr><td class="gz-kr">卯 Rabbit</td><td>Wood</td><td>Mid spring</td><td class="gz-nowrap">05:00–07:00</td></tr>
+<tr><td class="gz-kr">辰 Dragon</td><td>Earth</td><td>Late spring</td><td class="gz-nowrap">07:00–09:00</td></tr>
+<tr><td class="gz-kr">巳 Snake</td><td>Fire</td><td>Early summer</td><td class="gz-nowrap">09:00–11:00</td></tr>
+<tr><td class="gz-kr">午 Horse</td><td>Fire</td><td>Mid summer</td><td class="gz-nowrap">11:00–13:00</td></tr>
+<tr><td class="gz-kr">未 Goat</td><td>Earth</td><td>Late summer</td><td class="gz-nowrap">13:00–15:00</td></tr>
+<tr><td class="gz-kr">申 Monkey</td><td>Metal</td><td>Early autumn</td><td class="gz-nowrap">15:00–17:00</td></tr>
+<tr><td class="gz-kr">酉 Rooster</td><td>Metal</td><td>Mid autumn</td><td class="gz-nowrap">17:00–19:00</td></tr>
+<tr><td class="gz-kr">戌 Dog</td><td>Earth</td><td>Late autumn</td><td class="gz-nowrap">19:00–21:00</td></tr>
+<tr><td class="gz-kr">亥 Pig</td><td>Water</td><td>Early winter</td><td class="gz-nowrap">21:00–23:00</td></tr>
+</tbody>
+</table>
+</div>
+<p>Two details are worth keeping. First, the four branches that end a season — Ox, Dragon, Goat and Dog — all carry earth, the element that sits between the seasons and holds them together. Second, the Rat hour straddles midnight, which is why the hour pillar is the one part of a chart people most often leave blank: a birth at 23:30 can be counted with either day depending on the convention.</p>
+</section>
+
+<section aria-labelledby="elements">
+<h2 id="elements">The five elements: generating and controlling</h2>
+<p>Element counts are not personality labels. They describe relationships. Two cycles are repeated in every explanation:</p>
+<ul class="gz-steps">
+<li><strong>Generating (상생)</strong> — wood feeds fire, fire leaves earth as ash, earth bears metal, metal gathers water, water grows wood.</li>
+<li><strong>Controlling (상극)</strong> — wood breaks earth, earth dams water, water quenches fire, fire melts metal, metal cuts wood.</li>
+<li><strong>Same element</strong> — two of the same element strengthen each other, but a chart crowded on one side becomes the thing to balance. Readings call this <em>bigyeon</em> (비견) and look at what checks it.</li>
+</ul>
+<p>The calculator on this site counts how many of the eight characters carry each element and draws the result as a radar and as bars. A chart with three water and no metal is a description, not a diagnosis. Where readers differ is what weight a thin element should get: some treat a missing element as the thing to fill through habits, others as a subject the chart simply does not emphasise. Both readings agree that the count alone does not decide anything.</p>
+<p>If you want a missing element to mean something practical, make it a small action rather than a verdict. A thin earth reading can become “keep appointments and tidy one shelf this week”; a thin water reading can become “ask one more question before deciding”. The element supplies the flavour of the action; you supply the action.</p>
+</section>
+
+<section aria-labelledby="day">
+<h2 id="day">The Day pillar and the Day Master</h2>
+<p>Of the four pairs, the <strong>Day pillar</strong> is the one most readings start from. Its top character is the <strong>Day Master</strong> (일간): the stem that stands for the self. Its bottom character, the Day branch, is described as the ground the self stands on — and also as the spouse palace in traditional readings.</p>
+<p>To read it, do three things in order. First, note the Day stem's element and polarity; that is the centre of the chart. Second, look at the Day branch as the ground. Third, check whether the other six characters support the Day Master or press on it. A yang fire Day Master with water around it is read differently from a yang fire Day Master beside wood and fire, even though the centre is the same.</p>
+<div class="gz-note"><strong>The most common misreading.</strong> Treating the Day branch as a second Day Master. The branch beneath the Day stem is a branch — a position, a season, a ground — not another self. Charts printed by hand sometimes order columns right to left, so check the labels before you assume which column is which.</div>
+<p>The interactive version of this page, with a calculator that builds the four pillars and the element radar in your browser, is at <a href="/en/saju/">What is Saju?</a>. That page also walks through two teaching charts column by column.</p>
+</section>
+
+<section aria-labelledby="gods">
+<h2 id="gods">The ten gods, in one paragraph</h2>
+<p>Once the Day Master is fixed, every other character is described by its relation to it. That vocabulary is the <strong>ten gods</strong> (십신): the same element as the self (비견 <em>bigyeon</em>, 겁재 <em>geopjae</em>), the element the self generates (식신 <em>siksin</em>, 상관 <em>sanggwan</em>), the element that represents what the self controls (편재 <em>pyeonjae</em>, 정재 <em>jeongjae</em>), the element that controls the self (편관 <em>pyeongwan</em>, 정관 <em>jeonggwan</em>), and the element that generates the self (편인 <em>pyeonin</em>, 정인 <em>jeongin</em>). The names sound like a pantheon, but they are job descriptions: who shares your energy, who you produce for, what you manage, what manages you, and what feeds you. If the names get in the way, read them as “supports me” and “presses on me” and the chart still makes sense.</p>
+</section>
+
+<section aria-labelledby="daeun">
+<h2 id="daeun">Daeun and seun: the ten-year cycle and the year</h2>
+<p>A chart is fixed at birth; the cycles over it are not. <strong>Daeun</strong> (대운) is the ten-year cycle. The month pillar sets the sequence, which then runs forward or backward according to the polarity of the birth year and the reader's convention. The starting age — <em>daesu</em> (대운수) — comes from counting the days from the birth date to the next solar term and dividing by three, because three days are read as one year. Two children born a week apart can therefore start their cycles at different ages, and some start in their first year while others wait until they are nine or ten.</p>
+<p><strong>Seun</strong> (세운) is the yearly layer. If daeun is the decade's weather, seun is this year's weather: the branch of the current year meeting your Day Master. Reading the two together is how a practitioner answers “is this a year to push or a year to tidy up?” — not by naming a lucky month, but by noticing whether the year's energy repeats or opposes the decade's.</p>
+<p>The classic mistake here is treating one daeun as a verdict on ten years. A decade that is described as heavy still contains ordinary days, and a decade described as favourable still passes if nothing is prepared. Readings are useful for choosing what to prepare; they are not a schedule of outcomes.</p>
+</section>
+
+<section aria-labelledby="mistakes">
+<h2 id="mistakes">Five common misreadings</h2>
+<ol class="gz-steps">
+<li><strong>Reading the year animal as the whole chart.</strong> The animal is one branch of eight characters. The month, day and hour carry the rest.</li>
+<li><strong>Thinking January 1 starts the saju year.</strong> It starts at <em>ipchun</em>, around February 4. January babies usually belong to the previous year.</li>
+<li><strong>Calling a controlling element bad.</strong> Control is what keeps an element from running away. Balance is the question, not abundance.</li>
+<li><strong>Filling in a guessed birth hour.</strong> A wrong hour changes one pillar and skews the reading. Leave it empty instead.</li>
+<li><strong>Treating daeun or seun as a forecast.</strong> They describe a rhythm. What to do inside that rhythm is still a decision.</li>
+</ol>
+</section>
+
+<section aria-labelledby="faq">
+<h2 id="faq">Saju questions, answered</h2>
+<div class="gz-faq">
+<details open><summary>Why does a January birthday belong to the previous year's sign?</summary><p>A saju month begins at a solar term, and the year begins at <em>ipchun</em>, around February 4. Anyone born before that moment is still counted in the previous year, so January babies and the first days of February get the previous year's branch. The same rule moves the month pillar: the first month of the saju calendar starts at <em>ipchun</em>, not on January 1.</p></details>
+<details><summary>Can I read a chart without knowing my birth time?</summary><p>Yes. Leave the hour empty and read the year, month and day pillars — six characters instead of eight. You lose the hour pillar, which traditional readings connect with later life, children and private feelings, and the starting age of the daeun cycles becomes less exact. The element balance and the Day Master still work, so most people start there and add the hour later if a family record turns up.</p></details>
+<details><summary>Does a controlling (상극) element mean a bad chart?</summary><p>No. Generating describes one element feeding the next; controlling describes one element checking another so it does not run away. Water that controls fire is doing the same job a thermostat does. Traditional readings treat balance, not abundance, as the thing worth looking at, and interpretations of what counts as balanced differ between readers.</p></details>
+<details><summary>How are the ten-year daeun cycles calculated?</summary><p>The month pillar sets the sequence, which then runs forward or backward depending on the polarity of the birth year and the reader's convention. The starting age (daesu) comes from counting the days between the birth date and the next solar term and dividing by three, because three days are read as one year. That is why two people born a week apart can start their cycles at different ages.</p></details>
+<details><summary>Do two people with the same chart share the same life?</summary><p>No. The chart describes a starting shape and a rhythm of timing; what someone studies, where they live and what they choose still shape the outcome. Two identical charts are read as two people with a similar starting point, not as a copy of one life. That is also why our readings stop at suggestions for what to prepare, instead of announcing results.</p></details>
+<details><summary>Is my birth date sent anywhere when I use the calculator?</summary><p>No. The four pillars, element balance, Day Master card and daily line are calculated inside your browser tab. A share link carries only the element type, never the date or hour. The one exception is the optional question form, which sends the question you typed and your email address so a reply can be written.</p></details>
+</div>
+</section>
+
+<section aria-labelledby="next">
+<h2 id="next">Read next</h2>
+<div class="gz-next">
+<a href="/en/saju/"><strong>Try the saju calculator →</strong><small>Four pillars, a five-element radar and today's line, calculated in your browser.</small></a>
+<a href="/en/ask/"><strong>Ask one question →</strong><small>Send a question about a dream or a chart and get a free written reply by email.</small></a>
+<a href="/en/guides/korean-zodiac/"><strong>Korean zodiac signs →</strong><small>The twelve animals, how to find yours from a birth year, and where January changes the answer.</small></a>
+<a href="/en/dreams/"><strong>Dream guides →</strong><small>Seventy-eight common dream subjects and what Korean dream lore says about them.</small></a>
+</div>
+</section>
+</main>
+<footer class="narrow foot"><a href="../../">English home</a><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
+<!-- notopened standard trust footer (four pages) -->
+<footer class="trust-footer" aria-label="Site information">
+  <nav class="trust-footer-explore" aria-label="Explore in English">
+    <a href="/en/daily/">Daily quiz</a>
+    <a href="/en/guess-korea/">Photo quiz</a>
+    <a href="/en/janggi/">Janggi</a>
+    <a href="/en/saju/">Saju</a>
+    <a href="/en/dreams/">Dreams</a>
+    <a href="/en/mbti/">MBTI</a>
+    <a href="/en/travel/">Travel</a>
+  </nav>
+  <nav aria-label="Trust pages">
+    <a href="/en/about/">About</a>
+    <a href="/en/privacy/">Privacy Policy</a>
+    <a href="/en/terms/">Terms of Service</a>
+    <a href="/en/contact/">Contact</a>
+  </nav>
+  <nav class="trust-footer-channels" aria-label="Official channels">
+    <a href="https://www.youtube.com/@notopened" target="_blank" rel="noopener noreferrer">YouTube @notopened</a>
+    <a href="https://ktrip-notes.blogspot.com/" target="_blank" rel="noopener noreferrer">K-Trip Notes</a>
+  </nav>
+</footer>
+</body>
+</html>
