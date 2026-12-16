@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBTI Compatibility &amp; Korean Personality Culture — Reading the Four Axes, Type Groups and Gunghap | notopened</title>
+<meta name="description" content="How MBTI compatibility is read axis by axis, what the four type families are like together, why Koreans compare MBTI with saju and gunghap, and why two people with the same letters still behave differently — with a pairing table and six common questions.">
+<link rel="canonical" href="https://notopened.com/en/guides/mbti-compat/">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<link rel="stylesheet" href="/assets/trust-footer.css">
+<style>
+.gz-page h2 { margin-top: 30px; }
+.gz-page h3 { margin: 18px 0 6px; font-size: 1.1rem; letter-spacing: -.02em; }
+.gz-page p, .gz-page li { line-height: 1.68; }
+.gz-page .gz-lede { color: var(--muted); max-width: 60ch; font-size: 1.05rem; margin: 10px 0 18px; }
+.gz-page .gz-jumps { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 14px 0 4px; padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+.gz-page .gz-jumps a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; }
+.gz-page .gz-jumps a:hover, .gz-page .gz-jumps a:focus-visible { border-color: #47775c; background: #eef3e8; }
+.gz-page section { scroll-margin-top: 14px; }
+.gz-page .gz-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.gz-page .gz-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .9rem; }
+.gz-page .gz-table th, .gz-page .gz-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.gz-page .gz-table thead th { background: #edf3e8; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #33513f; }
+.gz-page .gz-table tbody tr:last-child td { border-bottom: 0; }
+.gz-page .gz-table .gz-kr { font-weight: 700; white-space: nowrap; }
+.gz-page .gz-table .gz-nowrap { white-space: nowrap; }
+.gz-page .gz-faq details { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; margin: 8px 0; }
+.gz-page .gz-faq summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 750; font-size: .95rem; }
+.gz-page .gz-faq p { margin: 6px 0 2px; font-size: .93rem; }
+.gz-page .gz-note { background: #eef3e8; border-left: 4px solid #3d795c; border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: .93rem; margin: 14px 0; }
+.gz-page .gz-next { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 6px; }
+.gz-page .gz-next a { display: block; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--white); text-decoration: none; }
+.gz-page .gz-next a strong { display: block; text-decoration: underline; text-underline-offset: .2em; }
+.gz-page .gz-next a small { color: var(--muted); font-size: .86rem; }
+.gz-page .gz-next a:hover, .gz-page .gz-next a:focus-visible { border-color: #47775c; }
+.gz-page .gz-steps { padding-left: 1.2rem; }
+.gz-page .gz-steps li { margin: 6px 0; }
+@media (max-width: 640px) { .gz-page .gz-next { grid-template-columns: 1fr; } }
+@media (min-width: 1000px) {
+  body:has(main.gz-main) header.bar, body:has(main.gz-main) main.gz-main, body:has(main.gz-main) footer.narrow { width: min(100% - 48px, 760px); }
+  .gz-page .page-title { font-size: 3.2rem; }
+}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="notopened">
+<meta property="og:title" content="MBTI Compatibility &amp; Korean Personality Culture">
+<meta property="og:description" content="The four axes, the four type families, and why Koreans read MBTI next to saju and gunghap — plus a pairing table and the questions people actually ask.">
+<meta property="og:url" content="https://notopened.com/en/guides/mbti-compat/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://notopened.com/en/assets/share-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="notopened — explore Korea by playing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MBTI Compatibility &amp; Korean Personality Culture">
+<meta name="twitter:description" content="Read a pairing axis by axis, see what each type family is like together, and find out why Koreans compare MBTI with saju and gunghap.">
+<meta name="twitter:image" content="https://notopened.com/en/assets/share-default.jpg">
+<meta name="twitter:image:alt" content="notopened — explore Korea by playing">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "MBTI Compatibility and Korean Personality Culture",
+      "description": "How MBTI compatibility is read axis by axis, what the four type families are like together, why Koreans compare MBTI with saju and gunghap, why the same letters still behave differently, and the questions people ask about pairing scores.",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://notopened.com/en/guides/mbti-compat/",
+      "author": { "@type": "Organization", "name": "notopened" },
+      "publisher": { "@type": "Organization", "name": "notopened", "sameAs": "https://www.youtube.com/@notopened" },
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does MBTI actually predict whether a relationship will work?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The Myers & Briggs Foundation's own material on type and relationships does not rank pairings, and four letters cannot account for history, timing, money, family or effort. What a pairing does well is name the place two people are likely to talk past each other, so the conversation starts at the right subject instead of at 'we are incompatible'." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it better to date the same type or the opposite type?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Neither is better in general. People who share all four letters usually find conversation easy, but they also share the same blind spot, so the pair can drift in the same direction. People who differ on three or four letters have more to translate but also more to borrow from each other. What matters is which axis differs: a J/P gap shows up in schedules and money, a T/F gap shows up in how feedback is given, and both are easier to negotiate once they are named." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do Koreans bring up MBTI so early in a conversation?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In Korea MBTI often works as an icebreaker rather than a diagnosis. Offering your own four letters gives the other person something to respond to, and asking theirs is a light way to learn how they spend a weekend or make plans. It sits alongside older habits such as asking someone's tti (the zodiac animal of their birth year) or their blood type in previous decades. It is a conversation device, not a social requirement, and plenty of people would rather talk about something else." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is gunghap, and how is it different from an MBTI pairing?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Gunghap (궁합) is the traditional Korean reading of two people's compatibility, built on saju — the year, month, day and hour of birth written as eight characters and five elements. It looks at how the two charts meet: which elements support each other, which press on each other, and which branches combine or clash. An MBTI pairing only needs two four-letter codes, while gunghap needs both birth dates and, for a fuller reading, the birth hours. Neither decides a relationship." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to know my exact birth time to use the saju part?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Without a birth time you can still read the year, month and day pillars of each person, which covers most of what a relationship reading looks at. The hour pillar adds detail about private life and later years, and its absence makes the starting age of the ten-year cycles less exact. Leaving the field empty is better than guessing: a wrong hour changes one pillar and quietly skews the rest." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the matcher send my type or my birth date anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The 16 by 16 matcher and the saju calculator run inside your browser tab. An invite link carries the two type codes and nothing else — no name, no birth date, no birth time. The only part of this site that sends anything is the optional question form, which sends the question you typed and the email address you want the reply sent to." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+</head>
+<body class="travel-page gz-page">
+<header class="bar narrow"><a class="brand" href="../../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a href="/" class="lang" lang="ko" hreflang="ko">한국어 홈</a></header>
+<main class="narrow gz-main">
+<a class="back" href="../../">← English home</a>
+<h1 class="page-title">MBTI compatibility and Korean personality culture</h1>
+<p class="gz-lede">Ask two people what their MBTI is and you have started a conversation that Korea has been having for years — often on the same evening as a saju reading or a gunghap question. This guide reads a pairing the way it is actually used: axis by axis, then by type family, then beside the older Korean readings that ask a similar question in a different language.</p>
+<nav class="gz-jumps" aria-label="On this page">
+<a href="#what">What a pairing says</a><a href="#axes">Four axes</a><a href="#families">Four families</a><a href="#korea">Korean culture</a><a href="#table">Pairing table</a><a href="#overlap">Three readings</a><a href="#context">Same letters</a><a href="#mistakes">Misreadings</a><a href="#faq">FAQ</a><a href="#next">Try it</a>
+</nav>
+
+<section aria-labelledby="what">
+<h2 id="what">What a compatibility pairing can and cannot say</h2>
+<p>A pairing score looks like a verdict, and that is the first thing to put aside. Four letters describe preferences, not abilities, and a score built from two sets of four letters knows nothing about how long two people have known each other, an age difference, whose family lives nearby, or who reports to whom at work. What it can do is narrower and more useful: it names the axis two people are most likely to talk past each other on, and gives that difference a word so the next conversation can start there.</p>
+<p>This is also why the same pairing can read well on one site and badly on another. Each tool writes its own formula — some count shared letters, some count complementary ones, some add weight for the middle two letters. Comparing the explanation is more honest than comparing the number.</p>
+<div class="gz-note"><strong>A reading order that works.</strong> ① Count the letters you share and the letters that differ. ② Pick one real moment when a differing letter showed up — a late plan, a blunt comment, a quiet party. ③ Write one line about what the other person added in that moment. Three lines like that outlast any score.</div>
+<p>It is worth saying plainly: MBTI is a popular framework, not a clinical instrument. The official indicator is a proprietary assessment administered by trained practitioners, and much of what people compare in everyday conversation comes from free online quizzes that build types slightly differently and add an -A or -T suffix. None of that makes the conversation worthless. It simply means the useful question is “what did you mean by your letters?” rather than “are your letters right?”</p>
+</section>
+
+<section aria-labelledby="axes">
+<h2 id="axes">The four axes, and what happens when two people differ</h2>
+<p>Every pairing is a comparison of four separate dials, and each dial has its own kind of friction. Reading them one at a time is far more accurate than reading the four-letter code as a whole.</p>
+<h3>E / I — where energy comes from</h3>
+<p>Extraversion and introversion describe the direction energy flows: outward into a room, or inward into a quieter space. The classic mismatch is not “one likes people and one hates them”; it is the recovery time after a social evening. One person is recharged by staying, the other needs the walk home to be the end of it. In a pairing, this shows up as one person feeling abandoned early and the other feeling held hostage late. The adjustment is mechanical rather than emotional: agree on an end time before you arrive, and agree that leaving together is not a judgement.</p>
+<h3>S / N — what you notice first</h3>
+<p>Sensing and intuition describe which layer of a situation gets attention: the concrete details in front of you, or the pattern behind them. Two people describing the same dinner can sound as if they attended different events — one remembers the food, the noise and who sat where; the other remembers what the evening seemed to mean. This axis produces the most misunderstandings that sound like disagreements about facts. The adjustment is to say both layers out loud: “Here is what happened, and here is what I made of it.”</p>
+<h3>T / F — how a decision gets made</h3>
+<p>Thinking and feeling describe the criterion a decision is checked against: what holds up under argument, or what keeps the relationship intact. This is the axis with the sharpest edge, because the two sides are both trying to be kind and each experiences the other as careless. Someone bringing a problem may want a plan; someone offering a plan may be trying to be helpful. The adjustment takes one sentence — “Do you want a fix or do you want me to listen?” — and it works in both directions.</p>
+<h3>J / P — the outside of life</h3>
+<p>Judging and perceiving describe how the outside of life is arranged: settled early, or kept open. This axis produces the most visible conflict because it is about time, money and bookings, which are countable. A trip planned hour by hour and a trip planned on arrival are both legitimate, but they are not compatible in the same window. The adjustment is to fix the two things that cannot move — the flight and the first night — and leave the rest open, so neither person spends the trip fighting the itinerary.</p>
+<div class="gz-table-scroll">
+<table class="gz-table">
+<caption class="gz-kr" style="text-align:left;padding:8px 10px;">Where each axis usually shows up, and what to try</caption>
+<thead><tr><th>Axis</th><th>The scene where it shows</th><th>What to try</th></tr></thead>
+<tbody>
+<tr><td class="gz-kr">E / I</td><td>Weekend plans — going out or staying in</td><td>Fill half the day and keep the other half empty</td></tr>
+<tr><td class="gz-kr">S / N</td><td>The same story heard as facts or as meaning</td><td>Say “here is what happened, here is what I felt” separately</td></tr>
+<tr><td class="gz-kr">T / F</td><td>Venting that wanted a solution or wanted company</td><td>Ask “a fix or an ear?” before answering</td></tr>
+<tr><td class="gz-kr">J / P</td><td>A trip booked in advance or decided on the way</td><td>Fix the two things that cannot move, leave the rest open</td></tr>
+</tbody>
+</table>
+</div>
+<p>One practical note: people are not consistent across all four dials. Many people are settled about work and loose about holidays, or blunt with colleagues and careful with family. When a pairing description does not fit, it is usually because one axis is being read in the wrong setting. Check which setting the two of you actually share before accepting the description.</p>
+</section>
+
+<section aria-labelledby="families">
+<h2 id="families">The four families, as a quick map</h2>
+<p>Sixteen types is too many to hold in mind during a conversation, so most Korean discussions use the four families popularised by 16Personalities. These names are shorthand, not an official classification, and they are useful mainly because they predict what a person will find tiring.</p>
+<ul class="gz-steps">
+<li><strong>Analysts — INTJ, INTP, ENTJ, ENTP.</strong> Argue for the pleasure of it and read a good counter-argument as respect. Two analysts can talk for hours and never once say how they feel; the pairing works until a decision needs a feeling, which is where it stalls.</li>
+<li><strong>Diplomats — INFJ, INFP, ENFJ, ENFP.</strong> Start from values and mood. A blunt correction lands harder than the words meant, so the pairing needs a way to give feedback without it becoming a statement about the relationship.</li>
+<li><strong>Sentinels — ISTJ, ISFJ, ESTJ, ESFJ.</strong> Find steadiness in plans, duties and the way it was done last time. Two sentinels build a very stable life and can find it hard to change a habit that no longer works.</li>
+<li><strong>Explorers — ISTP, ISFP, ESTP, ESFP.</strong> Work best in the moment, with something in hand. Two explorers are excellent at a weekend and vague about next March, which becomes a problem the moment a deposit is due.</li>
+</ul>
+<p>Read the families as pairs of pairs. Analysts and diplomats are both intuitive, so they share the habit of talking about meaning and differ on whether a decision needs a reason or a feeling. Sentinels and explorers are both sensing, so they share attention to what is in front of them and differ on whether the day should be planned. The most common pairing difficulty people describe is not opposites attracting badly; it is two people from the same pair of pairs who assume agreement and then discover the other axis.</p>
+</section>
+
+<section aria-labelledby="korea">
+<h2 id="korea">Why Koreans read MBTI beside saju and gunghap</h2>
+<p>In Korea, the MBTI question arrived late and settled quickly. It sits in the same slot that blood type questions occupied in the 1990s and 2000s, and that the tti (띠) question — “what animal are you?” — has occupied for centuries. All three are low-cost ways to start a conversation with a stranger, and all three are treated with the same half-serious tone: useful as an opener, not as a diagnosis.</p>
+<p>The older reading is <strong>saju</strong> (사주), the four pillars. A birth moment is written as four pairs of characters — year, month, day and hour — and each pair carries one of five elements. From that, a reader describes temperament and timing. When two people want to know how they fit, the reading is called <strong>gunghap</strong> (궁합): the two charts are compared to see which elements support each other and which press, and which of the twelve branches combine or clash.</p>
+<p>What the two systems share is the shape of the answer. Neither produces a yes or a no. Both produce a description of where two people move at different speeds, which is exactly the kind of sentence a couple or a pair of colleagues can use. What they do not share is the input: MBTI needs two codes, gunghap needs two birth dates and, for the fuller version, two birth hours.</p>
+<div class="gz-note"><strong>A caution about culture, not just typing.</strong> Korean MBTI talk is a conversation habit, and conversation habits carry expectations. Some people use their type as a shield — “I'm a T, so I'm blunt” — and some workplaces quietly sort people by type. Neither is what the framework was built for. If someone would rather not answer the question, that answer is complete.</div>
+<p>English-speaking readers meet this culture from the outside, often when a Korean friend, colleague or partner brings up MBTI and then, a week later, mentions that their mother had a gunghap reading done. The two are not a contradiction. One is a two-minute conversation, the other is an inheritance, and people hold both because they answer different questions: who am I in a room, and how does my timing meet someone else's.</p>
+</section>
+
+<section aria-labelledby="table">
+<h2 id="table">Pairing points by type group</h2>
+<p>The table below is a reading aid, not a ranking. For each grouping it names what the pair does well, where it usually stalls, and one question worth asking before the stall becomes a habit.</p>
+<div class="gz-table-scroll">
+<table class="gz-table">
+<caption class="gz-kr" style="text-align:left;padding:8px 10px;">Type groups side by side</caption>
+<thead><tr><th>Pairing</th><th>What works</th><th>Where it stalls</th><th>Ask this</th></tr></thead>
+<tbody>
+<tr><td class="gz-kr">Analyst + Analyst</td><td>Long arguments, fast decisions, shared standards</td><td>Nobody names the feeling until it is a complaint</td><td>“How do you actually feel about this one?”</td></tr>
+<tr><td class="gz-kr">Diplomat + Diplomat</td><td>Warmth, patience, reading the mood of a room</td><td>Two people avoiding the same hard sentence</td><td>“What are we both not saying?”</td></tr>
+<tr><td class="gz-kr">Sentinel + Sentinel</td><td>Reliability, shared routines, plans that happen</td><td>Change arrives as a threat rather than a choice</td><td>“Which habit are we keeping on purpose?”</td></tr>
+<tr><td class="gz-kr">Explorer + Explorer</td><td>Spontaneity, humour, willingness to try</td><td>Nothing gets booked, and small admin piles up</td><td>“Who books what, and by when?”</td></tr>
+<tr><td class="gz-kr">Analyst + Diplomat</td><td>Ideas meet meaning; both live in the future</td><td>Feedback arrives as either cold or soft</td><td>“Do you want the reasoning or the reassurance first?”</td></tr>
+<tr><td class="gz-kr">Sentinel + Explorer</td><td>One makes the plan, one makes the day fun</td><td>The plan and the day arrive at different times</td><td>“What is fixed, and what is free?”</td></tr>
+<tr><td class="gz-kr">Analyst + Sentinel</td><td>Competence is respected on both sides</td><td>New ideas meet “why change it?”</td><td>“What would have to be true to try it?”</td></tr>
+<tr><td class="gz-kr">Diplomat + Explorer</td><td>Emotional range plus appetite for experience</td><td>Feeling is expressed, admin is not</td><td>“What is the boring part, and who takes it?”</td></tr>
+</tbody>
+</table>
+</div>
+<p>Two things are worth noticing in that table. First, every row's difficulty is about <em>process</em>, not affection: when to talk, how to give feedback, who books the thing. Second, every row's question is answerable from experience in under a minute. That is the test of a good pairing reading — if the sentence it produces cannot be checked against something that actually happened, it is decoration.</p>
+</section>
+
+<section aria-labelledby="overlap">
+<h2 id="overlap">Reading three readings together: MBTI, tti and saju</h2>
+<p>When someone in Korea wants a full picture of a relationship, three readings often turn up in the same conversation. Read separately, they contradict each other and everyone leaves confused. Read together with one rule — keep only the line all three agree on — they become specific.</p>
+<p>Say an MBTI comparison shows a J/P gap, the tti comparison shows a clash pair (chung, 충, two branches placed opposite each other), and the saju charts show different dominant elements. Three different vocabularies, one sentence: <strong>the two of you run at different speeds, and need to agree on timing.</strong> That sentence is usable. “We scored 62” is not.</p>
+<p>If the three readings disagree, pick the one that matches something you are actually living through this week. A reading that describes last Tuesday is worth more than two that describe a hypothetical future. And if only one reading exists — because you do not know the other person's birth time, or they would rather not share their birth date — one reading is enough to start a conversation. Asking for someone's birth date to run a compatibility reading is, in Korea as anywhere, a request for personal information, and it is polite to ask before you do it.</p>
+</section>
+
+<section aria-labelledby="context">
+<h2 id="context">Same four letters, different people</h2>
+<p>The most common complaint about MBTI is that it does not describe the person who took the test. There are four ordinary reasons for that, and none of them mean the framework is broken.</p>
+<ul class="gz-steps">
+<li><strong>The setting changes the dial.</strong> A person can be organised at work and chaotic at home. Type descriptions usually assume one setting, so check which one you share before accepting the description.</li>
+<li><strong>A free quiz is not the official indicator.</strong> Different quizzes weight questions differently, and the -A/-T suffix is not part of the official result. Two people with the same four letters may have answered two different tests.</li>
+<li><strong>Mood moves the answer.</strong> Someone answering during a hard month will answer differently from the same person a year later. That is why retaking the test produces a new result more often than people expect.</li>
+<li><strong>Culture sits on top of the letters.</strong> A quiet person in a loud family and a quiet person in a quiet one will describe their introversion in different words — and a Korean reader and an English-speaking reader may mean different things by “extraverted”.</li>
+</ul>
+<p>For a cross-cultural pairing, one more layer applies: the expectations around directness. A blunt sentence can be read as honesty by one person and as rudeness by the other, and neither reading is wrong — they were learned in different places. Naming that difference out loud, once, saves a year of small injuries.</p>
+</section>
+
+<section aria-labelledby="mistakes">
+<h2 id="mistakes">Five common misreadings</h2>
+<ol class="gz-steps">
+<li><strong>Reading the score as a verdict.</strong> The score is the least informative part. Read the axis explanation and keep the question it produces.</li>
+<li><strong>Assuming the same type is the best match.</strong> Shared letters mean shared blind spots as well as shared comfort. The pair can drift together.</li>
+<li><strong>Treating a clash as a bad relationship.</strong> A clash pair — in MBTI letters or in the twelve branches — marks where two speeds differ, not where two people are wrong for each other.</li>
+<li><strong>Using type as an excuse.</strong> “I'm a P, so I can't plan” is a preference described as a limitation. Preferences can be overridden for an afternoon.</li>
+<li><strong>Comparing three readings as if one must win.</strong> MBTI, tti and saju answer different questions. Keep the one line they share and drop the rest.</li>
+</ol>
+</section>
+
+<section aria-labelledby="faq">
+<h2 id="faq">Questions people ask about pairings</h2>
+<div class="gz-faq">
+<details open><summary>Does MBTI actually predict whether a relationship will work?</summary><p>No. The Myers &amp; Briggs Foundation's own material on type and relationships does not rank pairings, and four letters cannot account for history, timing, money, family or effort. What a pairing does well is name the place two people are likely to talk past each other, so the conversation starts at the right subject instead of at “we are incompatible”.</p></details>
+<details><summary>Is it better to date the same type or the opposite type?</summary><p>Neither is better in general. People who share all four letters usually find conversation easy, but they also share the same blind spot, so the pair can drift in the same direction. People who differ on three or four letters have more to translate but also more to borrow from each other. What matters is which axis differs: a J/P gap shows up in schedules and money, a T/F gap shows up in how feedback is given, and both are easier to negotiate once they are named.</p></details>
+<details><summary>Why do Koreans bring up MBTI so early in a conversation?</summary><p>In Korea MBTI often works as an icebreaker rather than a diagnosis. Offering your own four letters gives the other person something to respond to, and asking theirs is a light way to learn how they spend a weekend or make plans. It sits alongside older habits such as asking someone's tti (the zodiac animal of their birth year) or their blood type in previous decades. It is a conversation device, not a social requirement, and plenty of people would rather talk about something else.</p></details>
+<details><summary>What is gunghap, and how is it different from an MBTI pairing?</summary><p>Gunghap (궁합) is the traditional Korean reading of two people's compatibility, built on saju — the year, month, day and hour of birth written as eight characters and five elements. It looks at how the two charts meet: which elements support each other, which press on each other, and which branches combine or clash. An MBTI pairing only needs two four-letter codes, while gunghap needs both birth dates and, for a fuller reading, the birth hours. Neither decides a relationship.</p></details>
+<details><summary>Do I need to know my exact birth time to use the saju part?</summary><p>No. Without a birth time you can still read the year, month and day pillars of each person, which covers most of what a relationship reading looks at. The hour pillar adds detail about private life and later years, and its absence makes the starting age of the ten-year cycles less exact. Leaving the field empty is better than guessing: a wrong hour changes one pillar and quietly skews the rest.</p></details>
+<details><summary>Does the matcher send my type or my birth date anywhere?</summary><p>No. The 16 by 16 matcher and the saju calculator run inside your browser tab. An invite link carries the two type codes and nothing else — no name, no birth date, no birth time. The only part of this site that sends anything is the optional question form, which sends the question you typed and the email address you want the reply sent to.</p></details>
+</div>
+</section>
+
+<section aria-labelledby="next">
+<h2 id="next">Try it yourself</h2>
+<p>The pairing matcher on the MBTI page puts a score on a gauge, but the useful part is underneath: what two types share, where they shine, and a few questions to try next. Nothing you pick is sent or saved.</p>
+<div class="gz-next">
+<a href="/en/mbti/"><strong>Open the 16 × 16 matcher →</strong><small>Choose two types, see the pairing read and the questions it suggests.</small></a>
+<a href="/en/ask/"><strong>Ask one question →</strong><small>Send a question about a pairing, a dream or a chart and get a free written reply by email.</small></a>
+<a href="/en/guides/saju-basics/"><strong>Saju basics →</strong><small>How the four pillars are built and read — the groundwork behind a gunghap reading.</small></a>
+<a href="/en/guides/korean-zodiac/"><strong>Korean zodiac signs →</strong><small>The twelve animals, how to find yours, and why January changes the answer.</small></a>
+</div>
+</section>
+</main>
+<footer class="narrow foot"><a href="../../">English home</a><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
+<!-- notopened standard trust footer (four pages) -->
+<footer class="trust-footer" aria-label="Site information">
+  <nav class="trust-footer-explore" aria-label="Explore in English">
+    <a href="/en/daily/">Daily quiz</a>
+    <a href="/en/guess-korea/">Photo quiz</a>
+    <a href="/en/janggi/">Janggi</a>
+    <a href="/en/saju/">Saju</a>
+    <a href="/en/dreams/">Dreams</a>
+    <a href="/en/mbti/">MBTI</a>
+    <a href="/en/travel/">Travel</a>
+  </nav>
+  <nav aria-label="Trust pages">
+    <a href="/en/about/">About</a>
+    <a href="/en/privacy/">Privacy Policy</a>
+    <a href="/en/terms/">Terms of Service</a>
+    <a href="/en/contact/">Contact</a>
+  </nav>
+  <nav class="trust-footer-channels" aria-label="Official channels">
+    <a href="https://www.youtube.com/@notopened" target="_blank" rel="noopener noreferrer">YouTube @notopened</a>
+    <a href="https://ktrip-notes.blogspot.com/" target="_blank" rel="noopener noreferrer">K-Trip Notes</a>
+  </nav>
+</footer>
+</body>
+</html>
