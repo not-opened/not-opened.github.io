@@ -127,6 +127,26 @@
       canvas.width = W;
       canvas.height = H;
       const ctx = canvas.getContext('2d');
+      const pad = 56;
+      const x = pad + 44;
+      const maxW = W - pad * 2 - 88;
+      const lede = clip(data.lede, 320);
+      const ask = clip(data.reflection || '', 180);
+
+      /* Measure first so the card box hugs the text instead of leaving a large empty bottom. */
+      ctx.font = `800 54px ${SANS}`;
+      const titleLines = wrap(ctx, data.title, maxW, 3);
+      ctx.font = `400 32px ${SANS}`;
+      const bodyLines = wrap(ctx, lede, maxW, 9);
+      ctx.font = `600 29px ${SANS}`;
+      const askLines = ask ? wrap(ctx, ask, maxW - 36, 3) : [];
+
+      const contentH = 74 + titleLines.length * 70 + 16 + 34 + bodyLines.length * 48
+        + (askLines.length ? 20 + askLines.length * 46 + 38 : 0) + 128 + 40;
+      const boxTop = 96;
+      const boxH = Math.min(Math.max(contentH, 760), H - boxTop - 84);
+      canvas.height = boxTop + boxH + 84; /* crop the empty bottom */
+
       ctx.fillStyle = '#0d1728';
       ctx.fillRect(0, 0, W, H);
       const grad = ctx.createLinearGradient(0, 0, W, H);
@@ -136,19 +156,15 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      const pad = 56;
-      const boxTop = 96;
       ctx.fillStyle = '#13223a';
       ctx.strokeStyle = 'rgba(157,176,205,.28)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(pad, boxTop, W - pad * 2, H - boxTop - 190, 34);
-      else ctx.rect(pad, boxTop, W - pad * 2, H - boxTop - 190);
+      if (ctx.roundRect) ctx.roundRect(pad, boxTop, W - pad * 2, boxH, 34);
+      else ctx.rect(pad, boxTop, W - pad * 2, boxH);
       ctx.fill();
       ctx.stroke();
 
-      const x = pad + 44;
-      const maxW = W - pad * 2 - 88;
       let y = boxTop + 74;
       ctx.textBaseline = 'top';
       ctx.fillStyle = '#facc15';
@@ -157,7 +173,7 @@
 
       ctx.fillStyle = '#e8eefc';
       ctx.font = `800 54px ${SANS}`;
-      for (const line of wrap(ctx, data.title, maxW, 3)) {
+      for (const line of titleLines) {
         ctx.fillText(line, x, y);
         y += 70;
       }
@@ -173,14 +189,13 @@
 
       ctx.fillStyle = '#9db0cd';
       ctx.font = `400 32px ${SANS}`;
-      for (const line of wrap(ctx, clip(data.lede, 320), maxW, 9)) {
+      for (const line of bodyLines) {
         ctx.fillText(line, x, y);
         y += 48;
       }
 
-      if (data.reflection) {
+      if (askLines.length) {
         y += 20;
-        const askLines = wrap(ctx, clip(data.reflection, 180), maxW - 36, 3);
         ctx.fillStyle = 'rgba(56,189,248,.16)';
         ctx.beginPath();
         if (ctx.roundRect) ctx.roundRect(x - 18, y - 16, maxW + 36, askLines.length * 46 + 38, 18);
@@ -194,12 +209,19 @@
         }
       }
 
+      const footTop = boxTop + boxH - 112;
+      ctx.strokeStyle = 'rgba(157,176,205,.22)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, footTop - 22);
+      ctx.lineTo(W - x, footTop - 22);
+      ctx.stroke();
       ctx.fillStyle = '#e8eefc';
       ctx.font = `800 30px ${SANS}`;
-      ctx.fillText('notopened.com/en/dreams', pad + 44, H - 158);
+      ctx.fillText('notopened.com/en/dreams', x, footTop);
       ctx.fillStyle = '#9db0cd';
       ctx.font = `400 23px ${SANS}`;
-      ctx.fillText(clip('Stories and prompts, not predictions or diagnoses.', 64), pad + 44, H - 112);
+      ctx.fillText(clip('Stories and prompts, not predictions or diagnoses.', 64), x, footTop + 44);
       return canvas;
     }
 
