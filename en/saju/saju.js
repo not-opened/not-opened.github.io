@@ -483,7 +483,10 @@
       + '<a class="sa-next-card" href="/en/mbti/"><strong>💞 MBTI chemistry</strong><span>Pick two type codes and get a score, two cards and a few openers.</span></a>'
       + '<p class="sa-next-more"><a href="/en/janggi/">One janggi move →</a> <span aria-hidden="true">·</span> <a href="/en/daily/">Five Korea questions today →</a></p>';
     const actions = el('div', 'sa-result-actions');
-    actions.append(shareAgain, copyReading, nextStrip);
+    const saveCard = el('button', 'button sa-save-card', '🖼️ Save result card (PNG)');
+    saveCard.type = 'button';
+    saveCard.addEventListener('click', () => saveResultCard(saveCard, chart, balance, strong, weak, advice));
+    actions.append(saveCard, shareAgain, copyReading, nextStrip);
     result.append(actions);
 
     /* 2026-12-11 새벽 6차: 결과 하단 맞춤 질문 칩 — 국문 /fortune/ 사주 결과와 같은 흐름.
@@ -562,6 +565,206 @@
         btn.classList.remove('is-copied');
       }, 2600);
     }
+  }
+
+  /* 2026-12-18 새벽 4차: 결과 카드를 PNG로 저장한다.
+     카드에는 Day Master·오행 개수·한 줄 조언·주소만 그린다. 생년월일·출생시간·성별·
+     이름은 캔버스에도 주소에도 담지 않으며, 원국(네 기둥)도 그리지 않는다. */
+  function cardFont(weight, size) {
+    return weight + ' ' + size + 'px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  }
+
+  function cardRound(ctx, x, y, w, h, r) {
+    const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+
+  function cardWrap(ctx, text, maxWidth, maxLines) {
+    const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
+    const lines = [];
+    let line = '';
+    words.forEach(word => {
+      const next = line ? line + ' ' + word : word;
+      if (line && ctx.measureText(next).width > maxWidth) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = next;
+      }
+    });
+    if (line) lines.push(line);
+    const limit = maxLines || 3;
+    if (lines.length > limit) {
+      const kept = lines.slice(0, limit);
+      kept[limit - 1] = kept[limit - 1].replace(/[\s,.;:—–-]+$/, '') + '…';
+      return kept;
+    }
+    return lines;
+  }
+
+  function buildSajuCard(chart, balance, strong, weak, advice) {
+    const total = chart.pillars.length * 2;
+    const stem = STEMS[chart.pillars[2].s];
+    const dm = DAY_MASTER[stem[1]] || {};
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const ctx = canvas.getContext('2d');
+    const left = 76;
+    const ink = '#18392e';
+    const muted = '#4a6156';
+
+    ctx.fillStyle = '#f7f4e9';
+    ctx.fillRect(0, 0, 1080, 1350);
+    const wash = ctx.createRadialGradient(540, 0, 60, 540, 0, 700);
+    wash.addColorStop(0, 'rgba(32, 74, 57, 0.16)');
+    wash.addColorStop(1, 'rgba(32, 74, 57, 0)');
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, 1080, 640);
+
+    /* brand */
+    cardRound(ctx, left, 68, 66, 66, 18);
+    ctx.fillStyle = '#fbcb63';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(left + 26, 86);
+    ctx.lineTo(left + 26, 116);
+    ctx.lineTo(left + 50, 101);
+    ctx.closePath();
+    ctx.fillStyle = '#18392e';
+    ctx.fill();
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = ink;
+    ctx.font = cardFont(800, 40);
+    ctx.fillText('notopened', left + 84, 101);
+
+    ctx.textBaseline = 'top';
+    ctx.font = cardFont(700, 26);
+    ctx.fillStyle = muted;
+    ctx.fillText('SAJU · FOUR PILLARS', left, 168);
+
+    /* Day Master */
+    ctx.font = cardFont(800, 120);
+    ctx.fillStyle = ink;
+    ctx.fillText(stem[0], left, 204);
+    const hanjaW = ctx.measureText(stem[0]).width;
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = cardFont(800, 58);
+    ctx.fillText(stem[1], left + hanjaW + 26, 300);
+    ctx.font = cardFont(600, 32);
+    ctx.fillStyle = muted;
+    ctx.fillText('Day Master · ' + stem[2], left + hanjaW + 26, 348);
+
+    ctx.textBaseline = 'top';
+    ctx.font = cardFont(600, 33);
+    ctx.fillStyle = ink;
+    cardWrap(ctx, dm.line || '', 1080 - left * 2, 3).forEach((line, i) => {
+      ctx.fillText(line, left, 384 + i * 46);
+    });
+
+    /* five elements */
+    cardRound(ctx, left, 566, 1080 - left * 2, 448, 30);
+    ctx.fillStyle = '#fffdf7';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(24, 57, 46, 0.10)';
+    cardRound(ctx, left, 566, 1080 - left * 2, 448, 30);
+    ctx.stroke();
+
+    ctx.font = cardFont(800, 30);
+    ctx.fillStyle = muted;
+    ctx.fillText('FIVE-ELEMENT BALANCE', left + 44, 602);
+
+    const barX = left + 44;
+    const barW = 1080 - left * 2 - 88;
+    let y = 646;
+    ELEMENTS.forEach(element => {
+      const count = balance[element] || 0;
+      const pct = total ? Math.round((count / total) * 100) : 0;
+      ctx.beginPath();
+      ctx.arc(barX + 9, y + 13, 9, 0, Math.PI * 2);
+      ctx.fillStyle = ELEMENT_META[element].color;
+      ctx.fill();
+      ctx.font = cardFont(700, 30);
+      ctx.fillStyle = ink;
+      ctx.fillText(element, barX + 30, y);
+      ctx.fillStyle = muted;
+      ctx.textAlign = 'right';
+      ctx.fillText(count + ' · ' + pct + '%', barX + barW, y);
+      ctx.textAlign = 'left';
+      const trackY = y + 36;
+      ctx.fillStyle = '#e5e7da';
+      cardRound(ctx, barX, trackY, barW, 12, 6);
+      ctx.fill();
+      if (pct > 0) {
+        const fillW = Math.max(14, Math.round(barW * (pct / 100)));
+        ctx.fillStyle = ELEMENT_META[element].color;
+        cardRound(ctx, barX, trackY, fillW, 12, 6);
+        ctx.fill();
+      }
+      y += 64;
+    });
+
+    ctx.font = cardFont(700, 30);
+    ctx.fillStyle = ink;
+    ctx.fillText('Strongest: ' + strong + '  ·  Thinnest: ' + weak, left + 44, 966);
+
+    /* one line of advice */
+    ctx.font = cardFont(700, 28);
+    ctx.fillStyle = muted;
+    ctx.fillText('ONE LINE', left, 1042);
+    ctx.font = cardFont(600, 32);
+    ctx.fillStyle = ink;
+    const adviceLine = 'Short on ' + weak + ': ' + advice.color + ', the number ' + advice.number + ', and ' + advice.habit + '.';
+    cardWrap(ctx, adviceLine, 1080 - left * 2, 3).forEach((line, i) => {
+      ctx.fillText(line, left, 1078 + i * 44);
+    });
+
+    /* footer */
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = cardFont(600, 30);
+    ctx.fillStyle = muted;
+    ctx.fillText('notopened.com/en/saju', 540, 1290);
+    ctx.textAlign = 'left';
+
+    return new Promise(resolve => {
+      canvas.toBlob(blob => resolve(blob), 'image/png');
+    });
+  }
+
+  function saveResultCard(btn, chart, balance, strong, weak, advice) {
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Drawing the card…';
+    const done = message => {
+      btn.disabled = false;
+      btn.textContent = label;
+      if (message) status.textContent = message;
+    };
+    buildSajuCard(chart, balance, strong, weak, advice).then(blob => {
+      if (!blob) { done('This browser could not build the image.'); return; }
+      let url = '';
+      try { url = URL.createObjectURL(blob); } catch (e) { done('This browser could not build the image.'); return; }
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'notopened-saju-card.png';
+      link.rel = 'noopener';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+      done('Saved a PNG card — the Day Master, the five-element counts and one line, never your birth date or hour.');
+    }).catch(() => {
+      done('Could not build the image. Try again in a moment.');
+    });
   }
 
   function readForm() {    const value = birthInput.value;

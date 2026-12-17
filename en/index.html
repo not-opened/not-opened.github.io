@@ -41,6 +41,40 @@
 .theme-hint strong{color:var(--ink)}
 .about-updated{margin:16px 0 0;font-size:.86rem;color:var(--muted)}
 </style>
+<style id="dq-r4-1218">/* 2026-12-18 새벽 4차: 영문 홈 'Today's 1 Korea question' — 날짜(KST)로만 문제가 정해지고, 고른 답은 저장·전송하지 않는다. */
+.daily-q{margin-top:22px;background:linear-gradient(160deg,#fffdf7,#f3f7ee);border-color:#e2d6b0}
+.dq-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin:0 0 6px;font-size:.75rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#8a6a06}
+.dq-eyebrow time{color:var(--muted);letter-spacing:0;text-transform:none;font-weight:650}
+.dq-eyebrow .dq-cat{color:var(--green);letter-spacing:.02em}
+.dq-eyebrow .dq-cat::before{content:'·';margin-right:6px;color:var(--muted);font-weight:400}
+.daily-q h2{font-size:clamp(1.12rem,4vw,1.5rem);line-height:1.34;margin:0 0 2px;letter-spacing:-.03em}
+.dq-lede{margin:0;color:var(--muted);font-size:.9rem}
+.dq-options{display:grid;gap:8px;margin:12px 0 0}
+.dq-opt{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:48px;padding:11px 13px;border:1px solid #c9d5c8;border-radius:12px;background:#fffdf7;color:var(--ink);font:inherit;font-size:.95rem;font-weight:675;line-height:1.42;text-align:left;cursor:pointer}
+.dq-opt:hover:not(:disabled),.dq-opt:focus-visible:not(:disabled){border-color:#47775c;background:#eef4e6}
+.dq-opt:disabled{cursor:default}
+.dq-num{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#e4eddf;color:var(--muted);font-size:.76rem;font-weight:800}
+.dq-opt.is-correct{border-color:#4d8968;background:#e7f5e8}
+.dq-opt.is-correct .dq-num{background:#4d8968;color:#fff}
+.dq-opt.is-wrong{border-color:#b7654e;background:#faece5}
+.dq-opt.is-wrong .dq-num{background:#b7654e;color:#fff}
+.dq-opt.is-muted{opacity:.62}
+.dq-feedback{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#eef3e8}
+.dq-feedback[hidden]{display:none}
+.dq-verdict{margin:0 0 6px;font-size:.95rem;font-weight:800;letter-spacing:-.01em}
+.dq-verdict.ok{color:#206b48}
+.dq-verdict.no{color:#9b341f}
+.dq-expl{margin:0;color:#2f4a3e;font-size:.9rem;line-height:1.6}
+.dq-guide{display:inline-flex;align-items:center;min-height:40px;margin-top:6px;color:#206b48;font-size:.88rem;font-weight:750;text-underline-offset:3px}
+.dq-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;padding-top:12px;border-top:1px solid #e2d6b0}
+.dq-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--green);color:#fff;font-size:.92rem;font-weight:800;text-decoration:none}
+.dq-cta:hover{filter:brightness(1.08)}
+.dq-note{color:var(--muted);font-size:.78rem;line-height:1.45}
+.dq-more{flex:1 1 13rem}
+.dq-more a{font-weight:750;color:var(--green)}
+@media(min-width:620px){.dq-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.dq-cta{white-space:normal;text-align:center;padding:6px 12px}}
+</style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <style id="hub-r2">/* 2026-12-07: Start-here path, today's pick, badges and desktop grid balance. */
 .start-here{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.85fr);gap:20px;align-items:start;margin-top:20px}
@@ -119,6 +153,18 @@
 <main class="wrap">
 <section class="hero" aria-labelledby="intro"><div class="hero-copy"><p class="eyebrow">A little more Korea</p><h1 id="intro">Explore Korea by playing</h1><p class="lede">Five Korea questions a day, 24 landmark photos with a hint when you need one, Janggi one move at a time, and 78 dream guides you can search.</p><div class="action-row"><a class="button gold" href="./daily/">Play the Daily Korea Quiz</a><a class="button gold" href="./guess-korea/?region=all24">Play all 24 photos</a></div></div><img src="./assets/wolji.webp" alt="Donggung Palace and Wolji Pond: a traditional Korean pavilion reflected in the water" fetchpriority="high" decoding="async"></section>
 <p class="credit">Cover photo: Bernard Gagnon, <a href="https://commons.wikimedia.org/wiki/File:Donggung_Palace_01.jpg">Wikimedia Commons (CC0)</a>.</p>
+<section class="route-section card daily-q" id="daily-question" aria-labelledby="dq-title">
+<p class="dq-eyebrow"><span>Today’s 1 Korea question</span><time id="dq-day">Today</time><span class="dq-cat" id="dq-cat">Food</span></p>
+<h2 id="dq-title">Loading today’s question…</h2>
+<p class="dq-lede">One question on Korean food, places, games and customs. Pick an answer to see the reason.</p>
+<div class="dq-options" id="dq-options" role="group" aria-labelledby="dq-title"></div>
+<div class="dq-feedback" id="dq-feedback" hidden aria-live="polite"></div>
+<div class="dq-foot">
+<a class="dq-cta" href="./guess-korea/">Guess all 24 landmarks <span aria-hidden="true">→</span></a>
+<span class="dq-note">A new question at midnight Korea time (KST). Your pick is not stored and nothing is sent anywhere.</span>
+</div>
+<p class="dq-note dq-more">Want a full set instead? <a href="./daily/">Five Korea questions a day →</a></p>
+</section>
 <section class="route-section card" id="resume" aria-labelledby="resume-title" hidden>
 <div class="route-title"><h2 id="resume-title">Pick up where you left off</h2><span class="subdued" id="resume-sub">This browser only</span></div>
 <ul class="resume-list" id="resume-list"></ul>
@@ -317,6 +363,142 @@
     shownIndex = (shownIndex + 1) % picks.length;
     render(picks[shownIndex]);
   });
+})();
+</script>
+
+<script>/* Today's 1 Korea question — the question is chosen by the Korean date alone. Nothing is sent to a server and the answer is not stored. */
+(function () {
+  var BANK = [
+    { c: 'Food', q: 'What does bibimbap literally mean?',
+      o: ['Mixed rice', 'Rice cake soup', 'Cold buckwheat noodles', 'Grilled marinated beef'], a: 0,
+      e: 'Bibim is “mixed” and bap is “cooked rice”. The bowl arrives with rice, vegetables, often beef and an egg, and you stir it with gochujang before eating.',
+      g: './guides/korean-etiquette/', gl: 'Read: Korean table manners and etiquette' },
+    { c: 'Food', q: 'Which ingredient gives kimchi its heat?',
+      o: ['Gochugaru, dried chilli flakes', 'Soy sauce', 'Sesame oil', 'Toasted seaweed'], a: 0,
+      e: 'Napa cabbage is salted first to draw out water, then rubbed with gochugaru, garlic, ginger and salted seafood. Lactic acid bacteria do the rest, slowly, in a cold jar.',
+      g: './guides/korean-etiquette/', gl: 'Read: what is on a Korean table' },
+    { c: 'Places', q: 'In which Seoul palace do you find the Gyeonghoeru pavilion?',
+      o: ['Gyeongbokgung', 'Changdeokgung', 'Deoksugung', 'Gyeonghuigung'], a: 0,
+      e: 'Gyeonghoeru stands on an island in a rectangular pond inside Gyeongbokgung, where the Joseon court held banquets. The two-storey hall is one of the most photographed buildings in Seoul.',
+      g: './guides/korea-places/', gl: 'Read: Gyeongbokgung and five more landmarks' },
+    { c: 'Places', q: 'Cheomseongdae, the oldest surviving observatory in East Asia, stands in which city?',
+      o: ['Gyeongju', 'Seoul', 'Andong', 'Jeonju'], a: 0,
+      e: 'Built in the 7th century during Queen Seondeok’s reign, the stone tower is stacked from cut granite in a bottle shape. It is one of the few observatories left from that era.',
+      g: './guides/korea-places/', gl: 'Read: Cheomseongdae and the Gyeongju sites' },
+    { c: 'Places', q: 'Seongsan Ilchulbong on Jeju is what kind of landform?',
+      o: ['A tuff cone from an underwater eruption', 'A limestone cave', 'A granite peak', 'A river delta'], a: 0,
+      e: 'The bowl-shaped hill rose from a shallow sea floor in a volcanic eruption about 5,000 years ago. The walk to the rim for sunrise takes about half an hour up stone steps.',
+      g: './guides/korea-places/', gl: 'Read: Seongsan Ilchulbong and Jeju' },
+    { c: 'Janggi', q: 'How many pieces does each side start with in janggi?',
+      o: ['16', '14', '18', '20'], a: 0,
+      e: 'Each player has 16: one king, two advisors, two elephants, two horses, two chariots, two cannons and five soldiers. The board is a 9 × 10 grid, the same as Chinese xiangqi.',
+      g: './guides/korean-board-games/', gl: 'Read: how janggi is played' },
+    { c: 'Janggi', q: 'Which janggi piece is never allowed to cross the river?',
+      o: ['The elephant', 'The horse', 'The cannon', 'The soldier'], a: 0,
+      e: 'The elephant stays on its own side, and the advisor never leaves the nine-point palace. The chariot, cannon, horse and soldier may all cross.',
+      g: './guides/korean-board-games/', gl: 'Read: the seven janggi pieces' },
+    { c: 'Baduk', q: 'How many points does a full-size baduk board have?',
+      o: ['361', '289', '324', '400'], a: 0,
+      e: 'Nineteen lines each way make 19 × 19 = 361 points, and stones are placed on the points, not in the squares. Most beginners start on a 9 × 9 board.',
+      g: './guides/korean-board-games/', gl: 'Read: baduk, chess and janggi together' },
+    { c: 'Zodiac', q: '2027 is the year of which animal in the Korean zodiac?',
+      o: ['The sheep (goat)', 'The horse', 'The dragon', 'The rooster'], a: 0,
+      e: 'The zodiac steps through twelve animals, and each one returns every twelve years. 2027 is a Sheep year; 2026 was the year of the horse.',
+      g: './guides/korean-zodiac/', gl: 'Read: the twelve animals and your sign' },
+    { c: 'Saju', q: 'When does the saju year begin?',
+      o: ['At Ipchun, around 4 February', 'On 1 January', 'On Lunar New Year’s Day', 'At the winter solstice'], a: 0,
+      e: 'In saju the year turns at Ipchun, the solar term in early February — not on 1 January and not at Seollal. Someone born on 20 January still belongs to the previous year’s animal.',
+      g: './guides/saju-basics/', gl: 'Read: how the four pillars are built' },
+    { c: 'Saju', q: 'What is the Day Master (ilgan) in a saju chart?',
+      o: ['The stem of the day pillar, read as the person’s core', 'The strongest element in the chart', 'The animal of the birth year', 'The hour of birth'], a: 0,
+      e: 'The upper character of the day pillar is the Day Master, and the other seven characters are read against it. There are ten, from Gap (yang wood) to Gye (yin water).',
+      g: './guides/saju-basics/', gl: 'Read: Day Master and the ten stems' },
+    { c: 'Etiquette', q: 'Is a tip expected at a Korean restaurant?',
+      o: ['No — the price on the menu is the full price', 'Yes, about 10%', 'Only at hotels', 'Only for groups of six or more'], a: 0,
+      e: 'Tipping is not part of ordinary Korean service; a taxi, café or restaurant bill is paid as printed. Leaving extra on the table can puzzle the staff rather than please them.',
+      g: './guides/korean-etiquette/', gl: 'Read: what is expected on a first visit' },
+    { c: 'Etiquette', q: 'How do you pour a drink for an older person at a Korean table?',
+      o: ['With both hands, or the right hand supported by the left', 'With one hand while looking away', 'Hand them the bottle to pour themselves', 'Only after they pour for you first'], a: 0,
+      e: 'Both hands — or the right hand with the left touching your forearm — is the polite way. When you are poured for, hold your glass with both hands and take a small sip.',
+      g: './guides/korean-etiquette/', gl: 'Read: greetings, age and table manners' },
+    { c: 'Culture', q: 'Which king is credited with creating hangul, the Korean alphabet?',
+      o: ['King Sejong', 'King Taejo', 'King Jeongjo', 'King Yeongjo'], a: 0,
+      e: 'Sejong’s scholars completed the script in 1443 and it was published in 1446. Hangul Day is 9 October, and the basic alphabet is 14 consonants and 10 vowels.',
+      g: './guides/', gl: 'Read: the guide library' },
+    { c: 'Dreams', q: 'In Korean dream lore, what does dreaming of a pig usually suggest?',
+      o: ['Money and good luck', 'A coming argument', 'Illness in the family', 'A long journey'], a: 0,
+      e: 'A pig is one of the classic luck symbols in Korean dream books, often read as money arriving. The guides note where the old sources disagree on the details.',
+      g: './guides/dream-interpretation/', gl: 'Read: how Korean dream interpretation works' },
+  ];
+  var weeks = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var title = document.getElementById('dq-title');
+  var opts = document.getElementById('dq-options');
+  var fb = document.getElementById('dq-feedback');
+  var cat = document.getElementById('dq-cat');
+  var day = document.getElementById('dq-day');
+  if (!title || !opts || !fb) return;
+
+  var now = new Date();
+  var kst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
+  var y = kst.getFullYear(), m = kst.getMonth(), d = kst.getDate();
+  var n = Math.floor(Date.UTC(y, m, d) / 86400000);
+  var item = BANK[((n % BANK.length) + BANK.length) % BANK.length];
+
+  if (day) {
+    day.textContent = weeks[kst.getDay()] + ', ' + d + ' ' + months[m];
+    day.setAttribute('datetime', y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + d).slice(-2));
+  }
+  if (cat) cat.textContent = item.c;
+  title.textContent = item.q;
+
+  var buttons = [];
+  item.o.forEach(function (text, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dq-opt';
+    var num = document.createElement('span');
+    num.className = 'dq-num';
+    num.textContent = String(i + 1);
+    num.setAttribute('aria-hidden', 'true');
+    var label = document.createElement('span');
+    label.className = 'dq-label';
+    label.textContent = text;
+    b.appendChild(num);
+    b.appendChild(label);
+    b.addEventListener('click', function () { answer(i, b); });
+    opts.appendChild(b);
+    buttons.push(b);
+  });
+
+  var answered = false;
+  function answer(picked, btn) {
+    if (answered) return;
+    answered = true;
+    var correct = picked === item.a;
+    buttons.forEach(function (b, i) {
+      b.disabled = true;
+      if (i === item.a) b.classList.add('is-correct');
+      else if (b === btn) b.classList.add('is-wrong');
+      else b.classList.add('is-muted');
+    });
+    var verdict = document.createElement('p');
+    verdict.className = 'dq-verdict ' + (correct ? 'ok' : 'no');
+    verdict.textContent = correct ? 'Correct.' : 'Not quite — the answer is “' + item.o[item.a] + '”.';
+    var expl = document.createElement('p');
+    expl.className = 'dq-expl';
+    expl.textContent = item.e;
+    var guide = document.createElement('a');
+    guide.className = 'dq-guide';
+    guide.href = item.g;
+    guide.textContent = item.gl + '\u00a0→';
+    fb.innerHTML = '';
+    fb.appendChild(verdict);
+    fb.appendChild(expl);
+    fb.appendChild(guide);
+    fb.hidden = false;
+    if (btn && btn.focus) btn.focus();
+  }
 })();
 </script>
 </body></html>
