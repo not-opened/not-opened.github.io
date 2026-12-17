@@ -205,3 +205,14 @@
 .dream-culture-steps{margin:8px 0 0;padding-left:1.2rem}
 .dream-culture-steps li{margin:8px 0;font-size:.95rem;line-height:1.6}
 @media(max-width:430px){.dream-culture{padding:15px 16px}.dream-culture h2{font-size:1.2rem}}
+
+/* 2026-12-18 새벽 5차: 여덟 상징 요약 섹션 */
+.dream-symbols{margin:2rem 0 0;padding:1.1rem 1.15rem;border:1px solid var(--line,#243a5a);border-radius:16px;background:rgba(19,34,58,.5)}
+.dream-symbols h2{margin:0 0 .5rem;font-size:1.12rem;line-height:1.35}
+.dream-symbols > p{margin:0 0 .8rem;font-size:.95rem;line-height:1.65}
+.dream-symbol-table{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dream-symbol-table table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.55}
+.dream-symbol-table caption{caption-side:top;text-align:left;font-size:.82rem;opacity:.75;padding:0 0 .45rem}
+.dream-symbol-table th,.dream-symbol-table td{border:1px solid rgba(157,176,205,.25);padding:.55rem .6rem;vertical-align:top;text-align:left}
+.dream-symbol-table th{background:rgba(250,204,21,.1);font-weight:750;white-space:nowrap}
+@media(max-width:520px){.dream-symbols{padding:.9rem}.dream-symbol-table table{font-size:.86rem}.dream-symbol-table th,.dream-symbol-table td{padding:.45rem .5rem}}
