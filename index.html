@@ -193,6 +193,37 @@
       .story-facts dd { margin:0; }
     }
     @media(max-width:330px) { .service-grid a { font-size:.90rem; } .story-copy { font-size:.9rem; } }
+
+    /* 2026-12-18 새벽 2차: 홈 '오늘의 1문제' — 날짜(KST)로만 문제가 정해지는 하루 한 문제 위젯 */
+    .daily-q { margin-top:18px; padding:clamp(14px,4vw,20px); border:1px solid rgba(250,204,21,.42); border-radius:18px; background:radial-gradient(ellipse at 108% -8%,rgba(250,204,21,.14),transparent 62%),var(--card); }
+    .dq-head { margin-bottom:10px; }
+    .dq-eyebrow { display:flex; flex-wrap:wrap; align-items:center; gap:4px 9px; margin:0 0 6px; font-size:.74rem; font-weight:800; letter-spacing:.02em; color:var(--gold); }
+    .dq-eyebrow time { color:var(--muted); font-weight:650; letter-spacing:0; }
+    .dq-eyebrow .dq-cat { color:#cfe0ff; font-weight:700; }
+    .dq-eyebrow .dq-cat::before { content:'·'; margin-inline-end:5px; color:var(--muted); font-weight:400; }
+    .daily-q h2 { font-size:clamp(1.05rem,3.7vw,1.24rem); line-height:1.4; letter-spacing:-.035em; }
+    .dq-options { display:grid; gap:7px; margin:12px 0 0; }
+    .dq-opt { display:flex; align-items:flex-start; gap:9px; width:100%; min-height:48px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:#131c30; color:var(--ink); font:inherit; font-size:.92rem; font-weight:650; line-height:1.42; text-align:left; cursor:pointer; transition:border-color .16s ease, background-color .16s ease; }
+    .dq-opt:hover:not(:disabled), .dq-opt:focus-visible:not(:disabled) { border-color:var(--gold); background:#17223a; }
+    .dq-opt:disabled { cursor:default; }
+    .dq-num { flex:none; display:grid; place-items:center; width:20px; height:20px; margin-top:1px; border-radius:50%; background:rgba(255,255,255,.08); color:var(--muted); font-size:.72rem; font-weight:800; }
+    .dq-opt.is-correct { border-color:#4ade80; background:rgba(74,222,128,.13); }
+    .dq-opt.is-correct .dq-num { background:#4ade80; color:#06240f; }
+    .dq-opt.is-wrong { border-color:#f87171; background:rgba(248,113,113,.13); }
+    .dq-opt.is-wrong .dq-num { background:#f87171; color:#2a0606; }
+    .dq-opt.is-muted { opacity:.62; }
+    .dq-feedback { margin-top:11px; padding:11px 13px; border:1px solid var(--line); border-radius:12px; background:#101a2c; }
+    .dq-feedback[hidden] { display:none; }
+    .dq-verdict { margin:0 0 5px; font-size:.92rem; font-weight:800; letter-spacing:-.02em; }
+    .dq-verdict.ok { color:#86efac; }
+    .dq-verdict.no { color:#fca5a5; }
+    .dq-expl { margin:0; color:#dbe4f3; font-size:.87rem; line-height:1.6; }
+    .dq-guide { display:inline-flex; align-items:center; min-height:40px; margin-top:5px; color:#ffe591; font-size:.84rem; font-weight:700; text-underline-offset:3px; }
+    .dq-foot { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-top:12px; padding-top:10px; border-top:1px solid rgba(250,204,21,.18); }
+    .dq-cta { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 15px; border-radius:11px; background:var(--gold); color:#1a1403; font-size:.9rem; font-weight:800; text-decoration:none; letter-spacing:-.02em; }
+    .dq-cta:hover { filter:brightness(1.05); }
+    .dq-note { color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media(min-width:600px) { .dq-options { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
@@ -270,8 +301,21 @@
         <ol class="recent-list" id="recent-list"></ol>
         <a class="recent-more" href="/today/">지난 카드 전체 보기 →</a>
       </section>
+
+      <section class="daily-q" id="daily-question" aria-labelledby="dq-title">
+        <div class="dq-head">
+          <p class="dq-eyebrow"><span>오늘의 1문제</span><time id="dq-day">오늘</time><span class="dq-cat" id="dq-cat">상식</span></p>
+          <h2 id="dq-title">오늘의 문제를 불러오는 중이에요.</h2>
+        </div>
+        <div class="dq-options" id="dq-options" role="group" aria-labelledby="dq-title"></div>
+        <div class="dq-feedback" id="dq-feedback" hidden aria-live="polite"></div>
+        <div class="dq-foot">
+          <a class="dq-cta" href="/quiz/">5문항 전체 도전하기 <span aria-hidden="true">→</span></a>
+          <span class="dq-note">한국 시간 자정에 새 문제로 바뀝니다 · 고른 답은 이 브라우저에만 남습니다</span>
+        </div>
+      </section>
       <section class="intro" aria-label="사이트 안내">
-        <p>홈에는 오늘의 카드 한 장, 바로 열기 여섯 칸과 무료 상담 한 줄, 오늘의 추천 한 판이 놓여 있어요. 카드는 하루 한 장씩 새로 올라가고, 칸을 누르면 그 코너가 바로 열립니다.</p>
+        <p>홈에는 오늘의 카드 한 장, 바로 열기 여섯 칸과 무료 상담 한 줄, 오늘의 추천 한 판, 그리고 하루 한 문제가 놓여 있어요. 카드와 문제는 하루에 하나씩 새로 바뀌고, 칸을 누르면 그 코너가 바로 열립니다.</p>
         <p>무엇부터 할지 고르기 어려우면 추천 한 판부터 눌러 보세요. 날짜로만 정해지고, ‘다른 코너 보기’를 누르면 나머지 코너도 볼 수 있습니다.</p>
       </section>
 
@@ -335,6 +379,131 @@
     <p class="foot-op">운영 notopened AI ENTERPRISE</p>
     </footer>
   </div>
+
+<script>/* 오늘의 1문제 — 한국 날짜로만 문제가 정해지고, 서버로 보내는 값은 없습니다. */
+(function () {
+  var BANK = [
+    { c: '한국사', q: '조선 시대에 훈민정음을 창제한 왕은 누구일까요?',
+      o: ['세종', '태조', '정조', '영조'], a: 0,
+      e: '세종은 1443년에 훈민정음을 만들고 1446년에 반포했습니다. 오늘날 한글의 뿌리이고, 한글날은 10월 9일입니다.' },
+    { c: '과학', q: '물이 가장 무거워지는(밀도가 가장 높은) 온도는 몇 도일까요?',
+      o: ['0℃', '4℃', '20℃', '100℃'], a: 1,
+      e: '물은 4℃에서 밀도가 가장 높고, 그 아래로 내려가면 다시 가벼워져 얼음이 물 위에 뜹니다. 그래서 겨울 호수는 표면부터 언다.' },
+    { c: '한국지리', q: '대한민국에서 가장 높은 산은 어디일까요?',
+      o: ['한라산', '지리산', '설악산', '태백산'], a: 0,
+      e: '제주도 가운데 솟은 한라산이 해발 1,947m로 가장 높습니다. 화산이 만든 산이라 정상에 백록담이 있습니다.' },
+    { c: '세계사', q: '프랑스 혁명이 시작된 해는 언제일까요?',
+      o: ['1492년', '1789년', '1914년', '1945년'], a: 1,
+      e: '1789년 파리 시민이 바스티유 감옥을 습격한 사건이 혁명의 출발점입니다. 왕정이 무너지고 공화정으로 넘어갔습니다.' },
+    { c: '한국문화', q: '태극기 네 모서리의 괘 가운데 하늘을 뜻하는 것은 무엇일까요?',
+      o: ['건(☰)', '곤(☷)', '감(☵)', '리(☲)'], a: 0,
+      e: '건은 하늘·봄·아버지를, 곤은 땅, 감은 물, 리는 불을 뜻합니다. 네 괘가 서로 마주 보도록 배치돼 있습니다.' },
+    { c: '과학', q: '높은 산에서 물이 100℃보다 낮은 온도에서 끓는 까닭은 무엇일까요?',
+      o: ['기압이 낮기 때문', '물의 양이 적기 때문', '산소가 많기 때문', '불꽃의 온도가 낮기 때문'], a: 0,
+      e: '끓는점은 액체의 증기압이 주변 기압과 같아지는 온도입니다. 기압이 낮은 산 위에서는 더 낮은 온도에서 끓어 라면이 설익습니다.' },
+    { c: '사자성어', q: '‘새옹지마’의 뜻으로 맞는 것은 무엇일까요?',
+      o: ['인생의 길흉화복은 예측하기 어렵다', '늙은이는 말을 타지 않는다', '새가 지나간 자리는 비어 있다', '한 번 간 사람은 돌아오지 않는다'], a: 0,
+      e: '변방의 노인이 잃은 말이 도리어 복을 가져왔다는 이야기에서 나온 말입니다. 좋은 일과 나쁜 일은 미리 알 수 없다는 뜻입니다.' },
+    { c: '세계사', q: '티그리스강과 유프라테스강 사이에서 일어난 고대 문명은 무엇일까요?',
+      o: ['메소포타미아 문명', '이집트 문명', '인더스 문명', '황허 문명'], a: 0,
+      e: '두 강 사이의 비옥한 땅에서 도시와 쐐기문자가 생겼습니다. 이집트는 나일강, 인더스는 인더스강, 황허 문명은 황허강 유역입니다.' },
+    { c: '한국사', q: '한글날은 언제일까요?',
+      o: ['10월 3일', '10월 9일', '5월 5일', '3월 1일'], a: 1,
+      e: '10월 9일은 훈민정음이 반포된 날을 기리는 한글날입니다. 10월 3일은 개천절, 3월 1일은 삼일절입니다.' },
+    { c: '과학', q: '얼음이 물에 뜨는 까닭은 무엇일까요?',
+      o: ['얼음의 밀도가 물보다 낮기 때문', '얼음이 물보다 차갑기 때문', '얼음에 공기가 가득하기 때문', '물의 표면장력 때문'], a: 0,
+      e: '물은 얼면서 부피가 약 9% 늘지만 질량은 그대로라 밀도가 낮아집니다. 그래서 같은 부피라면 물이 얼음보다 무겁습니다.' },
+    { c: '한국지리', q: '1년 중 낮이 가장 긴 날(하지)은 언제일까요?',
+      o: ['3월 21일경', '6월 21일경', '9월 23일경', '12월 22일경'], a: 1,
+      e: '하지는 6월 하순에 찾아와 낮이 가장 깁니다. 반대로 12월 22일경 동지는 낮이 가장 짧습니다.' },
+    { c: '속담·사자성어', q: '‘오리무중’의 뜻으로 맞는 것은 무엇일까요?',
+      o: ['안개 속에서 방향을 잡지 못함', '다섯 사람이 함께 길을 감', '새 떼가 숲으로 날아감', '물속 깊이 숨은 고기'], a: 0,
+      e: '짙은 안개가 다섯 겹으로 끼었다는 데서 나온 말입니다. 일이 어떻게 될지 가늠하기 어려운 상황을 가리킵니다.' },
+    { c: '과학', q: '지구에서 가장 가까운 별은 무엇일까요?',
+      o: ['태양', '북극성', '시리우스', '견우성'], a: 0,
+      e: '태양도 별입니다. 약 1억 5천만 km 떨어져 있고 빛이 오는 데 8분 20초쯤 걸립니다. 밤에 보이는 별은 모두 태양보다 아주 멉니다.' },
+    { c: '세계지리', q: '오스트레일리아의 수도는 어디일까요?',
+      o: ['캔버라', '시드니', '멜버른', '브리즈번'], a: 0,
+      e: '가장 큰 도시는 시드니지만 수도는 캔버라입니다. 시드니와 멜버른이 수도 자리를 다투자 그 사이에 새 도시를 세웠습니다.' },
+    { c: '한국문화', q: '김치가 익는 원리는 무엇일까요?',
+      o: ['유산균이 당을 젖산으로 바꾸는 발효', '공기와 만나 산화되는 것', '수분이 증발하는 것', '소금이 설탕으로 바뀌는 것'], a: 0,
+      e: '배추에 붙은 유산균이 당을 젖산으로 바꾸면서 신맛과 보존력이 생깁니다. 그래서 김치통은 낮은 온도에서 천천히 익히는 편이 좋습니다.' }
+  ]
+  var week = ['일', '월', '화', '수', '목', '금', '토']
+  var title = document.getElementById('dq-title')
+  var opts = document.getElementById('dq-options')
+  var fb = document.getElementById('dq-feedback')
+  var cat = document.getElementById('dq-cat')
+  if (!title || !opts || !fb) return
+
+  function kstDay() {
+    var now = new Date()
+    var kst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000)
+    return { y: kst.getFullYear(), m: kst.getMonth() + 1, d: kst.getDate(), w: kst.getDay(),
+      n: Math.floor(Date.UTC(kst.getFullYear(), kst.getMonth(), kst.getDate()) / 86400000) }
+  }
+
+  var today = kstDay()
+  var item = BANK[((today.n % BANK.length) + BANK.length) % BANK.length]
+
+  var day = document.getElementById('dq-day')
+  if (day) {
+    day.textContent = today.m + '월 ' + today.d + '일 (' + week[today.w] + ')'
+    day.setAttribute('datetime', today.y + '-' + ('0' + today.m).slice(-2) + '-' + ('0' + today.d).slice(-2))
+  }
+  if (cat) cat.textContent = item.c
+  title.textContent = item.q
+
+  var buttons = []
+  item.o.forEach(function (text, i) {
+    var b = document.createElement('button')
+    b.type = 'button'
+    b.className = 'dq-opt'
+    var num = document.createElement('span')
+    num.className = 'dq-num'
+    num.textContent = String(i + 1)
+    num.setAttribute('aria-hidden', 'true')
+    var label = document.createElement('span')
+    label.className = 'dq-label'
+    label.textContent = text
+    b.appendChild(num)
+    b.appendChild(label)
+    b.addEventListener('click', function () { answer(i, b) })
+    opts.appendChild(b)
+    buttons.push(b)
+  })
+
+  var answered = false
+  function answer(picked, btn) {
+    if (answered) return
+    answered = true
+    var correct = picked === item.a
+    buttons.forEach(function (b, i) {
+      b.disabled = true
+      if (i === item.a) b.classList.add('is-correct')
+      else if (b === btn) b.classList.add('is-wrong')
+      else b.classList.add('is-muted')
+    })
+    var verdict = document.createElement('p')
+    verdict.className = 'dq-verdict ' + (correct ? 'ok' : 'no')
+    verdict.textContent = correct ? '정답이에요! 🎉' : '아쉬워요. 정답은 ‘' + item.o[item.a] + '’ 이에요.'
+    var expl = document.createElement('p')
+    expl.className = 'dq-expl'
+    expl.textContent = item.e
+    var guide = document.createElement('a')
+    guide.className = 'dq-guide'
+    guide.href = '/quiz/guides/'
+    guide.textContent = '같은 갈래 해설 읽고 5문항 풀기 →'
+    fb.innerHTML = ''
+    fb.appendChild(verdict)
+    fb.appendChild(expl)
+    fb.appendChild(guide)
+    fb.hidden = false
+    if (btn && btn.focus) btn.focus()
+  }
+})();
+</script>
+
 <script>/* 오늘의 추천 한 판 — 한국 날짜로만 정해지고, 입력값이나 개인정보를 쓰지 않습니다. */
 (function () {
   var picks = [
