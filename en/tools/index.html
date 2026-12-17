@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Korean Phrase Cards &amp; Travel Calculators — Tax Refund and Sizes | notopened</title>
-<meta name="description" content="Seven situations of Korean phrase cards you can turn around and show to staff, with romanization, English meaning and a full-screen card. Plus two travel calculators: an estimate of the VAT you get back on a Korean purchase, and a converter for Korean shoe (mm) and clothing (85–115) sizes.">
+<meta name="description" content="Seven situations of Korean phrase cards you can turn around and show to staff, with romanization, English meaning and a full-screen card. Plus three travel calculators: an estimate of the VAT you get back on a Korean purchase, and a converter for Korean shoe (mm) and clothing (85–115) sizes.">
 <link rel="canonical" href="https://notopened.com/en/tools/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Korean phrase cards, tax refund estimate and size converter">
-<meta property="og:description" content="Turn your phone around instead of pronouncing it: 42 Korean cards for restaurants, taxis, pharmacies and shops, plus an allergy card builder, a tax refund estimate and a Korean size converter.">
+<meta property="og:title" content="Korean phrase cards, tax refund, size and currency converters">
+<meta property="og:description" content="Turn your phone around instead of pronouncing it: 42 Korean cards for restaurants, taxis, pharmacies and shops, plus an allergy card builder, a tax refund estimate, a Korean size converter and a won currency converter.">
 <meta property="og:url" content="https://notopened.com/en/tools/">
 <meta property="og:image" content="https://notopened.com/en/assets/share-default.jpg">
 <meta property="og:image:width" content="1200">
@@ -121,7 +121,7 @@
 <h1 class="page-title">Korean phrase cards to show, not say</h1>
 <p class="pc-lede">Pick a situation, then turn the phone around. Each card is one Korean sentence in large type, with the romanization and the English underneath — so you can show the counter what you mean, and still know what you just asked.</p>
 <nav class="pc-jumps" aria-label="On this page">
-<a href="#cards">The cards</a><a href="#build">Allergy &amp; spice card</a><a href="#how">How to use one</a><a href="#reading">Reading the romanization</a><a href="#refund">Tax refund</a><a href="#sizes">Korean sizes</a><a href="#quickref">Quick reference</a><a href="#faq">Questions</a><a href="#next">What next</a>
+<a href="#cards">The cards</a><a href="#build">Allergy &amp; spice card</a><a href="#how">How to use one</a><a href="#reading">Reading the romanization</a><a href="#refund">Tax refund</a><a href="#sizes">Korean sizes</a><a href="#money">Currency</a><a href="#quickref">Quick reference</a><a href="#faq">Questions</a><a href="#next">What next</a>
 </nav>
 
 <section id="cards" aria-labelledby="cards-h">
@@ -384,8 +384,71 @@
 <p class="pc-note"><strong>Try before you convert:</strong> Korean sizes are cut for a smaller frame than US or EU equivalents, and a converted size is a starting point, not a promise. In a shop, ask for <span lang="ko">입어봐도 돼요?</span> (may I try it on?) — fitting rooms are free and normal, and staff will bring another size without being asked twice.</p>
 </section>
 
+<section id="money" aria-labelledby="money-h">
+<h2 id="money-h">7. KRW currency quick converter</h2>
+<p>Every price in Korea is written in won, and the won number stops meaning much once it passes five digits. A restaurant sign says 18,000; the taxi meter says 12,400; the hotel bill says 340,000. The converter below turns those numbers into your own currency and back again, using <strong>a rate you supply</strong> — the one on your card statement, in your banking app, or at the counter in front of you. It is built this way on purpose: a live rate that is quietly a day old is worse than a rate you chose yourself.</p>
+<div class="calc-tabs" role="group" aria-label="Choose a currency">
+  <button type="button" class="cur-tab" data-cur="USD" aria-pressed="true">US dollar</button>
+  <button type="button" class="cur-tab" data-cur="JPY" aria-pressed="false">Japanese yen (per 100)</button>
+  <button type="button" class="cur-tab" data-cur="EUR" aria-pressed="false">Euro</button>
+  <button type="button" class="cur-tab" data-cur="CNY" aria-pressed="false">Chinese yuan</button>
+</div>
+<div class="calc-box">
+  <div class="calc-fields">
+    <div class="calc-field">
+      <label for="cur-rate" id="cur-rate-label">Example rate: won per US$1</label>
+      <input type="number" id="cur-rate" inputmode="decimal" min="0" step="0.01" value="1400" aria-describedby="cur-rate-hint">
+    </div>
+    <div class="calc-field">
+      <label for="cur-amount" id="cur-amount-label">Amount (US$)</label>
+      <input type="number" id="cur-amount" inputmode="decimal" min="0" step="any" placeholder="e.g. 120">
+    </div>
+  </div>
+  <p class="calc-note" id="cur-rate-hint">The rate is pre-filled with a rough example, not today’s market rate. Replace it with the rate your bank or card app shows before you rely on a number here.</p>
+  <div class="calc-tabs" role="group" aria-label="Direction">
+    <button type="button" id="cur-dir-out" aria-pressed="true">Currency → won</button>
+    <button type="button" id="cur-dir-in" aria-pressed="false">Won → currency</button>
+  </div>
+  <div class="calc-out">
+    <div class="calc-cell"><span id="cur-out-label">In won</span><strong id="cur-out">—</strong></div>
+    <div class="calc-cell"><span>At your rate</span><strong id="cur-rate-out">—</strong></div>
+  </div>
+  <div class="calc-chips" role="group" aria-label="Quick amounts in won">
+    <button type="button" data-won="1000">₩1,000</button>
+    <button type="button" data-won="5000">₩5,000</button>
+    <button type="button" data-won="10000">₩10,000</button>
+    <button type="button" data-won="30000">₩30,000</button>
+    <button type="button" data-won="50000">₩50,000</button>
+    <button type="button" data-won="100000">₩100,000</button>
+  </div>
+  <p class="calc-status" id="cur-status" role="status" aria-live="polite"></p>
+</div>
+<h3>Reading a won price without doing sums</h3>
+<p>Korean prices include VAT in the sticker price, so the number on the menu or the shelf is what you pay; there is no tax added at the till and no tip expected on top. The currency symbol is <strong>₩</strong>, written in front of the number. Notes come in 1,000, 5,000, 10,000 and 50,000 won; coins of 10, 50, 100 and 500 won still circulate, though most people pay by card and see coins rarely.</p>
+<p>The mental arithmetic that Korean shoppers use works in thousands. Drop three zeros, and you have the number in thousands of won: 18,000 becomes 18, and 340,000 becomes 340. Multiply that by your rate per 1,000 won and you have a price in your own currency before you reach for a phone. The quick chips above do the same job when the won amount is on the table and you only want the conversion.</p>
+<h3>Three different rates, and why they disagree</h3>
+<p>The number a converter shows is one rate; the number you actually pay is another. Four routes into won each add their own margin, and knowing roughly how wide that margin is tells you whether a counter is worth queueing at.</p>
+<div class="pc-table-scroll">
+<table>
+<caption class="sr">Typical cost of getting won, by route</caption>
+<thead><tr><th>Where you change money</th><th>What you tend to get</th><th>Worth knowing</th></tr></thead>
+<tbody>
+<tr><td>A card, paying in won</td><td>Close to the market rate, plus a network and issuer margin of roughly 1–2 %</td><td>The simplest option, and the one whose rate appears on your statement a day later. If a terminal offers to charge you in your own currency instead, decline — that “convenience” rate is usually worse.</td></tr>
+<tr><td>A bank counter in Korea</td><td>Roughly 1–2 % off the market rate for major currencies</td><td>Branches keep weekday hours and may ask for your passport. Better rates than the airport, worse than a card.</td></tr>
+<tr><td>A licensed private exchange counter</td><td>Often the narrowest margin for cash, especially in busy districts</td><td>Rates are posted at the window; compare two counters before committing a large amount.</td></tr>
+<tr><td>An airport or hotel desk</td><td>Commonly 5–8 % off the market rate, sometimes more at a hotel</td><td>Fine for the taxi fare you need on arrival, expensive for a week’s spending money.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The same logic explains why two travellers who each spent “the same” amount can end up with different bills. If your card’s margin is 1.5 % and a hotel counter’s is 7 %, the difference on a ₩500,000 cash withdrawal is around ₩27,500 — a decent meal, lost at a counter you passed on the way to the till.</p>
+<h3>Won, yen and yuan — the zeros that trip people up</h3>
+<p>Visitors from Japan are used to counting in hundreds of yen, and the habit carries over badly: 1,000 won is not “ten” of anything. Visitors from China meet the same trap with the yuan, which is worth a few hundred won rather than a few thousand. Both are why this converter shows the yen per <strong>100</strong> and the yuan per <strong>1</strong> — the units people actually see on a board — rather than pretending every currency has the same scale.</p>
+<p>Two habits make the numbers stick. First, learn one anchor price — a coffee, a subway ride, a convenience-store bottle of water — and compare new prices against it instead of converting every one. Second, when a price feels wrong, convert the <em>unit</em>, not the total: ₩4,500 for a coffee is only interesting once you know what ₩10,000 buys.</p>
+<p class="pc-note"><strong>Nothing here is stored.</strong> The rate and amounts you type stay in this browser tab: they are not saved to your device, not sent to a server and not placed in a link you could share. Close the tab and they are gone. This is an estimate for planning, not a financial quote, and it does not replace the rate your bank actually applies.</p>
+</section>
+
 <section id="quickref" aria-labelledby="quickref-h">
-<h2 id="quickref-h">7. Korea travel quick reference</h2>
+<h2 id="quickref-h">8. Korea travel quick reference</h2>
 <p>Everything below is the small print of a Korean trip — the things nobody puts on a postcard and every visitor eventually asks at a counter. It sits here, next to the phrase cards, because most of it is easier to show than to say.</p>
 
 <h3>Power and plugs</h3>
@@ -424,7 +487,7 @@
 </section>
 
 <section class="pc-faq" id="faq" aria-labelledby="faq-h">
-<h2 id="faq-h">8. Questions about the cards and the calculators</h2>
+<h2 id="faq-h">9. Questions about the cards and the calculators</h2>
 <details><summary>Is it rude to show my phone instead of speaking?</summary><p>No. Korea runs on screens — menus are on tablets, orders go through kiosks, and staff are used to a phone held up with a translation on it. What reads as rude is impatience, not the phone: wait for the person to look up, then show the card.</p></details>
 <details><summary>Can I just read the Korean out loud?</summary><p>You can, and people will usually work it out — but the romanization is a guide, not a script. Korean has no stress accent and several sounds English does not use, so a sentence read aloud can land as a different word. Showing the card removes that risk; saying the one key word (allergy, card, receipt) alongside it is the polite middle.</p></details>
 <details><summary>Does the allergy card cover every ingredient?</summary><p>No, and no card can. Korea requires packaged food to list a set of 19 allergens — eggs, milk, buckwheat, peanut, soy, wheat, mackerel, crab, shrimp, pork, peach, tomato, sulphites, walnut, chicken, beef, squid, clams (oyster, abalone, mussel) and pine nut — but restaurant dishes carry no such label, and almonds, cashews, sesame and many other triggers are outside that list. The card starts the conversation; the kitchen’s answer is what you rely on.</p></details>
@@ -433,10 +496,12 @@
 <details><summary>Can I use the cards without a connection?</summary><p>The page has to load once; after that the cards you have already opened keep working in the same tab. Before a flight or a subway ride, open the card you expect to need and take a screenshot — that copy lives in your photos with no connection at all. Nothing you tick in the card builder is sent anywhere or saved after you close the tab.</p></details>
 <details><summary>Do I get the VAT back on everything I buy?</summary><p>No. Only goods bought in a shop with a “Tax Free” sign, taken out of Korea within three months, and claimed with a passport. Services, meals eaten on the spot, and anything shipped home are excluded, and a shop with no tax-free sign cannot issue the paperwork however much you spend. The estimate above is the cash back after the operator’s fee, which is why it lands near 7–8 % of the price rather than the full 10 % VAT.</p></details>
 <details><summary>Can I trust a converted shoe size?</summary><p>As a starting point, yes; as a promise, no. Korean shoe sizes are the foot length in millimetres, which is more honest than a US number, but the last a brand uses still decides the fit — a 265 in one brand can feel like a 270 in another. Measure your foot in mm, add 5–10 mm, and treat the EU and US numbers as labels to compare in the shop rather than a fixed truth.</p></details>
+<details><summary>Where does the currency rate come from?</summary><p>From you. The box opens with a rough example rate so it is never empty, but nothing on the page fetches a live quote — type the rate your bank, card app or exchange counter is showing and the conversion uses exactly that. That is deliberate: a rate presented as live is often a cached snapshot from earlier in the day, and a number you chose is one you can check. The rate and the amounts you type stay in the tab and are not saved.</p></details>
+
 </section>
 
 <section id="next" aria-labelledby="next-h">
-<h2 id="next-h">9. Where to go next</h2>
+<h2 id="next-h">10. Where to go next</h2>
 <div class="pc-next">
 <a href="../guides/korean-holidays/"><strong>Korean holidays &amp; lunar dates</strong><small>Seollal and Chuseok dates, substitute holidays and lucky moving days.</small></a>
 <a href="../travel/"><strong>Korea travel hub</strong><small>Arrival, transit, money and a pre-flight checklist for your first trip.</small></a>
@@ -480,7 +545,7 @@
   </nav>
 </footer>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Korean Phrase Cards and Travel Calculators","description":"Korean phrase cards for travellers in seven situations — restaurant, café, taxi, pharmacy, shopping, hotel and emergency — with romanization and English meaning, a full-screen card view, an allergy and spice card builder, plus a Korea travel tax refund estimate and a Korean shoe and clothing size converter.","inLanguage":"en","url":"https://notopened.com/en/tools/","isPartOf":{"@type":"WebSite","name":"notopened","url":"https://notopened.com/en/"},"datePublished":"2026-12-17","dateModified":"2026-12-18"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it rude to show my phone instead of speaking?","acceptedAnswer":{"@type":"Answer","text":"No. Korea runs on screens — menus are on tablets, orders go through kiosks, and staff are used to a phone held up with a translation on it. What reads as rude is impatience, not the phone: wait for the person to look up, then show the card."}},{"@type":"Question","name":"Can I just read the Korean out loud?","acceptedAnswer":{"@type":"Answer","text":"You can, and people will usually work it out, but the romanization is a guide rather than a script. Korean has no stress accent and several sounds English does not use, so a sentence read aloud can land as a different word. Showing the card removes that risk; saying the one key word — allergy, card, receipt — alongside it is the polite middle."}},{"@type":"Question","name":"Does the allergy card cover every ingredient?","acceptedAnswer":{"@type":"Answer","text":"No, and no card can. Korea requires packaged food to list a set of 19 allergens — eggs, milk, buckwheat, peanut, soy, wheat, mackerel, crab, shrimp, pork, peach, tomato, sulphites, walnut, chicken, beef, squid, clams and pine nut — but restaurant dishes carry no such label, and almonds, cashews, sesame and many other triggers sit outside that list. The card starts the conversation; the kitchen's answer is what you rely on."}},{"@type":"Question","name":"What does less spicy actually get me?","acceptedAnswer":{"@type":"Answer","text":"Less than you expect. Asking for less spicy (deol maepge) asks the kitchen to pull back, and many dishes are still hot by a visitor's standard because the chilli paste is part of the recipe. If you need it truly mild, ask for the spicy sauce on the side (maeun yangnyeom-eun ttaro juseyo) and order a dish that is not built on chilli paste — grilled meat, steamed dishes, soups with a clear broth."}},{"@type":"Question","name":"How do I pay, and should I tip?","acceptedAnswer":{"@type":"Answer","text":"Pay at the counter on the way out at most restaurants and cafés, and with a card almost everywhere; there is no tipping culture, and the menu price is what you pay. If a terminal offers to charge you in your home currency, choose won (KRW)."}},{"@type":"Question","name":"Can I use the cards without a connection?","acceptedAnswer":{"@type":"Answer","text":"The page has to load once; after that the cards already opened keep working in the same tab. Before a flight or a subway ride, open the card you expect to need and take a screenshot — that copy lives in your photos with no connection at all. Nothing ticked in the card builder is sent anywhere or saved after the tab closes."}},{"@type":"Question","name":"Do I get the VAT back on everything I buy?","acceptedAnswer":{"@type":"Answer","text":"No. Only goods bought in a shop with a Tax Free sign, taken out of Korea within three months, and claimed with a passport. Services, meals eaten on the spot and anything shipped home are excluded, and a shop without the sign cannot issue the paperwork. The estimate on this page is the cash back after the processing fee, which is why it lands near 7 to 8 percent of the price rather than the full 10 percent VAT."}},{"@type":"Question","name":"Can I trust a converted shoe size?","acceptedAnswer":{"@type":"Answer","text":"As a starting point, yes; as a promise, no. Korean shoe sizes are the foot length in millimetres, which is more honest than a US number, but the last a brand uses still decides the fit. Measure your foot in mm, add 5 to 10 mm, and treat the EU and US numbers as labels to compare in the shop rather than a fixed truth."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Korean Phrase Cards and Travel Calculators","description":"Korean phrase cards for travellers in seven situations — restaurant, café, taxi, pharmacy, shopping, hotel and emergency — with romanization and English meaning, a full-screen card view, an allergy and spice card builder, plus a Korea travel tax refund estimate and a Korean shoe and clothing size converter.","inLanguage":"en","url":"https://notopened.com/en/tools/","isPartOf":{"@type":"WebSite","name":"notopened","url":"https://notopened.com/en/"},"datePublished":"2026-12-17","dateModified":"2026-12-18"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it rude to show my phone instead of speaking?","acceptedAnswer":{"@type":"Answer","text":"No. Korea runs on screens — menus are on tablets, orders go through kiosks, and staff are used to a phone held up with a translation on it. What reads as rude is impatience, not the phone: wait for the person to look up, then show the card."}},{"@type":"Question","name":"Can I just read the Korean out loud?","acceptedAnswer":{"@type":"Answer","text":"You can, and people will usually work it out, but the romanization is a guide rather than a script. Korean has no stress accent and several sounds English does not use, so a sentence read aloud can land as a different word. Showing the card removes that risk; saying the one key word — allergy, card, receipt — alongside it is the polite middle."}},{"@type":"Question","name":"Does the allergy card cover every ingredient?","acceptedAnswer":{"@type":"Answer","text":"No, and no card can. Korea requires packaged food to list a set of 19 allergens — eggs, milk, buckwheat, peanut, soy, wheat, mackerel, crab, shrimp, pork, peach, tomato, sulphites, walnut, chicken, beef, squid, clams and pine nut — but restaurant dishes carry no such label, and almonds, cashews, sesame and many other triggers sit outside that list. The card starts the conversation; the kitchen's answer is what you rely on."}},{"@type":"Question","name":"What does less spicy actually get me?","acceptedAnswer":{"@type":"Answer","text":"Less than you expect. Asking for less spicy (deol maepge) asks the kitchen to pull back, and many dishes are still hot by a visitor's standard because the chilli paste is part of the recipe. If you need it truly mild, ask for the spicy sauce on the side (maeun yangnyeom-eun ttaro juseyo) and order a dish that is not built on chilli paste — grilled meat, steamed dishes, soups with a clear broth."}},{"@type":"Question","name":"How do I pay, and should I tip?","acceptedAnswer":{"@type":"Answer","text":"Pay at the counter on the way out at most restaurants and cafés, and with a card almost everywhere; there is no tipping culture, and the menu price is what you pay. If a terminal offers to charge you in your home currency, choose won (KRW)."}},{"@type":"Question","name":"Can I use the cards without a connection?","acceptedAnswer":{"@type":"Answer","text":"The page has to load once; after that the cards already opened keep working in the same tab. Before a flight or a subway ride, open the card you expect to need and take a screenshot — that copy lives in your photos with no connection at all. Nothing ticked in the card builder is sent anywhere or saved after the tab closes."}},{"@type":"Question","name":"Do I get the VAT back on everything I buy?","acceptedAnswer":{"@type":"Answer","text":"No. Only goods bought in a shop with a Tax Free sign, taken out of Korea within three months, and claimed with a passport. Services, meals eaten on the spot and anything shipped home are excluded, and a shop without the sign cannot issue the paperwork. The estimate on this page is the cash back after the processing fee, which is why it lands near 7 to 8 percent of the price rather than the full 10 percent VAT."}},{"@type":"Question","name":"Can I trust a converted shoe size?","acceptedAnswer":{"@type":"Answer","text":"As a starting point, yes; as a promise, no. Korean shoe sizes are the foot length in millimetres, which is more honest than a US number, but the last a brand uses still decides the fit. Measure your foot in mm, add 5 to 10 mm, and treat the EU and US numbers as labels to compare in the shop rather than a fixed truth."}},{"@type":"Question","name":"Where does the currency rate come from?","acceptedAnswer":{"@type":"Answer","text":"From you. The box opens with a rough example rate so it is never empty, but nothing on the page fetches a live quote — type the rate your bank, card app or exchange counter is showing and the conversion uses exactly that. That is deliberate: a rate presented as live is often a cached snapshot from earlier in the day, and a number you chose is one you can check. The rate and the amounts you type stay in the tab and are not saved."}}]}]}
 </script>
 <script>
 (function(){
@@ -781,6 +846,91 @@
 
   fillSizes();
   if (!mmEl.value) { mmEl.value = '265'; shoe(); }
+})();
+</script>
+<script>
+/* 2026-12-18 새벽 8차 — KRW currency quick converter: the reader supplies the rate, nothing is stored */
+(function () {
+  'use strict';
+  var CUR = {
+    USD: { unit: 1, def: '1400', amt: 'Amount (US$)', rate: 'Example rate: won per US$1', per: 'US$1', word: 'US$' },
+    JPY: { unit: 100, def: '950', amt: 'Amount (yen)', rate: 'Example rate: won per ¥100', per: '¥100', word: 'yen' },
+    EUR: { unit: 1, def: '1500', amt: 'Amount (EUR)', rate: 'Example rate: won per €1', per: '€1', word: 'EUR' },
+    CNY: { unit: 1, def: '195', amt: 'Amount (CNY)', rate: 'Example rate: won per CN¥1', per: 'CN¥1', word: 'CNY' }
+  };
+  var SYM = { USD: 'US$', JPY: '¥', EUR: '€', CNY: 'CN¥' };
+  var amountEl = byId('cur-amount'), rateEl = byId('cur-rate');
+  if (!amountEl || !rateEl) { return; }
+  var amountLabel = byId('cur-amount-label'), rateLabel = byId('cur-rate-label');
+  var outEl = byId('cur-out'), outLabel = byId('cur-out-label'), rateOut = byId('cur-rate-out');
+  var statusEl = byId('cur-status');
+  var dirOut = byId('cur-dir-out'), dirIn = byId('cur-dir-in');
+  var tabs = [].slice.call(document.querySelectorAll('.cur-tab'));
+  var cur = 'USD', dir = 'out';
+
+  function byId(id) { return document.getElementById(id); }
+  function num(el) {
+    var v = el.value.replace(/[^0-9.]/g, '');
+    var n = parseFloat(v);
+    return isNaN(n) || n < 0 ? 0 : n;
+  }
+  function won(n) { return '₩' + Math.round(n).toLocaleString('en-US'); }
+  function foreign(n, code) {
+    return SYM[code] + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function render() {
+    var meta = CUR[cur], rate = num(rateEl), amount = num(amountEl);
+    amountLabel.textContent = dir === 'in' ? 'Amount (won)' : meta.amt;
+    rateLabel.textContent = meta.rate;
+    dirOut.setAttribute('aria-pressed', dir === 'out' ? 'true' : 'false');
+    dirIn.setAttribute('aria-pressed', dir === 'in' ? 'true' : 'false');
+    tabs.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cur') === cur ? 'true' : 'false'); });
+    rateOut.textContent = rate > 0 ? meta.per + ' = ' + won(rate) : '—';
+
+    if (rate <= 0) {
+      outEl.textContent = '—'; outLabel.textContent = dir === 'in' ? 'In currency' : 'In won';
+      statusEl.textContent = 'Type the rate you want to use — for example the one in your banking app.';
+      return;
+    }
+    if (!amount) {
+      outEl.textContent = '—'; outLabel.textContent = dir === 'in' ? 'In currency' : 'In won';
+      statusEl.textContent = '';
+      return;
+    }
+    if (dir === 'out') {
+      outLabel.textContent = 'In won';
+      outEl.textContent = won(amount * rate / meta.unit);
+      statusEl.textContent = won(amount * rate / meta.unit) + ' for ' + amount.toLocaleString('en-US') + ' ' + meta.word + ' at ' + won(rate) + ' per ' + meta.per + '.';
+    } else {
+      outLabel.textContent = 'In currency';
+      outEl.textContent = foreign(amount * meta.unit / rate, cur);
+      statusEl.textContent = won(amount) + ' at ' + won(rate) + ' per ' + meta.per + '.';
+    }
+  }
+
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      cur = b.getAttribute('data-cur');
+      rateEl.value = CUR[cur].def;
+      render();
+    });
+  });
+  dirOut.addEventListener('click', function () { dir = 'out'; render(); });
+  dirIn.addEventListener('click', function () { dir = 'in'; render(); });
+  [].forEach.call(document.querySelectorAll('.calc-chips [data-won]'), function (b) {
+    b.addEventListener('click', function () {
+      dir = 'in';
+      amountEl.value = b.getAttribute('data-won');
+      render();
+    });
+  });
+  amountEl.addEventListener('input', render);
+  rateEl.addEventListener('input', render);
+
+  /* One worked example so the box is never empty on arrival. */
+  amountEl.value = '100';
+  render();
 })();
 </script>
 </body>
