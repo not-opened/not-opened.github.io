@@ -59,6 +59,7 @@
   const status = document.getElementById('mbti-status');
   const share = document.getElementById('mbti-share');
   const copy = document.getElementById('mbti-copy');
+  const saveBtn = document.getElementById('mbti-save');
   if (!mySelect || !otherSelect) return;
 
   for (const key of TYPE_KEYS) {
@@ -331,6 +332,7 @@
       status.textContent = 'Choose both types to see the pairing.';
       share.hidden = true;
       if (copy) copy.hidden = true;
+      if (saveBtn) saveBtn.hidden = true;
       return;
     }
     const { same, grade, tier } = score(a, b);
@@ -402,6 +404,7 @@
 
     result.replaceChildren();
     result.hidden = false;
+    if (saveBtn) saveBtn.hidden = false;
     if (openedFromLink) { result.append(sharedNote(a, b)); openedFromLink = false; }
 
     const head = el('div', 'mbti-pair-head');
@@ -511,6 +514,224 @@
 
   mySelect.addEventListener('change', () => { markPairChips(); render(); });
   otherSelect.addEventListener('change', () => { markPairChips(); render(); });
+
+  /* Result card image: type codes, score and one line each.
+     Only the two four-letter codes and the tier text are drawn — no birth data,
+     no link parameters and nothing the visitor typed. */
+  function cardFont(weight, size) {
+    return weight + ' ' + size + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", Roboto, sans-serif';
+  }
+  function cardRound(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function wrapLines(ctx, text, maxWidth, maxLines) {
+    const words = String(text || '').split(/\s+/);
+    const lines = [];
+    let line = '';
+    words.forEach(function (w) {
+      const next = line ? line + ' ' + w : w;
+      if (line && ctx.measureText(next).width > maxWidth) {
+        lines.push(line);
+        line = w;
+      } else {
+        line = next;
+      }
+    });
+    if (line) lines.push(line);
+    const limit = maxLines || 3;
+    if (lines.length > limit) {
+      const kept = lines.slice(0, limit);
+      kept[limit - 1] = kept[limit - 1].replace(/[\s,.;:—–-]+$/, '') + '…';
+      return kept;
+    }
+    return lines;
+  }
+
+  function buildResultCard(a, b) {
+    const info = score(a, b);
+    const grade = info.grade;
+    const tier = info.tier;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const ctx = canvas.getContext('2d');
+    const left = 76;
+    const ink = '#16241d';
+    const muted = '#5b6b60';
+    const tierColor = ['#1f6b4a', '#276a4c', '#7d6a1f', '#a4552d', '#8a4a33'][tier] || '#1f6b4a';
+
+    ctx.fillStyle = '#f6f5ee';
+    ctx.fillRect(0, 0, 1080, 1350);
+    const wash = ctx.createRadialGradient(540, 0, 60, 540, 0, 760);
+    wash.addColorStop(0, 'rgba(47, 107, 79, 0.16)');
+    wash.addColorStop(1, 'rgba(47, 107, 79, 0)');
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, 1080, 620);
+
+    /* brand row */
+    cardRound(ctx, left, 68, 66, 66, 18);
+    ctx.fillStyle = '#facc15';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(left + 26, 86);
+    ctx.lineTo(left + 26, 116);
+    ctx.lineTo(left + 50, 101);
+    ctx.closePath();
+    ctx.fillStyle = '#0b1220';
+    ctx.fill();
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = ink;
+    ctx.font = cardFont(800, 40);
+    ctx.fillText('notopened', left + 84, 101);
+
+    ctx.textBaseline = 'top';
+    ctx.font = cardFont(800, 62);
+    ctx.fillStyle = ink;
+    ctx.fillText('MBTI pairing', left, 182);
+    ctx.font = cardFont(600, 30);
+    ctx.fillStyle = muted;
+    ctx.fillText('A conversation prompt, not a test result', left, 262);
+
+    /* score block */
+    cardRound(ctx, left, 330, 1080 - left * 2, 250, 28);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(22, 36, 29, 0.10)';
+    cardRound(ctx, left, 330, 1080 - left * 2, 250, 28);
+    ctx.stroke();
+
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = ink;
+    ctx.font = cardFont(800, 76);
+    ctx.fillText(a + ' + ' + b, left + 40, 420);
+    ctx.font = cardFont(800, 108);
+    ctx.fillStyle = tierColor;
+    ctx.fillText(String(grade[0]), left + 40, 520);
+    const numW = ctx.measureText(String(grade[0])).width;
+    ctx.font = cardFont(600, 36);
+    ctx.fillStyle = muted;
+    ctx.fillText('/ 100', left + 52 + numW, 532);
+    const badgeText = grade[1];
+    ctx.font = cardFont(800, 40);
+    const bw = ctx.measureText(badgeText).width + 72;
+    cardRound(ctx, 1080 - left - 40 - bw, 486, bw, 78, 39);
+    ctx.fillStyle = 'rgba(47, 107, 79, 0.10)';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = tierColor;
+    cardRound(ctx, 1080 - left - 40 - bw, 486, bw, 78, 39);
+    ctx.stroke();
+    ctx.fillStyle = tierColor;
+    ctx.textBaseline = 'middle';
+    ctx.fillText(badgeText, 1080 - left - 40 - bw + 36, 526);
+
+    /* two type cards */
+    let y = 618;
+    const cardW = (1080 - left * 2 - 24) / 2;
+    [a, b].forEach(function (t, i) {
+      const x = left + i * (cardW + 24);
+      cardRound(ctx, x, y, cardW, 412, 26);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(22, 36, 29, 0.10)';
+      cardRound(ctx, x, y, cardW, 412, 26);
+      ctx.stroke();
+
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#1f6b4a';
+      ctx.font = cardFont(800, 64);
+      ctx.fillText(t, x + 32, y + 34);
+
+      ctx.fillStyle = ink;
+      ctx.font = cardFont(700, 34);
+      wrapLines(ctx, TYPES[t][0], cardW - 64, 2).forEach(function (line, n) {
+        ctx.fillText(line, x + 32, y + 126 + n * 44);
+      });
+
+      ctx.fillStyle = muted;
+      ctx.font = cardFont(500, 31);
+      wrapLines(ctx, TYPES[t][1], cardW - 64, 5).forEach(function (line, n) {
+        ctx.fillText(line, x + 32, y + 226 + n * 42);
+      });
+
+      ctx.font = cardFont(700, 28);
+      let chipX = x + 32;
+      const chipY = y + 348;
+      TYPE_TAGS[t].forEach(function (tag) {
+        const tw = ctx.measureText(tag).width + 40;
+        if (chipX + tw > x + cardW - 32) return;
+        cardRound(ctx, chipX, chipY, tw, 52, 26);
+        ctx.fillStyle = 'rgba(47, 107, 79, 0.10)';
+        ctx.fill();
+        ctx.fillStyle = '#1f6b4a';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tag, chipX + 20, chipY + 27);
+        ctx.textBaseline = 'top';
+        chipX += tw + 10;
+      });
+    });
+
+    /* one line under the cards */
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = ink;
+    ctx.font = cardFont(600, 30);
+    wrapLines(ctx, oneLineFor(a, b), 1080 - left * 2, 4).forEach(function (line, n) {
+      ctx.fillText(line, left, 1064 + n * 42);
+    });
+
+    /* footer */
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = cardFont(600, 30);
+    ctx.fillStyle = muted;
+    ctx.fillText('notopened.com/en/mbti', 540, 1290);
+
+    return new Promise(function (resolve) {
+      canvas.toBlob(function (blob) { resolve(blob); }, 'image/png');
+    });
+  }
+
+  function saveResultCard() {
+    const a = mySelect.value, b = otherSelect.value;
+    if (!a || !b) return;
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Drawing the card…';
+    }
+    const done = function (msg) {
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save result card (PNG)';
+      }
+      if (msg) status.textContent = msg;
+    };
+    buildResultCard(a, b).then(function (blob) {
+      if (!blob) { done('This browser could not build the image.'); return; }
+      let url = '';
+      try { url = URL.createObjectURL(blob); } catch (e) { done('This browser could not build the image.'); return; }
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'notopened-mbti-' + a + '-' + b + '.png';
+      link.rel = 'noopener';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+      done('Saved a PNG of the pairing card — it holds the two type codes only.');
+    }).catch(function () {
+      done('Could not build the image. Try again in a moment.');
+    });
+  }
+
   if (copy) copy.addEventListener('click', async () => {
     const a = mySelect.value, b = otherSelect.value;
     if (!a || !b) return;
@@ -545,6 +766,7 @@
     }
   });
   const example = document.getElementById('mbti-example');
+  if (saveBtn) saveBtn.addEventListener('click', saveResultCard);
   if (example) example.addEventListener('click', () => {
     mySelect.value = 'ENFP';
     otherSelect.value = 'INTJ';
