@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Korean Phrase Cards &amp; Travel Calculators — Tax Refund and Sizes | notopened</title>
-<meta name="description" content="Seven situations of Korean phrase cards you can turn around and show to staff, with romanization, English meaning and a full-screen card. Plus three travel calculators: an estimate of the VAT you get back on a Korean purchase, and a converter for Korean shoe (mm) and clothing (85–115) sizes.">
+<title>Korean Phrase Cards &amp; Travel Calculators — Transit, Tipping, Tax Refund | notopened</title>
+<meta name="description" content="Seven situations of Korean phrase cards you can turn around and show to staff, with romanization, English meaning and a full-screen card. Plus Korea travel calculators: a transit card and tipping quick calculator (T-money or Climate Card, bill splitter), a VAT tax refund estimate, a Korean shoe and clothing size converter and a won currency converter.">
 <link rel="canonical" href="https://notopened.com/en/tools/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Korean phrase cards, tax refund, size and currency converters">
-<meta property="og:description" content="Turn your phone around instead of pronouncing it: 42 Korean cards for restaurants, taxis, pharmacies and shops, plus an allergy card builder, a tax refund estimate, a Korean size converter and a won currency converter.">
+<meta property="og:title" content="Korean phrase cards, transit, tipping, tax refund and size calculators">
+<meta property="og:description" content="Turn your phone around instead of pronouncing it: 42 Korean cards for restaurants, taxis, pharmacies and shops, plus an allergy card builder, a transit card and tipping calculator, a tax refund estimate, a Korean size converter and a won currency converter.">
 <meta property="og:url" content="https://notopened.com/en/tools/">
 <meta property="og:image" content="https://notopened.com/en/assets/share-default.jpg">
 <meta property="og:image:width" content="1200">
@@ -112,6 +112,10 @@
 .pc-page .calc-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
 .pc-page .calc-tabs button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font-size:.9rem;font-weight:750;cursor:pointer;font-family:inherit}
 .pc-page .calc-tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+
+.pc-page .ts-fields{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.pc-page .ts-fields{grid-template-columns:1fr 1fr}.pc-page .ts-fields .calc-field:last-child{grid-column:1 / -1}}
+.pc-page .calc-box h3{margin:0;font-size:1rem;letter-spacing:-.01em}
 </style>
 </head>
 <body class="pc-page">
@@ -121,7 +125,7 @@
 <h1 class="page-title">Korean phrase cards to show, not say</h1>
 <p class="pc-lede">Pick a situation, then turn the phone around. Each card is one Korean sentence in large type, with the romanization and the English underneath — so you can show the counter what you mean, and still know what you just asked.</p>
 <nav class="pc-jumps" aria-label="On this page">
-<a href="#cards">The cards</a><a href="#build">Allergy &amp; spice card</a><a href="#how">How to use one</a><a href="#reading">Reading the romanization</a><a href="#refund">Tax refund</a><a href="#sizes">Korean sizes</a><a href="#money">Currency</a><a href="#quickref">Quick reference</a><a href="#faq">Questions</a><a href="#next">What next</a>
+<a href="#cards">The cards</a><a href="#build">Allergy &amp; spice card</a><a href="#how">How to use one</a><a href="#reading">Reading the romanization</a><a href="#refund">Tax refund</a><a href="#sizes">Korean sizes</a><a href="#money">Currency</a><a href="#transit">Transit &amp; tipping</a><a href="#quickref">Quick reference</a><a href="#faq">Questions</a><a href="#next">What next</a>
 </nav>
 
 <section id="cards" aria-labelledby="cards-h">
@@ -447,8 +451,80 @@
 <p class="pc-note"><strong>Nothing here is stored.</strong> The rate and amounts you type stay in this browser tab: they are not saved to your device, not sent to a server and not placed in a link you could share. Close the tab and they are gone. This is an estimate for planning, not a financial quote, and it does not replace the rate your bank actually applies.</p>
 </section>
 
+
+<section id="transit" aria-labelledby="transit-h">
+<h2 id="transit-h">8. Korea transit &amp; tipping quick calculator</h2>
+<p>Korean transit is cheap, but two choices decide what a trip actually costs: <strong>how many rides you take in a day</strong>, and whether you tap a stored-value <strong>T-money</strong> card or charge an unlimited <strong>Climate Card short-term pass</strong>. The other number worth knowing is the tip: in Korea it is <strong>₩0</strong>. The two boxes below compare the transit cards for your trip and split a bill without guessing — and both run entirely in this tab.</p>
+<div class="calc-box">
+  <h3>T-money or Climate Card pass: which is cheaper for my trip?</h3>
+  <div class="ts-fields">
+    <div class="calc-field"><label for="ts-days">Days in Seoul</label><input type="number" id="ts-days" inputmode="numeric" min="1" max="30" step="1" value="3"></div>
+    <div class="calc-field"><label for="ts-rides">Rides a day, per person</label><input type="number" id="ts-rides" inputmode="numeric" min="0" max="20" step="1" value="4"></div>
+    <div class="calc-field"><label for="ts-people">Travellers</label><input type="number" id="ts-people" inputmode="numeric" min="1" max="20" step="1" value="1"></div>
+  </div>
+  <div class="calc-chips" role="group" aria-label="Quick trip lengths">
+    <button type="button" data-ts-days="1">1 day</button>
+    <button type="button" data-ts-days="2">2 days</button>
+    <button type="button" data-ts-days="3">3 days</button>
+    <button type="button" data-ts-days="5">5 days</button>
+    <button type="button" data-ts-days="7">7 days</button>
+  </div>
+  <div class="calc-chips" role="group" aria-label="Quick rides per day">
+    <button type="button" data-ts-rides="2">2 rides a day</button>
+    <button type="button" data-ts-rides="4">4 rides a day</button>
+    <button type="button" data-ts-rides="6">6 rides a day</button>
+  </div>
+  <div class="calc-out">
+    <div class="calc-cell"><span>T-money — pay per ride</span><strong id="ts-tmoney">—</strong></div>
+    <div class="calc-cell"><span>Climate Card pass — incl. card</span><strong id="ts-pass">—</strong></div>
+    <div class="calc-cell"><span>Cheaper for this trip</span><strong id="ts-pick">—</strong></div>
+    <div class="calc-cell"><span>Break-even rides a day</span><strong id="ts-break">—</strong></div>
+  </div>
+  <p class="calc-status" id="ts-status" role="status" aria-live="polite"></p>
+  <p class="calc-note">Fares at December 2026: Seoul subway ₩1,550 per ride with a card (first 10 km, then ₩100 more per 5 km); Seoul city bus ₩1,500. One T-money card covers one traveller, and the card itself (about ₩3,000 at a convenience store) is not in the T-money total. The Climate Card short-term pass is unlimited Seoul subway and Seoul-licensed bus travel for 1, 2, 3, 5 or 7 days (₩5,000 / ₩8,000 / ₩10,000 / ₩15,000 / ₩20,000), and a physical card costs ₩3,000 extra — the mobile pass on Android skips that fee. A subway-to-bus transfer within 30 minutes (60 minutes from 21:00 to 07:00) counts as one journey, so count journeys, not taps.</p>
+</div>
+<div class="calc-box">
+  <h3>Split a bill — and leave the tip at ₩0</h3>
+  <div class="calc-fields">
+    <div class="calc-field"><label for="bill-total">Bill total (KRW)</label><input type="number" id="bill-total" inputmode="numeric" min="0" max="100000000" step="1000" value="48000"></div>
+    <div class="calc-field"><label for="bill-people">People</label><input type="number" id="bill-people" inputmode="numeric" min="1" max="50" step="1" value="4"></div>
+  </div>
+  <div class="calc-chips" role="group" aria-label="Quick bill amounts">
+    <button type="button" data-bill="30000">₩30,000</button>
+    <button type="button" data-bill="45000">₩45,000</button>
+    <button type="button" data-bill="60000">₩60,000</button>
+    <button type="button" data-bill="120000">₩120,000</button>
+  </div>
+  <div class="calc-out">
+    <div class="calc-cell"><span>Each person pays</span><strong id="bill-each">—</strong></div>
+    <div class="calc-cell"><span>Each, rounded up to ₩100</span><strong id="bill-round">—</strong></div>
+    <div class="calc-cell"><span>Tip to add</span><strong id="bill-tip">₩0</strong></div>
+    <div class="calc-cell"><span>If a 10 % service charge is added</span><strong id="bill-serv">—</strong></div>
+  </div>
+  <p class="calc-status" id="bill-status" role="status" aria-live="polite"></p>
+  <p class="calc-note">Korea has no tipping culture: taxi meters are not rounded up, restaurant menus already include 10 % VAT, and hotel housekeeping is not tipped. A few upscale and hotel restaurants print a 10 % service charge on the bill — that is a receipt line, not a tip you choose. To split the bill, divide the total by the number of people; the rounded-up figure covers the extra few hundred won.</p>
+</div>
+<h3>Transit and taxi fares at a glance (December 2026)</h3>
+<div class="pc-table-scroll">
+<table>
+<caption class="sr">Korean transit, taxi and tipping reference</caption>
+<thead><tr><th>What</th><th>Price (KRW)</th><th>Worth knowing</th></tr></thead>
+<tbody>
+<tr><td>Seoul subway, with a card</td><td>₩1,550 base</td><td>First 10 km; ₩100 more per 5 km after that. A single-ride ticket costs ₩1,650 plus a ₩500 deposit refunded at your destination.</td></tr>
+<tr><td>Seoul city bus</td><td>₩1,500</td><td>Tap the card getting on; a transfer within 30 minutes (60 minutes from 21:00 to 07:00) is one journey, not two.</td></tr>
+<tr><td>Late-night bus (owl)</td><td>₩2,500</td><td>Routes starting with N, running through the night after the subway stops.</td></tr>
+<tr><td>Climate Card short-term pass</td><td>1 day ₩5,000 · 2 ₩8,000 · 3 ₩10,000 · 5 ₩15,000 · 7 ₩20,000</td><td>Unlimited Seoul subway and Seoul-licensed buses, plus a ₩3,000 physical card. Not the Shinbundang Line, GTX, out-of-Seoul subways or the nonstop AREX train.</td></tr>
+<tr><td>Taxi, medium (daytime)</td><td>₩4,800 base</td><td>First 1.6 km, then ₩100 per 131 m or per 30 seconds in slow traffic.</td></tr>
+<tr><td>Taxi, late night</td><td>₩5,800 (22:00–23:00, 02:00–04:00) · ₩6,700 (23:00–02:00)</td><td>The 20 % or 40 % late-night surcharge is already inside these base fares; going outside Seoul adds 20 % more.</td></tr>
+<tr><td>Tip</td><td>₩0</td><td>Not expected in taxis, restaurants, cafés or hotels. The menu price includes VAT.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="pc-note"><strong>Before you rely on a number:</strong> fares change from year to year — these are the figures in force in December 2026 — and the coverage of each card is where travellers trip. The <a href="../travel/#transit-card">Climate Card or T-money guide</a> explains which lines the pass covers and where to buy or charge each card.</p>
+</section>
+
 <section id="quickref" aria-labelledby="quickref-h">
-<h2 id="quickref-h">8. Korea travel quick reference</h2>
+<h2 id="quickref-h">9. Korea travel quick reference</h2>
 <p>Everything below is the small print of a Korean trip — the things nobody puts on a postcard and every visitor eventually asks at a counter. It sits here, next to the phrase cards, because most of it is easier to show than to say.</p>
 
 <h3>Power and plugs</h3>
@@ -487,7 +563,7 @@
 </section>
 
 <section class="pc-faq" id="faq" aria-labelledby="faq-h">
-<h2 id="faq-h">9. Questions about the cards and the calculators</h2>
+<h2 id="faq-h">10. Questions about the cards and the calculators</h2>
 <details><summary>Is it rude to show my phone instead of speaking?</summary><p>No. Korea runs on screens — menus are on tablets, orders go through kiosks, and staff are used to a phone held up with a translation on it. What reads as rude is impatience, not the phone: wait for the person to look up, then show the card.</p></details>
 <details><summary>Can I just read the Korean out loud?</summary><p>You can, and people will usually work it out — but the romanization is a guide, not a script. Korean has no stress accent and several sounds English does not use, so a sentence read aloud can land as a different word. Showing the card removes that risk; saying the one key word (allergy, card, receipt) alongside it is the polite middle.</p></details>
 <details><summary>Does the allergy card cover every ingredient?</summary><p>No, and no card can. Korea requires packaged food to list a set of 19 allergens — eggs, milk, buckwheat, peanut, soy, wheat, mackerel, crab, shrimp, pork, peach, tomato, sulphites, walnut, chicken, beef, squid, clams (oyster, abalone, mussel) and pine nut — but restaurant dishes carry no such label, and almonds, cashews, sesame and many other triggers are outside that list. The card starts the conversation; the kitchen’s answer is what you rely on.</p></details>
@@ -497,11 +573,14 @@
 <details><summary>Do I get the VAT back on everything I buy?</summary><p>No. Only goods bought in a shop with a “Tax Free” sign, taken out of Korea within three months, and claimed with a passport. Services, meals eaten on the spot, and anything shipped home are excluded, and a shop with no tax-free sign cannot issue the paperwork however much you spend. The estimate above is the cash back after the operator’s fee, which is why it lands near 7–8 % of the price rather than the full 10 % VAT.</p></details>
 <details><summary>Can I trust a converted shoe size?</summary><p>As a starting point, yes; as a promise, no. Korean shoe sizes are the foot length in millimetres, which is more honest than a US number, but the last a brand uses still decides the fit — a 265 in one brand can feel like a 270 in another. Measure your foot in mm, add 5–10 mm, and treat the EU and US numbers as labels to compare in the shop rather than a fixed truth.</p></details>
 <details><summary>Where does the currency rate come from?</summary><p>From you. The box opens with a rough example rate so it is never empty, but nothing on the page fetches a live quote — type the rate your bank, card app or exchange counter is showing and the conversion uses exactly that. That is deliberate: a rate presented as live is often a cached snapshot from earlier in the day, and a number you chose is one you can check. The rate and the amounts you type stay in the tab and are not saved.</p></details>
+<details><summary>Should I tip in a Korean taxi or restaurant?</summary><p>No. There is no tipping culture in Korea: taxi meters are not rounded up, restaurant menus already include 10 % VAT, and hotel housekeeping is not tipped. Leaving coins on the table is not expected. A small number of upscale and hotel restaurants add a 10 % service charge to the bill, but that is a printed line on the receipt, not a tip you decide to leave. Budget ₩0 for tips and put it toward the next subway ride.</p></details>
+<details><summary>Is the Climate Card pass cheaper than T-money for my trip?</summary><p>Only if you ride enough. A Seoul subway ride is ₩1,550 and the 1-day pass is ₩5,000, so four rides in one day beat the pass while two or three rides are cheaper on T-money. A 3-day pass at ₩10,000 pays off from about three rides a day, and the physical card adds ₩3,000 once. The transit calculator above compares both for your number of days, rides a day and travellers.</p></details>
+<details><summary>Does one T-money card cover my whole group?</summary><p>No. One card covers one traveller — you cannot tap the same card twice for two people on one bus or at one gate. Every person in the group needs their own T-money card or Climate Card pass, and the calculator multiplies by travellers for that reason. A family of four needs four cards or a mix of cards and single-ride tickets.</p></details>
 
 </section>
 
 <section id="next" aria-labelledby="next-h">
-<h2 id="next-h">10. Where to go next</h2>
+<h2 id="next-h">11. Where to go next</h2>
 <div class="pc-next">
 <a href="../guides/korean-holidays/"><strong>Korean holidays &amp; lunar dates</strong><small>Seollal and Chuseok dates, substitute holidays and lucky moving days.</small></a>
 <a href="../travel/"><strong>Korea travel hub</strong><small>Arrival, transit, money and a pre-flight checklist for your first trip.</small></a>
@@ -545,7 +624,7 @@
   </nav>
 </footer>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Korean Phrase Cards and Travel Calculators","description":"Korean phrase cards for travellers in seven situations — restaurant, café, taxi, pharmacy, shopping, hotel and emergency — with romanization and English meaning, a full-screen card view, an allergy and spice card builder, plus a Korea travel tax refund estimate and a Korean shoe and clothing size converter.","inLanguage":"en","url":"https://notopened.com/en/tools/","isPartOf":{"@type":"WebSite","name":"notopened","url":"https://notopened.com/en/"},"datePublished":"2026-12-17","dateModified":"2026-12-18"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it rude to show my phone instead of speaking?","acceptedAnswer":{"@type":"Answer","text":"No. Korea runs on screens — menus are on tablets, orders go through kiosks, and staff are used to a phone held up with a translation on it. What reads as rude is impatience, not the phone: wait for the person to look up, then show the card."}},{"@type":"Question","name":"Can I just read the Korean out loud?","acceptedAnswer":{"@type":"Answer","text":"You can, and people will usually work it out, but the romanization is a guide rather than a script. Korean has no stress accent and several sounds English does not use, so a sentence read aloud can land as a different word. Showing the card removes that risk; saying the one key word — allergy, card, receipt — alongside it is the polite middle."}},{"@type":"Question","name":"Does the allergy card cover every ingredient?","acceptedAnswer":{"@type":"Answer","text":"No, and no card can. Korea requires packaged food to list a set of 19 allergens — eggs, milk, buckwheat, peanut, soy, wheat, mackerel, crab, shrimp, pork, peach, tomato, sulphites, walnut, chicken, beef, squid, clams and pine nut — but restaurant dishes carry no such label, and almonds, cashews, sesame and many other triggers sit outside that list. The card starts the conversation; the kitchen's answer is what you rely on."}},{"@type":"Question","name":"What does less spicy actually get me?","acceptedAnswer":{"@type":"Answer","text":"Less than you expect. Asking for less spicy (deol maepge) asks the kitchen to pull back, and many dishes are still hot by a visitor's standard because the chilli paste is part of the recipe. If you need it truly mild, ask for the spicy sauce on the side (maeun yangnyeom-eun ttaro juseyo) and order a dish that is not built on chilli paste — grilled meat, steamed dishes, soups with a clear broth."}},{"@type":"Question","name":"How do I pay, and should I tip?","acceptedAnswer":{"@type":"Answer","text":"Pay at the counter on the way out at most restaurants and cafés, and with a card almost everywhere; there is no tipping culture, and the menu price is what you pay. If a terminal offers to charge you in your home currency, choose won (KRW)."}},{"@type":"Question","name":"Can I use the cards without a connection?","acceptedAnswer":{"@type":"Answer","text":"The page has to load once; after that the cards already opened keep working in the same tab. Before a flight or a subway ride, open the card you expect to need and take a screenshot — that copy lives in your photos with no connection at all. Nothing ticked in the card builder is sent anywhere or saved after the tab closes."}},{"@type":"Question","name":"Do I get the VAT back on everything I buy?","acceptedAnswer":{"@type":"Answer","text":"No. Only goods bought in a shop with a Tax Free sign, taken out of Korea within three months, and claimed with a passport. Services, meals eaten on the spot and anything shipped home are excluded, and a shop without the sign cannot issue the paperwork. The estimate on this page is the cash back after the processing fee, which is why it lands near 7 to 8 percent of the price rather than the full 10 percent VAT."}},{"@type":"Question","name":"Can I trust a converted shoe size?","acceptedAnswer":{"@type":"Answer","text":"As a starting point, yes; as a promise, no. Korean shoe sizes are the foot length in millimetres, which is more honest than a US number, but the last a brand uses still decides the fit. Measure your foot in mm, add 5 to 10 mm, and treat the EU and US numbers as labels to compare in the shop rather than a fixed truth."}},{"@type":"Question","name":"Where does the currency rate come from?","acceptedAnswer":{"@type":"Answer","text":"From you. The box opens with a rough example rate so it is never empty, but nothing on the page fetches a live quote — type the rate your bank, card app or exchange counter is showing and the conversion uses exactly that. That is deliberate: a rate presented as live is often a cached snapshot from earlier in the day, and a number you chose is one you can check. The rate and the amounts you type stay in the tab and are not saved."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Korean Phrase Cards and Travel Calculators","description":"Korean phrase cards for travellers in seven situations — restaurant, café, taxi, pharmacy, shopping, hotel and emergency — with romanization and English meaning, a full-screen card view, an allergy and spice card builder, plus Korea travel calculators for the tax refund estimate, Korean shoe and clothing sizes, the won currency converter, and transit cards and tipping (T-money versus the Climate Card pass, bill splitting and ₩0 tip).","inLanguage":"en","url":"https://notopened.com/en/tools/","isPartOf":{"@type":"WebSite","name":"notopened","url":"https://notopened.com/en/"},"datePublished":"2026-12-17","dateModified":"2026-12-19"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it rude to show my phone instead of speaking?","acceptedAnswer":{"@type":"Answer","text":"No. Korea runs on screens — menus are on tablets, orders go through kiosks, and staff are used to a phone held up with a translation on it. What reads as rude is impatience, not the phone: wait for the person to look up, then show the card."}},{"@type":"Question","name":"Can I just read the Korean out loud?","acceptedAnswer":{"@type":"Answer","text":"You can, and people will usually work it out — but the romanization is a guide, not a script. Korean has no stress accent and several sounds English does not use, so a sentence read aloud can land as a different word. Showing the card removes that risk; saying the one key word (allergy, card, receipt) alongside it is the polite middle."}},{"@type":"Question","name":"Does the allergy card cover every ingredient?","acceptedAnswer":{"@type":"Answer","text":"No, and no card can. Korea requires packaged food to list a set of 19 allergens — eggs, milk, buckwheat, peanut, soy, wheat, mackerel, crab, shrimp, pork, peach, tomato, sulphites, walnut, chicken, beef, squid, clams (oyster, abalone, mussel) and pine nut — but restaurant dishes carry no such label, and almonds, cashews, sesame and many other triggers are outside that list. The card starts the conversation; the kitchen’s answer is what you rely on."}},{"@type":"Question","name":"What does “less spicy” actually get me?","acceptedAnswer":{"@type":"Answer","text":"Less than you expect. “덜 맵게” asks the kitchen to pull back, and many dishes are still hot by a visitor’s standard because the paste is part of the recipe. If you need it truly mild, ask for the spicy sauce on the side (“매운 양념은 따로 주세요”) and order a dish that is not built on chilli paste — grilled meat, steamed dishes, soups with a clear broth."}},{"@type":"Question","name":"How do I pay, and should I tip?","acceptedAnswer":{"@type":"Answer","text":"Pay at the counter on the way out at most restaurants and cafés, and with a card almost everywhere; there is no tipping culture, and the menu price is what you pay. If a terminal offers to charge you in your home currency, choose won (KRW). The Korean etiquette guide covers the table manners that go with it — who starts eating, how to pour, and what a temple or a hanok village expects."}},{"@type":"Question","name":"Can I use the cards without a connection?","acceptedAnswer":{"@type":"Answer","text":"The page has to load once; after that the cards you have already opened keep working in the same tab. Before a flight or a subway ride, open the card you expect to need and take a screenshot — that copy lives in your photos with no connection at all. Nothing you tick in the card builder is sent anywhere or saved after you close the tab."}},{"@type":"Question","name":"Do I get the VAT back on everything I buy?","acceptedAnswer":{"@type":"Answer","text":"No. Only goods bought in a shop with a “Tax Free” sign, taken out of Korea within three months, and claimed with a passport. Services, meals eaten on the spot, and anything shipped home are excluded, and a shop with no tax-free sign cannot issue the paperwork however much you spend. The estimate above is the cash back after the operator’s fee, which is why it lands near 7–8 % of the price rather than the full 10 % VAT."}},{"@type":"Question","name":"Can I trust a converted shoe size?","acceptedAnswer":{"@type":"Answer","text":"As a starting point, yes; as a promise, no. Korean shoe sizes are the foot length in millimetres, which is more honest than a US number, but the last a brand uses still decides the fit — a 265 in one brand can feel like a 270 in another. Measure your foot in mm, add 5–10 mm, and treat the EU and US numbers as labels to compare in the shop rather than a fixed truth."}},{"@type":"Question","name":"Where does the currency rate come from?","acceptedAnswer":{"@type":"Answer","text":"From you. The box opens with a rough example rate so it is never empty, but nothing on the page fetches a live quote — type the rate your bank, card app or exchange counter is showing and the conversion uses exactly that. That is deliberate: a rate presented as live is often a cached snapshot from earlier in the day, and a number you chose is one you can check. The rate and the amounts you type stay in the tab and are not saved."}},{"@type":"Question","name":"Should I tip in a Korean taxi or restaurant?","acceptedAnswer":{"@type":"Answer","text":"No. There is no tipping culture in Korea: taxi meters are not rounded up, restaurant menus already include 10 % VAT, and hotel housekeeping is not tipped. Leaving coins on the table is not expected. A small number of upscale and hotel restaurants add a 10 % service charge to the bill, but that is a printed line on the receipt, not a tip you decide to leave. Budget ₩0 for tips and put it toward the next subway ride."}},{"@type":"Question","name":"Is the Climate Card pass cheaper than T-money for my trip?","acceptedAnswer":{"@type":"Answer","text":"Only if you ride enough. A Seoul subway ride is ₩1,550 and the 1-day pass is ₩5,000, so four rides in one day beat the pass while two or three rides are cheaper on T-money. A 3-day pass at ₩10,000 pays off from about three rides a day, and the physical card adds ₩3,000 once. The transit calculator above compares both for your number of days, rides a day and travellers."}},{"@type":"Question","name":"Does one T-money card cover my whole group?","acceptedAnswer":{"@type":"Answer","text":"No. One card covers one traveller — you cannot tap the same card twice for two people on one bus or at one gate. Every person in the group needs their own T-money card or Climate Card pass, and the calculator multiplies by travellers for that reason. A family of four needs four cards or a mix of cards and single-ride tickets."}}]},{"@type":"WebApplication","name":"Korean phrase cards and travel calculators","url":"https://notopened.com/en/tools/","inLanguage":"en","applicationCategory":"TravelApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["42 Korean phrase cards with romanization, English meaning and full-screen view","Allergy and spice card builder","Korea tax refund estimate","Korean shoe and clothing size converter","KRW currency quick converter","Korea transit card picker: T-money versus Climate Card short-term pass","Bill splitter with the ₩0 tipping line"],"publisher":{"@type":"Organization","name":"notopened","url":"https://www.youtube.com/@notopened"}}]}
 </script>
 <script>
 (function(){
@@ -931,6 +1010,107 @@
   /* One worked example so the box is never empty on arrival. */
   amountEl.value = '100';
   render();
+})();
+</script>
+
+<script>
+/* 2026-12-19 새벽 2차 — Korea transit & tipping quick calculator
+   (T-money vs Climate Card short-term pass · bill splitter · ₩0 tipping line). Nothing is stored or sent. */
+(function () {
+  'use strict';
+  var SUBWAY = 1550;
+  var PASS = { 1: 5000, 2: 8000, 3: 10000, 5: 15000, 7: 20000 };
+  var PASS_KEYS = [1, 2, 3, 5, 7];
+  var CARD = 3000;
+  function byId(id) { return document.getElementById(id); }
+  function won(n) { return '₩' + Math.round(n).toLocaleString('en-US'); }
+  function intVal(el, lo, hi) {
+    var raw = String(el.value || '').replace(/[^0-9]/g, '');
+    var n = raw ? parseInt(raw, 10) : 0;
+    if (isNaN(n)) n = 0;
+    if (n < lo) n = lo;
+    if (n > hi) n = hi;
+    return n;
+  }
+  function passCost(days) {
+    var dp = [0];
+    for (var n = 1; n <= days; n++) {
+      dp[n] = Infinity;
+      for (var i = 0; i < PASS_KEYS.length; i++) {
+        var k = PASS_KEYS[i];
+        if (k <= n && dp[n - k] + PASS[k] < dp[n]) dp[n] = dp[n - k] + PASS[k];
+      }
+    }
+    return dp[days];
+  }
+
+  var daysEl = byId('ts-days'), ridesEl = byId('ts-rides'), peopleEl = byId('ts-people');
+  var tmEl = byId('ts-tmoney'), passEl = byId('ts-pass'), pickEl = byId('ts-pick'), breakEl = byId('ts-break'), tsStatus = byId('ts-status');
+  if (daysEl && ridesEl && peopleEl && tmEl && passEl && pickEl && breakEl) {
+    var renderTransit = function () {
+      var days = intVal(daysEl, 1, 30);
+      var rides = intVal(ridesEl, 0, 20);
+      var people = intVal(peopleEl, 1, 20);
+      var tmoney = days * rides * SUBWAY * people;
+      var passOne = passCost(days);
+      var pass = (passOne + CARD) * people;
+      var breakEven = Math.ceil((passOne + CARD) / (SUBWAY * days));
+      tmEl.textContent = won(tmoney);
+      passEl.textContent = won(pass);
+      breakEl.textContent = breakEven + (breakEven === 1 ? ' ride a day' : ' rides a day');
+      var longer = days > 7 ? ' The longest single pass is 7 days, so the estimate stacks the cheapest combination of passes.' : '';
+      if (!rides) {
+        pickEl.textContent = 'Enter rides a day';
+        tsStatus.textContent = 'Add at least one ride a day to compare. A Seoul subway ride is ' + won(SUBWAY) + ', and the Climate Card short-term pass starts at ' + won(PASS[1]) + ' for one day.' + longer;
+        return;
+      }
+      if (tmoney < pass) {
+        pickEl.textContent = 'T-money — saves ' + won(pass - tmoney);
+        tsStatus.textContent = days + (days === 1 ? ' day' : ' days') + ', ' + rides + ' rides a day, ' + people + (people === 1 ? ' traveller' : ' travellers') + ': T-money ' + won(tmoney) + ' vs Climate Card ' + won(pass) + ' (pass ' + won(passOne) + ' + ' + won(CARD) + ' card per person). T-money is cheaper for this trip.' + longer;
+      } else if (tmoney > pass) {
+        pickEl.textContent = 'Climate Card pass — saves ' + won(tmoney - pass);
+        tsStatus.textContent = days + (days === 1 ? ' day' : ' days') + ', ' + rides + ' rides a day, ' + people + (people === 1 ? ' traveller' : ' travellers') + ': T-money ' + won(tmoney) + ' vs Climate Card ' + won(pass) + ' (pass ' + won(passOne) + ' + ' + won(CARD) + ' card per person). The pass saves ' + won(tmoney - pass) + '.' + longer;
+      } else {
+        pickEl.textContent = 'Same price';
+        tsStatus.textContent = days + (days === 1 ? ' day' : ' days') + ', ' + rides + ' rides a day, ' + people + (people === 1 ? ' traveller' : ' travellers') + ': T-money and the Climate Card pass both come to ' + won(tmoney) + '. Take T-money if the trip goes outside Seoul or includes taxis.' + longer;
+      }
+    };
+    [daysEl, ridesEl, peopleEl].forEach(function (el) { el.addEventListener('input', renderTransit); });
+    [].forEach.call(document.querySelectorAll('[data-ts-days]'), function (b) {
+      b.addEventListener('click', function () { daysEl.value = b.getAttribute('data-ts-days'); renderTransit(); });
+    });
+    [].forEach.call(document.querySelectorAll('[data-ts-rides]'), function (b) {
+      b.addEventListener('click', function () { ridesEl.value = b.getAttribute('data-ts-rides'); renderTransit(); });
+    });
+    renderTransit();
+  }
+
+  var totalEl = byId('bill-total'), pplEl = byId('bill-people');
+  var eachEl = byId('bill-each'), roundEl = byId('bill-round'), servEl = byId('bill-serv'), billStatus = byId('bill-status');
+  if (totalEl && pplEl && eachEl && roundEl && servEl) {
+    var renderBill = function () {
+      var total = intVal(totalEl, 0, 100000000);
+      var ppl = intVal(pplEl, 1, 50);
+      if (!total) {
+        eachEl.textContent = '—'; roundEl.textContent = '—'; servEl.textContent = '—';
+        billStatus.textContent = 'Type the bill total to split it. In Korea the tip to add is ₩0.';
+        return;
+      }
+      var each = total / ppl;
+      var rounded = Math.ceil(each / 100) * 100;
+      var servTotal = total * 1.1;
+      var eachElText = won(each);
+      eachEl.textContent = eachElText;
+      roundEl.textContent = won(rounded);
+      servEl.textContent = won(servTotal / ppl);
+      billStatus.textContent = won(total) + ' ÷ ' + ppl + ' = ' + eachElText + ' each. Tip in Korea: ₩0 — no tip is expected. If the receipt adds a 10 % service charge, the bill becomes ' + won(servTotal) + ' → ' + won(servTotal / ppl) + ' each.';
+    };
+    [totalEl, pplEl].forEach(function (el) { el.addEventListener('input', renderBill); });
+    [].forEach.call(document.querySelectorAll('[data-bill]'), function (b) {
+      b.addEventListener('click', function () { totalEl.value = b.getAttribute('data-bill'); renderBill(); });
+    });
+    renderBill();
+  }
 })();
 </script>
 </body>
