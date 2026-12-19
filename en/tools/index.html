@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Korean Phrase Cards &amp; Travel Calculators — Transit, Tipping, Tax Refund | notopened</title>
-<meta name="description" content="Seven situations of Korean phrase cards you can turn around and show to staff, with romanization, English meaning and a full-screen card. Plus Korea travel calculators: a transit card and tipping quick calculator (T-money or Climate Card, bill splitter), a VAT tax refund estimate, a Korean shoe and clothing size converter and a won currency converter.">
+<title>Korean Phrase Cards, Travel Calculators &amp; Emergency Numbers — 112, 119, 1330 | notopened</title>
+<meta name="description" content="Seven situations of Korean phrase cards you can turn around and show to staff, with romanization, English meaning and a full-screen card. Plus Korea travel calculators: a transit card and tipping quick calculator (T-money or Climate Card, bill splitter), a VAT tax refund estimate, a Korean shoe and clothing size converter, a won currency converter, and an emergency and essential Korea contacts card (112, 119, 1330, 1345, 1339) with one-tap call, copy and big-text buttons.">
 <link rel="canonical" href="https://notopened.com/en/tools/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Korean phrase cards, transit, tipping, tax refund and size calculators">
-<meta property="og:description" content="Turn your phone around instead of pronouncing it: 42 Korean cards for restaurants, taxis, pharmacies and shops, plus an allergy card builder, a transit card and tipping calculator, a tax refund estimate, a Korean size converter and a won currency converter.">
+<meta property="og:title" content="Korean phrase cards, travel calculators and Korea emergency numbers">
+<meta property="og:description" content="Turn your phone around instead of pronouncing it: 42 Korean cards for restaurants, taxis, pharmacies and shops, an allergy card builder, transit, tipping, tax refund and size calculators, and the five emergency numbers to save before you fly (112, 119, 1330, 1345, 1339).">
 <meta property="og:url" content="https://notopened.com/en/tools/">
 <meta property="og:image" content="https://notopened.com/en/assets/share-default.jpg">
 <meta property="og:image:width" content="1200">
@@ -116,6 +116,47 @@
 .pc-page .ts-fields{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:560px){.pc-page .ts-fields{grid-template-columns:1fr 1fr}.pc-page .ts-fields .calc-field:last-child{grid-column:1 / -1}}
 .pc-page .calc-box h3{margin:0;font-size:1rem;letter-spacing:-.01em}
+
+/* 2026-12-20 새벽 4차: 긴급·필수 연락처 카드 + 빠른 복사 카드 (저장 0) */
+.pc-page .ec-grid{display:grid;grid-template-columns:1fr;gap:11px;margin:12px 0 8px}
+@media(min-width:560px){.pc-page .ec-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.pc-page .ec-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pc-page .ec-card{display:flex;flex-direction:column;gap:5px;padding:14px 15px;background:var(--white);border:1px solid var(--line);border-radius:14px;min-width:0}
+.pc-page .ec-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+.pc-page .ec-num{font-size:2rem;font-weight:850;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#1c4a35}
+.pc-page .ec-when{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:#eef3e8;color:#33513f;font-size:.76rem;font-weight:800;white-space:nowrap;max-width:100%}
+.pc-page .ec-name{margin:0;font-size:1.02rem;font-weight:800;letter-spacing:-.01em;word-break:keep-all}
+.pc-page .ec-desc{margin:0;font-size:.9rem;line-height:1.55;color:var(--ink);word-break:keep-all}
+.pc-page .ec-extra{margin:0;font-size:.82rem;line-height:1.5;color:var(--muted);word-break:keep-all}
+.pc-page .ec-abroad{margin:0;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pc-page .ec-abroad a{font-weight:750;color:#1d4d36}
+.pc-page .ec-btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:9px}
+.pc-page .ec-btns a,.pc-page .ec-btns button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;background:#f6f8f0;color:var(--ink);font-size:.86rem;font-weight:800;text-decoration:none;cursor:pointer;font-family:inherit;flex:1 1 auto}
+.pc-page .ec-btns a.ec-call{background:var(--green);border-color:var(--green);color:#fff}
+.pc-page .ec-btns a:hover,.pc-page .ec-btns button:hover,.pc-page .ec-btns a:focus-visible,.pc-page .ec-btns button:focus-visible{border-color:#47775c;background:#eef3e8}
+.pc-page .ec-btns a.ec-call:hover,.pc-page .ec-btns a.ec-call:focus-visible{background:#2f6549;border-color:#2f6549;color:#fff}
+.pc-page .ec-quick{margin:14px 0 4px;padding:15px 16px;border:2px solid #3d795c;border-radius:16px;background:#fffdf7}
+.pc-page .ec-quick h3{margin:0 0 8px;font-size:1rem}
+.pc-page .ec-quick-list{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:.93rem;line-height:1.45;word-break:keep-all}
+.pc-page .ec-quick-list li{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline}
+.pc-page .ec-quick-list strong{font-size:1.05rem;font-variant-numeric:tabular-nums;min-width:3.1em;color:#1c4a35}
+.pc-page .ec-src{margin:10px 0 0;font-size:.8rem;line-height:1.55;color:var(--muted);word-break:keep-all}
+.pc-page .ec-src a{color:#1d4d36}
+/* big-text view for emergency numbers */
+.ec-overlay{position:fixed;inset:0;z-index:9999;background:#fffdf7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:64px 18px 34px;text-align:center;overflow-y:auto}
+.ec-overlay[hidden]{display:none}
+.ec-overlay .ec-ov-num{font-size:calc(4rem * var(--ec-scale,1));font-weight:850;line-height:1.05;letter-spacing:-.02em;margin:0;font-variant-numeric:tabular-nums;color:#163f2d;white-space:pre-line}
+.ec-overlay .ec-ov-num[hidden],.ec-overlay .ec-ov-name[hidden],.ec-overlay .ec-ov-desc[hidden],.ec-overlay .ec-ov-list[hidden]{display:none}
+.ec-overlay .ec-ov-name{font-size:calc(1.4rem * var(--ec-scale,1));font-weight:800;margin:0;line-height:1.3;word-break:keep-all;max-width:22ch}
+.ec-overlay .ec-ov-desc{font-size:calc(.98rem * var(--ec-scale,1));color:var(--muted);margin:0;max-width:36ch;line-height:1.5}
+.ec-overlay .ec-ov-list{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px;text-align:left;max-width:30rem;width:100%}
+.ec-overlay .ec-ov-list li{display:flex;gap:10px;align-items:baseline;padding:7px 11px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:calc(1rem * var(--ec-scale,1));line-height:1.35}
+.ec-overlay .ec-ov-list small{color:var(--muted);font-size:.86em;line-height:1.35}
+.ec-overlay .ec-ov-list strong{font-size:calc(1.5rem * var(--ec-scale,1));font-weight:850;min-width:3.6em;font-variant-numeric:tabular-nums;color:#163f2d;flex:0 0 auto}
+.ec-overlay .ec-ov-bar{position:absolute;top:12px;right:12px;left:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ec-overlay .ec-ov-bar div{display:flex;gap:6px}
+.ec-overlay .ec-ov-bar button{min-height:44px;min-width:44px;padding:6px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-weight:800;font-size:.92rem;cursor:pointer}
+.ec-overlay .ec-ov-hint{position:absolute;bottom:14px;left:0;right:0;margin:0;font-size:.8rem;color:var(--muted);text-align:center}
 </style>
 </head>
 <body class="pc-page">
@@ -125,7 +166,7 @@
 <h1 class="page-title">Korean phrase cards to show, not say</h1>
 <p class="pc-lede">Pick a situation, then turn the phone around. Each card is one Korean sentence in large type, with the romanization and the English underneath — so you can show the counter what you mean, and still know what you just asked.</p>
 <nav class="pc-jumps" aria-label="On this page">
-<a href="#cards">The cards</a><a href="#build">Allergy &amp; spice card</a><a href="#how">How to use one</a><a href="#reading">Reading the romanization</a><a href="#refund">Tax refund</a><a href="#sizes">Korean sizes</a><a href="#money">Currency</a><a href="#transit">Transit &amp; tipping</a><a href="#quickref">Quick reference</a><a href="#faq">Questions</a><a href="#next">What next</a>
+<a href="#cards">The cards</a><a href="#build">Allergy &amp; spice card</a><a href="#how">How to use one</a><a href="#reading">Reading the romanization</a><a href="#refund">Tax refund</a><a href="#sizes">Korean sizes</a><a href="#money">Currency</a><a href="#transit">Transit &amp; tipping</a><a href="#quickref">Quick reference</a><a href="#contacts">Emergency contacts</a><a href="#faq">Questions</a><a href="#next">What next</a>
 </nav>
 
 <section id="cards" aria-labelledby="cards-h">
@@ -562,8 +603,76 @@
 <p>Alcohol is sold to adults <strong>19 and over</strong> and ID is checked more often than the law strictly requires, so carry your passport. Smoking is allowed only in marked areas and the fine is real; e-cigarettes are treated the same way. In palaces, temples and hanok villages the rules are stricter still, and the <a href="../guides/korean-etiquette/">etiquette guide</a> covers what changes there.</p>
 </section>
 
+<section id="contacts" aria-labelledby="contacts-h">
+<h2 id="contacts-h">10. Emergency &amp; essential Korea contacts</h2>
+<p class="pc-lede">Save these five numbers before you land. Each card has a one-tap call link on a phone, a copy button for your notes, and a big-text view you can hold up to someone. Nothing you press here is stored or sent anywhere.</p>
+
+<div class="ec-grid" id="ec-grid">
+<article class="ec-card" data-contact="112">
+<div class="ec-top"><span class="ec-num">112</span><span class="ec-when">24 hours</span></div>
+<h3 class="ec-name">Police</h3>
+<p class="ec-desc">Crime, theft, a fight, lost property, or any time you feel unsafe. Dial 112 free from any phone.</p>
+<p class="ec-extra">If you don’t speak Korean, say “English please” or “Interpreter please” — an interpreter joins the line. English and Chinese interpretation on the 112 line runs 24 hours a day (National Police Agency). If you cannot speak, the 112 app and text report reach the same centre.</p>
+<div class="ec-btns"><a class="ec-call" href="tel:112">Call 112</a><button type="button" class="ec-copy" data-copy="112" aria-label="Copy 112">Copy</button><button type="button" class="ec-show" data-num="112" data-name="Police · 24 hours" data-desc="Crime, theft, a fight, or any time you feel unsafe. English and Chinese interpretation on the 112 line, 24 hours.">Big text</button></div>
+</article>
+
+<article class="ec-card" data-contact="119">
+<div class="ec-top"><span class="ec-num">119</span><span class="ec-when">24 hours</span></div>
+<h3 class="ec-name">Fire &amp; ambulance</h3>
+<p class="ec-desc">Fire, an accident, or a medical emergency. Ambulance dispatch is free and takes you to the nearest hospital able to treat you.</p>
+<p class="ec-extra">Say “English please” or “Interpreter please” when the call connects and the operator brings an interpreter onto the line. If speaking is hard, the 119 Safety Report Center also takes web, app and text reports, with English, Chinese and Japanese screens (since 10 December 2026).</p>
+<div class="ec-btns"><a class="ec-call" href="tel:119">Call 119</a><button type="button" class="ec-copy" data-copy="119" aria-label="Copy 119">Copy</button><button type="button" class="ec-show" data-num="119" data-name="Fire &amp; ambulance · 24 hours" data-desc="Fire, an accident, or a medical emergency. Free ambulance dispatch; an interpreter joins the call on request.">Big text</button></div>
+</article>
+
+<article class="ec-card" data-contact="1330">
+<div class="ec-top"><span class="ec-num">1330</span><span class="ec-when">24 hours</span></div>
+<h3 class="ec-name">Korea Travel Hotline</h3>
+<p class="ec-desc">Korea Tourism Organization’s helpline for visitors: directions, opening hours, transport, accommodation, complaints and free travel interpretation.</p>
+<p class="ec-extra">Korean, English, Japanese and Chinese are answered 24 hours a day; Russian, Vietnamese, Thai and Malay/Indonesian cover 08:00–19:00. In Korea dial 1330 (no area code). The line can also connect you to 1345 and 119.</p>
+<p class="ec-abroad">From abroad: <a href="tel:+8221330">+82-2-1330</a></p>
+<div class="ec-btns"><a class="ec-call" href="tel:1330">Call 1330</a><button type="button" class="ec-copy" data-copy="1330" aria-label="Copy 1330">Copy</button><button type="button" class="ec-show" data-num="1330" data-name="Korea Travel Hotline · 24 hours" data-desc="Travel information and free interpretation in English, Japanese and Chinese, 24 hours. From abroad: +82-2-1330.">Big text</button></div>
+</article>
+
+<article class="ec-card" data-contact="1345">
+<div class="ec-top"><span class="ec-num">1345</span><span class="ec-when">Weekdays 09:00–22:00</span></div>
+<h3 class="ec-name">Immigration Contact Center</h3>
+<p class="ec-desc">Ministry of Justice helpline for visas, stay extensions, alien registration and life in Korea as a foreign national — with up to 20 languages.</p>
+<p class="ec-extra">Open on weekdays only, 09:00–22:00. After 18:00 the line answers in Korean, English and Chinese; the other languages run weekdays 09:00–18:00.</p>
+<p class="ec-abroad">From abroad: <a href="tel:+8221345">+82-2-1345</a></p>
+<div class="ec-btns"><a class="ec-call" href="tel:1345">Call 1345</a><button type="button" class="ec-copy" data-copy="1345" aria-label="Copy 1345">Copy</button><button type="button" class="ec-show" data-num="1345" data-name="Immigration Contact Center · weekdays 09:00–22:00" data-desc="Visa, stay extension and alien registration questions. Weekdays 09:00–22:00; after 18:00 Korean, English and Chinese. From abroad: +82-2-1345.">Big text</button></div>
+</article>
+
+<article class="ec-card" data-contact="1339">
+<div class="ec-top"><span class="ec-num">1339</span><span class="ec-when">24 hours</span></div>
+<h3 class="ec-name">Emergency Medical Information Center</h3>
+<p class="ec-desc">Medical advice and help finding an open emergency room or clinic when you are ill but not sure how serious it is — with English, Chinese and Japanese interpretation.</p>
+<p class="ec-extra">For a life-threatening emergency, call 119 first: 1339 gives guidance between hospitals and does not send an ambulance. Dial 1339 in Korea.</p>
+<div class="ec-btns"><a class="ec-call" href="tel:1339">Call 1339</a><button type="button" class="ec-copy" data-copy="1339" aria-label="Copy 1339">Copy</button><button type="button" class="ec-show" data-num="1339" data-name="Emergency Medical Information Center · 24 hours" data-desc="Medical advice and finding an open emergency room. For a life-threatening emergency, call 119 first.">Big text</button></div>
+</article>
+</div>
+
+<div class="ec-quick" id="ec-quick">
+<h3>Quick copy card — all five numbers in one place</h3>
+<ul class="ec-quick-list" id="ec-quick-list">
+<li><strong>112</strong><span>Police · 24 h · English/Chinese interpretation</span></li>
+<li><strong>119</strong><span>Fire &amp; ambulance · 24 h · free ambulance</span></li>
+<li><strong>1330</strong><span>Korea Travel Hotline · 24 h · English/Japanese/Chinese</span></li>
+<li><strong>1345</strong><span>Immigration Contact Center · weekdays 09:00–22:00</span></li>
+<li><strong>1339</strong><span>Emergency Medical Information · 24 h · English</span></li>
+</ul>
+<div class="pc-built-actions">
+<button type="button" class="primary" id="ec-quick-show">Show big text</button>
+<button type="button" id="ec-quick-copy" data-copy="KOREA — EMERGENCY &amp; ESSENTIAL NUMBERS&#10;112  Police (24 h; English/Chinese interpretation)&#10;119  Fire &amp; ambulance (24 h; free ambulance dispatch)&#10;1330 Korea Travel Hotline (24 h; English, Japanese, Chinese)&#10;1345 Immigration Contact Center (weekdays 09:00–22:00)&#10;1339 Emergency Medical Information Center (24 h; English)">Copy all five numbers</button>
+</div>
+<p class="pc-status" id="ec-status" role="status" aria-live="polite"></p>
+</div>
+
+<p class="ec-src">Sources, checked 20 December 2026: <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140632" target="_blank" rel="noopener noreferrer">Korea Tourism Organization — 1330 Travel Helpline</a> · <a href="https://www.immigration.go.kr/immigration_eng/1862/subview.do" target="_blank" rel="noopener noreferrer">Ministry of Justice — Immigration Contact Center (1345)</a> · <a href="https://www.korea.net/NewsFocus/policies/view?articleId=248494" target="_blank" rel="noopener noreferrer">Korean National Police Agency — 112 interpretation (2024)</a> · <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248145" target="_blank" rel="noopener noreferrer">VisitKorea — disaster safety services (112 / 119 interpreters)</a> · <a href="https://english.visitkorea.or.kr/svc/faq/faqMainView.do?menuSn=404&amp;page=3&amp;pstSn=94" target="_blank" rel="noopener noreferrer">VisitKorea — who to call in an emergency (1339)</a>. 112 and 119 are free emergency lines; 1330 is charged at local call rates only (free from the VisitKorea app on Wi-Fi). Hours can change on public holidays — if a line does not answer, the 24-hour 1330 travel hotline can tell you who to call.</p>
+<p class="pc-note"><strong>In a life-threatening emergency, call 119 first.</strong> Use 1330 for travel help in English at any hour, 1345 for immigration questions on weekdays, and 1339 for medical advice that is not an emergency.</p>
+</section>
+
 <section class="pc-faq" id="faq" aria-labelledby="faq-h">
-<h2 id="faq-h">10. Questions about the cards and the calculators</h2>
+<h2 id="faq-h">11. Questions about the cards and the calculators</h2>
 <details><summary>Is it rude to show my phone instead of speaking?</summary><p>No. Korea runs on screens — menus are on tablets, orders go through kiosks, and staff are used to a phone held up with a translation on it. What reads as rude is impatience, not the phone: wait for the person to look up, then show the card.</p></details>
 <details><summary>Can I just read the Korean out loud?</summary><p>You can, and people will usually work it out — but the romanization is a guide, not a script. Korean has no stress accent and several sounds English does not use, so a sentence read aloud can land as a different word. Showing the card removes that risk; saying the one key word (allergy, card, receipt) alongside it is the polite middle.</p></details>
 <details><summary>Does the allergy card cover every ingredient?</summary><p>No, and no card can. Korea requires packaged food to list a set of 19 allergens — eggs, milk, buckwheat, peanut, soy, wheat, mackerel, crab, shrimp, pork, peach, tomato, sulphites, walnut, chicken, beef, squid, clams (oyster, abalone, mussel) and pine nut — but restaurant dishes carry no such label, and almonds, cashews, sesame and many other triggers are outside that list. The card starts the conversation; the kitchen’s answer is what you rely on.</p></details>
@@ -575,12 +684,13 @@
 <details><summary>Where does the currency rate come from?</summary><p>From you. The box opens with a rough example rate so it is never empty, but nothing on the page fetches a live quote — type the rate your bank, card app or exchange counter is showing and the conversion uses exactly that. That is deliberate: a rate presented as live is often a cached snapshot from earlier in the day, and a number you chose is one you can check. The rate and the amounts you type stay in the tab and are not saved.</p></details>
 <details><summary>Should I tip in a Korean taxi or restaurant?</summary><p>No. There is no tipping culture in Korea: taxi meters are not rounded up, restaurant menus already include 10 % VAT, and hotel housekeeping is not tipped. Leaving coins on the table is not expected. A small number of upscale and hotel restaurants add a 10 % service charge to the bill, but that is a printed line on the receipt, not a tip you decide to leave. Budget ₩0 for tips and put it toward the next subway ride.</p></details>
 <details><summary>Is the Climate Card pass cheaper than T-money for my trip?</summary><p>Only if you ride enough. A Seoul subway ride is ₩1,550 and the 1-day pass is ₩5,000, so four rides in one day beat the pass while two or three rides are cheaper on T-money. A 3-day pass at ₩10,000 pays off from about three rides a day, and the physical card adds ₩3,000 once. The transit calculator above compares both for your number of days, rides a day and travellers.</p></details>
+<details><summary>Who do I call in an emergency in Korea?</summary><p>Police on 112 and fire or an ambulance on 119, both free and answered 24 hours a day — say “English please” and an interpreter joins the line. For travel help in English at any hour, call 1330; for immigration questions on weekdays, 1345; for medical advice that is not life-threatening, 1339. The emergency contact cards above give each number a call link, a copy button and a big-text view.</p></details>
 <details><summary>Does one T-money card cover my whole group?</summary><p>No. One card covers one traveller — you cannot tap the same card twice for two people on one bus or at one gate. Every person in the group needs their own T-money card or Climate Card pass, and the calculator multiplies by travellers for that reason. A family of four needs four cards or a mix of cards and single-ride tickets.</p></details>
 
 </section>
 
 <section id="next" aria-labelledby="next-h">
-<h2 id="next-h">11. Where to go next</h2>
+<h2 id="next-h">12. Where to go next</h2>
 <div class="pc-next">
 <a href="../guides/korean-holidays/"><strong>Korean holidays &amp; lunar dates</strong><small>Seollal and Chuseok dates, substitute holidays and lucky moving days.</small></a>
 <a href="../travel/"><strong>Korea travel hub</strong><small>Arrival, transit, money and a pre-flight checklist for your first trip.</small></a>
@@ -598,6 +708,14 @@
 <p class="pc-ov-ko" id="pc-ov-ko" lang="ko"></p>
 <p class="pc-ov-en" id="pc-ov-en"></p>
 <p class="pc-ov-hint">Tap anywhere outside the bar to close</p>
+</div>
+<div class="ec-overlay" id="ec-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="ec-ov-name">
+<div class="ec-ov-bar"><div><button type="button" id="ec-ov-smaller" aria-label="Smaller text">A−</button><button type="button" id="ec-ov-bigger" aria-label="Larger text">A+</button></div><button type="button" id="ec-ov-close" aria-label="Close the contact card">Close</button></div>
+<p class="ec-ov-num" id="ec-ov-num"></p>
+<p class="ec-ov-name" id="ec-ov-name"></p>
+<p class="ec-ov-desc" id="ec-ov-desc"></p>
+<ul class="ec-ov-list" id="ec-ov-list" hidden></ul>
+<p class="ec-ov-hint">Tap anywhere outside the bar to close</p>
 </div>
 <!-- notopened standard trust footer (four pages) -->
 <footer class="trust-footer" aria-label="Site information">
@@ -624,7 +742,7 @@
   </nav>
 </footer>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Korean Phrase Cards and Travel Calculators","description":"Korean phrase cards for travellers in seven situations — restaurant, café, taxi, pharmacy, shopping, hotel and emergency — with romanization and English meaning, a full-screen card view, an allergy and spice card builder, plus Korea travel calculators for the tax refund estimate, Korean shoe and clothing sizes, the won currency converter, and transit cards and tipping (T-money versus the Climate Card pass, bill splitting and ₩0 tip).","inLanguage":"en","url":"https://notopened.com/en/tools/","isPartOf":{"@type":"WebSite","name":"notopened","url":"https://notopened.com/en/"},"datePublished":"2026-12-17","dateModified":"2026-12-19"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it rude to show my phone instead of speaking?","acceptedAnswer":{"@type":"Answer","text":"No. Korea runs on screens — menus are on tablets, orders go through kiosks, and staff are used to a phone held up with a translation on it. What reads as rude is impatience, not the phone: wait for the person to look up, then show the card."}},{"@type":"Question","name":"Can I just read the Korean out loud?","acceptedAnswer":{"@type":"Answer","text":"You can, and people will usually work it out — but the romanization is a guide, not a script. Korean has no stress accent and several sounds English does not use, so a sentence read aloud can land as a different word. Showing the card removes that risk; saying the one key word (allergy, card, receipt) alongside it is the polite middle."}},{"@type":"Question","name":"Does the allergy card cover every ingredient?","acceptedAnswer":{"@type":"Answer","text":"No, and no card can. Korea requires packaged food to list a set of 19 allergens — eggs, milk, buckwheat, peanut, soy, wheat, mackerel, crab, shrimp, pork, peach, tomato, sulphites, walnut, chicken, beef, squid, clams (oyster, abalone, mussel) and pine nut — but restaurant dishes carry no such label, and almonds, cashews, sesame and many other triggers are outside that list. The card starts the conversation; the kitchen’s answer is what you rely on."}},{"@type":"Question","name":"What does “less spicy” actually get me?","acceptedAnswer":{"@type":"Answer","text":"Less than you expect. “덜 맵게” asks the kitchen to pull back, and many dishes are still hot by a visitor’s standard because the paste is part of the recipe. If you need it truly mild, ask for the spicy sauce on the side (“매운 양념은 따로 주세요”) and order a dish that is not built on chilli paste — grilled meat, steamed dishes, soups with a clear broth."}},{"@type":"Question","name":"How do I pay, and should I tip?","acceptedAnswer":{"@type":"Answer","text":"Pay at the counter on the way out at most restaurants and cafés, and with a card almost everywhere; there is no tipping culture, and the menu price is what you pay. If a terminal offers to charge you in your home currency, choose won (KRW). The Korean etiquette guide covers the table manners that go with it — who starts eating, how to pour, and what a temple or a hanok village expects."}},{"@type":"Question","name":"Can I use the cards without a connection?","acceptedAnswer":{"@type":"Answer","text":"The page has to load once; after that the cards you have already opened keep working in the same tab. Before a flight or a subway ride, open the card you expect to need and take a screenshot — that copy lives in your photos with no connection at all. Nothing you tick in the card builder is sent anywhere or saved after you close the tab."}},{"@type":"Question","name":"Do I get the VAT back on everything I buy?","acceptedAnswer":{"@type":"Answer","text":"No. Only goods bought in a shop with a “Tax Free” sign, taken out of Korea within three months, and claimed with a passport. Services, meals eaten on the spot, and anything shipped home are excluded, and a shop with no tax-free sign cannot issue the paperwork however much you spend. The estimate above is the cash back after the operator’s fee, which is why it lands near 7–8 % of the price rather than the full 10 % VAT."}},{"@type":"Question","name":"Can I trust a converted shoe size?","acceptedAnswer":{"@type":"Answer","text":"As a starting point, yes; as a promise, no. Korean shoe sizes are the foot length in millimetres, which is more honest than a US number, but the last a brand uses still decides the fit — a 265 in one brand can feel like a 270 in another. Measure your foot in mm, add 5–10 mm, and treat the EU and US numbers as labels to compare in the shop rather than a fixed truth."}},{"@type":"Question","name":"Where does the currency rate come from?","acceptedAnswer":{"@type":"Answer","text":"From you. The box opens with a rough example rate so it is never empty, but nothing on the page fetches a live quote — type the rate your bank, card app or exchange counter is showing and the conversion uses exactly that. That is deliberate: a rate presented as live is often a cached snapshot from earlier in the day, and a number you chose is one you can check. The rate and the amounts you type stay in the tab and are not saved."}},{"@type":"Question","name":"Should I tip in a Korean taxi or restaurant?","acceptedAnswer":{"@type":"Answer","text":"No. There is no tipping culture in Korea: taxi meters are not rounded up, restaurant menus already include 10 % VAT, and hotel housekeeping is not tipped. Leaving coins on the table is not expected. A small number of upscale and hotel restaurants add a 10 % service charge to the bill, but that is a printed line on the receipt, not a tip you decide to leave. Budget ₩0 for tips and put it toward the next subway ride."}},{"@type":"Question","name":"Is the Climate Card pass cheaper than T-money for my trip?","acceptedAnswer":{"@type":"Answer","text":"Only if you ride enough. A Seoul subway ride is ₩1,550 and the 1-day pass is ₩5,000, so four rides in one day beat the pass while two or three rides are cheaper on T-money. A 3-day pass at ₩10,000 pays off from about three rides a day, and the physical card adds ₩3,000 once. The transit calculator above compares both for your number of days, rides a day and travellers."}},{"@type":"Question","name":"Does one T-money card cover my whole group?","acceptedAnswer":{"@type":"Answer","text":"No. One card covers one traveller — you cannot tap the same card twice for two people on one bus or at one gate. Every person in the group needs their own T-money card or Climate Card pass, and the calculator multiplies by travellers for that reason. A family of four needs four cards or a mix of cards and single-ride tickets."}}]},{"@type":"WebApplication","name":"Korean phrase cards and travel calculators","url":"https://notopened.com/en/tools/","inLanguage":"en","applicationCategory":"TravelApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["42 Korean phrase cards with romanization, English meaning and full-screen view","Allergy and spice card builder","Korea tax refund estimate","Korean shoe and clothing size converter","KRW currency quick converter","Korea transit card picker: T-money versus Climate Card short-term pass","Bill splitter with the ₩0 tipping line"],"publisher":{"@type":"Organization","name":"notopened","url":"https://www.youtube.com/@notopened"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Korean Phrase Cards and Travel Calculators","description":"Korean phrase cards for travellers in seven situations — restaurant, café, taxi, pharmacy, shopping, hotel and emergency — with romanization and English meaning, a full-screen card view, an allergy and spice card builder, plus Korea travel calculators for the tax refund estimate, Korean shoe and clothing sizes, the won currency converter, and transit cards and tipping (T-money versus the Climate Card pass, bill splitting and ₩0 tip), and an emergency and essential Korea contacts card (112, 119, 1330, 1345, 1339) with one-tap call, copy and big-text view.","inLanguage":"en","url":"https://notopened.com/en/tools/","isPartOf":{"@type":"WebSite","name":"notopened","url":"https://notopened.com/en/"},"datePublished":"2026-12-17","dateModified":"2026-12-20"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it rude to show my phone instead of speaking?","acceptedAnswer":{"@type":"Answer","text":"No. Korea runs on screens — menus are on tablets, orders go through kiosks, and staff are used to a phone held up with a translation on it. What reads as rude is impatience, not the phone: wait for the person to look up, then show the card."}},{"@type":"Question","name":"Can I just read the Korean out loud?","acceptedAnswer":{"@type":"Answer","text":"You can, and people will usually work it out — but the romanization is a guide, not a script. Korean has no stress accent and several sounds English does not use, so a sentence read aloud can land as a different word. Showing the card removes that risk; saying the one key word (allergy, card, receipt) alongside it is the polite middle."}},{"@type":"Question","name":"Does the allergy card cover every ingredient?","acceptedAnswer":{"@type":"Answer","text":"No, and no card can. Korea requires packaged food to list a set of 19 allergens — eggs, milk, buckwheat, peanut, soy, wheat, mackerel, crab, shrimp, pork, peach, tomato, sulphites, walnut, chicken, beef, squid, clams (oyster, abalone, mussel) and pine nut — but restaurant dishes carry no such label, and almonds, cashews, sesame and many other triggers are outside that list. The card starts the conversation; the kitchen’s answer is what you rely on."}},{"@type":"Question","name":"What does “less spicy” actually get me?","acceptedAnswer":{"@type":"Answer","text":"Less than you expect. “덜 맵게” asks the kitchen to pull back, and many dishes are still hot by a visitor’s standard because the paste is part of the recipe. If you need it truly mild, ask for the spicy sauce on the side (“매운 양념은 따로 주세요”) and order a dish that is not built on chilli paste — grilled meat, steamed dishes, soups with a clear broth."}},{"@type":"Question","name":"How do I pay, and should I tip?","acceptedAnswer":{"@type":"Answer","text":"Pay at the counter on the way out at most restaurants and cafés, and with a card almost everywhere; there is no tipping culture, and the menu price is what you pay. If a terminal offers to charge you in your home currency, choose won (KRW). The Korean etiquette guide covers the table manners that go with it — who starts eating, how to pour, and what a temple or a hanok village expects."}},{"@type":"Question","name":"Can I use the cards without a connection?","acceptedAnswer":{"@type":"Answer","text":"The page has to load once; after that the cards you have already opened keep working in the same tab. Before a flight or a subway ride, open the card you expect to need and take a screenshot — that copy lives in your photos with no connection at all. Nothing you tick in the card builder is sent anywhere or saved after you close the tab."}},{"@type":"Question","name":"Do I get the VAT back on everything I buy?","acceptedAnswer":{"@type":"Answer","text":"No. Only goods bought in a shop with a “Tax Free” sign, taken out of Korea within three months, and claimed with a passport. Services, meals eaten on the spot, and anything shipped home are excluded, and a shop with no tax-free sign cannot issue the paperwork however much you spend. The estimate above is the cash back after the operator’s fee, which is why it lands near 7–8 % of the price rather than the full 10 % VAT."}},{"@type":"Question","name":"Can I trust a converted shoe size?","acceptedAnswer":{"@type":"Answer","text":"As a starting point, yes; as a promise, no. Korean shoe sizes are the foot length in millimetres, which is more honest than a US number, but the last a brand uses still decides the fit — a 265 in one brand can feel like a 270 in another. Measure your foot in mm, add 5–10 mm, and treat the EU and US numbers as labels to compare in the shop rather than a fixed truth."}},{"@type":"Question","name":"Where does the currency rate come from?","acceptedAnswer":{"@type":"Answer","text":"From you. The box opens with a rough example rate so it is never empty, but nothing on the page fetches a live quote — type the rate your bank, card app or exchange counter is showing and the conversion uses exactly that. That is deliberate: a rate presented as live is often a cached snapshot from earlier in the day, and a number you chose is one you can check. The rate and the amounts you type stay in the tab and are not saved."}},{"@type":"Question","name":"Should I tip in a Korean taxi or restaurant?","acceptedAnswer":{"@type":"Answer","text":"No. There is no tipping culture in Korea: taxi meters are not rounded up, restaurant menus already include 10 % VAT, and hotel housekeeping is not tipped. Leaving coins on the table is not expected. A small number of upscale and hotel restaurants add a 10 % service charge to the bill, but that is a printed line on the receipt, not a tip you decide to leave. Budget ₩0 for tips and put it toward the next subway ride."}},{"@type":"Question","name":"Is the Climate Card pass cheaper than T-money for my trip?","acceptedAnswer":{"@type":"Answer","text":"Only if you ride enough. A Seoul subway ride is ₩1,550 and the 1-day pass is ₩5,000, so four rides in one day beat the pass while two or three rides are cheaper on T-money. A 3-day pass at ₩10,000 pays off from about three rides a day, and the physical card adds ₩3,000 once. The transit calculator above compares both for your number of days, rides a day and travellers."}},{"@type":"Question","name":"Who do I call in an emergency in Korea?","acceptedAnswer":{"@type":"Answer","text":"Police on 112 and fire or an ambulance on 119, both free and answered 24 hours a day — say “English please” and an interpreter joins the line. For travel help in English at any hour, call 1330; for immigration questions on weekdays, 1345; for medical advice that is not life-threatening, 1339. The emergency contact cards above give each number a call link, a copy button and a big-text view."}},{"@type":"Question","name":"Does one T-money card cover my whole group?","acceptedAnswer":{"@type":"Answer","text":"No. One card covers one traveller — you cannot tap the same card twice for two people on one bus or at one gate. Every person in the group needs their own T-money card or Climate Card pass, and the calculator multiplies by travellers for that reason. A family of four needs four cards or a mix of cards and single-ride tickets."}}]},{"@type":"WebApplication","name":"Korean phrase cards and travel calculators","url":"https://notopened.com/en/tools/","inLanguage":"en","applicationCategory":"TravelApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["42 Korean phrase cards with romanization, English meaning and full-screen view","Allergy and spice card builder","Korea tax refund estimate","Korean shoe and clothing size converter","KRW currency quick converter","Korea transit card picker: T-money versus Climate Card short-term pass","Bill splitter with the ₩0 tipping line","Emergency and essential Korea contacts (112, 119, 1330, 1345, 1339) with one-tap call, copy and big-text view, nothing stored"],"publisher":{"@type":"Organization","name":"notopened","url":"https://www.youtube.com/@notopened"}}]}
 </script>
 <script>
 (function(){
@@ -783,6 +901,83 @@
     builtStatus.textContent='Card reset to “not spicy”.';
   });
   build();
+
+  /* --- 2026-12-20 새벽 4차: emergency contacts — copy, big-text view. Reads nothing from storage, writes nothing. --- */
+  var ecGrid=document.getElementById('ec-grid'),
+      ecStatus=document.getElementById('ec-status'),
+      ecOverlay=document.getElementById('ec-overlay'),
+      ecNum=document.getElementById('ec-ov-num'),
+      ecName=document.getElementById('ec-ov-name'),
+      ecDesc=document.getElementById('ec-ov-desc'),
+      ecList=document.getElementById('ec-ov-list'),
+      ecLastFocus=null,
+      ecScale=1;
+  function openEc(num,name,desc,listHTML){
+    ecLastFocus=document.activeElement;
+    ecNum.textContent=num||'';
+    ecNum.hidden=!num;
+    ecName.textContent=name||'';
+    ecName.hidden=!name;
+    ecDesc.textContent=desc||'';
+    ecDesc.hidden=!desc;
+    if(listHTML){
+      ecList.innerHTML=listHTML;
+      var items=[].slice.call(ecList.children);
+      items.forEach(function(li){
+        var st=li.querySelector('span');
+        if(st){var sm=document.createElement('small');sm.textContent=st.textContent;li.replaceChild(sm,st);}
+      });
+      ecList.hidden=false;
+    }else{ecList.innerHTML='';ecList.hidden=true;}
+    ecOverlay.hidden=false;
+    document.body.style.overflow='hidden';
+    document.getElementById('ec-ov-close').focus();
+  }
+  function closeEc(){
+    ecOverlay.hidden=true;
+    document.body.style.overflow='';
+    if(ecLastFocus&&ecLastFocus.focus){ecLastFocus.focus();}
+  }
+  function ecCopy(text,label){
+    copyText(text).then(function(){
+      if(ecStatus){ecStatus.textContent='Copied '+label+' — paste it into your notes.';}
+    }).catch(function(){
+      if(ecStatus){ecStatus.textContent='Copy failed — select the number and copy it by hand.';}
+    });
+  }
+  if(ecGrid){
+    ecGrid.addEventListener('click',function(e){
+      var btn=e.target.closest('button');
+      if(!btn){return;}
+      if(btn.classList.contains('ec-copy')){
+        ecCopy(btn.getAttribute('data-copy'),btn.getAttribute('data-copy'));
+      }else if(btn.classList.contains('ec-show')){
+        openEc(btn.getAttribute('data-num'),btn.getAttribute('data-name'),btn.getAttribute('data-desc'));
+      }
+    });
+  }
+  var ecQuickCopy=document.getElementById('ec-quick-copy');
+  if(ecQuickCopy){
+    ecQuickCopy.addEventListener('click',function(){ecCopy(ecQuickCopy.getAttribute('data-copy'),'all five numbers');});
+  }
+  var ecQuickShow=document.getElementById('ec-quick-show'),
+      ecQuickList=document.getElementById('ec-quick-list');
+  if(ecQuickShow&&ecQuickList){
+    ecQuickShow.addEventListener('click',function(){
+      openEc('','Emergency & essential Korea numbers','',ecQuickList.innerHTML);
+    });
+  }
+  if(ecOverlay){
+    document.getElementById('ec-ov-close').addEventListener('click',closeEc);
+    document.getElementById('ec-ov-bigger').addEventListener('click',function(){
+      ecScale=Math.min(1.5,ecScale+0.15);ecOverlay.style.setProperty('--ec-scale',ecScale);
+    });
+    document.getElementById('ec-ov-smaller').addEventListener('click',function(){
+      ecScale=Math.max(0.6,ecScale-0.15);ecOverlay.style.setProperty('--ec-scale',ecScale);
+    });
+    ecOverlay.addEventListener('click',function(e){if(e.target===ecOverlay){closeEc();}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ecOverlay.hidden){closeEc();}});
+  }
 })();
 </script>
 

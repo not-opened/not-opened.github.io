@@ -228,6 +228,12 @@
 .rc-next{margin:10px 0 0;font-size:.9rem;line-height:1.6}
 .rc-next a{color:#2f6b4b;font-weight:700}
 @media(max-width:380px){.rc-item{font-size:.86rem}.rc-read{padding:0 4px;font-size:.78rem}}
+/* 2026-12-20 새벽 4차: 10개 완료 시 다음 읽기 추천 배너 */
+.rc-complete{margin:12px 0 0;padding:12px 14px;border:1px solid #4d8968;border-radius:12px;background:linear-gradient(160deg,#eef6e8,#fffdf7);font-size:.92rem;line-height:1.55}
+.rc-complete[hidden]{display:none}
+.rc-complete strong{display:block;font-size:.98rem;margin-bottom:2px;color:#245c40}
+.rc-complete p{margin:0}
+.rc-complete a{font-weight:800;color:#1d4d36}
 </style>
 </head>
 <body>
@@ -344,6 +350,10 @@
 <li><button type="button" class="rc-item" data-rule="opening" aria-pressed="false"><span class="rc-box" aria-hidden="true">✓</span><span class="rc-text"><strong>Back rank:</strong> before move one, you choose where the two horses and two elephants sit on your back rank.</span></button><a class="rc-read" href="#opening">Read</a></li>
 </ul>
 <p class="rc-note" id="rc-note" role="status" aria-live="polite">Checklist saved in this browser only — no account, nothing sent.</p>
+<div class="rc-complete" id="rc-complete" hidden>
+<strong>All 10 rules ticked — you know the board.</strong>
+<p>Next, read how janggi sits beside baduk and chess — how each game is won, what komi and bikjang mean, and which one to try first: <a href="/en/guides/korean-board-games/">Baduk, chess and janggi, explained →</a></p>
+</div>
 <p class="rc-next"><strong>Keep going:</strong> <a href="#practice">play position 1</a> · <a href="/en/guides/korean-board-games/">baduk, chess and janggi guide</a> · <a href="/en/guides/">all nine Korea guides</a> · <a href="/en/tools/">Korea travel tools</a> · <a href="/en/dreams/">Korean dream guides</a> · <a href="/go-chess/" lang="ko">한국어 57문항 퍼즐</a>.</p>
 </section>
 <section class="card" id="pieces" style="margin-top:16px"><h2>Seven pieces at a glance</h2>
@@ -511,6 +521,8 @@
       else if (n >= total) note.textContent = 'All ' + total + ' rules ticked. Try the 25 positions above to put them to work.';
       else note.textContent = n + ' of ' + total + ' ticked · saved in this browser only, nothing sent.';
     }
+    var banner = document.getElementById('rc-complete');
+    if (banner) banner.hidden = !(n >= total && total > 0);
   }
   items.forEach(function (btn) {
     btn.addEventListener('click', function () {
