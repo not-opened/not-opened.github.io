@@ -6,7 +6,7 @@
 <meta name="description" content="Explore Korea in 24 photos. Play a six-photo theme, discover each place on the map, and send a friend the same challenge.">
 <link rel="canonical" href="https://notopened.com/en/guess-korea/">
 <meta property="og:type" content="website"><meta property="og:title" content="Guess Where in Korea: 24 Photo Challenges"><meta property="og:description" content="Play 24 photos across four themes, from Seoul street markets to the coast of Jeju."><meta property="og:url" content="https://notopened.com/en/guess-korea/"><meta property="og:image" content="https://notopened.com/en/assets/share-default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="notopened — explore Korea by playing">
-<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=36"></script>
+<link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=37"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <style>.quiz-guide{margin-top:26px}.quiz-guide h2{margin-top:0}.quiz-guide h3{font-size:1.02rem;margin:16px 0 6px;letter-spacing:-.02em}.quiz-guide p,.quiz-guide li{color:var(--ink)}.quiz-guide ul{margin:6px 0 0;padding-left:1.15em}.quiz-guide li+li{margin-top:6px}
@@ -163,6 +163,47 @@
 .gk-reading .gk-faq dt:first-child{margin-top:4px}
 .gk-reading .gk-faq dd{margin:0;color:var(--muted)}
 @media (max-width:420px){.gk-reading h3{font-size:.99rem}}
+/* 2026-12-20 새벽 2차: 24곳 명소 안내·권역 필터·'Been there' 체크리스트 */
+.gk-places{margin-top:26px}
+.gk-places h2{margin-top:0}
+.gk-places-lede{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.6;word-break:keep-all}
+.gk-places-tools{display:grid;gap:10px;margin:0 0 14px}
+.gk-area-filter{display:flex;flex-wrap:wrap;gap:6px}
+.gk-area-chip{display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:#f8faf3;color:var(--ink);font:inherit;font-size:.86rem;font-weight:760;cursor:pointer}
+.gk-area-chip:hover,.gk-area-chip:focus-visible{border-color:#47775c;background:#eef3e8}
+.gk-area-chip[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}
+.gk-area-chip .gk-area-count{padding:0 6px;border-radius:999px;background:#e4eddf;color:var(--ink);font-size:.74rem;font-weight:820;line-height:1.6}
+.gk-area-chip[aria-pressed="true"] .gk-area-count{background:rgba(255,255,255,.2);color:#fff}
+.gk-visible-note{margin:0;font-size:.83rem;color:var(--muted);font-weight:650}
+.gk-visit-box{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#f8faf3}
+.gk-visit-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.gk-visit-head strong{font-size:.92rem;color:var(--green)}
+#gkVisitCount{font-size:.92rem;font-weight:820;color:var(--ink)}
+.gk-visit-bar{height:8px;border-radius:999px;background:#e5e7da;overflow:hidden}
+.gk-visit-bar span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#3d795c,#7fb069);transition:width .25s ease}
+.gk-visit-note{margin:6px 0 0;font-size:.79rem;color:var(--muted);line-height:1.5}
+.gk-place-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gk-place-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:9px;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.gk-place-row[hidden]{display:none!important}
+.gk-place-row.is-visited{border-color:#9dc9a8;background:#f1f8ee}
+.gk-visit-btn{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:#f8faf3;color:var(--muted);font:inherit;font-size:.78rem;font-weight:760;cursor:pointer}
+.gk-visit-btn:hover,.gk-visit-btn:focus-visible{border-color:#47775c;color:var(--ink)}
+.gk-visit-mark{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;border:1.5px solid currentColor;border-radius:4px;font-size:.72em;line-height:1;color:transparent}
+.gk-visit-btn[aria-pressed="true"]{border-color:#3d795c;background:#e2f1e7;color:#1d4d36}
+.gk-visit-btn[aria-pressed="true"] .gk-visit-mark{background:#3d795c;border-color:#3d795c;color:#fff}
+.gk-place-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.gk-place-name{font-size:.95rem;font-weight:780;line-height:1.32;overflow-wrap:anywhere}
+.gk-place-meta{font-size:.79rem;color:var(--muted);font-weight:650}
+.gk-place-story{margin:4px 0 0;font-size:.85rem;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
+.gk-place-map{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#f8faf3;font-size:.79rem;font-weight:780;text-decoration:none;white-space:nowrap}
+.gk-place-map:hover,.gk-place-map:focus-visible{border-color:#47775c;background:#eef3e8}
+.gk-places-foot{margin:12px 0 0;font-size:.84rem;color:var(--muted);line-height:1.6}
+@media (max-width:520px){
+  .gk-place-row{grid-template-columns:minmax(0,1fr) auto}
+  .gk-visit-btn{grid-column:1 / -1;grid-row:1;justify-self:start;min-height:40px}
+  .gk-place-body{grid-column:1;grid-row:2}
+  .gk-place-map{grid-column:2;grid-row:2}
+}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Guess Where in Korea: 24 Photo Challenges | notopened">
@@ -243,8 +284,26 @@
 <li><a href="../guides/korea-places/">Korea heritage guide</a> — the history and visiting points of the palaces, temples and hanok villages in this quiz, with the closed days that decide a trip.</li>
 <li><a href="../guides/korean-etiquette/">Korean etiquette guide</a> — what is expected at a temple, in a palace courtyard or in a hanok village, and the visitor hours that are enforced in Bukchon.</li>
 <li><a href="../travel/">Travel guides</a> — first-trip checklists, airport and subway basics, food notes and family itineraries.</li>
+<li><a href="../guides/">All English guides</a> — Korean tradition, etiquette, heritage and daily-life explainers in one place.</li>
+<li><a href="../tools/">Korean phrase cards</a> — show-not-say cards, transit, tipping and tax-refund calculators for the trip.</li>
+<li><a href="#place-checklist">All 24 places: guide &amp; checklist</a> — every photo grouped by region, with a tick box for places you have visited.</li>
 </ul>
 <p>Photographs come from Wikimedia Commons contributors under CC0 or public-domain terms; the credit and licence for each photo appear with the answer, and the full list is on the <a href="../daily/photo-credits/">photo credits</a> page.</p>
+</section>
+<section class="card gk-places" id="place-checklist" aria-labelledby="place-checklist-title">
+<h2 id="place-checklist-title">All 24 places: guide &amp; checklist</h2>
+<p class="gk-places-lede">Every photo in the quiz, grouped by region, with its Korean name, a one-line background and a map link. Tick “Been there” on the places you have visited — the ticks stay in this browser only, and nothing is added to the URL or sent to a server.</p>
+<div class="gk-places-tools">
+<div class="gk-area-filter" id="gkAreaChips" role="group" aria-label="Filter places by region"></div>
+<p class="gk-visible-note" id="gkVisibleNote" role="status"></p>
+<div class="gk-visit-box">
+<div class="gk-visit-head"><strong>Places I have been to</strong><span id="gkVisitCount">0 / 24 places</span></div>
+<div class="gk-visit-bar" id="gkVisitBar" role="progressbar" aria-label="Places visited progress" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><span id="gkVisitFill"></span></div>
+<p class="gk-visit-note">Tap “Been there” on any place. Saved on this device only — clearing site data clears the ticks.</p>
+</div>
+</div>
+<ol class="gk-place-list" id="gkPlaceList"></ol>
+<p class="gk-places-foot">More reading: <a href="../guides/korea-places/">Korea heritage &amp; travel landmarks guide</a> · <a href="../guides/">All English guides</a> · <a href="../travel/">Korea travel guides</a> · <a href="../tools/">Korean phrase cards</a>. Practice again in Korean with <a href="/quiz/places/" lang="ko">여기 어디게?</a> or take the <a href="../daily/">Daily Korea Quiz</a>.</p>
 </section>
 <section class="card gk-reading" aria-labelledby="heritage-title">
 <h2 id="heritage-title">Korean places in context: UNESCO sites, hanok and markets</h2>

@@ -245,13 +245,26 @@ function renderSearches() {
   const list = readSearches();
   searchHistChips.textContent = '';
   list.forEach(term => {
+    /* 2026-12-20 새벽 2차: 검색어 칩마다 개별 삭제(×) 버튼 */
+    const wrap = document.createElement('span');
+    wrap.className = 'sh-chip-wrap';
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'sh-chip';
     button.textContent = term;
     button.setAttribute('data-recent-q', term);
     button.setAttribute('aria-label', 'Search dream guides again for ' + term);
-    searchHistChips.appendChild(button);
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'sh-chip-x';
+    x.setAttribute('data-recent-remove', term);
+    x.setAttribute('aria-label', 'Remove recent search ' + term);
+    const xe = document.createElement('span');
+    xe.setAttribute('aria-hidden', 'true');
+    xe.textContent = '×';
+    x.appendChild(xe);
+    wrap.append(button, x);
+    searchHistChips.appendChild(wrap);
   });
   searchHist.hidden = list.length === 0;
 }
@@ -268,9 +281,19 @@ function saveSearch(term) {
 }
 if (searchHistClear) searchHistClear.addEventListener('click', () => {
   writeSearches([]);
+  const hs = document.getElementById('dream-search-history-status');
+  if (hs) hs.textContent = '';
   if (dreamResults) dreamResults.textContent = 'Recent searches cleared on this device.';
 });
 if (searchHistChips) searchHistChips.addEventListener('click', event => {
+  const rx = event.target.closest('button[data-recent-remove]');
+  if (rx) {
+    const gone = rx.getAttribute('data-recent-remove') || '';
+    writeSearches(readSearches().filter(t => t !== gone));
+    const hs = document.getElementById('dream-search-history-status');
+    if (hs) hs.textContent = 'Removed recent search “' + gone + '”.';
+    return;
+  }
   const button = event.target.closest('button[data-recent-q]');
   if (!button || !dreamQuery) return;
   dreamQuery.value = button.getAttribute('data-recent-q') || '';

@@ -503,3 +503,134 @@ document.addEventListener('keydown',e=>{
 });
 draw();
 renderPackProgress();
+
+/* 2026-12-20 새벽 2차: All 24 places — 권역 필터 칩 + 'Been there' 체크리스트.
+   체크 상태는 이 브라우저의 localStorage에만 저장하고 주소·공유 링크·서버로 보내지 않는다. */
+(function initPlaceChecklist(){
+  const host = document.getElementById('place-checklist');
+  const listEl = document.getElementById('gkPlaceList');
+  const chipsEl = document.getElementById('gkAreaChips');
+  if (!host || !listEl || !chipsEl) return;
+  const AREA_DEFS = [
+    {key:'all', label:'All'},
+    {key:'seoul', label:'Seoul'},
+    {key:'yeongnam', label:'Gyeongsang & Busan'},
+    {key:'honam', label:'Honam, Chungcheong & Jeju'}
+  ];
+  const ORDER = ['seoul','yeongnam','honam'];
+  const areaKey = p => {
+    const c = cityKo(p);
+    if (c === '서울') return 'seoul';
+    if (['경주','부산','영주','진주'].indexOf(c) > -1) return 'yeongnam';
+    return 'honam';
+  };
+  const rows = items.map((p, i) => ({p, i, area: areaKey(p)}))
+    .sort((a, b) => ORDER.indexOf(a.area) - ORDER.indexOf(b.area) || a.i - b.i);
+  const VISIT_KEY = 'notopened.en.guess.visited.v1';
+  const valid = new Set(items.map(p => p.id));
+  const readVisited = () => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(VISIT_KEY) || '[]');
+      return new Set(Array.isArray(raw) ? raw.filter(id => valid.has(id)) : []);
+    } catch { return new Set(); }
+  };
+  const saveVisited = set => { try { localStorage.setItem(VISIT_KEY, JSON.stringify([...set])); } catch {} };
+  let visited = readVisited();
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const counts = {all: rows.length};
+  ORDER.forEach(k => { counts[k] = rows.filter(r => r.area === k).length; });
+  const chips = [];
+  let active = 'all';
+  const note = document.getElementById('gkVisibleNote');
+  const countEl = document.getElementById('gkVisitCount');
+  const barEl = document.getElementById('gkVisitBar');
+  const fillEl = document.getElementById('gkVisitFill');
+
+  rows.forEach(r => {
+    const li = el('li', 'gk-place-row');
+    li.dataset.area = r.area;
+    li.dataset.id = r.p.id;
+    const btn = el('button', 'gk-visit-btn');
+    btn.type = 'button';
+    btn.dataset.visit = r.p.id;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Mark ' + answerName(r.p) + ' as a place I have been to');
+    const mark = el('span', 'gk-visit-mark', '✓');
+    mark.setAttribute('aria-hidden', 'true');
+    btn.append(mark, document.createTextNode('Been there'));
+    btn.addEventListener('click', () => {
+      if (visited.has(r.p.id)) visited.delete(r.p.id); else visited.add(r.p.id);
+      saveVisited(visited);
+      render();
+    });
+    const body = el('div', 'gk-place-body');
+    body.append(
+      el('strong', 'gk-place-name', answerName(r.p)),
+      el('span', 'gk-place-meta', r.p.ko + ' · ' + cityLabel(r.p)),
+      el('p', 'gk-place-story', r.p.story || r.p.fact || '')
+    );
+    const map = el('a', 'gk-place-map', 'Map');
+    map.href = mapHref(r.p);
+    map.target = '_blank';
+    map.rel = 'noopener noreferrer';
+    map.setAttribute('aria-label', 'Open ' + answerName(r.p) + ' on a map in a new tab');
+    li.append(btn, body, map);
+    listEl.append(li);
+    r.li = li;
+    r.btn = btn;
+  });
+
+  AREA_DEFS.forEach(a => {
+    if (!counts[a.key]) return;
+    const b = el('button', 'gk-area-chip');
+    b.type = 'button';
+    b.dataset.area = a.key;
+    b.setAttribute('aria-pressed', 'false');
+    b.append(document.createTextNode(a.label + ' '), el('span', 'gk-area-count', String(counts[a.key])));
+    b.setAttribute('aria-label', a.label + ', ' + counts[a.key] + ' places');
+    b.addEventListener('click', () => { active = a.key; apply(); });
+    chipsEl.append(b);
+    chips.push(b);
+  });
+
+  function apply() {
+    let shown = 0;
+    rows.forEach(r => {
+      const on = active === 'all' || r.area === active;
+      r.li.hidden = !on;
+      if (on) shown++;
+    });
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.area === active)));
+    if (note) {
+      const label = (AREA_DEFS.find(a => a.key === active) || AREA_DEFS[0]).label;
+      note.textContent = active === 'all'
+        ? 'Showing all ' + rows.length + ' places'
+        : 'Showing ' + shown + ' places in ' + label;
+    }
+  }
+  function render() {
+    rows.forEach(r => {
+      const on = visited.has(r.p.id);
+      r.btn.setAttribute('aria-pressed', String(on));
+      r.li.classList.toggle('is-visited', on);
+    });
+    const n = visited.size;
+    if (countEl) countEl.textContent = n + ' / ' + rows.length + ' places';
+    if (fillEl) fillEl.style.width = (rows.length ? n / rows.length * 100 : 0) + '%';
+    if (barEl) {
+      barEl.setAttribute('aria-valuemax', String(rows.length));
+      barEl.setAttribute('aria-valuenow', String(n));
+      barEl.setAttribute('aria-valuetext', n + ' of ' + rows.length + ' places visited');
+    }
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === VISIT_KEY || event.key === null) { visited = readVisited(); render(); }
+  });
+  apply();
+  render();
+})();

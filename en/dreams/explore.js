@@ -139,7 +139,31 @@
         const strip = savedHost.querySelector('.recent-strip');
         if (strip) {
           strip.textContent = '';
-          list.slice(0, 6).forEach(item => strip.append(card(bySlug.get(item))));
+          list.slice(0, 6).forEach(item => {
+            const g = bySlug.get(item);
+            if (!g) return;
+            /* 2026-12-20 새벽 2차: 저장한 꿈 카드마다 개별 삭제(×) 버튼 */
+            const wrap = document.createElement('div');
+            wrap.className = 'saved-card-wrap';
+            wrap.append(card(g));
+            const x = document.createElement('button');
+            x.type = 'button';
+            x.className = 'saved-card-x';
+            x.setAttribute('data-saved-remove', item);
+            x.setAttribute('aria-label', 'Remove ' + g.title + ' from saved dreams');
+            const mark = document.createElement('span');
+            mark.setAttribute('aria-hidden', 'true');
+            mark.textContent = '×';
+            x.append(mark);
+            x.addEventListener('click', () => {
+              writeSaved(readSaved().filter(slug => slug !== item));
+              renderSaved();
+              const status = document.getElementById('dreamSavedStatus');
+              if (status) status.textContent = 'Removed “' + g.title + '” from saved dreams.';
+            });
+            wrap.append(x);
+            strip.append(wrap);
+          });
         }
         savedHost.hidden = !list.length;
       };

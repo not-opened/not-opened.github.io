@@ -246,3 +246,16 @@
   .dream-tone .chip{min-height:44px;padding:8px 13px;font-size:.92rem}
   .sh-chip{min-height:40px}
 }
+
+/* 2026-12-20 새벽 2차: recent search chips · saved dream cards individual remove (×) */
+.sh-chip-wrap{display:inline-flex;align-items:center}
+.sh-chip-wrap .sh-chip{border-top-right-radius:0;border-bottom-right-radius:0;padding-right:.4rem}
+.sh-chip-x{min-height:36px;min-width:32px;padding:0 9px;border:1px solid #c3cfba;border-left:0;border-radius:0 999px 999px 0;background:#eef4e6;color:#2f6b4f;font:inherit;font-size:.95rem;font-weight:800;line-height:1;cursor:pointer}
+.sh-chip-x:hover,.sh-chip-x:focus-visible{border-color:#47775c;background:#e4eddf;color:var(--ink)}
+.sh-status{font-size:.82rem;color:var(--green);line-height:1.4}
+.sh-status:empty{display:none}
+.saved-card-wrap{position:relative;display:block;min-width:0}
+.saved-card-wrap .recent-card-link{padding-right:44px}
+.saved-card-x{position:absolute;top:5px;right:5px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--muted);font:inherit;font-size:1rem;font-weight:800;line-height:1;cursor:pointer}
+.saved-card-x:hover,.saved-card-x:focus-visible{border-color:#47775c;color:var(--ink);background:#f2f6ec}
+@media(max-width:430px){.sh-chip-x{min-height:40px;min-width:36px}}
