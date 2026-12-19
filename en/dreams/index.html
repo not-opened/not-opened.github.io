@@ -10,6 +10,15 @@
 <script src="sentence-search.js?v=5" defer></script>
 <script src="explore.js?v=7" defer></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<style id="tone-legend-1220">/* 2026-12-20: reading tone badge legend one line */
+.dream-tone-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px}
+.tone-legend-label{font-weight:800;color:#586b5f}
+.tone-legend-item{display:inline-flex;align-items:center;gap:5px;min-width:0}
+.tone-badge{display:inline-block;padding:0 6px;border-radius:6px;border:1px solid transparent;font-size:.72rem;font-weight:800;line-height:1.65;white-space:nowrap}
+.tone-badge[data-tone="lucky"]{border-color:rgba(47,107,79,.35);background:#eef4e6;color:#2f6b4f}
+.tone-badge[data-tone="caution"]{border-color:rgba(180,83,9,.35);background:#fdf1e3;color:#9a3412}
+.tone-badge[data-tone="symbolic"]{border-color:rgba(37,99,235,.3);background:#eef2fb;color:#1d4ed8}
+</style>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <link rel="stylesheet" href="/en/assets/content-share.css">
 <script defer src="/en/assets/content-share.js"></script>
@@ -133,7 +142,7 @@
 <button type="button" class="chip" data-tone="caution" aria-pressed="false">Caution &amp; warning</button>
 <button type="button" class="chip" data-tone="symbolic" aria-pressed="false">Symbolic &amp; other</button>
 </div>
-<p class="dream-tone-note">How Korean dream lore usually reads a dream: lucky for gain, good news and taemong; caution for worry and warning; symbolic for dreams read by context. A browsing filter, not a prediction — it combines with the theme and search.</p>
+<p class="dream-tone-note dream-tone-legend" id="dreamToneLegend" aria-label="Reading tone badge legend"><span class="tone-legend-label">Badge legend</span><span class="tone-legend-item"><span class="tone-badge" data-tone="lucky">Lucky &amp; positive</span> gain, good news, taemong</span><span class="tone-legend-item"><span class="tone-badge" data-tone="caution">Caution &amp; warning</span> worry, a warning to watch</span><span class="tone-legend-item"><span class="tone-badge" data-tone="symbolic">Symbolic &amp; other</span> read by context, or a mirror of your mood</span></p>
 </div>
 <div class="dream-actions">
 <button type="button" class="button gold dream-random" id="dream-random">🎲 Random dream pick</button>
