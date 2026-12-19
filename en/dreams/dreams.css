@@ -216,3 +216,33 @@
 .dream-symbol-table th,.dream-symbol-table td{border:1px solid rgba(157,176,205,.25);padding:.55rem .6rem;vertical-align:top;text-align:left}
 .dream-symbol-table th{background:rgba(250,204,21,.1);font-weight:750;white-space:nowrap}
 @media(max-width:520px){.dream-symbols{padding:.9rem}.dream-symbol-table table{font-size:.86rem}.dream-symbol-table th,.dream-symbol-table td{padding:.45rem .5rem}}
+
+/* 2026-12-20 새벽 1차: reading tone filter · recent searches · saved dreams · detail save button */
+.dream-tone{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.dream-tone[hidden]{display:none}
+.dream-tone-label{margin:0 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.03em;color:#586b5f}
+.dream-tone-row{display:flex;flex-wrap:wrap;gap:8px}
+.dream-tone .chip{display:inline-flex;align-items:baseline;gap:5px;min-height:38px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:inherit;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.dream-tone .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fffdf7}
+.dream-tone .chip:hover{border-color:#47775c}
+.dream-tone .chip-count{font-size:.76rem;font-weight:800;font-variant-numeric:tabular-nums;opacity:.75}
+.dream-tone .chip[aria-pressed="true"] .chip-count{opacity:.95}
+.dream-tone-note{margin:7px 0 0;font-size:.82rem;line-height:1.5;color:var(--muted)}
+.search-history{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 2px;font-size:.86rem;color:var(--muted)}
+.search-history[hidden]{display:none}
+.sh-label{font-weight:700}
+.sh-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sh-chip{min-height:36px;padding:4px 11px;border:1px solid #c3cfba;border-radius:999px;background:#eef4e6;color:#2f6b4f;font:inherit;font-size:.86rem;font-weight:750;cursor:pointer}
+.sh-chip:hover,.sh-chip:focus-visible{border-color:#47775c;background:#e4eddf}
+.sh-clear{min-height:34px;padding:4px 9px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:.8rem;cursor:pointer}
+.sh-clear:hover{border-color:#47775c;color:var(--ink)}
+.dream-save-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 0}
+.dream-save-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--green);border-radius:999px;background:var(--white);color:var(--green);font:inherit;font-size:.92rem;font-weight:750;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.dream-save-btn:hover{background:#eef6ea}
+.dream-save-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.dream-save-btn[aria-pressed="true"]{background:var(--green);color:#fffdf7}
+.dream-save-status{font-size:.84rem;color:var(--muted);line-height:1.45}
+@media(max-width:430px){
+  .dream-tone .chip{min-height:44px;padding:8px 13px;font-size:.92rem}
+  .sh-chip{min-height:40px}
+}

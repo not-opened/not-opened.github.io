@@ -4,13 +4,16 @@ const dreamQuery = document.getElementById('dream-query');
 const dreamResults = document.getElementById('dream-results');
 const dreamEmpty = document.getElementById('dream-empty');
 const dreamFilters = document.getElementById('dream-filters');
+const dreamTone = document.getElementById('dream-tone');
 const dreamCards = [...document.querySelectorAll('[data-dream-card]')].map(card => ({
   card
   , category: card.dataset.category || ''
+  , tone: card.dataset.tone || ''
   , title: (card.querySelector('h2') ? card.querySelector('h2').textContent : '').toLowerCase().normalize('NFC')
   , terms: (card.textContent + ' ' + card.dataset.terms).toLowerCase().normalize('NFC')
 }));
 let activeCategory = 'all';
+let activeTone = 'all';
 
 /* 2026-12-11 새벽 7차: 테마별 연관 검색어 — 좁힌 목록에서 옆 주제로 넘어가는 짧은 길.
    data-terms에 실제로 들어 있는 낱말만 골라 검색이 빈손으로 끝나지 않게 한다. */
@@ -89,6 +92,14 @@ function categoryLabel(cat) {
   return (chip.dataset.label || chip.textContent).replace(/\s+\d+$/, '').trim();
 }
 
+/* 2026-12-20 새벽 1차: 꿈의 결(톤) 필터 라벨 */
+function toneLabel(tone) {
+  if (tone === 'all') return 'All tones';
+  const chip = dreamTone ? dreamTone.querySelector('button[data-tone="' + tone + '"]') : null;
+  if (!chip) return tone;
+  return (chip.dataset.label || chip.textContent).replace(/\s+\d+$/, '').trim();
+}
+
 function filterDreams() {
   const words = dreamQuery.value.toLowerCase().normalize('NFC').trim().split(/\s+/).filter(Boolean);
   let matches = 0;
@@ -98,11 +109,12 @@ function filterDreams() {
   const partial = [];
   for (const item of dreamCards) {
     const inCategory = activeCategory === 'all' || item.category === activeCategory;
+    const inTone = activeTone === 'all' || item.tone === activeTone;
     const hits = words.filter(word => item.terms.includes(word)).length;
-    const exact = inCategory && hits === words.length;
+    const exact = inCategory && inTone && hits === words.length;
     item.card.hidden = !exact;
     if (exact) matches++;
-    else if (inCategory && hits > 0) partial.push({ item, hits });
+    else if (inCategory && inTone && hits > 0) partial.push({ item, hits });
   }
   let looseMatch = false;
   if (!matches && words.length > 1 && partial.length) {
@@ -114,11 +126,12 @@ function filterDreams() {
   }
   const count = matches + ' ' + (matches === 1 ? 'guide' : 'guides');
   const query = dreamQuery.value.trim();
+  const toneScope = activeTone === 'all' ? '' : toneLabel(activeTone).toLowerCase() + ' · ';
   dreamResults.textContent = query
     ? (looseMatch
       ? count + ' closest for “' + query + '” — no guide has every word'
-      : count + ' for “' + query + '” in ' + categoryLabel(activeCategory).toLowerCase())
-    : categoryLabel(activeCategory) + ' · ' + count;
+      : count + ' for “' + query + '” in ' + toneScope + categoryLabel(activeCategory).toLowerCase())
+    : (activeTone === 'all' ? '' : toneLabel(activeTone) + ' · ') + categoryLabel(activeCategory) + ' · ' + count;
   if (dreamEmpty) dreamEmpty.hidden = matches !== 0;
   /* 2026-12-12 2차: 검색 결과가 있을 때도 무료 질문 길을 함께 둔다 (0건일 때는 #dream-empty 안내가 맡는다). */
   const searchAsk = document.getElementById('dream-search-ask');
@@ -131,12 +144,18 @@ function filterDreams() {
 
 function resetAll() {
   activeCategory = 'all';
+  activeTone = 'all';
   if (dreamQuery) dreamQuery.value = '';
   if (dreamFilters) {
     for (const chip of dreamFilters.querySelectorAll('button[data-cat]')) {
       chip.setAttribute('aria-pressed', String(chip.dataset.cat === 'all'));
     }
     revealChip(dreamFilters.querySelector('button[data-cat="all"]'));
+  }
+  if (dreamTone) {
+    for (const chip of dreamTone.querySelectorAll('button[data-tone]')) {
+      chip.setAttribute('aria-pressed', String(chip.dataset.tone === 'all'));
+    }
   }
   filterDreams();
 }
@@ -153,6 +172,17 @@ if (dreamFilters) {
     filterDreams();
   });
 }
+if (dreamTone) {
+  dreamTone.addEventListener('click', event => {
+    const button = event.target.closest('button[data-tone]');
+    if (!button) return;
+    activeTone = button.dataset.tone || 'all';
+    for (const chip of dreamTone.querySelectorAll('button[data-tone]')) {
+      chip.setAttribute('aria-pressed', String(chip === button));
+    }
+    filterDreams();
+  });
+}
 if (dreamQuery) {
   dreamQuery.addEventListener('input', filterDreams);
   dreamQuery.addEventListener('keydown', event => {
@@ -165,6 +195,7 @@ if (dreamQuery) {
     if (event.key === 'Enter') {
       /* 첫 결과로 바로 이동 — 검색어를 다 치고 Enter만 눌러도 열린다. */
       event.preventDefault();
+      if (dreamQuery.value.trim()) saveSearch(dreamQuery.value);
       const first = dreamCards.find(item => !item.card.hidden);
       const link = first && first.card.querySelector('a');
       if (link) link.focus({ preventScroll: true });
@@ -183,13 +214,75 @@ if (dreamTry) dreamTry.addEventListener('click', event => {
   const button = event.target.closest('button[data-try]');
   if (!button) return;
   dreamQuery.value = button.dataset.try;
+  if (dreamQuery.value.trim()) saveSearch(dreamQuery.value);
   filterDreams();
   dreamQuery.focus();
 });
+if (dreamQuery) dreamQuery.addEventListener('change', () => {
+  if (dreamQuery.value.trim()) saveSearch(dreamQuery.value);
+});
+const dreamGuidesEl = document.getElementById('dream-guides');
+if (dreamGuidesEl) dreamGuidesEl.addEventListener('click', event => {
+  if (event.target.closest('a') && dreamQuery && dreamQuery.value.trim()) saveSearch(dreamQuery.value);
+});
+
+/* 2026-12-20 새벽 1차: 최근 검색어(최대 5개) — 이 기기에만 저장하고 주소·서버로 보내지 않는다. */
+const SEARCH_KEY = 'notopened.en.dreams.searches.v1';
+const searchHist = document.getElementById('dream-search-history');
+const searchHistChips = document.getElementById('dream-search-history-chips');
+const searchHistClear = document.getElementById('dream-search-history-clear');
+function readSearches() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SEARCH_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    return raw.filter(t => typeof t === 'string' && t.trim() && !seen.has(t.trim()) && seen.add(t.trim()))
+      .map(t => t.trim()).slice(0, 5);
+  } catch (e) { return []; }
+}
+function renderSearches() {
+  if (!searchHist || !searchHistChips) return;
+  const list = readSearches();
+  searchHistChips.textContent = '';
+  list.forEach(term => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'sh-chip';
+    button.textContent = term;
+    button.setAttribute('data-recent-q', term);
+    button.setAttribute('aria-label', 'Search dream guides again for ' + term);
+    searchHistChips.appendChild(button);
+  });
+  searchHist.hidden = list.length === 0;
+}
+function writeSearches(list) {
+  try { localStorage.setItem(SEARCH_KEY, JSON.stringify(list.slice(0, 5))); } catch (e) { /* private mode */ }
+  renderSearches();
+}
+function saveSearch(term) {
+  term = (term || '').trim().slice(0, 40);
+  if (!term) return;
+  const list = readSearches().filter(t => t !== term);
+  list.unshift(term);
+  writeSearches(list.slice(0, 5));
+}
+if (searchHistClear) searchHistClear.addEventListener('click', () => {
+  writeSearches([]);
+  if (dreamResults) dreamResults.textContent = 'Recent searches cleared on this device.';
+});
+if (searchHistChips) searchHistChips.addEventListener('click', event => {
+  const button = event.target.closest('button[data-recent-q]');
+  if (!button || !dreamQuery) return;
+  dreamQuery.value = button.getAttribute('data-recent-q') || '';
+  filterDreams();
+  dreamQuery.focus();
+});
+renderSearches();
 const dreamReset = document.getElementById('dream-reset');
 if (dreamReset) dreamReset.addEventListener('click', resetAll);
 if (dreamSearch) dreamSearch.hidden = false;
 if (dreamFilters) dreamFilters.hidden = false;
+if (dreamTone) dreamTone.hidden = false;
 
 /* 2026-12-08 5차: 상세 페이지·공유 링크에서 넘어오는 ?theme= / ?q= 동선 (브레드컬과 허브 필터 연결) */
 function applyUrlState() {
@@ -208,6 +301,20 @@ function applyUrlState() {
       }
       revealChip(target);
       touched = true;
+    }
+  }
+  if (dreamTone) {
+    const tone = params.get('tone');
+    if (tone) {
+      const target = [...dreamTone.querySelectorAll('button[data-tone]')]
+        .find(button => button.dataset.tone.toLowerCase() === tone.toLowerCase());
+      if (target) {
+        activeTone = target.dataset.tone;
+        for (const chip of dreamTone.querySelectorAll('button[data-tone]')) {
+          chip.setAttribute('aria-pressed', String(chip === target));
+        }
+        touched = true;
+      }
     }
   }
   if (q) {
@@ -231,6 +338,16 @@ if (dreamFilters) {
   for (const chip of dreamFilters.querySelectorAll('button[data-cat]')) {
     const cat = chip.dataset.cat;
     const n = cat === 'all' ? dreamCards.length : dreamCards.filter(item => item.category === cat).length;
+    const base = chip.textContent.replace(/\s+\d+$/, '').trim();
+    chip.dataset.label = base;
+    chip.innerHTML = '<span class="chip-label">' + base + '</span><span class="chip-count">' + n + '</span>';
+    chip.setAttribute('aria-label', base + ', ' + n + (n === 1 ? ' guide' : ' guides'));
+  }
+}
+if (dreamTone) {
+  for (const chip of dreamTone.querySelectorAll('button[data-tone]')) {
+    const tone = chip.dataset.tone;
+    const n = tone === 'all' ? dreamCards.length : dreamCards.filter(item => item.tone === tone).length;
     const base = chip.textContent.replace(/\s+\d+$/, '').trim();
     chip.dataset.label = base;
     chip.innerHTML = '<span class="chip-label">' + base + '</span><span class="chip-count">' + n + '</span>';
