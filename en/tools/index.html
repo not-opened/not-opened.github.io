@@ -157,6 +157,35 @@
 .ec-overlay .ec-ov-bar div{display:flex;gap:6px}
 .ec-overlay .ec-ov-bar button{min-height:44px;min-width:44px;padding:6px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-weight:800;font-size:.92rem;cursor:pointer}
 .ec-overlay .ec-ov-hint{position:absolute;bottom:14px;left:0;right:0;margin:0;font-size:.8rem;color:var(--muted);text-align:center}
+/* 2026-12-20 새벽 5차: 인쇄/PDF용 — 긴급 연락처 5개 번호·출처만 깔끔하게 (내비·버튼·광고·푸터 숨김) */
+.ec-print-head{display:none}
+@media print{
+  @page{margin:12mm}
+  html,body{background:#fff!important;color:#000!important}
+  .pc-page header.bar,.pc-page .back,.pc-page .pc-jumps,.pc-page footer.foot,.pc-page .trust-footer,
+  .pc-page .pc-overlay,.pc-page .ec-overlay,.pc-page .ec-btns,.pc-page .pc-built-actions,
+  .pc-page .pc-status,.pc-page .pc-tabs,.pc-page .pc-faq,.pc-page .pc-next,ins.adsbygoogle,iframe{display:none!important}
+  body.print-contacts main>*{display:none!important}
+  body.print-contacts main>#contacts{display:block!important}
+  body.print-contacts .ec-print-head{display:block!important;margin:0 0 5px;font-size:11pt;font-weight:800;color:#000;line-height:1.25}
+  .pc-page #contacts{color:#000!important}
+  .pc-page #contacts h2,.pc-page #contacts .pc-lede{display:none!important}
+  .pc-page #contacts h3{font-size:10pt!important;color:#000!important;margin:6px 0 3px!important}
+  .pc-page #contacts .pc-note,.pc-page #contacts .ec-desc,.pc-page #contacts .ec-extra,.pc-page #contacts .ec-abroad,.pc-page #contacts .ec-src{color:#111!important;font-size:8.2pt!important;line-height:1.34!important;margin:0!important}
+  .pc-page #contacts .pc-note{background:#f2f2f2!important;border-left:3pt solid #000!important;border-radius:0!important;padding:4px 7px!important;max-width:none!important;margin-top:5px!important}
+  .pc-page .ec-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px!important;margin:4px 0!important}
+  .pc-page .ec-card{background:#fff!important;border:1px solid #666!important;border-radius:7px!important;padding:5px 8px!important;gap:2px!important;break-inside:avoid;page-break-inside:avoid;box-shadow:none!important}
+  .pc-page .ec-top{gap:2px 6px!important}
+  .pc-page .ec-num{color:#000!important;font-size:17pt!important}
+  .pc-page .ec-when{border:1px solid #666!important;background:#fff!important;color:#000!important;font-size:7.4pt!important;white-space:normal!important;padding:1px 5px!important}
+  .pc-page .ec-name{font-size:9.8pt!important;color:#000!important}
+  .pc-page .ec-quick{border:2px solid #000!important;background:#fff!important;border-radius:9px!important;padding:6px 9px!important;margin:5px 0 0!important;break-inside:avoid;page-break-inside:avoid}
+  .pc-page .ec-quick-list{font-size:8.6pt!important;gap:1px!important;line-height:1.35!important}
+  .pc-page .ec-quick-list strong{color:#000!important}
+  .pc-page .ec-src{margin-top:4px!important;font-size:7.4pt!important}
+  .pc-page #contacts a{color:#000!important;text-decoration:none!important}
+  .pc-page #contacts a[href^="http"]::after{content:""!important}
+}
 </style>
 </head>
 <body class="pc-page">
@@ -604,8 +633,9 @@
 </section>
 
 <section id="contacts" aria-labelledby="contacts-h">
+<p class="ec-print-head">Emergency &amp; essential Korea contacts — notopened.com/en/tools/#contacts</p>
 <h2 id="contacts-h">10. Emergency &amp; essential Korea contacts</h2>
-<p class="pc-lede">Save these five numbers before you land. Each card has a one-tap call link on a phone, a copy button for your notes, and a big-text view you can hold up to someone. Nothing you press here is stored or sent anywhere.</p>
+<p class="pc-lede">Save these five numbers before you land. Each card has a one-tap call link on a phone, a copy button for your notes, and a big-text view you can hold up to someone. <strong>Print / Save PDF</strong> turns this section into a clean one-page sheet for your wallet. Nothing you press here is stored or sent anywhere.</p>
 
 <div class="ec-grid" id="ec-grid">
 <article class="ec-card" data-contact="112">
@@ -663,6 +693,7 @@
 <div class="pc-built-actions">
 <button type="button" class="primary" id="ec-quick-show">Show big text</button>
 <button type="button" id="ec-quick-copy" data-copy="KOREA — EMERGENCY &amp; ESSENTIAL NUMBERS&#10;112  Police (24 h; English/Chinese interpretation)&#10;119  Fire &amp; ambulance (24 h; free ambulance dispatch)&#10;1330 Korea Travel Hotline (24 h; English, Japanese, Chinese)&#10;1345 Immigration Contact Center (weekdays 09:00–22:00)&#10;1339 Emergency Medical Information Center (24 h; English)">Copy all five numbers</button>
+<button type="button" id="ec-print" aria-label="Print or save these emergency numbers as PDF">🖨️ Print / Save PDF</button>
 </div>
 <p class="pc-status" id="ec-status" role="status" aria-live="polite"></p>
 </div>
@@ -960,6 +991,16 @@
   if(ecQuickCopy){
     ecQuickCopy.addEventListener('click',function(){ecCopy(ecQuickCopy.getAttribute('data-copy'),'all five numbers');});
   }
+  /* 2026-12-20 새벽 5차: Print / Save PDF — 인쇄 중에는 이 섹션(5개 번호·출처)만 보이게 */
+  var ecPrint=document.getElementById('ec-print');
+  if(ecPrint){
+    ecPrint.addEventListener('click',function(){
+      document.body.classList.add('print-contacts');
+      window.print();
+      if(!window.matchMedia||!window.matchMedia('print').matches){document.body.classList.remove('print-contacts');}
+    });
+  }
+  window.addEventListener('afterprint',function(){document.body.classList.remove('print-contacts');});
   var ecQuickShow=document.getElementById('ec-quick-show'),
       ecQuickList=document.getElementById('ec-quick-list');
   if(ecQuickShow&&ecQuickList){
