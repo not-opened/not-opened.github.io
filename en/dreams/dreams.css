@@ -259,3 +259,16 @@
 .saved-card-x{position:absolute;top:5px;right:5px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--muted);font:inherit;font-size:1rem;font-weight:800;line-height:1;cursor:pointer}
 .saved-card-x:hover,.saved-card-x:focus-visible{border-color:#47775c;color:var(--ink);background:#f2f6ec}
 @media(max-width:430px){.sh-chip-x{min-height:40px;min-width:36px}}
+
+/* 2026-12-21 2차: 꿈 상세 'At a Glance' 요약 카드 (국문 /fortune/dream/cat/ 동등) */
+.dream-summary{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--white);margin:18px 0 24px}
+.dream-summary h2{font-size:1.25rem;margin:0 0 6px}
+.dream-summary ul{margin:.35rem 0 .7rem;padding-left:1.15rem;display:grid;gap:.3rem}
+.dream-summary li{line-height:1.6}
+.dream-summary strong{color:var(--green)}
+.dream-summary .summary-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 0}
+.dream-summary .summary-links a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .85rem;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-weight:700;text-decoration:none}
+.dream-summary .summary-links a:hover{border-color:var(--green)}
+.dream-summary .summary-related{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.dream-summary .summary-related a{font-weight:700}
+@media(max-width:400px){.dream-summary .summary-links a{width:100%;justify-content:center}}
