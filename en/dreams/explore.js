@@ -97,7 +97,12 @@
         const back = document.createElement('section');
         back.className = 'dream-next dream-recent-inline';
         const h2 = document.createElement('h2');
-        h2.textContent = 'Recently viewed dreams';
+        h2.textContent = 'Recently viewed dreams ';
+        /* 2026-12-21 round 3: count badge on detail-page recent list */
+        const rc = document.createElement('span');
+        rc.className = 'recent-count';
+        rc.textContent = String(recent.length);
+        h2.append(rc);
         const lede = document.createElement('p');
         lede.className = 'dream-next-lede';
         lede.textContent = 'Saved on this device only, so you can go straight back to a guide you opened earlier. Nothing is sent anywhere.';
@@ -122,7 +127,11 @@
         const strip = host.querySelector('.recent-strip');
         const clear = host.querySelector('[data-recent-clear]');
         strip.textContent = '';
-        list.slice(0, 4).forEach(item => strip.append(card(bySlug.get(item.slug))));
+        const recentShown = list.slice(0, 4);
+        recentShown.forEach(item => strip.append(card(bySlug.get(item.slug))));
+        /* 2026-12-21 round 3: count badge beside the hub heading */
+        const recentCount = document.getElementById('dreamRecentCount');
+        if (recentCount) recentCount.textContent = String(recentShown.length);
         host.hidden = false;
         if (clear) clear.addEventListener('click', () => {
           write([]);
@@ -139,7 +148,11 @@
         const strip = savedHost.querySelector('.recent-strip');
         if (strip) {
           strip.textContent = '';
-          list.slice(0, 6).forEach(item => {
+          /* 2026-12-21 round 3: saved count badge, refreshed on remove and clear */
+          const savedShown = list.slice(0, 6);
+          const savedCount = document.getElementById('dreamSavedCount');
+          if (savedCount) savedCount.textContent = String(savedShown.length);
+          savedShown.forEach(item => {
             const g = bySlug.get(item);
             if (!g) return;
             /* 2026-12-20 새벽 2차: 저장한 꿈 카드마다 개별 삭제(×) 버튼 */

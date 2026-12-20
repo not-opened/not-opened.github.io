@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="dreams.css?v=12">
 <script src="browse.js?v=7" defer></script>
 <script src="sentence-search.js?v=6" defer></script>
-<script src="explore.js?v=7" defer></script>
+<script src="explore.js?v=8" defer></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <style id="tone-legend-1220">/* 2026-12-20: reading tone badge legend one line */
 .dream-tone-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px}
@@ -18,6 +18,10 @@
 .tone-badge[data-tone="lucky"]{border-color:rgba(47,107,79,.35);background:#eef4e6;color:#2f6b4f}
 .tone-badge[data-tone="caution"]{border-color:rgba(180,83,9,.35);background:#fdf1e3;color:#9a3412}
 .tone-badge[data-tone="symbolic"]{border-color:rgba(37,99,235,.3);background:#eef2fb;color:#1d4ed8}
+</style>
+<style id="recent-count-1221">/* 2026-12-21 round 3: count badge beside recently viewed and saved dream headings (stored on this device only) */
+.recent-count{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--green);font-size:.78rem;font-weight:800;line-height:1.6;vertical-align:middle}
+.recent-count:empty{display:none}
 </style>
 <link rel="stylesheet" href="/assets/trust-footer.css">
 <link rel="stylesheet" href="/en/assets/content-share.css">
@@ -89,14 +93,14 @@
 </div>
 </section>
 <section class="dream-recent" id="dreamRecent" hidden aria-labelledby="dreamRecentTitle">
-<h2 id="dreamRecentTitle">Recently viewed dreams</h2>
+<h2 id="dreamRecentTitle">Recently viewed dreams <span class="recent-count" id="dreamRecentCount"></span></h2>
 <p class="dream-recent-lede">Saved on this device only, so you can pick up where you stopped. Nothing is sent anywhere.</p>
 <div class="recent-strip"></div>
 <div class="dream-recent-foot"><span>Private to this browser.</span><button type="button" class="linkish" data-recent-clear>Clear history</button></div>
 <p id="dreamRecentStatus" class="dream-recent-status" role="status" aria-live="polite"></p>
 </section>
 <section class="dream-recent dream-saved" id="dreamSaved" hidden aria-labelledby="dreamSavedTitle">
-<h2 id="dreamSavedTitle">Saved dreams</h2>
+<h2 id="dreamSavedTitle">Saved dreams <span class="recent-count" id="dreamSavedCount"></span></h2>
 <p class="dream-recent-lede">Saved on this device only. Press “Save this dream” on any guide to keep it here. Nothing is sent anywhere.</p>
 <div class="recent-strip"></div>
 <div class="dream-recent-foot"><span>Private to this browser.</span><button type="button" class="linkish" data-saved-clear>Clear saved</button></div>
