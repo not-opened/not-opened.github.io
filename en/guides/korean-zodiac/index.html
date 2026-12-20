@@ -90,6 +90,10 @@
 #samjae2027 .samjae-err{color:var(--red);font-weight:750}
 #samjae2027 .samjae-result small{display:block;color:var(--muted);font-size:.82rem;line-height:1.55;margin-top:8px}
 @media(max-width:400px){#samjae2027 .samjae-row .samjae-btn{width:100%}}
+#samjae2027 .samjae-copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+#samjae2027 .samjae-copy.is-copied{border-color:var(--green);color:var(--green)}
+#samjae2027 .samjae-copy-status{font-size:.84rem;font-weight:700;color:var(--green)}
+#samjae2027 .samjae-copy-status[hidden]{display:none}
 </style>
 </head>
 <body class="travel-page gz-page">
@@ -334,6 +338,9 @@
   var START = [2, 11, 8, 5, 2, 11, 8, 5, 2, 11, 8, 5];
   var STAGES = ['Entering Samjae (들삼재)', 'Dwelling Samjae (눌삼재)', 'Leaving Samjae (날삼재)'];
   var REF = 2027;
+  var SAME_URL = 'https://notopened.com/en/guides/korean-zodiac/#samjae2027';
+  var lastCopy = '';
+  var copyTimer = 0;
   function branchOf(y) { return ((y - 4) % 12 + 12) % 12; }
   function stemOf(y) { return ((y - 4) % 10 + 10) % 10; }
   function triGroup(b) {
@@ -355,10 +362,13 @@
     var refB = branchOf(REF);
     var d = ((refB - s) % 12 + 12) % 12;
     var html = '<p class="samjae-year"><strong>' + y + '</strong> · <strong>' + ZODIAC[b].en + ' (' + ZODIAC[b].ko + ')</strong> · ganji ' + gz + ' · samhap ' + triGroup(b) + '</p>';
+    var plain = y + ' · ' + ZODIAC[b].en + ' (' + ZODIAC[b].ko + ') · ganji ' + gz + ' · samhap ' + triGroup(b);
     if (d <= 2) {
       var stY = REF - d;
       html += '<p class="samjae-verdict in">2027, the Year of the Goat (Jeongmi), is your <strong>' + STAGES[d] + '</strong> year.</p>';
       html += '<p>Your sign’s samjae three years: ' + stY + ' ' + STAGES[0] + ' · ' + (stY + 1) + ' ' + STAGES[1] + ' · ' + (stY + 2) + ' ' + STAGES[2] + ' (next samjae: ' + (stY + 12) + '–' + (stY + 14) + ').</p>';
+      plain += '\n2027, the Year of the Goat (Jeongmi), is your ' + STAGES[d] + ' year.';
+      plain += '\nYour sign’s samjae three years: ' + stY + ' ' + STAGES[0] + ' · ' + (stY + 1) + ' ' + STAGES[1] + ' · ' + (stY + 2) + ' ' + STAGES[2] + ' (next samjae: ' + (stY + 12) + '–' + (stY + 14) + ').';
     } else {
       var nd = ((s - refB) % 12 + 12) % 12;
       if (nd === 0) nd = 12;
@@ -366,19 +376,65 @@
       var prev = next - 12;
       html += '<p class="samjae-verdict out">2027, the Year of the Goat (Jeongmi), is not a samjae year for your sign.</p>';
       html += '<p>Your previous samjae was ' + prev + '–' + (prev + 2) + '; the next is ' + next + ' ' + STAGES[0] + ' · ' + (next + 1) + ' ' + STAGES[1] + ' · ' + (next + 2) + ' ' + STAGES[2] + '.</p>';
+      plain += '\n2027, the Year of the Goat (Jeongmi), is not a samjae year for your sign.';
+      plain += '\nYour previous samjae was ' + prev + '–' + (prev + 2) + '; the next is ' + next + ' ' + STAGES[0] + ' · ' + (next + 1) + ' ' + STAGES[1] + ' · ' + (next + 2) + ' ' + STAGES[2] + '.';
     }
     html += '<small>This is cultural folklore, not a prediction: samjae is fixed by the animal of your birth year alone, and readings differ by the eight characters of a full saju chart. The year you type is calculated only on this screen and is never saved or sent anywhere.</small>';
+    html += '<div class="samjae-copy-row"><button type="button" class="samjae-btn samjae-copy" id="samjaeCopy">📋 Copy result</button><span class="samjae-copy-status" id="samjaeCopyStatus" role="status" aria-live="polite" hidden></span></div>';
     out.innerHTML = html;
     out.hidden = false;
+    lastCopy = plain + '\n' + SAME_URL;
   }
   function showError(msg) {
+    lastCopy = '';
     out.innerHTML = '<p class="samjae-err" role="alert">' + esc(msg) + '</p>';
     out.hidden = false;
   }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function markCopied(ok) {
+    var btn = document.getElementById('samjaeCopy');
+    var st = document.getElementById('samjaeCopyStatus');
+    if (!btn || !st) return;
+    if (copyTimer) window.clearTimeout(copyTimer);
+    if (ok) {
+      btn.textContent = '✓ Copied!';
+      btn.classList.add('is-copied');
+      st.textContent = 'Result and page address copied to your clipboard.';
+    } else {
+      btn.textContent = 'Could not copy';
+      st.textContent = 'Press and hold the result text to copy it yourself.';
+    }
+    st.hidden = false;
+    copyTimer = window.setTimeout(function () {
+      if (btn.classList) btn.classList.remove('is-copied');
+      btn.textContent = '📋 Copy result';
+      st.hidden = true;
+    }, 2400);
+  }
+  out.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.id || t.id !== 'samjaeCopy') return;
+    if (!lastCopy) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastCopy).then(function () { markCopied(true); }, function () { markCopied(legacyCopy(lastCopy)); });
+    } else {
+      markCopied(legacyCopy(lastCopy));
+    }
+  });
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
   input.addEventListener('input', function () { input.value = input.value.replace(/[^0-9]/g, '').slice(0, 4); });
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); run(); } });
-  if (reset) reset.addEventListener('click', function () { input.value = ''; out.hidden = true; out.innerHTML = ''; input.focus(); });
+  if (reset) reset.addEventListener('click', function () { input.value = ''; lastCopy = ''; out.hidden = true; out.innerHTML = ''; input.focus(); });
 })();
 </script>
 </body>
