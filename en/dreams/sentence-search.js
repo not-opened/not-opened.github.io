@@ -1561,6 +1561,10 @@ function renderSentenceSearch(raw) {
 /* 2026-12-10 2차: 처음 들어왔을 때·결과가 적을 때 바로 눌러 검색하는 인기 키워드 칩 */
 const DREAM_POPULAR = [
   { label: 'teeth', sentence: 'My teeth fell out one by one' },
+  { label: 'bugs', sentence: 'Bugs were crawling on my skin' },
+  { label: 'horse', sentence: 'I was riding a white horse' },
+  { label: 'cat', sentence: 'A stray cat followed me home' },
+  { label: 'falling', sentence: 'I was falling from a high place' },
   { label: 'snake', sentence: 'A big snake came into my house' },
   { label: 'water', sentence: 'I was standing in deep clear water' },
   { label: 'flying', sentence: 'I was flying over the city' },
