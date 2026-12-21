@@ -18,16 +18,16 @@
   main>.hero .button{width:100%;text-align:center;justify-content:center}
   main>.hero h1{font-size:clamp(2rem,5.2vw,2.8rem)}
   main>.hero-copy{padding:clamp(22px,3.4vw,34px)}
-  /* Two cards plus one: let the last card take the full row instead of leaving a half-empty gap. */
+  /* Twelve tradition cards in two columns, then "All guide pages" across the full row; the four "More" cards stay 2×2. */
   #traditions .guide-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   #traditions .guide-list .guide:last-child{grid-column:1/-1}
-  #more-cards .card:last-child{grid-column:1/-1}
 }
 /* Desktop: keep the hero inside the first screen and balance the traditions grid. */
 @media(min-width:900px){
   main>.hero h1{font-size:clamp(2.5rem,4.2vw,3.6rem)}
   main>.hero-copy{padding:clamp(28px,4vw,52px)}
   #traditions .guide-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #traditions .guide-list .guide:last-child{grid-column:1/-1}
 }
 /* "Pick a photo theme" has four cards: two columns on tablets, four across on desktop, so the last row is never a lone card. */
 @media(min-width:641px){.routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -61,6 +61,7 @@
 .dq-opt.is-muted{opacity:.62}
 .dq-feedback{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#eef3e8}
 .dq-feedback[hidden]{display:none}
+#dq-feedback:focus-visible{outline:3px solid #a84824;outline-offset:3px}
 .dq-verdict{margin:0 0 6px;font-size:.95rem;font-weight:800;letter-spacing:-.01em}
 .dq-verdict.ok{color:#206b48}
 .dq-verdict.no{color:#9b341f}
@@ -101,7 +102,7 @@
 .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .tag-row span{font-size:.72rem;font-weight:750;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);background:#fbfaf1}
 @media(max-width:900px){.start-here{grid-template-columns:1fr}}
-@media(min-width:1000px){#more-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){#more-cards{grid-template-columns:repeat(2,minmax(0,1fr))}} /* four cards: 2×2 on desktop, no lone card in the last row */
 /* 2026-12-09 5차: Today's pick 강화 + 코너 위게·간격 */
 .start-here{gap:22px}
 .pick-card{padding:20px;display:flex;flex-direction:column}
@@ -148,6 +149,7 @@
 <meta name="twitter:title" content="Explore Korea by Playing: Quiz, Landmarks &amp; Janggi | notopened">
 <meta name="twitter:description" content="Play a daily Korea quiz, guess landmarks, learn Janggi, and explore Korean traditions such as Saju and dream folklore on notopened.">
 <meta name="twitter:image" content="https://notopened.com/en/assets/share-default.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"notopened","url":"https://notopened.com/en/","inLanguage":"en","description":"Play a daily Korea quiz, guess landmarks, learn Janggi, and explore Korean traditions such as Saju and dream folklore on notopened.","sameAs":["https://www.youtube.com/@notopened"]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -161,7 +163,7 @@
 <h2 id="dq-title">Loading today’s question…</h2>
 <p class="dq-lede">One question on Korean food, places, games and customs. Pick an answer to see the reason.</p>
 <div class="dq-options" id="dq-options" role="group" aria-labelledby="dq-title"></div>
-<div class="dq-feedback" id="dq-feedback" hidden aria-live="polite"></div>
+<div class="dq-feedback" id="dq-feedback" tabindex="-1" hidden aria-live="polite"></div>
 <div class="dq-foot">
 <a class="dq-cta" href="./guess-korea/">Guess all 24 landmarks <span aria-hidden="true">→</span></a>
 <span class="dq-note">A new question at midnight Korea time (KST). Your pick is not stored and nothing is sent anywhere.</span>
@@ -191,6 +193,7 @@
 <a class="button gold" id="pick-link" href="./daily/">Open today’s quiz →</a>
 <p class="pick-note" id="pick-note">A new pick each day at midnight KST. About a minute.</p>
 <p><button class="pick-another" id="pick-another" type="button">Show another pick <span id="pick-count" aria-hidden="true">1 / 6</span></button></p>
+<p class="sr" id="pick-status" role="status" aria-live="polite"></p>
 <ul class="pick-stats" aria-label="What is inside">
 <li><strong>5</strong><span>questions a day</span></li>
 <li><strong>24</strong><span>photo places</span></li>
@@ -228,7 +231,8 @@
 <a class="guide" href="./guides/korea-places/"><span class="badge gold">New · travel</span><strong>Korea's six landmarks, explained</strong><small>Gyeongbokgung and Changdeokgung, Cheomseongdae, Bulguksa, Seongsan Ilchulbong and the hanok villages — history, what to look at first, closed days and booking rules.</small></a>
 <a class="guide" href="./guides/daily-fortune/"><span class="badge gold">New · daily fortune</span><strong>How a Korean daily fortune is built</strong><small>Iljin, the day pillar that steps through sixty combinations, read against your own chart — the ten gods, six harmonies and six clashes, and why a zodiac fortune says something else.</small></a>
 <a class="guide" href="./guides/korean-etiquette/"><span class="badge gold">New · etiquette</span><strong>Korean etiquette for a first visit</strong><small>Greetings and the age question, spoon-and-chopstick table manners, who pours the soju, temple and palace expectations, subway habits and the no-tipping culture — what is expected and what is only ceremony.</small></a>
-<a class="guide" href="./guides/"><span class="badge">8 guides · reading order</span><strong>All guide pages</strong><small>Zodiac, saju, MBTI, dreams, board games, the heritage guide, the daily fortune guide and the etiquette guide in one list, with the order they are usually read and what to try after each.</small></a>
+<a class="guide" href="./guides/korean-holidays/"><span class="badge gold">New · holidays</span><strong>Korean holidays and lucky moving days</strong><small>Seollal and Chuseok dates for 2026–2027, substitute holidays, why a leap month shifts every lunar date, and what son-eomneun-nal (a day without a son) means for moving house.</small></a>
+<a class="guide" href="./guides/"><span class="badge">9 guides · reading order</span><strong>All guide pages</strong><small>Zodiac, saju, MBTI, dreams, board games, the heritage guide, the daily fortune guide, the etiquette guide and the holidays guide in one list, with the order they are usually read and what to try after each.</small></a>
 </div>
 <p class="theme-hint"><strong>Checking for 2027?</strong> 2027 is the Year of the Goat (Jeongmi), the last samjae year for Pig, Rabbit and Goat signs. The <a href="./guides/korean-zodiac/#samjae2027">2027 zodiac &amp; samjae quick checker</a> works out your animal, ganji and samjae stage from a birth year alone — calculated in your browser.</p>
 <p class="theme-hint ask-hint"><strong>Want your own reading?</strong> Send one question about a dream or saju and get a free, AI-written reply by email — <a href="./ask/">ask Notopened</a>. No account, and replies take time.</p></section>
@@ -267,7 +271,7 @@
 <li>Advertising is kept in labelled slots. It does not decide what the guides say.</li>
 <li>If you find a mistake, write to us through the <a href="/en/contact/">contact page</a> and we will correct the page.</li>
 </ul>
-<p class="about-updated">Last reviewed: 9 December 2026 · <a href="./about/">More about how pages are made and checked</a></p>
+<p class="about-updated">Last reviewed: 21 December 2026 · <a href="./about/">More about how pages are made and checked</a></p>
 </section>
 </main><footer class="wrap foot"><span>notopened</span><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
 <!-- notopened standard trust footer (four pages) -->
@@ -366,6 +370,8 @@
   if (another) another.addEventListener('click', function () {
     shownIndex = (shownIndex + 1) % picks.length;
     render(picks[shownIndex]);
+    var status = document.getElementById('pick-status');
+    if (status) status.textContent = 'Today’s pick: ' + picks[shownIndex].t;
   });
 })();
 </script>
@@ -501,7 +507,7 @@
     fb.appendChild(expl);
     fb.appendChild(guide);
     fb.hidden = false;
-    if (btn && btn.focus) btn.focus();
+    if (fb && fb.focus) fb.focus();
   }
 })();
 </script>
