@@ -178,6 +178,48 @@
     .travel-faq dt:first-child { margin-top: 2px; }
     .travel-faq dd { margin: 0; color: var(--muted); line-height: 1.66; }
 
+
+/* 2026-12-22 새벽 3차: Korea Trip Quick Budget Estimator (#trip-budget) — 브라우저 안 계산·저장 0 */
+.travel-page .budget-card { margin: 4px 0 10px; padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+.travel-page .budget-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin-bottom: 10px; }
+.travel-page .budget-field label { display: block; margin-bottom: 4px; font-size: .86rem; font-weight: 750; color: var(--ink); }
+.travel-page .budget-stepper { display: flex; align-items: center; gap: 6px; }
+.travel-page .budget-stepper input { width: 5.4rem; min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); font: inherit; font-weight: 800; text-align: center; }
+.travel-page .budget-step { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: #f4f7ee; color: var(--ink); font: inherit; font-size: 1.1rem; font-weight: 800; cursor: pointer; }
+.travel-page .budget-step:hover, .travel-page .budget-step:focus-visible { border-color: #47775c; }
+.travel-page .budget-group { margin: 0 0 10px; padding: 0; border: 0; min-width: 0; }
+.travel-page .budget-group legend { padding: 0; margin-bottom: 5px; font-size: .86rem; font-weight: 750; color: var(--ink); }
+.travel-page .budget-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.travel-page .budget-chip { position: relative; display: inline-flex; }
+.travel-page .budget-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.travel-page .budget-chip span { display: inline-flex; flex-direction: column; justify-content: center; min-height: 44px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--white); color: var(--ink); font-size: .86rem; font-weight: 750; line-height: 1.3; cursor: pointer; }
+.travel-page .budget-chip small { font-size: .72rem; font-weight: 600; color: var(--muted); }
+.travel-page .budget-chip input:checked + span { border-color: #3d795c; background: #e6efe0; box-shadow: inset 0 0 0 1px #3d795c; }
+.travel-page .budget-chip input:focus-visible + span { outline: 2px solid #3d795c; outline-offset: 2px; }
+.travel-page .budget-out { margin: 10px 0 0; padding: 13px 14px 10px; border: 1px solid #4d8968; border-radius: 14px; background: #f8faf3; }
+.travel-page .budget-line { margin: 0 0 6px; font-size: .92rem; line-height: 1.5; color: #2f4034; }
+.travel-page .budget-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid #dde6d6; font-size: .86rem; }
+.travel-page .budget-head { border-top: 0; padding-top: 2px; font-size: .72rem; font-weight: 700; color: #586b5f; }
+.travel-page .budget-head .b-d, .travel-page .budget-head .b-t { font-size: .72rem; font-weight: 700; color: #586b5f; }
+.travel-page .budget-row .b-d { text-align: right; white-space: nowrap; font-size: .8rem; color: #586b5f; }
+.travel-page .budget-row .b-t { text-align: right; white-space: nowrap; font-weight: 800; color: #1d4d36; }
+.travel-page .budget-row .b-t small { display: block; font-size: .74rem; font-weight: 600; color: #4c6350; }
+.travel-page .budget-total { border-top: 2px solid #4d8968; font-weight: 800; color: #1d4d36; }
+.travel-page .budget-per { margin: 8px 0 0; font-size: .82rem; line-height: 1.5; color: #4c6350; }
+.travel-page .budget-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 2px; }
+.travel-page .budget-actions button { min-height: 44px; padding: 8px 16px; border: 1px solid #3d795c; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-size: .88rem; font-weight: 800; cursor: pointer; }
+.travel-page .budget-actions button:hover, .travel-page .budget-actions button:focus-visible { background: #e6efe0; }
+.travel-page .budget-status { font-size: .82rem; color: var(--muted); }
+.travel-page .budget-note { margin: 8px 0 0; font-size: .8rem; line-height: 1.55; color: var(--muted); }
+.travel-page .budget-note a { color: #1d4d36; font-weight: 750; }
+@media (max-width: 420px) {
+  .travel-page .budget-card { padding: 15px 13px 14px; }
+  .travel-page .budget-fields { grid-template-columns: 1fr; }
+  .travel-page .budget-chip { flex: 1 1 100%; }
+  .travel-page .budget-chip span { width: 100%; }
+  .travel-page .budget-row { font-size: .8rem; gap: 4px 7px; }
+  .travel-page .budget-row .b-d { font-size: .74rem; }
+}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="notopened">
@@ -209,7 +251,7 @@
 <main class="narrow travel-main">
 <a class="back" href="../">← English home</a><h1 class="page-title">Korea travel guides: plan your trip</h1>
 <p class="lede">Start with the question you need answered next. Every card below opens a full English guide on <a href="https://ktrip-notes.blogspot.com/">K-Trip Notes</a>, our travel notebook.</p>
-<nav class="travel-jumps" aria-label="On this page"><a href="#checklist">Checklist</a><a href="#days">Trip length</a><a href="#first">Essentials</a><a href="#trips">Where to go</a><a href="#regions">Regions</a><a href="#practical">Money &amp; seasons</a><a href="#safety">Emergency &amp; 24 places</a><a href="#read-next">Read next</a></nav>
+<nav class="travel-jumps" aria-label="On this page"><a href="#checklist">Checklist</a><a href="#days">Trip length</a><a href="#trip-budget">Trip budget</a><a href="#first">Essentials</a><a href="#trips">Where to go</a><a href="#regions">Regions</a><a href="#practical">Money &amp; seasons</a><a href="#safety">Emergency &amp; 24 places</a><a href="#read-next">Read next</a></nav>
 <section aria-labelledby="checklist"><h2 id="checklist">Before you fly: first-trip checklist</h2>
 <p class="section-hint">Eight things worth settling before the flight. Tick them off as you go; the ticks stay in this browser only.</p>
 <div class="checklist-card">
@@ -239,6 +281,32 @@
 <p class="plan-head"><strong id="trip-plan-title"></strong> <span id="trip-plan-note"></span></p>
 <ol class="plan-list" id="trip-plan-list"></ol>
 <p class="plan-foot">Each stop opens an English guide. Travelling with someone? <a href="../mbti/">Compare your MBTI types first</a> — then split these days between the planner and the wanderer.</p>
+</div></section>
+<section aria-labelledby="trip-budget"><h2 id="trip-budget">Korea trip quick budget estimator</h2>
+<p class="section-hint">A rough estimate for food, local transport and tickets — <strong>accommodation is not included</strong>. Pick your days, group, style and airport transfer and the numbers update as you choose. Everything is calculated in this browser only: nothing is sent, saved or added to the address.</p>
+<div class="budget-card" id="trip-budget-card">
+<div class="budget-fields">
+<div class="budget-field"><label for="tb-days">Days in Korea</label><div class="budget-stepper"><button type="button" class="budget-step" data-tb="days" data-delta="-1" aria-label="One day less">−</button><input id="tb-days" type="number" inputmode="numeric" min="1" max="30" step="1" value="4"><button type="button" class="budget-step" data-tb="days" data-delta="1" aria-label="One day more">+</button></div></div>
+<div class="budget-field"><label for="tb-people">Travellers</label><div class="budget-stepper"><button type="button" class="budget-step" data-tb="people" data-delta="-1" aria-label="One traveller less">−</button><input id="tb-people" type="number" inputmode="numeric" min="1" max="12" step="1" value="1"><button type="button" class="budget-step" data-tb="people" data-delta="1" aria-label="One traveller more">+</button></div></div>
+</div>
+<fieldset class="budget-group">
+<legend>Travel style</legend>
+<div class="budget-chips">
+<label class="budget-chip"><input type="radio" name="tb-style" value="budget"><span>Budget<small>street food &amp; subways</small></span></label>
+<label class="budget-chip"><input type="radio" name="tb-style" value="standard" checked><span>Standard<small>cafés &amp; sit-down dinners</small></span></label>
+<label class="budget-chip"><input type="radio" name="tb-style" value="comfort"><span>Comfort<small>restaurants, taxis, shows</small></span></label>
+</div>
+</fieldset>
+<fieldset class="budget-group">
+<legend>Airport transfer (Incheon → Seoul and back)</legend>
+<div class="budget-chips">
+<label class="budget-chip"><input type="radio" name="tb-air" value="arex" checked><span>AREX train<small>₩4,750 each way</small></span></label>
+<label class="budget-chip"><input type="radio" name="tb-air" value="bus"><span>Limousine bus<small>₩17,000 each way</small></span></label>
+</div>
+</fieldset>
+<div class="budget-out" id="tb-out" aria-live="polite"></div>
+<div class="budget-actions"><button type="button" id="tb-copy">Copy estimate</button><span class="budget-status" id="tb-status" role="status" aria-live="polite"></span></div>
+<p class="budget-note"><strong>Approximate estimate only</strong> — rough planning figures for late 2026, not a quote. Per person per day: Budget food ₩25,000 · local transport ₩6,000 · tickets ₩5,000; Standard ₩45,000 · ₩10,000 · ₩12,000; Comfort ₩85,000 · ₩22,000 · ₩25,000. Airport transfer is counted as a round trip per traveller (AREX all-stop train ₩4,750 each way; airport limousine bus ₩17,000 each way; the non-stop AREX train costs more). US dollar figures use a fixed example rate of ₩1,400 = US$1 — check today's rate. Accommodation, flights, shopping and guided tours are not in the total. Planning a guided day or a skip-the-line ticket? <a href="#tours">See the six GetYourGuide tours and tickets above</a> — the links in that section are affiliate links, and their prices are separate from this estimate.</p>
 </div></section>
 <section aria-labelledby="first"><h2 id="first">Korea travel essentials for a first visit</h2>
 <p class="section-hint">Arrival, transit and food — the four things people ask about before their first day in Seoul.</p>
@@ -605,6 +673,126 @@
       render(key);
     });
   });
+})();
+</script>
+<script>
+/* 2026-12-22 새벽 3차: Korea Trip Quick Budget Estimator — 브라우저 안 계산만, 서버 전송·URL 파라미터·저장 0 */
+(function () {
+  'use strict';
+  var STYLES = {
+    budget:   { label: 'Budget',   food: 25000, transport: 6000,  sights: 5000 },
+    standard: { label: 'Standard', food: 45000, transport: 10000, sights: 12000 },
+    comfort:  { label: 'Comfort',  food: 85000, transport: 22000, sights: 25000 }
+  };
+  var AIRPORT = {
+    arex: { label: 'AREX all-stop train', oneWay: 4750 },
+    bus:  { label: 'Airport limousine bus', oneWay: 17000 }
+  };
+  var USD_RATE = 1400;
+  var MAXD = 30, MAXP = 12;
+  var daysInput = document.getElementById('tb-days');
+  var peopleInput = document.getElementById('tb-people');
+  var out = document.getElementById('tb-out');
+  var copyBtn = document.getElementById('tb-copy');
+  var status = document.getElementById('tb-status');
+  if (!daysInput || !peopleInput || !out) return;
+  function won(n) { return '₩' + Math.round(n).toLocaleString('en-US'); }
+  function usd(n) { return '≈ US$' + Math.round(n / USD_RATE).toLocaleString('en-US'); }
+  function clamp(v, min, max, def) { v = parseInt(v, 10); if (isNaN(v)) return def; return Math.max(min, Math.min(max, v)); }
+  function checked(name, def) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : def; }
+  function state() {
+    return {
+      days: clamp(daysInput.value, 1, MAXD, 4),
+      people: clamp(peopleInput.value, 1, MAXP, 1),
+      style: STYLES[checked('tb-style', 'standard')] ? checked('tb-style', 'standard') : 'standard',
+      air: AIRPORT[checked('tb-air', 'arex')] ? checked('tb-air', 'arex') : 'arex'
+    };
+  }
+  function calc(s) {
+    var S = STYLES[s.style], A = AIRPORT[s.air];
+    var foodDay = S.food * s.people, trDay = S.transport * s.people, siDay = S.sights * s.people;
+    var dayGroup = foodDay + trDay + siDay;
+    var airTotal = A.oneWay * 2 * s.people;
+    var food = foodDay * s.days, transport = trDay * s.days, sights = siDay * s.days;
+    var total = food + transport + sights + airTotal;
+    return { s: s, S: S, A: A, foodDay: foodDay, trDay: trDay, siDay: siDay, dayGroup: dayGroup, airTotal: airTotal,
+             food: food, transport: transport, sights: sights, total: total, perPerson: total / s.people };
+  }
+  function headText(s, c) {
+    return s.days + ' day' + (s.days > 1 ? 's' : '') + ' · ' + s.people + ' traveller' + (s.people > 1 ? 's' : '') + ' · ' + c.S.label + ' · ' + c.A.label;
+  }
+  function render() {
+    var s = state(); var c = calc(s);
+    out.innerHTML = '<p class="budget-line"><strong>' + headText(s, c) + '</strong> — approx. ' + won(c.total) + ' (' + usd(c.total) + ') for the group, excluding accommodation.</p>'
+      + '<div class="budget-rows">'
+      + '<div class="budget-row budget-head"><span>Item</span><span class="b-d">Per day (group)</span><span class="b-t">Whole trip</span></div>'
+      + '<div class="budget-row"><span class="b-name">Food</span><span class="b-d">' + won(c.foodDay) + '</span><span class="b-t">' + won(c.food) + '</span></div>'
+      + '<div class="budget-row"><span class="b-name">Local transport</span><span class="b-d">' + won(c.trDay) + '</span><span class="b-t">' + won(c.transport) + '</span></div>'
+      + '<div class="budget-row"><span class="b-name">Tickets &amp; sights</span><span class="b-d">' + won(c.siDay) + '</span><span class="b-t">' + won(c.sights) + '</span></div>'
+      + '<div class="budget-row"><span class="b-name">Airport transfer (return, ' + c.A.label.toLowerCase() + ')</span><span class="b-d">—</span><span class="b-t">' + won(c.airTotal) + '</span></div>'
+      + '<div class="budget-row budget-total"><span class="b-name">Trip total, excluding accommodation</span><span class="b-d">' + won(c.dayGroup) + '/day</span><span class="b-t">' + won(c.total) + '<small>' + usd(c.total) + '</small></span></div>'
+      + '</div>'
+      + '<p class="budget-per">Per person: <strong>' + won(c.perPerson) + '</strong> (' + usd(c.perPerson) + '). Accommodation, flights and shopping are not included — add your hotel separately. <strong>Approximate estimate only.</strong></p>';
+  }
+  function memo() {
+    var s = state(); var c = calc(s);
+    return [
+      'Korea trip quick budget — approximate estimate only (not a quote)',
+      headText(s, c),
+      'Food: ' + won(c.foodDay) + '/day → ' + won(c.food),
+      'Local transport: ' + won(c.trDay) + '/day → ' + won(c.transport),
+      'Tickets & sights: ' + won(c.siDay) + '/day → ' + won(c.sights),
+      'Airport transfer (round trip): ' + won(c.airTotal),
+      'Trip total, excluding accommodation: ' + won(c.total) + ' (' + usd(c.total) + ' at a fixed example rate of ₩1,400 = US$1)',
+      'Per person: ' + won(c.perPerson) + ' · per day (group): ' + won(c.dayGroup),
+      'Accommodation, flights and shopping are not included. Rates are rough planning figures for late 2026.',
+      'notopened.com/en/travel/#trip-budget'
+    ].join('\n');
+  }
+  function copyText(body) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(body);
+    return new Promise(function (resolve, reject) {
+      try {
+        var area = document.createElement('textarea');
+        area.value = body; area.setAttribute('readonly', '');
+        area.style.position = 'fixed'; area.style.opacity = '0';
+        document.body.appendChild(area); area.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        ok ? resolve() : reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.budget-step'), function (b) {
+    b.addEventListener('click', function () {
+      var isDays = b.getAttribute('data-tb') === 'days';
+      var inp = isDays ? daysInput : peopleInput;
+      var max = isDays ? MAXD : MAXP;
+      var v = clamp(inp.value, 1, max, 1) + parseInt(b.getAttribute('data-delta'), 10);
+      inp.value = Math.max(1, Math.min(max, v));
+      render();
+    });
+  });
+  [daysInput, peopleInput].forEach(function (inp) {
+    inp.addEventListener('input', render);
+    inp.addEventListener('change', function () {
+      var isDays = inp === daysInput;
+      inp.value = clamp(inp.value, 1, isDays ? MAXD : MAXP, isDays ? 4 : 1);
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="tb-style"], input[name="tb-air"]'), function (r) {
+    r.addEventListener('change', render);
+  });
+  copyBtn.addEventListener('click', function () {
+    copyText(memo()).then(function () {
+      status.textContent = 'Estimate copied — paste it into your notes.';
+      window.setTimeout(function () { if (status.textContent.indexOf('Estimate copied') === 0) status.textContent = ''; }, 3600);
+    }).catch(function () {
+      status.textContent = 'Could not copy automatically — select the estimate above instead.';
+    });
+  });
+  render();
 })();
 </script>
 </main><footer class="narrow foot"><a href="../">English home</a><a href="/" lang="ko" hreflang="ko">한국어 홈</a></footer>
