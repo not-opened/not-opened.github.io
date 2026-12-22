@@ -41,6 +41,15 @@
   body:has(main.gz-main) header.bar, body:has(main.gz-main) main.gz-main, body:has(main.gz-main) footer.narrow { width: min(100% - 48px, 760px); }
   .gz-page .page-title { font-size: 3.2rem; }
 }
+/* 2026-12-23 새벽 5차: At a Glance 요약 상자 */
+.gz-page .gz-glance { margin: 0 0 22px; padding: 14px 16px; background: #f7faf4; border: 1px solid #cfe0c6; border-left: 4px solid #204a39; border-radius: 14px; }
+.gz-page .gz-glance h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.3; }
+.gz-page .gz-glance p { margin: 6px 0; line-height: 1.6; }
+.gz-page .gz-glance ul { margin: 8px 0 6px; padding-left: 1.15em; display: grid; gap: 4px; }
+.gz-page .gz-glance li { line-height: 1.55; }
+.gz-page .gz-glance .gz-glance-links { margin: 8px 0 0; font-size: .86rem; color: #4a6156; line-height: 1.7; }
+.gz-page .gz-glance .gz-glance-links a { font-weight: 750; }
+@media (max-width: 430px) { .gz-page .gz-glance { padding: 12px 13px; } .gz-page .gz-glance p { font-size: .95rem; } }
 </style>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="notopened">
@@ -70,7 +79,7 @@
       "author": { "@type": "Organization", "name": "notopened" },
       "publisher": { "@type": "Organization", "name": "notopened", "sameAs": "https://www.youtube.com/@notopened" },
       "datePublished": "2026-12-17",
-      "dateModified": "2026-12-19"
+      "dateModified": "2026-12-23"
     },
     {
       "@type": "FAQPage",
@@ -104,6 +113,11 @@
           "@type": "Question",
           "name": "Does searching for a dream leave personal data behind?",
           "acceptedAnswer": { "@type": "Answer", "text": "The sentence search runs inside your browser: it breaks your sentence into words and matches them against the guide on the page. Nothing is sent to a server or stored. Only if you choose the optional free question form are the words you typed and the email address for the reply sent; no other input is placed in a shared link." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I look up a specific dream?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Search the dream library — 78 guides from teeth and snakes to water and taemong — by keyword or with a sentence you would say out loud; the search runs in your browser and nothing you type is sent. If the symbol is not covered, the free dream question form takes a short description and replies by email. For the ideas behind the rules, the saju basics guide explains the same five elements." }
         }
       ]
     }
@@ -122,6 +136,17 @@
 <nav class="gz-jumps" aria-label="On this page">
 <a href="#what">What haemong does</a><a href="#rules">Four rules</a><a href="#taemong">Taemong</a><a href="#money">Wealth dreams</a><a href="#animals">Animals</a><a href="#situations">Situations</a><a href="#context">Same dream, new reading</a><a href="#record">Recording</a><a href="#mistakes">Misreadings</a><a href="#faq">FAQ</a><a href="#next">Try it</a>
 </nav>
+
+<section class="gz-glance" id="quick-answer" aria-labelledby="glance-title">
+<h2 id="glance-title">At a Glance: How haemong reads a dream</h2>
+<p><strong>Quick answer</strong> — Korean dream interpretation (<em>haemong</em>, 해몽) does not give one fixed verdict per image. It layers who appeared, what they did and how you felt on waking, using four rules — the reverse reading, receiving versus losing, the dreamer's situation and the feeling inside the dream.</p>
+<ul>
+<li><strong>Start with</strong> — the emotion and the action, not just the object; a snake can mean money or a warning depending on the scene.</li>
+<li><strong>What it isn't</strong> — a prediction to act on; a dream is read for reflection and a useful next step, not a fixed outcome.</li>
+<li><strong>Try it</strong> — the <a href="/en/dreams/">78-guide dream library</a> has a sentence search you can type your own scene into, and its <a href="/en/dreams/taemong/">taemong overview</a> covers the ten pregnancy-dream symbols.</li>
+</ul>
+<p class="gz-glance-links">Jump to: <a href="#rules">Four rules</a> · <a href="#taemong">Taemong</a> · <a href="#mistakes">Misreadings</a> · <a href="#faq">Dream questions</a> · Try next: <a href="/en/dreams/">78 dream guides</a> · <a href="/en/saju/">Saju calculator</a> · <a href="/en/mbti/">MBTI pairing</a></p>
+</section>
 
 <section aria-labelledby="what">
 <h2 id="what">What Korean dream interpretation is for</h2>
@@ -289,6 +314,7 @@
 <details><summary>A friend and I had the same dream but got different readings. Which is right?</summary><p>Both are readings for the person who dreamed them. Traditional haemong looks at the dreamer’s situation, the feeling inside the dream and who appeared, not just the image. The same snake can be an opportunity for someone starting a new job and a warning for someone exhausted by a relationship. When two readings differ, look for the one sentence they share rather than deciding which one is correct.</p></details>
 <details><summary>I forget my dreams quickly. Do I need to record them?</summary><p>Writing down only what you remember is enough. Dreams fade within minutes of waking, so one scene and one line about how you felt can give you something to read later. Rather than trying to recall the whole dream, notice whether the same scene keeps returning or the same feeling comes back. Repetition is usually the more useful clue.</p></details>
 <details><summary>Does searching for a dream leave personal data behind?</summary><p>The sentence search runs inside your browser: it breaks your sentence into words and matches them against the guide on the page. Nothing is sent to a server or stored. Only if you choose the optional free question form are the words you typed and the email address for the reply sent; no other input is placed in a shared link.</p></details>
+<details><summary>Where can I look up a specific dream?</summary><p>Search <a href="/en/dreams/">the dream library</a> — 78 guides from teeth and snakes to water and taemong — by keyword or with a sentence you would say out loud; the search runs in your browser and nothing you type is sent. If the symbol is not covered, <a href="/en/ask/?topic=dream">the free dream question form</a> takes a short description and replies by email. For the ideas behind the rules, <a href="/en/guides/saju-basics/">the saju basics guide</a> explains the same five elements.</p></details>
 </div>
 </section>
 

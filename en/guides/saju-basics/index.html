@@ -41,6 +41,15 @@
   body:has(main.gz-main) header.bar, body:has(main.gz-main) main.gz-main, body:has(main.gz-main) footer.narrow { width: min(100% - 48px, 760px); }
   .gz-page .page-title { font-size: 3.2rem; }
 }
+/* 2026-12-23 새벽 5차: At a Glance 요약 상자 */
+.gz-page .gz-glance { margin: 0 0 22px; padding: 14px 16px; background: #f7faf4; border: 1px solid #cfe0c6; border-left: 4px solid #204a39; border-radius: 14px; }
+.gz-page .gz-glance h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.3; }
+.gz-page .gz-glance p { margin: 6px 0; line-height: 1.6; }
+.gz-page .gz-glance ul { margin: 8px 0 6px; padding-left: 1.15em; display: grid; gap: 4px; }
+.gz-page .gz-glance li { line-height: 1.55; }
+.gz-page .gz-glance .gz-glance-links { margin: 8px 0 0; font-size: .86rem; color: #4a6156; line-height: 1.7; }
+.gz-page .gz-glance .gz-glance-links a { font-weight: 750; }
+@media (max-width: 430px) { .gz-page .gz-glance { padding: 12px 13px; } .gz-page .gz-glance p { font-size: .95rem; } }
 </style>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="notopened">
@@ -70,7 +79,7 @@
       "author": { "@type": "Organization", "name": "notopened" },
       "publisher": { "@type": "Organization", "name": "notopened", "sameAs": "https://www.youtube.com/@notopened" },
       "datePublished": "2026-12-17",
-      "dateModified": "2026-12-19"
+      "dateModified": "2026-12-23"
     },
     {
       "@type": "FAQPage",
@@ -104,6 +113,11 @@
           "@type": "Question",
           "name": "Is my birth date sent anywhere when I use the calculator?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. The four pillars, element balance, Day Master card and daily line are calculated inside your browser tab. A share link carries only the element type, never the date or hour. The one exception is the optional question form, which sends the question you typed and your email address so a reply can be written." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I try a saju chart in English?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use the saju calculator: type a birth date and time and the four pillars, five-element chart, Day Master card and today's line are worked out inside your browser. A share link carries only the element type, never the date. For a question about your own chart, the free question form sends just what you type and your email address." }
         }
       ]
     }
@@ -122,6 +136,17 @@
 <nav class="gz-jumps" aria-label="On this page">
 <a href="#what">Four pillars</a><a href="#month">Solar-term month</a><a href="#stems">Ten stems</a><a href="#branches">Twelve branches</a><a href="#elements">Five elements</a><a href="#day">Day Master</a><a href="#gods">Ten gods</a><a href="#daeun">Daeun</a><a href="#mistakes">Misreadings</a><a href="#faq">FAQ</a><a href="#next">Read next</a>
 </nav>
+
+<section class="gz-glance" id="quick-answer" aria-labelledby="glance-title">
+<h2 id="glance-title">At a Glance: How to read a saju chart</h2>
+<p><strong>Quick answer</strong> — A saju chart (사주) writes your birth year, month, day and hour as four pairs of a Heavenly Stem and an Earthly Branch — eight characters in all. Read the Day column first, check which of the five elements is crowded or thin, then look at the ten-year <em>daeun</em> cycle.</p>
+<ul>
+<li><strong>Read in this order</strong> — the eight characters, then the element balance, then the Day Master, then the daeun timing.</li>
+<li><strong>The usual trap</strong> — the saju month starts at a solar term and the year at <em>ipchun</em> (about February 4), so a January birthday takes the previous year's sign.</li>
+<li><strong>Try it</strong> — the <a href="/en/saju/">saju calculator</a> works out the four pillars, a five-element chart and today's line inside your browser; a share link carries only the element type, never your birth date.</li>
+</ul>
+<p class="gz-glance-links">Jump to: <a href="#what">Four pillars</a> · <a href="#day">Day Master</a> · <a href="#mistakes">Misreadings</a> · <a href="#faq">Saju questions</a> · Try next: <a href="/en/saju/">Saju calculator</a> · <a href="/en/mbti/">MBTI pairing</a> · <a href="/en/dreams/">78 dream guides</a></p>
+</section>
 
 <section aria-labelledby="what">
 <h2 id="what">What a saju chart is</h2>
@@ -259,6 +284,7 @@
 <details><summary>How are the ten-year daeun cycles calculated?</summary><p>The month pillar sets the sequence, which then runs forward or backward depending on the polarity of the birth year and the reader's convention. The starting age (daesu) comes from counting the days between the birth date and the next solar term and dividing by three, because three days are read as one year. That is why two people born a week apart can start their cycles at different ages.</p></details>
 <details><summary>Do two people with the same chart share the same life?</summary><p>No. The chart describes a starting shape and a rhythm of timing; what someone studies, where they live and what they choose still shape the outcome. Two identical charts are read as two people with a similar starting point, not as a copy of one life. That is also why our readings stop at suggestions for what to prepare, instead of announcing results.</p></details>
 <details><summary>Is my birth date sent anywhere when I use the calculator?</summary><p>No. The four pillars, element balance, Day Master card and daily line are calculated inside your browser tab. A share link carries only the element type, never the date or hour. The one exception is the optional question form, which sends the question you typed and your email address so a reply can be written.</p></details>
+<details><summary>Where can I try a saju chart in English?</summary><p>Use <a href="/en/saju/">the saju calculator</a>: type a birth date and time and the four pillars, five-element chart, Day Master card and today's line are worked out inside your browser. A share link carries only the element type, never the date. For a question about your own chart, <a href="/en/ask/">the free question form</a> sends just what you type and your email address.</p></details>
 </div>
 </section>
 

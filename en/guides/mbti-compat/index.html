@@ -41,6 +41,15 @@
   body:has(main.gz-main) header.bar, body:has(main.gz-main) main.gz-main, body:has(main.gz-main) footer.narrow { width: min(100% - 48px, 760px); }
   .gz-page .page-title { font-size: 3.2rem; }
 }
+/* 2026-12-23 새벽 5차: At a Glance 요약 상자 */
+.gz-page .gz-glance { margin: 0 0 22px; padding: 14px 16px; background: #f7faf4; border: 1px solid #cfe0c6; border-left: 4px solid #204a39; border-radius: 14px; }
+.gz-page .gz-glance h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.3; }
+.gz-page .gz-glance p { margin: 6px 0; line-height: 1.6; }
+.gz-page .gz-glance ul { margin: 8px 0 6px; padding-left: 1.15em; display: grid; gap: 4px; }
+.gz-page .gz-glance li { line-height: 1.55; }
+.gz-page .gz-glance .gz-glance-links { margin: 8px 0 0; font-size: .86rem; color: #4a6156; line-height: 1.7; }
+.gz-page .gz-glance .gz-glance-links a { font-weight: 750; }
+@media (max-width: 430px) { .gz-page .gz-glance { padding: 12px 13px; } .gz-page .gz-glance p { font-size: .95rem; } }
 </style>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="notopened">
@@ -70,7 +79,7 @@
       "author": { "@type": "Organization", "name": "notopened" },
       "publisher": { "@type": "Organization", "name": "notopened", "sameAs": "https://www.youtube.com/@notopened" },
       "datePublished": "2026-12-17",
-      "dateModified": "2026-12-19"
+      "dateModified": "2026-12-23"
     },
     {
       "@type": "FAQPage",
@@ -104,6 +113,11 @@
           "@type": "Question",
           "name": "Does the matcher send my type or my birth date anywhere?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. The 16 by 16 matcher and the saju calculator run inside your browser tab. An invite link carries the two type codes and nothing else — no name, no birth date, no birth time. The only part of this site that sends anything is the optional question form, which sends the question you typed and the email address you want the reply sent to." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I try an MBTI pairing in English?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Open the 16 × 16 matcher on the MBTI page: choose two types and it shows a pairing score and what the two share. The saju side of gunghap needs birth dates and can be tried on the saju calculator, and the dream library covers dreams if you would rather read one of those. Nothing you pick in the matcher is sent or saved." }
         }
       ]
     }
@@ -122,6 +136,17 @@
 <nav class="gz-jumps" aria-label="On this page">
 <a href="#what">What a pairing says</a><a href="#axes">Four axes</a><a href="#families">Four families</a><a href="#korea">Korean culture</a><a href="#table">Pairing table</a><a href="#overlap">Three readings</a><a href="#context">Same letters</a><a href="#mistakes">Misreadings</a><a href="#faq">FAQ</a><a href="#next">Try it</a>
 </nav>
+
+<section class="gz-glance" id="quick-answer" aria-labelledby="glance-title">
+<h2 id="glance-title">At a Glance: What an MBTI pairing can tell you</h2>
+<p><strong>Quick answer</strong> — An MBTI pairing compares two four-letter types axis by axis (E/I, S/N, T/F, J/P) and by type family. It names where two people are likely to talk past each other — schedules, feedback, plans — but it cannot predict whether a relationship will work.</p>
+<ul>
+<li><strong>What it says</strong> — which axes differ, and what that difference tends to look like in daily life.</li>
+<li><strong>What it isn't</strong> — a diagnosis, a ranking of types, or a replacement for gunghap (궁합), the older saju reading of two charts.</li>
+<li><strong>Try it</strong> — the <a href="/en/mbti/">16 × 16 MBTI matcher</a> scores a pairing and lists what the two types share; with both birth dates, the <a href="/en/saju/">saju calculator</a> works out the elements behind a gunghap reading.</li>
+</ul>
+<p class="gz-glance-links">Jump to: <a href="#axes">Four axes</a> · <a href="#families">Four families</a> · <a href="#overlap">Three readings</a> · <a href="#faq">Pairing questions</a> · Try next: <a href="/en/mbti/">MBTI matcher</a> · <a href="/en/saju/">Saju calculator</a> · <a href="/en/dreams/">78 dream guides</a></p>
+</section>
 
 <section aria-labelledby="what">
 <h2 id="what">What a compatibility pairing can and cannot say</h2>
@@ -239,6 +264,7 @@
 <details><summary>What is gunghap, and how is it different from an MBTI pairing?</summary><p>Gunghap (궁합) is the traditional Korean reading of two people's compatibility, built on saju — the year, month, day and hour of birth written as eight characters and five elements. It looks at how the two charts meet: which elements support each other, which press on each other, and which branches combine or clash. An MBTI pairing only needs two four-letter codes, while gunghap needs both birth dates and, for a fuller reading, the birth hours. Neither decides a relationship.</p></details>
 <details><summary>Do I need to know my exact birth time to use the saju part?</summary><p>No. Without a birth time you can still read the year, month and day pillars of each person, which covers most of what a relationship reading looks at. The hour pillar adds detail about private life and later years, and its absence makes the starting age of the ten-year cycles less exact. Leaving the field empty is better than guessing: a wrong hour changes one pillar and quietly skews the rest.</p></details>
 <details><summary>Does the matcher send my type or my birth date anywhere?</summary><p>No. The 16 by 16 matcher and the saju calculator run inside your browser tab. An invite link carries the two type codes and nothing else — no name, no birth date, no birth time. The only part of this site that sends anything is the optional question form, which sends the question you typed and the email address you want the reply sent to.</p></details>
+<details><summary>Where can I try an MBTI pairing in English?</summary><p>Open the 16 × 16 matcher on <a href="/en/mbti/">the MBTI page</a>: choose two types and it shows a pairing score and what the two share. The saju side of gunghap needs birth dates and can be tried on <a href="/en/saju/">the saju calculator</a>, and <a href="/en/dreams/">the dream library</a> covers dreams if you would rather read one of those. Nothing you pick in the matcher is sent or saved.</p></details>
 </div>
 </section>
 

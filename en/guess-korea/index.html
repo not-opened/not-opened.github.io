@@ -5,6 +5,19 @@
 <title>Guess Where in Korea: 24 Photo Challenges | notopened</title>
 <meta name="description" content="Play a free Korea photo quiz: guess 24 landmarks from Seoul markets to Jeju's coast, discover each place on the map, and send a friend the same challenge.">
 <link rel="canonical" href="https://notopened.com/en/guess-korea/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","name":"Guess Where in Korea: 24 Photo Challenges","url":"https://notopened.com/en/guess-korea/","description":"Play a free Korea photo quiz: guess 24 landmarks from Seoul markets to Jeju's coast, discover each place on the map, and send a friend the same challenge.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"notopened","url":"https://notopened.com/"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why is the Korean name shown with every answer?","acceptedAnswer":{"@type":"Answer","text":"Because it is what you will see on a sign, a ticket machine or a map app once you are there. Reading the name in the answer is a small rehearsal for the trip."}},
+{"@type":"Question","name":"Are the photos from the places themselves?","acceptedAnswer":{"@type":"Answer","text":"The photographs come from Wikimedia Commons contributors under CC0 or public-domain terms, with the credit and licence printed under each answer and collected on the photo credits page."}},
+{"@type":"Question","name":"Can I play this in Korean?","acceptedAnswer":{"@type":"Answer","text":"Yes — the Korean edition, 여기 어디게?, has 23 places, a stamp map and a three-photo challenge you can send to a friend."}},
+{"@type":"Question","name":"Does my score leave this device?","acceptedAnswer":{"@type":"Answer","text":"No. Theme progress and best scores stay in this browser and there is no sign-in; clearing site data clears them."}},
+{"@type":"Question","name":"How is this different from the Korean photo quiz?","acceptedAnswer":{"@type":"Answer","text":"The Korean edition, 여기 어디게?, has 23 places, a stamp map, a three-photo challenge and a quick summary by region. This English edition has 24 photos, four themes and a “Been there” checklist. The two sets overlap but are not identical."}},
+{"@type":"Question","name":"Can I plan the trip from here?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Korea heritage and travel landmarks guide gives the history, closed days and booking rules behind the photos, and the Korea trip quick budget estimator adds up food, local transport and tickets in your browser (accommodation and flights are left out)."}}
+]}
+]}
+</script>
 <meta property="og:type" content="website"><meta property="og:title" content="Guess Where in Korea: 24 Photo Challenges"><meta property="og:description" content="Play a free Korea photo quiz: guess 24 landmarks from Seoul markets to Jeju's coast, discover each place on the map, and send a friend the same challenge."><meta property="og:url" content="https://notopened.com/en/guess-korea/"><meta property="og:image" content="https://notopened.com/en/assets/share-default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="notopened — explore Korea by playing">
 <link rel="stylesheet" href="../assets/site.css"><script defer src="./quiz.js?v=37"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
@@ -204,6 +217,10 @@
   .gk-place-body{grid-column:1;grid-row:2}
   .gk-place-map{grid-column:2;grid-row:2}
 }
+/* 2026-12-23 새벽 5차: 상단 Quick answer 요약 */
+.gk-quick{margin:12px 0 0;padding:12px 15px;background:#f7faf4;border:1px solid #cfe0c6;border-left:4px solid #204a39;border-radius:12px;font-size:.95rem;line-height:1.65;color:var(--ink)}
+.gk-quick a{font-weight:750;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:430px){.gk-quick{padding:11px 12px;font-size:.92rem}}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Guess Where in Korea: 24 Photo Challenges | notopened">
@@ -219,6 +236,7 @@
 <div class="gk-head">
 <a class="back" href="../">← English home</a>
 <h1 class="page-title">Guess Where in Korea</h1><p class="lede">Pick a six-photo theme for a quick round, or try all 24. Each answer reveals the Korean name, a map and a tip for your visit.</p>
+<p class="gk-quick" id="quick-answer"><strong>Quick answer</strong> — 24 free photo questions in four six-photo themes (<strong>Seoul Streets</strong>, <strong>Palaces &amp; Pavilions</strong>, <strong>Historic Korea</strong>, <strong>Coast &amp; Islands</strong>) plus an all-24 round. No sign-in; progress stays in this browser. Prefer to browse first? See <a href="#place-checklist">all 24 places by region</a>, the Korean edition's <a href="/quiz/places/#place-regions" lang="ko">23-place quick summary by region</a>, the <a href="../guides/korea-places/">Korea heritage guide</a> or the <a href="../travel/#trip-budget">Korea trip budget estimator</a>.</p>
 </div>
 <nav class="tabs gk-packs" aria-label="Choose a photo quiz theme"><a data-pack="city" href="?region=city">Seoul Streets <span class="gk-pack-count">6</span></a><a data-pack="palaces" href="?region=palaces">Palaces &amp; Pavilions <span class="gk-pack-count">6</span></a><a data-pack="heritage" href="?region=heritage">Historic Korea <span class="gk-pack-count">6</span></a><a data-pack="coast" href="?region=coast">Coast &amp; Islands <span class="gk-pack-count">6</span></a><a data-pack="all24" href="?region=all24">All photos <span class="gk-pack-count">24</span></a></nav>
 <div class="gk-layout">
@@ -354,6 +372,10 @@
 <dd>Yes — the Korean edition, <a href="/quiz/places/" lang="ko">여기 어디게?</a>, has 23 places, a stamp map and a three-photo challenge you can send to a friend.</dd>
 <dt>Does my score leave this device?</dt>
 <dd>No. Theme progress and best scores stay in this browser and there is no sign-in; clearing site data clears them.</dd>
+<dt>How is this different from the Korean photo quiz?</dt>
+<dd>The Korean edition, <a href="/quiz/places/" lang="ko">여기 어디게?</a>, has 23 places, a stamp map, a three-photo challenge and a <a href="/quiz/places/#place-regions" lang="ko">quick summary by region</a>. This English edition has 24 photos, four themes and a “Been there” checklist. The two sets overlap but are not identical.</dd>
+<dt>Can I plan the trip from here?</dt>
+<dd>Yes. The <a href="../guides/korea-places/">Korea heritage and travel landmarks guide</a> gives the history, closed days and booking rules behind the photos, and the <a href="../travel/#trip-budget">Korea trip quick budget estimator</a> adds up food, local transport and tickets in your browser (accommodation and flights are left out).</dd>
 </dl>
 </section>
 </div>
