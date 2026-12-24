@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lunar Birthday &amp; Jesa .ics Calendar Generator (Korea, 2024–2049) | notopened</title>
+<meta name="description" content="Turn Korean lunar birthdays, jesa memorial days, Seollal, Chuseok and 2027 hand-free days into solar dates and a one-click .ics file for Google, Apple or Samsung Calendar. KASI-based lunar data 2024–2049, leap-month rules, reminders — all in your browser.">
+<link rel="canonical" href="https://notopened.com/en/tools/lunar-ics/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lunar Birthday &amp; Jesa .ics Calendar Generator (Korea) | notopened">
+<meta property="og:description" content="Lunar birthdays, jesa memorial days, Seollal, Chuseok and 2027 hand-free days to solar dates and a one-click .ics file. KASI-based, 2024–2049, nothing sent.">
+<meta property="og:url" content="https://notopened.com/en/tools/lunar-ics/">
+<meta property="og:image" content="https://notopened.com/en/assets/share-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="notopened — Korean lunar dates to .ics calendar file">
+<link rel="stylesheet" href="/en/assets/site.css">
+<link rel="stylesheet" href="/assets/trust-footer.css">
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Lunar Birthday & Jesa .ics Calendar Generator",
+      "url": "https://notopened.com/en/tools/lunar-ics/",
+      "description": "Convert Korean lunar birthdays, jesa memorial days, Seollal, Chuseok and hand-free days to solar dates using KASI-based Korean lunar month data for 2024–2049, choose a calendar reminder, and download an RFC 5545 .ics file for Google, Apple or Samsung Calendar. Nothing entered is sent or saved; everything runs in the browser.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "browserRequirements": "Requires JavaScript. Calculations and .ics generation stay in the browser.",
+      "featureList": [
+        "Add and remove several lunar occasions with your own names",
+        "Lunar month and day conversion with three leap-month rules (regular only, include leap, prefer leap)",
+        "5-year or 10-year span, single-year mode, automatic clamp to the supported range (2024–2049)",
+        "Small-month handling: map lunar day 30 to day 29 or skip it",
+        "Quick presets: parent's lunar birthday, jesa with a day-before shopping event, 2027 Seollal & Chuseok, 2027 hand-free days",
+        "Preview table with solar date, weekday and leap-month flag",
+        "One-click UTF-8 CRLF .ics download with VALARM choices (none, on the day at 9 AM, 1, 3 or 7 days before at 9 AM)",
+        "No server upload, no URL parameters, no storage of birthdays or memorial dates"
+      ],
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "notopened", "item": "https://notopened.com/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Travel tools", "item": "https://notopened.com/en/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "Lunar Birthday & Jesa .ics Calendar Generator", "item": "https://notopened.com/en/tools/lunar-ics/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is my birthday or memorial date sent to a server?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The lunar-to-solar conversion and the .ics file are made entirely in this browser. Names, birthdays and memorial dates are not uploaded, not put in the URL and not kept in browser storage, so a refresh clears them. Only the .ics file you download stays on your device." }
+        },
+        {
+          "@type": "Question",
+          "name": "When do I mark a birthday that falls in a leap month?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Families differ, so the tool offers three rules. Regular month only marks the regular month every year, even in a year that has a leap month. Include leap month adds both the regular and leap month in years that have one. Prefer leap month uses the leap month when it exists and the regular month otherwise. Recent leap months include the 6th month in 2025 and the 5th month in 2028." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when lunar day 30 does not exist that year?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A lunar month has 29 days (a small month) or 30 days (a large month), so some years have no lunar day 30. By default the tool marks day 29, the last day of that month, and notes it as adjusted in the preview. Untick that option to skip the year instead; the summary then tells you how many dates were skipped." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I import the .ics into Google, Apple or Samsung Calendar?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For Google Calendar on a computer, open calendar.google.com, go to Settings → Import & export, click Select file from your computer, choose the .ics and pick a calendar, then Import. On iPhone, open the .ics from Mail, tap Add All and choose a calendar. In Samsung Calendar, open the menu → Settings → Import/Export and import the file; menu names vary by One UI version, and if the option is missing you can import into Google Calendar and sync that account in Samsung Calendar." }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate is the conversion and how far ahead does it go?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It uses Korean lunar month-start data cross-checked against the Korea Astronomy and Space Science Institute (KASI) published calendar data, and supports lunar years 2024 through 2049. All 62 lunar month starts in the 2024–2028 KASI calendar data matched in our script check. Korean lunar months begin on the day of the new moon in Korea Standard Time (UTC+9), so a date can differ by a day from the Chinese calendar (for example Seollal 2027 is February 7). Years after 2049 are not supported." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+html, body { overflow-x: hidden; }
+.ls-wrap { width: min(100% - 32px, 820px); margin-inline: auto; padding-bottom: 26px; }
+.ls-wrap .bar { padding: 11px 0; }
+.ls-toplinks { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ls-back { display: inline-block; margin: 4px 0 0; font-size: .9rem; font-weight: 700; text-decoration: none; color: var(--green); }
+.ls-crumbs { margin: 4px 0 0; font-size: .8rem; color: var(--muted); }
+.ls-crumbs a { color: var(--muted); }
+.ls-page h1 { font-size: clamp(1.85rem, 5.4vw, 2.9rem); line-height: 1.12; letter-spacing: -.03em; margin: 12px 0 6px; }
+.ls-eyebrow { margin: 0 0 6px; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #3d795c; }
+.ls-lede { margin: 8px 0 14px; max-width: 66ch; color: var(--muted); font-size: 1.03rem; line-height: 1.68; }
+.ls-jump { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 8px 0 14px; padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+.ls-jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: .86rem; font-weight: 700; text-decoration: none; }
+.ls-jump a:hover, .ls-jump a:focus-visible { border-color: #47775c; background: #eef3e8; }
+.ls-card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: clamp(16px, 3vw, 24px); margin: 14px 0; min-width: 0; }
+.ls-card h2 { font-size: clamp(1.3rem, 2.7vw, 1.62rem); line-height: 1.22; letter-spacing: -.025em; margin: 0 0 8px; }
+.ls-card h3 { font-size: 1.05rem; line-height: 1.35; letter-spacing: -.02em; margin: 20px 0 6px; }
+.ls-card h3:first-child { margin-top: 0; }
+.ls-card p, .ls-card li { line-height: 1.66; }
+.ls-card p { margin: 0 0 10px; }
+.ls-card p:last-child { margin-bottom: 0; }
+.ls-card strong { color: #163f2d; }
+.ls-hint { margin: 8px 0 0; font-size: .84rem; line-height: 1.6; color: var(--muted); }
+.ls-thead { margin: 0; }
+.ls-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.ls-preset { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 13px; border: 1px solid #b9c9ae; border-radius: 12px; background: var(--white); color: var(--green); font: inherit; font-size: .87rem; font-weight: 800; cursor: pointer; text-align: center; line-height: 1.3; }
+.ls-preset:hover, .ls-preset:focus-visible { border-color: #47775c; background: #eef3e8; }
+.ls-settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 12px; align-items: end; margin-top: 12px; padding: 12px 13px; border: 1px dashed #b9c9ae; border-radius: 12px; background: #f4f7ee; }
+.ls-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: .8rem; font-weight: 750; color: #33513f; }
+.ls-field > span { line-height: 1.35; }
+.ls-wrap input[type="text"], .ls-wrap select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid #b9c5b6; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: .92rem; font-weight: 500; }
+.ls-wrap input[type="text"]::placeholder { color: #7b8a80; }
+.ls-wrap select { cursor: pointer; }
+.ls-wrap input[type="text"]:focus-visible, .ls-wrap select:focus-visible { outline: 2px solid #47775c; outline-offset: 1px; border-color: #47775c; }
+.ls-check { display: flex; align-items: flex-start; gap: 8px; min-height: 44px; padding: 8px 2px; font-size: .86rem; font-weight: 600; color: var(--ink); line-height: 1.45; cursor: pointer; }
+.ls-check input[type="checkbox"] { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px; accent-color: #3d795c; }
+.ls-entries-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.ls-entries-head h3 { margin: 0; }
+.ls-entries { display: grid; gap: 10px; margin-top: 8px; }
+.ls-entry { padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px; background: #f8faf3; min-width: 0; }
+.ls-entry-top { display: flex; align-items: flex-end; gap: 8px; }
+.ls-entry-top .ls-entry-name { flex: 1 1 auto; }
+.ls-entry-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(116px, 1fr)); gap: 9px 10px; margin-top: 9px; align-items: end; }
+.ls-entry-check { align-self: end; }
+.ls-btn-outline, .ls-btn-primary, .ls-btn-delete { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 13px; border-radius: 11px; font: inherit; font-size: .88rem; font-weight: 800; cursor: pointer; line-height: 1.3; }
+.ls-btn-primary { border: 1px solid var(--green); background: var(--green); color: #fff; }
+.ls-btn-primary:hover, .ls-btn-primary:focus-visible { background: #2f6549; border-color: #2f6549; }
+.ls-btn-primary:disabled { opacity: .45; cursor: default; }
+.ls-btn-outline { border: 1px solid var(--line); background: var(--white); color: var(--ink); }
+.ls-btn-outline:hover, .ls-btn-outline:focus-visible { border-color: #47775c; background: #eef3e8; }
+.ls-btn-delete { flex: 0 0 auto; border: 1px solid #d6a89c; background: transparent; color: #8a2f1c; font-size: .8rem; padding: 7px 11px; }
+.ls-btn-delete:hover, .ls-btn-delete:focus-visible { background: #faece5; }
+.ls-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.ls-actions .ls-btn-primary { font-size: .96rem; padding: 9px 17px; }
+.ls-summary { margin: 10px 0 0; font-size: .87rem; font-weight: 750; line-height: 1.55; color: #1c4a35; overflow-wrap: anywhere; }
+.ls-dl-status { margin: 4px 0 0; min-height: 1.3em; font-size: .83rem; color: #1c6b45; }
+.ls-privacy { margin: 8px 0 0; font-size: .83rem; line-height: 1.65; color: var(--muted); }
+.ls-table-scroll { overflow: auto; max-height: 440px; margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; -webkit-overflow-scrolling: touch; }
+.ls-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .86rem; }
+.ls-table caption { padding: 9px 10px; text-align: left; color: var(--muted); font-size: .78rem; }
+.ls-table th, .ls-table td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.ls-table thead th { position: sticky; top: 0; z-index: 1; background: #edf3e8; color: #33513f; font-size: .78rem; white-space: nowrap; }
+.ls-table tbody tr:last-child td { border-bottom: 0; }
+.ls-table tr.is-past td { color: #7f9088; }
+.ls-table .cell-title { font-weight: 750; color: var(--ink); overflow-wrap: anywhere; }
+.ls-table .cell-note { color: var(--muted); font-size: .8rem; }
+.ls-table .empty { text-align: center; color: var(--muted); padding: 20px 10px; }
+.ls-mono { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ls-badge { display: inline-block; padding: 1px 6px; border: 1px solid #b9c9ae; border-radius: 999px; background: #e4eddf; color: #204a39; font-size: .7rem; font-weight: 800; white-space: nowrap; }
+.ls-import-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin: 10px 0 4px; }
+.ls-import-card { padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px; background: #f8faf3; min-width: 0; }
+.ls-import-card h4 { margin: 0 0 6px; font-size: .95rem; color: #204a39; line-height: 1.35; }
+.ls-import-card ol { margin: 0; padding-left: 1.15em; }
+.ls-import-card li { font-size: .86rem; line-height: 1.55; color: var(--ink); }
+.ls-rules { list-style: none; margin: 8px 0 10px; padding: 0; display: grid; gap: 8px; }
+.ls-rules li { padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: #f8faf3; font-size: .9rem; line-height: 1.6; }
+.ls-rules b { color: #204a39; }
+.ls-faq details { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; margin: 8px 0; }
+.ls-faq summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 750; font-size: .95rem; }
+.ls-faq p { margin: 6px 0 2px; font-size: .93rem; }
+.ls-related { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px; margin-top: 8px; }
+.ls-related a { display: block; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); text-decoration: none; }
+.ls-related a:hover, .ls-related a:focus-visible { border-color: #47775c; background: #f8faf3; }
+.ls-related strong { display: block; font-size: .92rem; }
+.ls-related span { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); line-height: 1.45; }
+.ls-wrap .foot { border-top: 1px solid var(--line); margin-top: 18px; padding: 14px 0 8px; display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: .84rem; }
+.ls-wrap .foot a { font-weight: 700; }
+.ls-wrap [hidden] { display: none !important; }
+@media (max-width: 520px) {
+  .ls-wrap { width: calc(100% - 26px); }
+  .ls-settings { grid-template-columns: 1fr 1fr; }
+  .ls-settings .ls-check { grid-column: 1 / -1; }
+  .ls-preset { flex: 1 1 calc(50% - 8px); padding-left: 8px; padding-right: 8px; font-size: .83rem; }
+  .ls-entry-fields { grid-template-columns: 1fr 1fr; }
+  .ls-entry-check { grid-column: 1 / -1; }
+  .ls-table-scroll { max-height: 360px; }
+}
+</style>
+</head>
+<body>
+<div class="ls-wrap ls-page">
+<header class="bar">
+  <a class="brand" href="/en/"><span class="mark" aria-hidden="true">▶</span>notopened</a>
+  <div class="ls-toplinks">
+    <a href="/en/tools/" class="lang">Travel tools</a>
+    <a href="/" class="lang" lang="ko" hreflang="ko">한국어 홈</a>
+  </div>
+</header>
+<a class="ls-back" href="../">← Travel tools</a>
+<nav class="ls-crumbs" aria-label="Breadcrumb"><a href="/en/">English</a> · <a href="../">Travel tools</a> · Lunar .ics generator</nav>
+
+<h1>Lunar Birthday &amp; Jesa .ics Calendar Generator</h1>
+<p class="ls-eyebrow">Runs in your browser · Nothing sent · Lunar 2024–2049</p>
+<p class="ls-lede">Turn Korean lunar birthdays, jesa (memorial) days, Seollal and Chuseok, and the 2027 hand-free days into solar dates and a one-click <b>.ics</b> file for Google, Apple or Samsung Calendar. It uses Korean lunar month data checked against the Korea Astronomy and Space Science Institute (KASI) calendar data for lunar years 2024–2049, and every calculation stays in this browser.</p>
+
+<nav class="ls-jump" aria-label="On this page">
+  <a href="#maker">1. Build a calendar</a>
+  <a href="#preview">2. Preview</a>
+  <a href="#guide">3. Import guide</a>
+  <a href="#faq">4. FAQ</a>
+  <a href="#related">What next</a>
+</nav>
+
+<section class="ls-card" id="maker" aria-labelledby="maker-h">
+  <h2 id="maker-h">1. Build your lunar calendar</h2>
+  <p>Pick a preset, or edit the name, lunar month and day below. The preview table and the .ics update as you type.</p>
+
+  <h3>Quick presets</h3>
+  <div class="ls-presets" role="group" aria-label="Quick presets">
+    <button type="button" class="ls-preset" data-preset="parents">Lunar birthdays (parents)</button>
+    <button type="button" class="ls-preset" data-preset="jesa">Jesa / memorial day</button>
+    <button type="button" class="ls-preset" data-preset="holidays2027">2027 Seollal &amp; Chuseok</button>
+    <button type="button" class="ls-preset" data-preset="handfree2027">2027 Hand-Free Days</button>
+  </div>
+  <p class="ls-hint" id="presetNote" role="status" aria-live="polite"></p>
+
+  <div class="ls-settings">
+    <label class="ls-field" id="spanField"><span>Years to convert</span>
+      <select id="spanSel">
+        <option value="5">5 years</option>
+        <option value="10" selected>10 years</option>
+      </select>
+    </label>
+    <label class="ls-field"><span>Calendar reminder</span>
+      <select id="alarmSel">
+        <option value="none">No reminder</option>
+        <option value="same9">On the day, 9:00 AM</option>
+        <option value="1d" selected>1 day before, 9:00 AM</option>
+        <option value="3d">3 days before, 9:00 AM</option>
+        <option value="7d">7 days before, 9:00 AM</option>
+      </select>
+    </label>
+    <label class="ls-check" id="fallbackField" for="fallback29">
+      <input type="checkbox" id="fallback29" checked>
+      <span>If lunar day 30 does not exist in a 29-day month, use day 29 (last day)</span>
+    </label>
+  </div>
+  <p class="ls-hint">The span runs from the next upcoming lunar year through 5 or 10 lunar years, and clamps automatically at the end of the supported range (lunar 2024–2049). Solar dates already past are marked Past in the preview and left out of the .ics.</p>
+
+  <div id="lunarPanel">
+    <div class="ls-entries-head">
+      <h3>Occasions</h3>
+      <button type="button" class="ls-btn-outline" id="addEntry">+ Add occasion</button>
+    </div>
+    <div class="ls-entries" id="entries"></div>
+    <p class="ls-hint" id="leapHelp">Leap-month rules — <b>Regular month only</b>: always the regular month, even in a leap year · <b>Include leap month</b>: both regular and leap month in years that have one · <b>Prefer leap month</b>: the leap month when it exists, otherwise the regular month.</p>
+  </div>
+
+  <div id="handfreePanel" hidden>
+    <h3>Hand-free days</h3>
+    <div class="ls-settings" style="grid-template-columns:minmax(140px,220px)">
+      <label class="ls-field"><span>Solar year</span>
+        <select id="hfYear"></select>
+      </label>
+    </div>
+    <p class="ls-hint">Hand-free days (손없는 날) are lunar days ending in 9 or 0: lunar 9, 10, 19, 20, 29 and 30. This finds every one of them in the chosen solar year. A small month ends on day 29 and has five; a large month has six. They are a traditional reference for moving house or opening a shop — your mover and the public office calendar come first.</p>
+    <button type="button" class="ls-btn-outline" id="backToLunar">← Back to lunar occasions</button>
+  </div>
+
+  <div class="ls-actions">
+    <button type="button" class="ls-btn-primary" id="downloadBtn">📅 Download .ics file</button>
+  </div>
+  <p class="ls-summary" id="summary" role="status" aria-live="polite"></p>
+  <p class="ls-dl-status" id="downloadStatus" role="status" aria-live="polite"></p>
+  <p class="ls-privacy">🔒 Names, birthdays and memorial dates are not sent to a server and are not put in the URL. They are not stored in the browser and disappear on refresh; only the .ics file you download stays on your device. See the <a href="/en/privacy/">privacy policy</a>.</p>
+</section>
+
+<section class="ls-card" id="preview" aria-labelledby="preview-h">
+  <h2 id="preview-h">2. Preview</h2>
+  <p>Check the solar date, weekday and leap-month flag for each year. If the table is long, scroll inside the box.</p>
+  <div class="ls-table-scroll" tabindex="0" role="region" aria-label="Conversion result table">
+    <table class="ls-table">
+      <caption>Lunar to solar conversion — KASI-based lunar month data, 2024–2049</caption>
+      <thead>
+        <tr><th scope="col">Occasion</th><th scope="col">Lunar</th><th scope="col">Solar</th><th scope="col">Day</th><th scope="col">Note</th></tr>
+      </thead>
+      <tbody id="previewBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="ls-card" id="guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">3. How to import the .ics into Google, Apple or Samsung Calendar</h2>
+  <p>The file you download, <b>notopened-lunar-calendar.ics</b>, is a standard iCalendar file (RFC 5545). Menu names can differ slightly by app version; use these three steps as a guide.</p>
+  <div class="ls-import-grid">
+    <div class="ls-import-card">
+      <h4>Google Calendar (computer)</h4>
+      <ol>
+        <li>On a computer, open calendar.google.com, click the <b>Settings gear → Settings</b>, and open <b>Import &amp; export</b> in the left menu.</li>
+        <li>Click <b>Select file from your computer</b>, choose the downloaded .ics file, and pick the calendar to add it to (a new, empty calendar is easy to remove if you change your mind).</li>
+        <li>Click <b>Import</b> and check that the events appear. The Google Calendar phone app cannot import .ics files, so use a computer browser.</li>
+      </ol>
+    </div>
+    <div class="ls-import-card">
+      <h4>iPhone / Apple Calendar</h4>
+      <ol>
+        <li>Open the downloaded .ics file from Mail (or send it to yourself in Mail and tap the attachment).</li>
+        <li>When the list of events appears, tap <b>Add All</b>.</li>
+        <li>Choose the calendar to add the events to and tap <b>Done</b>. On a Mac, use Calendar → File → Import and pick the same file.</li>
+      </ol>
+    </div>
+    <div class="ls-import-card">
+      <h4>Samsung Calendar (Galaxy)</h4>
+      <ol>
+        <li>Save the .ics file to your phone (Downloads or My Files).</li>
+        <li>Open Samsung Calendar → menu (≡) → <b>Settings (gear) → Import/Export</b> and choose import (on some One UI versions it is under Calendar management → Import).</li>
+        <li>Pick the .ics file and the destination calendar. If you cannot find the menu, import into Google Calendar on a computer first, then show that Google calendar in Samsung Calendar by syncing the account.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>How leap months work — three rules</h3>
+  <p>A lunar month is the time between new moons, about 29.53 days, so months alternate between 29 days (small) and 30 days (large). Twelve months come to about 354 days, roughly 11 days shorter than a solar year, so a leap month is inserted about seven times in 19 years. The leap month repeats the number of the month before it and takes the name <b>Leap month N</b> (for example the leap 6th month in 2025). Korean lunar months start on the day the new moon falls in Korea Standard Time (UTC+9), so a date can differ by one day from the Chinese calendar — Seollal 2027 is February 7, while Chinese New Year falls on February 6.</p>
+  <ul class="ls-rules">
+    <li><b>Regular month only</b> — use the regular month every year, even when that year has a leap month. This suits families who treat the leap month as separate.</li>
+    <li><b>Include leap month</b> — in a year with the matching leap month, add both the regular and the leap month. These occurrences appear only in leap years such as 2025 (leap 6th month), 2028 (leap 5th), 2031 (leap 3rd), 2033 (leap 11th) and 2036 (leap 6th).</li>
+    <li><b>Prefer leap month</b> — in a year with the matching leap month use the leap month only; in other years use the regular month. This is a common way to keep a birthday that was born in a leap month.</li>
+  </ul>
+  <p>If the occasion is on lunar day 30 and that month is a 29-day small month, there is no day 30 that year. By default the tool marks day 29, the last day of the month, and shows “matched to day 29” in the preview. Untick the option in the settings to skip those years instead; the summary then shows how many dates were skipped.</p>
+
+  <h3>Accuracy and supported years</h3>
+  <p>This tool embeds the lunar month starts and month lengths for lunar years 2024 through 2049, built from lunar calendar data that follows the Korea Astronomy and Space Science Institute (KASI) published calendar. We checked all 62 lunar month starts — leap months included — in the KASI calendar data for 2024–2028 by script, and every one matched. Seollal and Chuseok dates for 2026 and 2027 (February 17 / February 7 and September 25 / September 15) also match the official data. Years after 2049 are outside the supported range and are not guessed.</p>
+  <p>For a jesa (memorial) day on the lunar calendar, tick “day-before shopping” to add an event on the day before as well. The jesa preset adds the memorial day and the day-before shopping event together and sets the reminder to 9:00 AM on each date, so the shopping alert arrives on the morning of the day before. Reminder times follow your phone or calendar app’s time zone.</p>
+</section>
+
+<section class="ls-card ls-faq" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">4. Frequently asked questions</h2>
+  <details>
+    <summary>Is my birthday or memorial date sent to a server?</summary>
+    <p>No. The lunar-to-solar conversion and the .ics file are made entirely in this browser. Names, birthdays and memorial dates are not uploaded, not put in the URL and not kept in browser storage, so a refresh clears them. Only the .ics file you download stays on your device.</p>
+  </details>
+  <details>
+    <summary>When do I mark a birthday that falls in a leap month?</summary>
+    <p>Families differ, so the tool offers three rules. Regular month only marks the regular month every year, even in a year that has a leap month. Include leap month adds both the regular and leap month in years that have one. Prefer leap month uses the leap month when it exists and the regular month otherwise. Recent leap months include the 6th month in 2025 and the 5th month in 2028.</p>
+  </details>
+  <details>
+    <summary>What happens when lunar day 30 does not exist that year?</summary>
+    <p>A lunar month has 29 days (a small month) or 30 days (a large month), so some years have no lunar day 30. By default the tool marks day 29, the last day of that month, and notes it as adjusted in the preview. Untick that option to skip the year instead; the summary then tells you how many dates were skipped.</p>
+  </details>
+  <details>
+    <summary>How do I import the .ics into Google, Apple or Samsung Calendar?</summary>
+    <p>For Google Calendar on a computer, open calendar.google.com, go to Settings → Import &amp; export, click Select file from your computer, choose the .ics and pick a calendar, then Import. On iPhone, open the .ics from Mail, tap Add All and choose a calendar. In Samsung Calendar, open the menu → Settings → Import/Export and import the file; menu names vary by One UI version, and if the option is missing you can import into Google Calendar and sync that account in Samsung Calendar.</p>
+  </details>
+  <details>
+    <summary>How accurate is the conversion and how far ahead does it go?</summary>
+    <p>It uses Korean lunar month-start data cross-checked against the Korea Astronomy and Space Science Institute (KASI) published calendar data, and supports lunar years 2024 through 2049. All 62 lunar month starts in the 2024–2028 KASI calendar data matched in our script check. Korean lunar months begin on the day of the new moon in Korea Standard Time (UTC+9), so a date can differ by a day from the Chinese calendar (for example Seollal 2027 is February 7). Years after 2049 are not supported.</p>
+  </details>
+</section>
+
+<section class="ls-card" id="related" aria-labelledby="related-h">
+  <h2 id="related-h">Where to go next</h2>
+  <div class="ls-related">
+    <a href="../"><strong>Travel tools</strong><span>Korean phrase cards, tax refund, sizes, transit and emergency contacts.</span></a>
+    <a href="../../guides/korean-holidays/"><strong>Korean holidays &amp; lunar dates</strong><span>Seollal and Chuseok dates, bridge days and lucky moving days.</span></a>
+    <a href="../../travel/"><strong>Korea travel hub</strong><span>Arrival, transit, money and a first-trip checklist.</span></a>
+    <a href="/fortune/lunar-ics/" lang="ko"><strong>한국어 버전 · 음력 생신·제사 .ics</strong><span>같은 기능을 국문으로 사용합니다.</span></a>
+  </div>
+</section>
+
+<footer class="foot">
+  <a href="/en/tools/">Travel tools</a>
+  <a href="/en/">English home</a>
+  <a href="/en/guides/">All guides</a>
+  <a href="/" lang="ko" hreflang="ko">한국어 홈</a>
+</footer>
+</div>
+<!-- notopened 표준 신뢰 푸터 (4종) -->
+<footer class="trust-footer" aria-label="Site information">
+  <nav class="trust-footer-explore" aria-label="Explore in English">
+    <a href="/en/daily/">Daily quiz</a>
+    <a href="/en/guess-korea/">Photo quiz</a>
+    <a href="/en/janggi/">Janggi</a>
+    <a href="/en/saju/">Saju</a>
+    <a href="/en/dreams/">Dreams</a>
+    <a href="/en/mbti/">MBTI</a>
+    <a href="/en/travel/">Travel</a>
+    <a href="/en/guides/">Guides</a>
+    <a href="/en/tools/">Phrase cards</a>
+  </nav>
+  <nav aria-label="Trust pages">
+    <a href="/en/about/">About</a>
+    <a href="/en/privacy/">Privacy Policy</a>
+    <a href="/en/terms/">Terms of Service</a>
+    <a href="/en/contact/">Contact</a>
+  </nav>
+  <nav class="trust-footer-channels" aria-label="Official channels">
+    <a href="https://www.youtube.com/@notopened" target="_blank" rel="noopener noreferrer">YouTube @notopened</a>
+    <a href="https://ktrip-notes.blogspot.com/" target="_blank" rel="noopener noreferrer">K-Trip Notes</a>
+  </nav>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var LUNAR_TABLE = [
+  [2024,[1,0,29,"2024-02-10"],[2,0,30,"2024-03-10"],[3,0,29,"2024-04-09"],[4,0,29,"2024-05-08"],[5,0,30,"2024-06-06"],[6,0,29,"2024-07-06"],[7,0,30,"2024-08-04"],[8,0,30,"2024-09-03"],[9,0,29,"2024-10-03"],[10,0,30,"2024-11-01"],[11,0,30,"2024-12-01"],[12,0,29,"2024-12-31"]],
+  [2025,[1,0,30,"2025-01-29"],[2,0,29,"2025-02-28"],[3,0,30,"2025-03-29"],[4,0,29,"2025-04-28"],[5,0,29,"2025-05-27"],[6,0,30,"2025-06-25"],[6,1,29,"2025-07-25"],[7,0,30,"2025-08-23"],[8,0,29,"2025-09-22"],[9,0,30,"2025-10-21"],[10,0,30,"2025-11-20"],[11,0,30,"2025-12-20"],[12,0,29,"2026-01-19"]],
+  [2026,[1,0,30,"2026-02-17"],[2,0,29,"2026-03-19"],[3,0,30,"2026-04-17"],[4,0,29,"2026-05-17"],[5,0,29,"2026-06-15"],[6,0,30,"2026-07-14"],[7,0,29,"2026-08-13"],[8,0,30,"2026-09-11"],[9,0,29,"2026-10-11"],[10,0,30,"2026-11-09"],[11,0,30,"2026-12-09"],[12,0,30,"2027-01-08"]],
+  [2027,[1,0,29,"2027-02-07"],[2,0,30,"2027-03-08"],[3,0,29,"2027-04-07"],[4,0,30,"2027-05-06"],[5,0,29,"2027-06-05"],[6,0,29,"2027-07-04"],[7,0,30,"2027-08-02"],[8,0,29,"2027-09-01"],[9,0,29,"2027-09-30"],[10,0,30,"2027-10-29"],[11,0,30,"2027-11-28"],[12,0,30,"2027-12-28"]],
+  [2028,[1,0,29,"2028-01-27"],[2,0,30,"2028-02-25"],[3,0,30,"2028-03-26"],[4,0,29,"2028-04-25"],[5,0,30,"2028-05-24"],[5,1,29,"2028-06-23"],[6,0,29,"2028-07-22"],[7,0,30,"2028-08-20"],[8,0,29,"2028-09-19"],[9,0,29,"2028-10-18"],[10,0,30,"2028-11-16"],[11,0,30,"2028-12-16"],[12,0,29,"2029-01-15"]],
+  [2029,[1,0,30,"2029-02-13"],[2,0,30,"2029-03-15"],[3,0,29,"2029-04-14"],[4,0,30,"2029-05-13"],[5,0,30,"2029-06-12"],[6,0,29,"2029-07-12"],[7,0,29,"2029-08-10"],[8,0,30,"2029-09-08"],[9,0,29,"2029-10-08"],[10,0,29,"2029-11-06"],[11,0,30,"2029-12-05"],[12,0,30,"2030-01-04"]],
+  [2030,[1,0,29,"2030-02-03"],[2,0,30,"2030-03-04"],[3,0,29,"2030-04-03"],[4,0,30,"2030-05-02"],[5,0,30,"2030-06-01"],[6,0,29,"2030-07-01"],[7,0,30,"2030-07-30"],[8,0,29,"2030-08-29"],[9,0,30,"2030-09-27"],[10,0,29,"2030-10-27"],[11,0,30,"2030-11-25"],[12,0,29,"2030-12-25"]],
+  [2031,[1,0,30,"2031-01-23"],[2,0,29,"2031-02-22"],[3,0,30,"2031-03-23"],[3,1,29,"2031-04-22"],[4,0,30,"2031-05-21"],[5,0,29,"2031-06-20"],[6,0,30,"2031-07-19"],[7,0,30,"2031-08-18"],[8,0,29,"2031-09-17"],[9,0,30,"2031-10-16"],[10,0,29,"2031-11-15"],[11,0,30,"2031-12-14"],[12,0,29,"2032-01-13"]],
+  [2032,[1,0,30,"2032-02-11"],[2,0,29,"2032-03-12"],[3,0,29,"2032-04-10"],[4,0,30,"2032-05-09"],[5,0,29,"2032-06-08"],[6,0,30,"2032-07-07"],[7,0,30,"2032-08-06"],[8,0,29,"2032-09-05"],[9,0,30,"2032-10-04"],[10,0,30,"2032-11-03"],[11,0,29,"2032-12-03"],[12,0,30,"2033-01-01"]],
+  [2033,[1,0,29,"2033-01-31"],[2,0,30,"2033-03-01"],[3,0,29,"2033-03-31"],[4,0,29,"2033-04-29"],[5,0,30,"2033-05-28"],[6,0,29,"2033-06-27"],[7,0,30,"2033-07-26"],[8,0,29,"2033-08-25"],[9,0,30,"2033-09-23"],[10,0,30,"2033-10-23"],[11,0,30,"2033-11-22"],[11,1,29,"2033-12-22"],[12,0,30,"2034-01-20"]],
+  [2034,[1,0,29,"2034-02-19"],[2,0,30,"2034-03-20"],[3,0,29,"2034-04-19"],[4,0,29,"2034-05-18"],[5,0,30,"2034-06-16"],[6,0,29,"2034-07-16"],[7,0,30,"2034-08-14"],[8,0,29,"2034-09-13"],[9,0,30,"2034-10-12"],[10,0,30,"2034-11-11"],[11,0,30,"2034-12-11"],[12,0,29,"2035-01-10"]],
+  [2035,[1,0,30,"2035-02-08"],[2,0,29,"2035-03-10"],[3,0,30,"2035-04-08"],[4,0,29,"2035-05-08"],[5,0,29,"2035-06-06"],[6,0,30,"2035-07-05"],[7,0,29,"2035-08-04"],[8,0,29,"2035-09-02"],[9,0,30,"2035-10-01"],[10,0,30,"2035-10-31"],[11,0,29,"2035-11-30"],[12,0,30,"2035-12-29"]],
+  [2036,[1,0,30,"2036-01-28"],[2,0,30,"2036-02-27"],[3,0,29,"2036-03-28"],[4,0,30,"2036-04-26"],[5,0,29,"2036-05-26"],[6,0,29,"2036-06-24"],[6,1,30,"2036-07-23"],[7,0,29,"2036-08-22"],[8,0,29,"2036-09-20"],[9,0,30,"2036-10-19"],[10,0,30,"2036-11-18"],[11,0,29,"2036-12-18"],[12,0,30,"2037-01-16"]],
+  [2037,[1,0,30,"2037-02-15"],[2,0,30,"2037-03-17"],[3,0,29,"2037-04-16"],[4,0,30,"2037-05-15"],[5,0,29,"2037-06-14"],[6,0,29,"2037-07-13"],[7,0,30,"2037-08-11"],[8,0,29,"2037-09-10"],[9,0,29,"2037-10-09"],[10,0,30,"2037-11-07"],[11,0,29,"2037-12-07"],[12,0,30,"2038-01-05"]],
+  [2038,[1,0,30,"2038-02-04"],[2,0,30,"2038-03-06"],[3,0,29,"2038-04-05"],[4,0,30,"2038-05-04"],[5,0,29,"2038-06-03"],[6,0,30,"2038-07-02"],[7,0,29,"2038-08-01"],[8,0,30,"2038-08-30"],[9,0,29,"2038-09-29"],[10,0,29,"2038-10-28"],[11,0,30,"2038-11-26"],[12,0,29,"2038-12-26"]],
+  [2039,[1,0,30,"2039-01-24"],[2,0,30,"2039-02-23"],[3,0,29,"2039-03-25"],[4,0,30,"2039-04-23"],[5,0,30,"2039-05-23"],[5,1,29,"2039-06-22"],[6,0,30,"2039-07-21"],[7,0,29,"2039-08-20"],[8,0,30,"2039-09-18"],[9,0,29,"2039-10-18"],[10,0,30,"2039-11-16"],[11,0,29,"2039-12-16"],[12,0,29,"2040-01-14"]],
+  [2040,[1,0,30,"2040-02-12"],[2,0,29,"2040-03-13"],[3,0,30,"2040-04-11"],[4,0,30,"2040-05-11"],[5,0,29,"2040-06-10"],[6,0,30,"2040-07-09"],[7,0,30,"2040-08-08"],[8,0,29,"2040-09-07"],[9,0,30,"2040-10-06"],[10,0,29,"2040-11-05"],[11,0,30,"2040-12-04"],[12,0,29,"2041-01-03"]],
+  [2041,[1,0,30,"2041-02-01"],[2,0,29,"2041-03-03"],[3,0,29,"2041-04-01"],[4,0,30,"2041-04-30"],[5,0,29,"2041-05-30"],[6,0,30,"2041-06-28"],[7,0,30,"2041-07-28"],[8,0,29,"2041-08-27"],[9,0,30,"2041-09-25"],[10,0,30,"2041-10-25"],[11,0,29,"2041-11-24"],[12,0,30,"2041-12-23"]],
+  [2042,[1,0,29,"2042-01-22"],[2,0,30,"2042-02-20"],[2,1,29,"2042-03-22"],[3,0,29,"2042-04-20"],[4,0,30,"2042-05-19"],[5,0,29,"2042-06-18"],[6,0,30,"2042-07-17"],[7,0,29,"2042-08-16"],[8,0,30,"2042-09-14"],[9,0,30,"2042-10-14"],[10,0,29,"2042-11-13"],[11,0,30,"2042-12-12"],[12,0,30,"2043-01-11"]],
+  [2043,[1,0,29,"2043-02-10"],[2,0,30,"2043-03-11"],[3,0,29,"2043-04-10"],[4,0,29,"2043-05-09"],[5,0,30,"2043-06-07"],[6,0,29,"2043-07-07"],[7,0,29,"2043-08-05"],[8,0,30,"2043-09-03"],[9,0,30,"2043-10-03"],[10,0,29,"2043-11-02"],[11,0,30,"2043-12-01"],[12,0,30,"2043-12-31"]],
+  [2044,[1,0,30,"2044-01-30"],[2,0,29,"2044-02-29"],[3,0,30,"2044-03-29"],[4,0,29,"2044-04-28"],[5,0,29,"2044-05-27"],[6,0,30,"2044-06-25"],[7,0,29,"2044-07-25"],[7,1,29,"2044-08-23"],[8,0,30,"2044-09-21"],[9,0,29,"2044-10-21"],[10,0,30,"2044-11-19"],[11,0,30,"2044-12-19"],[12,0,30,"2045-01-18"]],
+  [2045,[1,0,30,"2045-02-17"],[2,0,29,"2045-03-19"],[3,0,30,"2045-04-17"],[4,0,29,"2045-05-17"],[5,0,29,"2045-06-15"],[6,0,30,"2045-07-14"],[7,0,29,"2045-08-13"],[8,0,29,"2045-09-11"],[9,0,30,"2045-10-10"],[10,0,29,"2045-11-09"],[11,0,30,"2045-12-08"],[12,0,30,"2046-01-07"]],
+  [2046,[1,0,30,"2046-02-06"],[2,0,29,"2046-03-08"],[3,0,30,"2046-04-06"],[4,0,30,"2046-05-06"],[5,0,29,"2046-06-05"],[6,0,29,"2046-07-04"],[7,0,30,"2046-08-02"],[8,0,29,"2046-09-01"],[9,0,29,"2046-09-30"],[10,0,30,"2046-10-29"],[11,0,29,"2046-11-28"],[12,0,30,"2046-12-27"]],
+  [2047,[1,0,30,"2047-01-26"],[2,0,29,"2047-02-25"],[3,0,30,"2047-03-26"],[4,0,30,"2047-04-25"],[5,0,29,"2047-05-25"],[5,1,30,"2047-06-23"],[6,0,29,"2047-07-23"],[7,0,30,"2047-08-21"],[8,0,29,"2047-09-20"],[9,0,29,"2047-10-19"],[10,0,30,"2047-11-17"],[11,0,29,"2047-12-17"],[12,0,30,"2048-01-15"]],
+  [2048,[1,0,29,"2048-02-14"],[2,0,30,"2048-03-14"],[3,0,30,"2048-04-13"],[4,0,29,"2048-05-13"],[5,0,30,"2048-06-11"],[6,0,30,"2048-07-11"],[7,0,29,"2048-08-10"],[8,0,30,"2048-09-08"],[9,0,29,"2048-10-08"],[10,0,30,"2048-11-06"],[11,0,29,"2048-12-06"],[12,0,29,"2049-01-04"]],
+  [2049,[1,0,30,"2049-02-02"],[2,0,29,"2049-03-04"],[3,0,30,"2049-04-02"],[4,0,29,"2049-05-02"],[5,0,30,"2049-05-31"],[6,0,30,"2049-06-30"],[7,0,29,"2049-07-30"],[8,0,30,"2049-08-28"],[9,0,30,"2049-09-27"],[10,0,29,"2049-10-27"],[11,0,30,"2049-11-25"],[12,0,29,"2049-12-25"]]
+];
+
+  var LUNAR_START = 2024, LUNAR_END = 2049;
+  var DAY = 86400000;
+  var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var ALARM_TRIGGER = { same9: 'PT9H', '1d': '-PT15H', '3d': '-P2DT15H', '7d': '-P6DT15H' };
+  var ALARM_LABEL = { none: 'None', same9: 'On the day, 9:00 AM', '1d': '1 day before, 9:00 AM', '3d': '3 days before, 9:00 AM', '7d': '7 days before, 9:00 AM' };
+
+  var MONTHS = [];
+  (function () {
+    for (var i = 0; i < LUNAR_TABLE.length; i++) {
+      var row = LUNAR_TABLE[i], y = row[0];
+      for (var j = 1; j < row.length; j++) {
+        var m = row[j];
+        MONTHS.push({ year: y, month: m[0], leap: !!m[1], days: m[2], start: m[3] });
+      }
+    }
+    MONTHS.sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; });
+  })();
+  var MONTH_MAP = {};
+  MONTHS.forEach(function (m) { MONTH_MAP[m.year + '-' + m.month + '-' + (m.leap ? '1' : '0')] = m; });
+
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function toUTC(iso) { var p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  function isoFromUTC(t) { var d = new Date(t); return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()); }
+  function addDaysISO(iso, n) { return isoFromUTC(toUTC(iso) + n * DAY); }
+  function dowOf(iso) { return new Date(toUTC(iso)).getUTCDay(); }
+  function todayKST() { var d = new Date(Date.now() + 9 * 3600000); return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()); }
+  function findMonth(y, m, leap) { return MONTH_MAP[y + '-' + m + '-' + (leap ? '1' : '0')] || null; }
+  function lunarOfSolar(iso) {
+    var t = toUTC(iso), lo = 0, hi = MONTHS.length - 1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1, m = MONTHS[mid], st = toUTC(m.start);
+      if (t < st) hi = mid - 1;
+      else if (t >= st + m.days * DAY) lo = mid + 1;
+      else return { year: m.year, month: m.month, leap: m.leap, day: Math.round((t - st) / DAY) + 1 };
+    }
+    return null;
+  }
+  function currentLunarYear(todayIso) { var l = lunarOfSolar(todayIso); return l ? l.year : LUNAR_START; }
+
+  var state = {
+    mode: 'lunar',
+    span: 10,
+    alarm: '1d',
+    fallback29: true,
+    hfYear: 2027,
+    entries: [],
+    nextId: 1
+  };
+
+  function newEntry(o) {
+    o = o || {};
+    return {
+      id: state.nextId++,
+      name: o.name || '',
+      month: o.month || 1,
+      day: o.day || 1,
+      leap: o.leap || 'plain',
+      mode: o.mode || 'repeat',
+      year: o.year || 2027,
+      shopping: !!o.shopping
+    };
+  }
+
+  function lunarTextOf(month, day, leap) {
+    return (leap ? 'Leap month ' : 'Month ') + month + ', day ' + day;
+  }
+
+  function resolveYear(entry, y, todayIso) {
+    var res = { items: [], skipped: 0 };
+    var reg = findMonth(y, entry.month, false);
+    var lp = findMonth(y, entry.month, true);
+    var targets = [];
+    if (entry.leap === 'plain') targets = [reg];
+    else if (entry.leap === 'include') targets = lp ? [reg, lp] : [reg];
+    else targets = lp ? [lp] : [reg];
+    for (var i = 0; i < targets.length; i++) {
+      var row = targets[i];
+      if (!row) continue;
+      var d = entry.day, adjusted = false;
+      if (d > row.days) {
+        if (d === 30 && row.days === 29 && state.fallback29) { d = 29; adjusted = true; }
+        else { res.skipped++; continue; }
+      }
+      var solar = addDaysISO(row.start, d - 1);
+      res.items.push({
+        lunarYear: y, lunarMonth: entry.month, lunarDay: d, requestedDay: entry.day,
+        leap: row.leap, adjusted: adjusted, rowDays: row.days, solar: solar, past: solar < todayIso
+      });
+    }
+    return res;
+  }
+
+  function makeLunarEvent(entry, it) {
+    var name = String(entry.name || '').trim() || 'Occasion';
+    var lt = lunarTextOf(it.lunarMonth, it.lunarDay, it.leap);
+    var notes = [];
+    if (it.leap) notes.push('Leap month');
+    if (it.adjusted) notes.push('matched to day 29');
+    var desc = 'Lunar year ' + it.lunarYear + ', ' + lt.toLowerCase() + ' · Solar ' + it.solar + ' (' + DOW[dowOf(it.solar)] + ')';
+    if (it.adjusted) desc += ' · this lunar month has 29 days, so matched to day 29';
+    desc += ' · KASI-based Korean lunar month data (2024–2049) · notopened.com/en/tools/lunar-ics/';
+    return {
+      title: name,
+      lunarLabel: lt,
+      lunarBadge: it.leap ? 'Leap' : '',
+      solar: it.solar,
+      dow: dowOf(it.solar),
+      note: notes.join(' · '),
+      past: it.past,
+      kind: 'lunar',
+      description: desc,
+      uid: 'lunar-' + it.solar.replace(/-/g, '') + '-m' + it.lunarMonth + 'd' + it.lunarDay + (it.leap ? 'l' : 'r') + '-' + entry.id + '@notopened.com'
+    };
+  }
+
+  function makeShoppingEvent(entry, it, todayIso) {
+    var name = String(entry.name || '').trim() || 'Jesa';
+    var solar = addDaysISO(it.solar, -1);
+    return {
+      title: name + ' — day-before shopping',
+      lunarLabel: 'Day before',
+      lunarBadge: '',
+      solar: solar,
+      dow: dowOf(solar),
+      note: 'Day-before shopping',
+      past: solar < todayIso,
+      kind: 'shopping',
+      description: name + ' — shopping the day before · the memorial day is lunar year ' + it.lunarYear + ', ' + lunarTextOf(it.lunarMonth, it.lunarDay, it.leap).toLowerCase() + ' (solar ' + it.solar + '). Check the shopping list. · notopened.com/en/tools/lunar-ics/',
+      uid: 'lunar-shop-' + solar.replace(/-/g, '') + '-m' + it.lunarMonth + 'd' + it.lunarDay + '-' + entry.id + '@notopened.com'
+    };
+  }
+
+  function collectEntry(entry, todayIso, span) {
+    var out = [], skipped = 0, clamped = false, yearsUsed = [];
+    if (entry.mode === 'single') {
+      var r1 = resolveYear(entry, entry.year, todayIso);
+      skipped += r1.skipped;
+      r1.items.forEach(function (it) {
+        out.push(makeLunarEvent(entry, it));
+        if (entry.shopping) out.push(makeShoppingEvent(entry, it, todayIso));
+      });
+      yearsUsed.push(entry.year);
+    } else {
+      var cur = currentLunarYear(todayIso);
+      if (cur > LUNAR_END) cur = LUNAR_END;
+      if (cur < LUNAR_START) cur = LUNAR_START;
+      var validYears = [];
+      for (var y = cur; y <= LUNAR_END; y++) {
+        var rr = resolveYear(entry, y, todayIso);
+        var hasFuture = rr.items.some(function (it) { return !it.past; });
+        if (hasFuture) validYears.push(y);
+      }
+      var targetYears = validYears.slice(0, span);
+      if (validYears.length < span) clamped = true;
+      var lastTarget = targetYears.length ? targetYears[targetYears.length - 1] : cur - 1;
+      for (var sy = cur; sy <= lastTarget; sy++) skipped += resolveYear(entry, sy, todayIso).skipped;
+      targetYears.forEach(function (yy) {
+        yearsUsed.push(yy);
+        var r = resolveYear(entry, yy, todayIso);
+        r.items.forEach(function (it) {
+          if (it.past) return;
+          out.push(makeLunarEvent(entry, it));
+          if (entry.shopping) {
+            var sh = makeShoppingEvent(entry, it, todayIso);
+            if (!sh.past) out.push(sh);
+          }
+        });
+      });
+    }
+    return { events: out, skipped: skipped, clamped: clamped, yearsUsed: yearsUsed };
+  }
+
+  function collectHandfreeEvents(todayIso) {
+    var y = state.hfYear, out = [], start = y + '-01-01', end = y + '-12-31';
+    for (var t = toUTC(start); t <= toUTC(end); t += DAY) {
+      var iso = isoFromUTC(t);
+      var l = lunarOfSolar(iso);
+      if (!l) continue;
+      if ([9, 10, 19, 20, 29, 30].indexOf(l.day) < 0) continue;
+      var lt = lunarTextOf(l.month, l.day, l.leap);
+      out.push({
+        title: 'Hand-free day (lunar ' + lt.toLowerCase() + ')',
+        lunarLabel: lt,
+        lunarBadge: l.leap ? 'Leap' : '',
+        solar: iso,
+        dow: dowOf(iso),
+        note: 'Hand-free day',
+        past: iso < todayIso,
+        kind: 'handfree',
+        order: out.length,
+        description: 'Hand-free day · lunar year ' + l.year + ', ' + lt.toLowerCase() + ' (solar ' + iso + ') · traditional reference for moving or opening · notopened.com/en/tools/lunar-ics/',
+        uid: 'handfree-' + iso.replace(/-/g, '') + '-m' + l.month + 'd' + l.day + (l.leap ? 'l' : 'r') + '@notopened.com'
+      });
+    }
+    return out;
+  }
+
+  function cmpEvents(a, b) {
+    if (a.solar !== b.solar) return a.solar < b.solar ? -1 : 1;
+    return (a.order || 0) - (b.order || 0);
+  }
+
+  function collectAll(todayIso) {
+    todayIso = todayIso || todayKST();
+    if (state.mode === 'handfree') {
+      var ev = collectHandfreeEvents(todayIso);
+      ev.sort(cmpEvents);
+      return { events: ev, skipped: 0, clamped: false, yearsUsed: [state.hfYear] };
+    }
+    var all = [], skipped = 0, clamped = false, yearsUsed = [], seq = 0;
+    for (var i = 0; i < state.entries.length; i++) {
+      var r = collectEntry(state.entries[i], todayIso, state.span);
+      if (r.clamped) clamped = true;
+      skipped += r.skipped;
+      for (var j = 0; j < r.events.length; j++) { r.events[j].order = seq++; all.push(r.events[j]); }
+      for (var k = 0; k < r.yearsUsed.length; k++) yearsUsed.push(r.yearsUsed[k]);
+    }
+    all.sort(cmpEvents);
+    return { events: all, skipped: skipped, clamped: clamped, yearsUsed: yearsUsed };
+  }
+
+  function icsEscape(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+      .replace(/\\/g, '\\\\')
+      .replace(/\r\n|\r|\n/g, '\\n')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,');
+  }
+
+  var _enc = (typeof TextEncoder !== 'undefined') ? new TextEncoder() : null;
+  function utf8Bytes(ch) {
+    if (_enc) return _enc.encode(ch).length;
+    return unescape(encodeURIComponent(ch)).length;
+  }
+  function foldLine(line) {
+    var chars = Array.from(line), out = [], cur = '', curLen = 0;
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i], b = utf8Bytes(ch);
+      if (curLen + b > 75) { out.push(cur); cur = ' ' + ch; curLen = 1 + b; }
+      else { cur += ch; curLen += b; }
+    }
+    out.push(cur);
+    return out.join('\r\n');
+  }
+
+  function buildICS(events, alarm) {
+    var dtstamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//notopened//Lunar Calendar ICS Generator//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:' + icsEscape('Lunar dates (notopened)'),
+      'X-WR-CALDESC:' + icsEscape('Korean lunar birthdays · jesa days · Seollal · Chuseok · hand-free days as solar dates (KASI-based lunar data 2024–2049)'),
+      'X-WR-TIMEZONE:Asia/Seoul'
+    ];
+    events.forEach(function (e) {
+      var start = e.solar.replace(/-/g, '');
+      var end = addDaysISO(e.solar, 1).replace(/-/g, '');
+      lines.push('BEGIN:VEVENT');
+      lines.push('UID:' + e.uid);
+      lines.push('DTSTAMP:' + dtstamp);
+      lines.push('DTSTART;VALUE=DATE:' + start);
+      lines.push('DTEND;VALUE=DATE:' + end);
+      lines.push('SUMMARY:' + icsEscape(e.title));
+      lines.push('DESCRIPTION:' + icsEscape(e.description));
+      lines.push('STATUS:CONFIRMED');
+      lines.push('TRANSP:TRANSPARENT');
+      if (alarm && alarm !== 'none') {
+        lines.push('BEGIN:VALARM');
+        lines.push('ACTION:DISPLAY');
+        lines.push('DESCRIPTION:' + icsEscape('Reminder: ' + e.title));
+        lines.push('TRIGGER:' + ALARM_TRIGGER[alarm]);
+        lines.push('END:VALARM');
+      }
+      lines.push('END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    return lines.map(foldLine).join('\r\n') + '\r\n';
+  }
+
+  var entriesEl, previewBody, summaryEl, dlStatusEl, dlBtn, presetNoteEl;
+
+  function $(id) { return document.getElementById(id); }
+  function addOption(sel, value, text, selected) {
+    var o = document.createElement('option');
+    o.value = value; o.textContent = text;
+    if (selected) o.selected = true;
+    sel.appendChild(o);
+    return o;
+  }
+  function makeField(labelText, controlId, control) {
+    var label = document.createElement('label');
+    label.className = 'ls-field';
+    label.htmlFor = controlId;
+    var sp = document.createElement('span'); sp.textContent = labelText;
+    label.appendChild(sp);
+    label.appendChild(control);
+    return label;
+  }
+
+  function buildEntryCard(entry) {
+    var card = document.createElement('div');
+    card.className = 'ls-entry';
+    card.setAttribute('data-id', String(entry.id));
+
+    var top = document.createElement('div'); top.className = 'ls-entry-top';
+    var nameInput = document.createElement('input');
+    nameInput.type = 'text'; nameInput.id = 'name-' + entry.id; nameInput.maxLength = 40;
+    nameInput.value = entry.name; nameInput.placeholder = 'e.g. Mother\'s birthday'; nameInput.autocomplete = 'off';
+    nameInput.setAttribute('data-field', 'name');
+    var nameLabel = makeField('Name', nameInput.id, nameInput);
+    nameLabel.classList.add('ls-entry-name');
+    top.appendChild(nameLabel);
+    var del = document.createElement('button');
+    del.type = 'button'; del.className = 'ls-btn-delete'; del.setAttribute('data-action', 'delete');
+    del.setAttribute('aria-label', 'Remove ' + (entry.name || 'occasion'));
+    del.textContent = 'Remove';
+    top.appendChild(del);
+    card.appendChild(top);
+
+    var fields = document.createElement('div'); fields.className = 'ls-entry-fields';
+
+    var mSel = document.createElement('select');
+    mSel.id = 'month-' + entry.id; mSel.setAttribute('data-field', 'month');
+    for (var m = 1; m <= 12; m++) addOption(mSel, String(m), 'Month ' + m, m === entry.month);
+    fields.appendChild(makeField('Lunar month', mSel.id, mSel));
+
+    var dSel = document.createElement('select');
+    dSel.id = 'day-' + entry.id; dSel.setAttribute('data-field', 'day');
+    for (var d = 1; d <= 30; d++) addOption(dSel, String(d), 'Day ' + d, d === entry.day);
+    fields.appendChild(makeField('Lunar day', dSel.id, dSel));
+
+    var lSel = document.createElement('select');
+    lSel.id = 'leap-' + entry.id; lSel.setAttribute('data-field', 'leap');
+    addOption(lSel, 'plain', 'Regular month only', entry.leap === 'plain');
+    addOption(lSel, 'include', 'Include leap month', entry.leap === 'include');
+    addOption(lSel, 'prefer', 'Prefer leap month', entry.leap === 'prefer');
+    fields.appendChild(makeField('Leap rule', lSel.id, lSel));
+
+    var modeSel = document.createElement('select');
+    modeSel.id = 'mode-' + entry.id; modeSel.setAttribute('data-field', 'mode');
+    addOption(modeSel, 'repeat', 'Every year (span)', entry.mode === 'repeat');
+    addOption(modeSel, 'single', 'One specific year', entry.mode === 'single');
+    fields.appendChild(makeField('Repeat', modeSel.id, modeSel));
+
+    var ySel = document.createElement('select');
+    ySel.id = 'year-' + entry.id; ySel.setAttribute('data-field', 'year');
+    for (var y = LUNAR_START; y <= LUNAR_END; y++) addOption(ySel, String(y), String(y), y === entry.year);
+    var yField = makeField('Year', ySel.id, ySel);
+    yField.classList.add('ls-year-field');
+    if (entry.mode !== 'single') yField.hidden = true;
+    fields.appendChild(yField);
+
+    var shopLabel = document.createElement('label');
+    shopLabel.className = 'ls-check ls-entry-check'; shopLabel.htmlFor = 'shop-' + entry.id;
+    var shopInput = document.createElement('input');
+    shopInput.type = 'checkbox'; shopInput.id = 'shop-' + entry.id; shopInput.checked = !!entry.shopping;
+    shopInput.setAttribute('data-field', 'shopping');
+    shopLabel.appendChild(shopInput);
+    shopLabel.appendChild(document.createTextNode('Add day-before shopping event'));
+    fields.appendChild(shopLabel);
+
+    card.appendChild(fields);
+    return card;
+  }
+
+  function rebuildEntries() {
+    entriesEl.textContent = '';
+    state.entries.forEach(function (entry) { entriesEl.appendChild(buildEntryCard(entry)); });
+  }
+
+  function onEntryUpdate(ev) {
+    var t = ev.target;
+    var field = t && t.getAttribute && t.getAttribute('data-field');
+    if (!field) return;
+    var card = t.closest('.ls-entry');
+    if (!card) return;
+    var id = +card.getAttribute('data-id');
+    var entry = null;
+    for (var i = 0; i < state.entries.length; i++) { if (state.entries[i].id === id) { entry = state.entries[i]; break; } }
+    if (!entry) return;
+    if (field === 'name') entry.name = t.value;
+    else if (field === 'month') entry.month = parseInt(t.value, 10);
+    else if (field === 'day') entry.day = parseInt(t.value, 10);
+    else if (field === 'leap') entry.leap = t.value;
+    else if (field === 'mode') {
+      entry.mode = t.value;
+      var yf = card.querySelector('.ls-year-field');
+      if (yf) yf.hidden = entry.mode !== 'single';
+    }
+    else if (field === 'year') entry.year = parseInt(t.value, 10);
+    else if (field === 'shopping') entry.shopping = t.checked;
+    state.mode = 'lunar';
+    renderPreview();
+  }
+
+  function onEntryClick(ev) {
+    var btn = ev.target.closest('[data-action="delete"]');
+    if (!btn) return;
+    var card = btn.closest('.ls-entry');
+    if (!card) return;
+    var id = +card.getAttribute('data-id');
+    state.entries = state.entries.filter(function (e) { return e.id !== id; });
+    card.remove();
+    renderPreview();
+  }
+
+  function setPanelMode() {
+    var hf = state.mode === 'handfree';
+    $('lunarPanel').hidden = hf;
+    $('handfreePanel').hidden = !hf;
+    $('spanField').hidden = hf;
+    $('fallbackField').hidden = hf;
+    $('hfYear').value = String(state.hfYear);
+  }
+
+  function renderPreview() {
+    var today = todayKST();
+    var res = collectAll(today);
+    var events = res.events;
+    var future = events.filter(function (e) { return !e.past; });
+    previewBody.textContent = '';
+    if (!events.length) {
+      var tr0 = document.createElement('tr');
+      var td0 = document.createElement('td');
+      td0.colSpan = 5; td0.className = 'empty';
+      td0.textContent = state.mode === 'handfree' ? 'No hand-free days found for that year.' : 'Add an occasion or pick a preset above.';
+      tr0.appendChild(td0); previewBody.appendChild(tr0);
+    } else {
+      events.forEach(function (e) {
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-solar', e.solar);
+        tr.setAttribute('data-kind', e.kind);
+        if (e.past) { tr.className = 'is-past'; tr.setAttribute('data-past', '1'); }
+        var tdTitle = document.createElement('td');
+        tdTitle.className = 'cell-title'; tdTitle.textContent = e.title; tr.appendChild(tdTitle);
+        var tdL = document.createElement('td');
+        tdL.textContent = e.lunarLabel;
+        if (e.lunarBadge) {
+          tdL.appendChild(document.createTextNode(' '));
+          var b = document.createElement('span'); b.className = 'ls-badge'; b.textContent = e.lunarBadge; tdL.appendChild(b);
+        }
+        tr.appendChild(tdL);
+        var tdS = document.createElement('td'); tdS.className = 'ls-mono'; tdS.textContent = e.solar; tr.appendChild(tdS);
+        var tdD = document.createElement('td'); tdD.textContent = DOW[e.dow]; tr.appendChild(tdD);
+        var note = e.note || '';
+        if (e.past) note = (note ? note + ' · ' : '') + 'Past (not in .ics)';
+        var tdN = document.createElement('td'); tdN.className = 'cell-note'; tdN.textContent = note || '—'; tr.appendChild(tdN);
+        previewBody.appendChild(tr);
+      });
+    }
+
+    var parts = [];
+    if (state.mode === 'handfree') {
+      parts.push(state.hfYear + ' hand-free days: ' + events.length);
+    } else {
+      parts.push('Total ' + events.length + (events.length === 1 ? ' event' : ' events'));
+      if (res.yearsUsed.length) {
+        var ys = res.yearsUsed.slice().sort(function (a, b) { return a - b; });
+        var y0 = ys[0], y1 = ys[ys.length - 1];
+        parts.push('lunar ' + (y0 === y1 ? y0 : y0 + '–' + y1));
+      }
+    }
+    parts.push('in .ics: ' + future.length);
+    var pastCount = events.length - future.length;
+    if (pastCount) parts.push('past excluded: ' + pastCount);
+    if (res.skipped) parts.push('skipped (small month): ' + res.skipped);
+    if (res.clamped) parts.push('clamped to support range (' + LUNAR_END + ')');
+    if (state.mode === 'lunar') parts.push('reminder: ' + ALARM_LABEL[state.alarm]);
+    summaryEl.textContent = parts.join(' · ');
+    dlBtn.disabled = future.length === 0;
+    dlStatusEl.textContent = '';
+  }
+
+  function downloadIcs() {
+    var res = collectAll(todayKST());
+    var events = res.events.filter(function (e) { return !e.past; });
+    if (!events.length) {
+      dlStatusEl.textContent = 'There is no upcoming date to download. Try another date or year.';
+      return;
+    }
+    var ics = buildICS(events, state.alarm);
+    var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'notopened-lunar-calendar.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    dlStatusEl.textContent = 'Made notopened-lunar-calendar.ics (' + events.length + (events.length === 1 ? ' event, ' : ' events, ') + (Math.round(blob.size / 102.4) / 10) + ' KB).';
+  }
+
+  function applyPreset(key) {
+    if (key === 'handfree2027') {
+      state.mode = 'handfree';
+      state.hfYear = 2027;
+      state.alarm = 'none';
+      $('hfYear').value = '2027';
+      $('alarmSel').value = 'none';
+      setPanelMode();
+      presetNoteEl.textContent = 'Quick preset: every hand-free day in solar 2027 — lunar days 9, 10, 19, 20, 29 and 30 — with reminders turned off.';
+      renderPreview();
+      return;
+    }
+    state.mode = 'lunar';
+    if (key === 'parents') {
+      state.span = 10; state.alarm = '1d';
+      state.entries = [
+        newEntry({ name: 'Mother\'s birthday', month: 4, day: 8, leap: 'plain', mode: 'repeat', year: 2027, shopping: false }),
+        newEntry({ name: 'Father\'s birthday', month: 9, day: 9, leap: 'plain', mode: 'repeat', year: 2027, shopping: false })
+      ];
+      presetNoteEl.textContent = 'Quick preset: sample lunar birthdays for parents (Mother, month 4 day 8; Father, month 9 day 9). Replace them with the real dates.';
+    } else if (key === 'jesa') {
+      state.span = 10; state.alarm = 'same9';
+      state.entries = [
+        newEntry({ name: 'Jesa', month: 10, day: 10, leap: 'plain', mode: 'repeat', year: 2027, shopping: true })
+      ];
+      presetNoteEl.textContent = 'Quick preset: a jesa (sample lunar month 10, day 10) plus the day-before shopping event. The reminder is set to 9:00 AM on each date.';
+    } else if (key === 'holidays2027') {
+      state.span = 5; state.alarm = '1d';
+      state.entries = [
+        newEntry({ name: '2027 Seollal', month: 1, day: 1, leap: 'plain', mode: 'single', year: 2027, shopping: false }),
+        newEntry({ name: '2027 Chuseok', month: 8, day: 15, leap: 'plain', mode: 'single', year: 2027, shopping: false })
+      ];
+      presetNoteEl.textContent = 'Quick preset: only 2027 Seollal (February 7) and Chuseok (September 15) go into the .ics.';
+    }
+    $('spanSel').value = String(state.span);
+    $('alarmSel').value = state.alarm;
+    $('fallback29').checked = state.fallback29;
+    setPanelMode();
+    rebuildEntries();
+    renderPreview();
+  }
+
+  function init() {
+    entriesEl = $('entries');
+    previewBody = $('previewBody');
+    summaryEl = $('summary');
+    dlStatusEl = $('downloadStatus');
+    dlBtn = $('downloadBtn');
+    presetNoteEl = $('presetNote');
+
+    var hfSel = $('hfYear');
+    for (var y = 2025; y <= LUNAR_END; y++) addOption(hfSel, String(y), String(y), y === state.hfYear);
+    hfSel.addEventListener('change', function () {
+      state.hfYear = parseInt(hfSel.value, 10);
+      state.mode = 'handfree';
+      renderPreview();
+    });
+    $('spanSel').addEventListener('change', function () { state.span = parseInt(this.value, 10); renderPreview(); });
+    $('alarmSel').addEventListener('change', function () { state.alarm = this.value; renderPreview(); });
+    $('fallback29').addEventListener('change', function () { state.fallback29 = this.checked; renderPreview(); });
+    $('addEntry').addEventListener('click', function () {
+      state.mode = 'lunar';
+      setPanelMode();
+      var e = newEntry({ name: 'New occasion', month: 1, day: 1 });
+      state.entries.push(e);
+      entriesEl.appendChild(buildEntryCard(e));
+      renderPreview();
+      var input = document.getElementById('name-' + e.id);
+      if (input) { input.focus(); input.select(); }
+    });
+    $('backToLunar').addEventListener('click', function () {
+      state.mode = 'lunar';
+      setPanelMode();
+      presetNoteEl.textContent = 'Edit the lunar occasions below to update the preview.';
+      renderPreview();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'), function (btn) {
+      btn.addEventListener('click', function () { applyPreset(btn.getAttribute('data-preset')); });
+    });
+    entriesEl.addEventListener('input', onEntryUpdate);
+    entriesEl.addEventListener('change', onEntryUpdate);
+    entriesEl.addEventListener('click', onEntryClick);
+    dlBtn.addEventListener('click', downloadIcs);
+
+    applyPreset('parents');
+  }
+
+  window.NotOpenedLunarICS = {
+    collectAll: function (todayIso) { return collectAll(todayIso); },
+    buildICS: function (events, alarm) { return buildICS(events, alarm); },
+    escapeText: icsEscape,
+    foldLine: foldLine,
+    alarmTriggers: ALARM_TRIGGER,
+    range: [LUNAR_START, LUNAR_END]
+  };
+
+  init();
+})();
+</script>
+</body>
+</html>
