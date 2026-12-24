@@ -39,3 +39,25 @@
 .trust-footer .trust-footer-channels { font-size: 0.76rem; opacity: 0.92; }
 .trust-footer .trust-footer-explore { font-size: 0.76rem; opacity: 0.92; }
 .trust-footer .trust-footer-explore a { padding: 0 5px; }
+
+/* 2026-12-25 새벽 1차: NotOpened Korea Notes (Substack) 무료 구독 안내 밴드 + 제휴 고지 캡션 */
+.notes-band {
+  margin: 26px 0 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--line, #d2d9cc);
+  border-radius: 16px;
+  background: #f2f4e6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+.notes-band p { margin: 0; max-width: 58ch; color: var(--muted, #4a6156); font-size: .95rem; }
+.notes-band strong { display: block; color: var(--ink, #18392e); font-size: 1.05rem; margin-bottom: 2px; }
+.notes-band .button { flex: none; }
+.aff-note { font-size: .86rem; }
+@media (max-width: 640px) {
+  .notes-band { padding: 14px 15px; }
+  .notes-band .button { width: 100%; }
+}
