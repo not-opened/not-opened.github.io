@@ -93,6 +93,29 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
 .lang-sw a.cur{background:var(--accent);border-color:var(--accent);color:#fff}
 .lang-sw a.cur:hover{color:#fff}
 </style>
+<style id="resp-table-1226r2">
+@media (max-width: 640px) {
+  .table-wrap { overflow-x: visible; }
+  .table-wrap table { display: block; width: 100%; min-width: 0; font-size: 0.93rem; }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody { display: block; }
+  .table-wrap tr { display: block; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; background: #fff; }
+  .table-wrap tr:last-child { margin-bottom: 0; }
+  .table-wrap td { display: block; border: 0; padding: 3px 0; text-align: left; overflow-wrap: anywhere; word-break: break-word; }
+  .table-wrap td::before { content: attr(data-label); display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); line-height: 1.5; margin-bottom: 1px; }
+  .table-wrap td:first-child { font-weight: 700; font-size: 1rem; padding-top: 0; }
+  .table-wrap td:first-child::before { display: none; }
+  .table-wrap td:last-child { padding-bottom: 0; }
+}
+@media print {
+  .table-wrap table { display: table !important; }
+  .table-wrap thead { display: table-header-group !important; }
+  .table-wrap tbody { display: table-row-group !important; }
+  .table-wrap tr { display: table-row !important; border: 0 !important; padding: 0 !important; }
+  .table-wrap td, .table-wrap th { display: table-cell !important; border: 1px solid var(--border) !important; padding: 8px 10px !important; }
+  .table-wrap td::before { display: none !important; }
+}
+</style>
 </head>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -188,22 +211,22 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
           </thead>
           <tbody>
             <tr>
-              <td>Compact Car Rental (incl. full coverage + fuel)</td>
-              <td>USD 140–240 total</td>
-              <td>Flexible stops, families, sunrise/sunset photographers</td>
-              <td>Requires physical IDP + parking at popular cafes</td>
+              <td data-label="Option">Compact Car Rental (incl. full coverage + fuel)</td>
+              <td data-label="Typical 3-Day Cost (2 Travelers)">USD 140–240 total</td>
+              <td data-label="Best For">Flexible stops, families, sunrise/sunset photographers</td>
+              <td data-label="Trade-Off">Requires physical IDP + parking at popular cafes</td>
             </tr>
             <tr>
-              <td>Guided Day Tours (East + South + West)</td>
-              <td>USD 180–320 for 2 people</td>
-              <td>Travelers without an IDP or solo visitors</td>
-              <td>Fixed schedule and shorter stops</td>
+              <td data-label="Option">Guided Day Tours (East + South + West)</td>
+              <td data-label="Typical 3-Day Cost (2 Travelers)">USD 180–320 for 2 people</td>
+              <td data-label="Best For">Travelers without an IDP or solo visitors</td>
+              <td data-label="Trade-Off">Fixed schedule and shorter stops</td>
             </tr>
             <tr>
-              <td>Public Bus + Occasional Taxis</td>
-              <td>USD 70–130 for 2 people</td>
-              <td>Slow travelers staying in 1 base area</td>
-              <td>Long transfer times between rural sights</td>
+              <td data-label="Option">Public Bus + Occasional Taxis</td>
+              <td data-label="Typical 3-Day Cost (2 Travelers)">USD 70–130 for 2 people</td>
+              <td data-label="Best For">Slow travelers staying in 1 base area</td>
+              <td data-label="Trade-Off">Long transfer times between rural sights</td>
             </tr>
           </tbody>
         </table>

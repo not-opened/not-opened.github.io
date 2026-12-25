@@ -105,7 +105,22 @@
     .hub-card p { margin:0 0 14px; font-size:0.88rem; color:var(--muted); }
     .hub-btn { display:inline-block; background:#0f172a; color:#fff; text-decoration:none; padding:9px 14px; border-radius:9px; font-weight:700; font-size:0.86rem; text-align:center; }
     .hub-btn:hover { background:var(--accent); }
-  </style>
+  
+    .promo { background:#f8fafc; border:1px solid var(--border); border-radius:14px; padding:16px; margin:14px 0 16px; }
+    .promo h3 { margin:0 0 6px; font-size:1.02rem; color:#0f172a; }
+    .promo p { margin:0 0 10px; font-size:0.9rem; color:var(--muted); }
+    .promo small { display:block; margin-top:8px; color:var(--muted); font-size:0.8rem; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 4px; }
+    .cta-row .cta-btn { text-align:center; }
+    .aff-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:14px 0 10px; }
+    .aff-card { border:1px solid var(--border); border-radius:12px; padding:14px; background:#fbfdff; display:flex; flex-direction:column; align-items:flex-start; }
+    .aff-card h3 { margin:0 0 6px; font-size:0.98rem; }
+    .aff-card p { margin:0 0 10px; font-size:0.86rem; color:var(--muted); }
+    .aff-card .aff-link { margin-top:auto; font-weight:700; font-size:0.88rem; color:var(--accent); text-decoration:none; overflow-wrap:anywhere; }
+    .aff-card .aff-link:hover { text-decoration:underline; }
+    .aff-note { margin:12px 0 0; font-size:0.8rem; color:var(--muted); line-height:1.65; }
+    @media (max-width:600px) { .cta-row .cta-btn { flex:1 1 100%; } .promo { padding:14px; } .aff-grid { grid-template-columns:1fr; } }
+</style>
 
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notopened.com/"}, {"@type": "ListItem", "position": 2, "name": "zh-hant", "item": "https://notopened.com/zh-hant/"}, {"@type": "ListItem", "position": 3, "name": "2027 韓國旅遊總覽中心：5 大互動工具 × 9 篇深度攻略 | NotOpened", "item": "https://notopened.com/zh-hant/travel/"}]}
@@ -147,6 +162,47 @@
   <section id="hub-grid" class="hub-grid"></section>
   <noscript><nav aria-label="韓國旅遊指南一覽（JavaScript 停用時）" style="display:grid;gap:8px;margin:0 0 18px"><a href="/zh-hant/tools/korea-cherry-blossom-2027-planner/">2027 韓國賞櫻花期配對工具</a><a href="/zh-hant/tools/jeju-road-trip-cost-planner/">濟州島自駕費用與電車試算機</a><a href="/zh-hant/tools/ktx-vs-rental-car-calculator/">KTX vs 租車比較計算機</a><a href="/zh-hant/tools/korea-trip-budget-calculator/">韓國旅遊預算計算機</a><a href="/zh-hant/tools/korea-itinerary-builder/">韓國行程規劃器</a><a href="/zh-hant/guides/incheon-airport-to-seoul-transport/">仁川機場到首爾市區交通全攻略</a><a href="/zh-hant/guides/jeju-3-day-road-trip/">濟州島 3 天 2 夜自駕環島攻略</a><a href="/zh-hant/guides/seoul-busan-gyeongju-ktx-vs-rental-car/">首爾・釜山・慶州：KTX vs 自駕分析</a><a href="/zh-hant/guides/seoul-neighborhood-guide-where-to-stay/">首爾住宿區域挑選指南</a><a href="/zh-hant/guides/korea-cherry-blossom-2027-guide/">2027 韓國賞櫻完全攻略</a><a href="/zh-hant/guides/korea-winter-travel-guide/">韓國冬季旅遊與滑雪指南</a><a href="/zh-hant/guides/korean-street-food-guide/">韓國街頭小吃與傳統市場攻略</a><a href="/zh-hant/guides/seoul-day-trips-2027/">2027 首爾近郊一日遊 6 大路線</a><a href="/zh-hant/guides/2027-year-of-the-red-goat-korean-zodiac/">2027 丁未年赤羊年與韓國春節攻略</a></nav></noscript>
   <div style="height:22px;"></div>
+  <section class="card" id="booking">
+    <h2>交通與行程預訂窗口</h2>
+    <p>搭配上方的攻略與試算工具，這裡整理常用預訂入口；部分連結為聯盟行銷連結（詳見下方揭露）。</p>
+    <div class="promo" id="12go-zh">
+      <h3>12Go Asia：機場接送與城際列車一次比價</h3>
+      <p>仁川機場⇄首爾的列車、機場巴士與專車接送，以及首爾⇒釜山、首爾⇒慶州的 KTX／ITX 車票，都能在同一個畫面比較。</p>
+      <div class="cta-row">
+        <a class="cta-btn" href="https://12go.asia/zh/travel/incheon-airport/seoul?z=18021216&amp;sub_id=notopened-zh" target="_blank" rel="sponsored noopener noreferrer">仁川機場→首爾</a>
+        <a class="cta-btn" href="https://12go.asia/zh/travel/seoul/busan?z=18021216&amp;sub_id=notopened-zh" target="_blank" rel="sponsored noopener noreferrer">首爾→釜山列車</a>
+        <a class="cta-btn" href="https://12go.asia/zh/travel/seoul/gyeongju?z=18021216&amp;sub_id=notopened-zh" target="_blank" rel="sponsored noopener noreferrer">首爾→慶州列車</a>
+      </div>
+      <small>將前往 12Go Asia（繁體中文）網站，預訂與付款於該網站完成。</small>
+    </div>
+    <div class="aff-grid">
+      <article class="aff-card">
+        <span class="hub-tag">當地行程 · 首爾</span>
+        <h3>首爾觀光行程與門票</h3>
+        <p>DMZ 之旅、宮殿與韓服體驗、廣藏市場美食等首爾人氣行程。</p>
+        <a class="aff-link" href="https://www.getyourguide.com/seoul-l197/?partner_id=K20DYSN" target="_blank" rel="sponsored noopener noreferrer">在 GetYourGuide 看首爾行程 →</a>
+      </article>
+      <article class="aff-card">
+        <span class="hub-tag">當地行程 · 釜山・慶州</span>
+        <h3>釜山與慶州行程</h3>
+        <p>釜山海景散步，以及釜山出發的慶州世界遺產一日遊。</p>
+        <a class="aff-link" href="https://www.getyourguide.com/busan-l32419/?partner_id=K20DYSN" target="_blank" rel="sponsored noopener noreferrer">在 GetYourGuide 看釜山行程 →</a>
+      </article>
+      <article class="aff-card">
+        <span class="hub-tag">當地行程 · 濟州島</span>
+        <h3>濟州島一日遊</h3>
+        <p>東部世界自然遺產、海岸景點與巴士／包車行程一次比較。</p>
+        <a class="aff-link" href="https://www.getyourguide.com/jeju-island-l32425/?partner_id=K20DYSN" target="_blank" rel="sponsored noopener noreferrer">在 GetYourGuide 看濟州島行程 →</a>
+      </article>
+      <article class="aff-card">
+        <span class="hub-tag">租車自駕</span>
+        <h3>韓國・濟州島租車比較</h3>
+        <p>機場取車、異地還車條件與全險，依城市與車型並排比較。</p>
+        <a class="aff-link" href="https://www.discovercars.com/?a_aid=notopened" target="_blank" rel="sponsored noopener noreferrer">用 DiscoverCars 比較租車 →</a>
+      </article>
+    </div>
+    <p class="aff-note">聯盟行銷揭露：12Go Asia、GetYourGuide、DiscoverCars 的連結為聯盟行銷連結，經連結預訂我們可能獲得少量佣金，不會增加您的費用。</p>
+  </section>
   <section class="card">
     <h2>常見問題 (FAQ)</h2>
     <dl class="faq">

@@ -105,7 +105,22 @@
     .hub-card p { margin:0 0 14px; font-size:0.88rem; color:var(--muted); }
     .hub-btn { display:inline-block; background:#0f172a; color:#fff; text-decoration:none; padding:9px 14px; border-radius:9px; font-weight:700; font-size:0.86rem; text-align:center; }
     .hub-btn:hover { background:var(--accent); }
-  </style>
+  
+    .promo { background:#f8fafc; border:1px solid var(--border); border-radius:14px; padding:16px; margin:14px 0 16px; }
+    .promo h3 { margin:0 0 6px; font-size:1.02rem; color:#0f172a; }
+    .promo p { margin:0 0 10px; font-size:0.9rem; color:var(--muted); }
+    .promo small { display:block; margin-top:8px; color:var(--muted); font-size:0.8rem; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 4px; }
+    .cta-row .cta-btn { text-align:center; }
+    .aff-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:14px 0 10px; }
+    .aff-card { border:1px solid var(--border); border-radius:12px; padding:14px; background:#fbfdff; display:flex; flex-direction:column; align-items:flex-start; }
+    .aff-card h3 { margin:0 0 6px; font-size:0.98rem; }
+    .aff-card p { margin:0 0 10px; font-size:0.86rem; color:var(--muted); }
+    .aff-card .aff-link { margin-top:auto; font-weight:700; font-size:0.88rem; color:var(--accent); text-decoration:none; overflow-wrap:anywhere; }
+    .aff-card .aff-link:hover { text-decoration:underline; }
+    .aff-note { margin:12px 0 0; font-size:0.8rem; color:var(--muted); line-height:1.65; }
+    @media (max-width:600px) { .cta-row .cta-btn { flex:1 1 100%; } .promo { padding:14px; } .aff-grid { grid-template-columns:1fr; } }
+</style>
 
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notopened.com/"}, {"@type": "ListItem", "position": 2, "name": "JA", "item": "https://notopened.com/ja/"}, {"@type": "ListItem", "position": 3, "name": "2027 韓国旅行統合ハブ：5大無料ツール＆9大攻略ガイド | NotOpened", "item": "https://notopened.com/ja/travel/"}]}
@@ -147,6 +162,47 @@
   <section id="hub-grid" class="hub-grid"></section>
   <noscript><nav aria-label="韓国旅行ガイド一覧（JavaScriptが無効な場合）" style="display:grid;gap:8px;margin:0 0 18px"><a href="/ja/tools/korea-cherry-blossom-2027-planner/">2027 韓国桜開花予想プランナー</a><a href="/ja/tools/jeju-road-trip-cost-planner/">済州島レンタカー費用・EV試算機</a><a href="/ja/tools/ktx-vs-rental-car-calculator/">KTX対レンタカー徹底比較計算機</a><a href="/ja/tools/korea-trip-budget-calculator/">韓国旅行予算シミュレーター</a><a href="/ja/tools/korea-itinerary-builder/">韓国旅行日程ビルダー</a><a href="/ja/guides/incheon-airport-to-seoul-transport/">仁川空港からソウル市内への移動ガイド</a><a href="/ja/guides/jeju-3-day-road-trip/">済州島2泊3日ドライブモデルコース</a><a href="/ja/guides/seoul-busan-gyeongju-ktx-vs-rental-car/">ソウル・釜山・慶州：KTX対レンタカー</a><a href="/ja/guides/seoul-neighborhood-guide-where-to-stay/">ソウル宿泊エリア完全比較</a><a href="/ja/guides/korea-cherry-blossom-2027-guide/">2027 韓国桜名所＆開花予想ガイド</a><a href="/ja/guides/korea-winter-travel-guide/">韓国冬の旅行・スキー・防寒ガイド</a><a href="/ja/guides/korean-street-food-guide/">韓国屋台・市場グルメ完全ガイド</a><a href="/ja/guides/seoul-day-trips-2027/">2027 ソウル発おすすめ日帰り旅行6選</a><a href="/ja/guides/2027-year-of-the-red-goat-korean-zodiac/">2027年 丁未年（赤い羊年）韓国干支・旧正月ガイド</a></nav></noscript>
   <div style="height:22px;"></div>
+  <section class="card" id="booking">
+    <h2>交通・予約の窓口</h2>
+    <p>上のガイドやツールと合わせて使える予約サイトをまとめました。以下のリンクはアフィリエイトリンクを含みます（詳しくは下部の表記）。</p>
+    <div class="promo" id="12go-ja">
+      <h3>12Go Asia：空港送迎・都市間列車をまとめて比較</h3>
+      <p>仁川空港⇄ソウル市内の列車・空港バス・専用送迎や、ソウル⇒釜山・ソウル⇒慶州のKTX／ITXを一つの画面で比較できます。</p>
+      <div class="cta-row">
+        <a class="cta-btn" href="https://12go.asia/jp/travel/incheon-airport/seoul?z=18021216&amp;sub_id=notopened-ja" target="_blank" rel="sponsored noopener noreferrer">仁川空港→ソウルを比較</a>
+        <a class="cta-btn" href="https://12go.asia/jp/travel/seoul/busan?z=18021216&amp;sub_id=notopened-ja" target="_blank" rel="sponsored noopener noreferrer">ソウル→釜山の列車を比較</a>
+        <a class="cta-btn" href="https://12go.asia/jp/travel/seoul/gyeongju?z=18021216&amp;sub_id=notopened-ja" target="_blank" rel="sponsored noopener noreferrer">ソウル→慶州の列車を比較</a>
+      </div>
+      <small>移動先は12Go Asia（日本語）です。予約・支払いは同サイト上で行われます。</small>
+    </div>
+    <div class="aff-grid">
+      <article class="aff-card">
+        <span class="hub-tag">現地ツアー · ソウル</span>
+        <h3>ソウル観光ツアー・入場券</h3>
+        <p>DMZツアー、宮殿と韓服、広蔵市場など、ソウルの人気体験をチェック。</p>
+        <a class="aff-link" href="https://www.getyourguide.com/seoul-l197/?partner_id=K20DYSN" target="_blank" rel="sponsored noopener noreferrer">GetYourGuideでソウルを見る →</a>
+      </article>
+      <article class="aff-card">
+        <span class="hub-tag">現地ツアー · 釜山・慶州</span>
+        <h3>釜山・慶州のツアー</h3>
+        <p>釜山の海岸散策や、釜山発・慶州世界遺産の日帰りツアーを比較。</p>
+        <a class="aff-link" href="https://www.getyourguide.com/busan-l32419/?partner_id=K20DYSN" target="_blank" rel="sponsored noopener noreferrer">GetYourGuideで釜山を見る →</a>
+      </article>
+      <article class="aff-card">
+        <span class="hub-tag">現地ツアー · 済州島</span>
+        <h3>済州島の日帰りツアー</h3>
+        <p>東部の世界自然遺産や海岸を巡るバス・貸切ツアーをチェック。</p>
+        <a class="aff-link" href="https://www.getyourguide.com/jeju-island-l32425/?partner_id=K20DYSN" target="_blank" rel="sponsored noopener noreferrer">GetYourGuideで済州島を見る →</a>
+      </article>
+      <article class="aff-card">
+        <span class="hub-tag">レンタカー</span>
+        <h3>韓国・済州島のレンタカー比較</h3>
+        <p>空港受取、乗り捨て条件、フル保険を都市別に比べて予約。</p>
+        <a class="aff-link" href="https://www.discovercars.com/?a_aid=notopened" target="_blank" rel="sponsored noopener noreferrer">DiscoverCarsでレンタカーを比較 →</a>
+      </article>
+    </div>
+    <p class="aff-note">アフィリエイト表記：12Go Asia・GetYourGuide・DiscoverCarsへのリンクはアフィリエイトリンクです。リンク経由で予約された場合、追加費用なしで当サイトに紹介料が入ることがあります。</p>
+  </section>
   <section class="card">
     <h2>よくある質問 (FAQ)</h2>
     <dl class="faq">

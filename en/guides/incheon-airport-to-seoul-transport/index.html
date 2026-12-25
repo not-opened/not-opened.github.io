@@ -93,6 +93,29 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
 .lang-sw a.cur{background:var(--accent);border-color:var(--accent);color:#fff}
 .lang-sw a.cur:hover{color:#fff}
 </style>
+<style id="resp-table-1226r2">
+@media (max-width: 640px) {
+  .table-wrap { overflow-x: visible; }
+  .table-wrap table { display: block; width: 100%; min-width: 0; font-size: 0.93rem; }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody { display: block; }
+  .table-wrap tr { display: block; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; background: #fff; }
+  .table-wrap tr:last-child { margin-bottom: 0; }
+  .table-wrap td { display: block; border: 0; padding: 3px 0; text-align: left; overflow-wrap: anywhere; word-break: break-word; }
+  .table-wrap td::before { content: attr(data-label); display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); line-height: 1.5; margin-bottom: 1px; }
+  .table-wrap td:first-child { font-weight: 700; font-size: 1rem; padding-top: 0; }
+  .table-wrap td:first-child::before { display: none; }
+  .table-wrap td:last-child { padding-bottom: 0; }
+}
+@media print {
+  .table-wrap table { display: table !important; }
+  .table-wrap thead { display: table-header-group !important; }
+  .table-wrap tbody { display: table-row-group !important; }
+  .table-wrap tr { display: table-row !important; border: 0 !important; padding: 0 !important; }
+  .table-wrap td, .table-wrap th { display: table-cell !important; border: 1px solid var(--border) !important; padding: 8px 10px !important; }
+  .table-wrap td::before { display: none !important; }
+}
+</style>
 </head>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -151,34 +174,34 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
           </thead>
           <tbody>
             <tr>
-              <td>AREX Express Train</td>
-              <td>43 min / 51 min (to Seoul Stn)</td>
-              <td>~11,000&ndash;13,000</td>
-              <td>Solo/couple travelers staying near Seoul Station or Myeongdong</td>
+              <td data-label="Option">AREX Express Train</td>
+              <td data-label="Travel Time (T1 / T2)">43 min / 51 min (to Seoul Stn)</td>
+              <td data-label="Typical Fare (KRW)">~11,000&ndash;13,000</td>
+              <td data-label="Best For">Solo/couple travelers staying near Seoul Station or Myeongdong</td>
             </tr>
             <tr>
-              <td>AREX All-Stop Train</td>
-              <td>59 min / 66 min (to Seoul Stn)</td>
-              <td>~4,450&ndash;5,050</td>
-              <td>Budget travelers staying in Hongdae, Gongdeok, or Magok</td>
+              <td data-label="Option">AREX All-Stop Train</td>
+              <td data-label="Travel Time (T1 / T2)">59 min / 66 min (to Seoul Stn)</td>
+              <td data-label="Typical Fare (KRW)">~4,450&ndash;5,050</td>
+              <td data-label="Best For">Budget travelers staying in Hongdae, Gongdeok, or Magok</td>
             </tr>
             <tr>
-              <td>Airport Limousine Bus</td>
-              <td>65&ndash;95 min (traffic dependent)</td>
-              <td>17,000&ndash;18,000</td>
-              <td>Direct drop-off near Gangnam, Jamsil, Itaewon, or Myeongdong hotels with large suitcases</td>
+              <td data-label="Option">Airport Limousine Bus</td>
+              <td data-label="Travel Time (T1 / T2)">65&ndash;95 min (traffic dependent)</td>
+              <td data-label="Typical Fare (KRW)">17,000&ndash;18,000</td>
+              <td data-label="Best For">Direct drop-off near Gangnam, Jamsil, Itaewon, or Myeongdong hotels with large suitcases</td>
             </tr>
             <tr>
-              <td>Standard Taxi</td>
-              <td>55&ndash;85 min</td>
-              <td>65,000&ndash;90,000 (+tolls)</td>
-              <td>3&ndash;4 travelers splitting fare or arriving late at night</td>
+              <td data-label="Option">Standard Taxi</td>
+              <td data-label="Travel Time (T1 / T2)">55&ndash;85 min</td>
+              <td data-label="Typical Fare (KRW)">65,000&ndash;90,000 (+tolls)</td>
+              <td data-label="Best For">3&ndash;4 travelers splitting fare or arriving late at night</td>
             </tr>
             <tr>
-              <td>Pre-Booked Private Van</td>
-              <td>55&ndash;80 min</td>
-              <td>85,000&ndash;130,000</td>
-              <td>Families, bulky luggage, fixed price with meet-and-greet</td>
+              <td data-label="Option">Pre-Booked Private Van</td>
+              <td data-label="Travel Time (T1 / T2)">55&ndash;80 min</td>
+              <td data-label="Typical Fare (KRW)">85,000&ndash;130,000</td>
+              <td data-label="Best For">Families, bulky luggage, fixed price with meet-and-greet</td>
             </tr>
           </tbody>
         </table>

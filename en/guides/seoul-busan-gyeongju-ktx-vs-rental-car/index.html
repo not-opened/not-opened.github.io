@@ -93,6 +93,29 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
 .lang-sw a.cur{background:var(--accent);border-color:var(--accent);color:#fff}
 .lang-sw a.cur:hover{color:#fff}
 </style>
+<style id="resp-table-1226r2">
+@media (max-width: 640px) {
+  .table-wrap { overflow-x: visible; }
+  .table-wrap table { display: block; width: 100%; min-width: 0; font-size: 0.93rem; }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody { display: block; }
+  .table-wrap tr { display: block; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; background: #fff; }
+  .table-wrap tr:last-child { margin-bottom: 0; }
+  .table-wrap td { display: block; border: 0; padding: 3px 0; text-align: left; overflow-wrap: anywhere; word-break: break-word; }
+  .table-wrap td::before { content: attr(data-label); display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); line-height: 1.5; margin-bottom: 1px; }
+  .table-wrap td:first-child { font-weight: 700; font-size: 1rem; padding-top: 0; }
+  .table-wrap td:first-child::before { display: none; }
+  .table-wrap td:last-child { padding-bottom: 0; }
+}
+@media print {
+  .table-wrap table { display: table !important; }
+  .table-wrap thead { display: table-header-group !important; }
+  .table-wrap tbody { display: table-row-group !important; }
+  .table-wrap tr { display: table-row !important; border: 0 !important; padding: 0 !important; }
+  .table-wrap td, .table-wrap th { display: table-cell !important; border: 1px solid var(--border) !important; padding: 8px 10px !important; }
+  .table-wrap td::before { display: none !important; }
+}
+</style>
 </head>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -149,29 +172,29 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
           </thead>
           <tbody>
             <tr>
-              <td>Seoul &rarr; Gyeongju</td>
-              <td>~2 hr 05 min (Singyeongju / Gyeongju Station)</td>
-              <td>3 hr 45 min – 4 hr 30 min (traffic dependent)</td>
+              <td data-label="Factor">Seoul &rarr; Gyeongju</td>
+              <td data-label="KTX High-Speed Rail">~2 hr 05 min (Singyeongju Station; 20–25 min taxi to central Gyeongju)</td>
+              <td data-label="Rental Car (Expressway)">3 hr 45 min – 4 hr 30 min (traffic dependent)</td>
             </tr>
             <tr>
-              <td>Seoul &rarr; Busan</td>
-              <td>2 hr 15 min – 2 hr 45 min (Busan Station)</td>
-              <td>4 hr 30 min – 5 hr 30 min (+ rest stops)</td>
+              <td data-label="Factor">Seoul &rarr; Busan</td>
+              <td data-label="KTX High-Speed Rail">2 hr 15 min – 2 hr 45 min (Busan Station)</td>
+              <td data-label="Rental Car (Expressway)">4 hr 30 min – 5 hr 30 min (+ rest stops)</td>
             </tr>
             <tr>
-              <td>Cost (Solo / Couple)</td>
-              <td>~KRW 59,800/person one-way (Seoul–Busan)</td>
-              <td>Rental + fuel + ~KRW 21,000 tolls one-way</td>
+              <td data-label="Factor">Cost (Solo / Couple)</td>
+              <td data-label="KTX High-Speed Rail">~KRW 59,800/person one-way (Seoul–Busan)</td>
+              <td data-label="Rental Car (Expressway)">Rental + fuel + ~KRW 21,000 tolls one-way</td>
             </tr>
             <tr>
-              <td>Cost (Family of 4)</td>
-              <td>~KRW 239,200 one-way (4 adults)</td>
-              <td>Often cheaper than 4 KTX tickets + luggage ease</td>
+              <td data-label="Factor">Cost (Family of 4)</td>
+              <td data-label="KTX High-Speed Rail">~KRW 239,200 one-way (4 adults)</td>
+              <td data-label="Rental Car (Expressway)">Often cheaper than 4 KTX tickets + luggage ease</td>
             </tr>
             <tr>
-              <td>Driving Stress &amp; Parking</td>
-              <td>Zero driving; easy metro links in Seoul &amp; Busan</td>
-              <td>Heavy Seoul exit traffic; tight city parking</td>
+              <td data-label="Factor">Driving Stress &amp; Parking</td>
+              <td data-label="KTX High-Speed Rail">Zero driving; easy metro links in Seoul &amp; Busan</td>
+              <td data-label="Rental Car (Expressway)">Heavy Seoul exit traffic; tight city parking</td>
             </tr>
           </tbody>
         </table>
@@ -197,7 +220,7 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
 
       <h2 id="hybrid-route">The Smartest Hybrid Strategy (Seoul &rarr; Gyeongju &rarr; Busan)</h2>
       <div class="callout">
-        <strong>Recommended Flow:</strong> Stay car-free in Seoul &rarr; take KTX from Seoul Station to Gyeongju Station (2 hr 05 min) &rarr; rent a car locally for 1–2 days (or join a guided Gyeongju loop) &rarr; continue 50–60 minutes south to Busan by KTX (30 min) or car &rarr; fly out of Gimhae Airport (PUS) or take KTX back to Seoul.
+        <strong>Recommended Flow:</strong> Stay car-free in Seoul &rarr; take KTX from Seoul Station to Singyeongju Station (2 hr 05 min; 20–25 min taxi to central Gyeongju) &rarr; rent a car locally for 1–2 days (or join a guided Gyeongju loop) &rarr; continue south to Busan by KTX (35–40 min from Singyeongju) or car (50–60 min) &rarr; fly out of Gimhae Airport (PUS) or take KTX back to Seoul.
       </div>
       <p>This hybrid approach eliminates the worst part of driving in Korea—escaping Seoul's dense expressway interchange traffic—while giving you total freedom around Gyeongju's temples, royal tombs, and night-lit Donggung Palace &amp; Wolji Pond.</p>
 
