@@ -224,7 +224,11 @@
     .dq-cta:hover { filter:brightness(1.05); }
     .dq-note { color:var(--muted); font-size:.75rem; line-height:1.45; }
     @media(min-width:600px) { .dq-options { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  </style>
+      /* 2026-12-25: 상단 한국 여행 언어별 허브 바로가기 (EN · 日本語 · 繁體中文) */
+    .lang-hub { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:2px 0 0; font-size:.84rem; color:var(--muted); }
+    .lang-hub a { display:inline-flex; align-items:center; min-height:40px; padding:0 11px; border:1px solid var(--line); border-radius:999px; color:var(--ink); font-weight:700; text-decoration:none; }
+    .lang-hub a:hover, .lang-hub a:focus-visible { border-color:var(--gold); }
+</style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -239,6 +243,12 @@
         <span class="brand-name">notopened</span>
         <a class="language" href="/en/" lang="en" hreflang="en">English</a>
       </div>
+      <nav class="lang-hub" aria-label="한국 여행 언어별 허브">
+        <span>한국 여행</span>
+        <a href="/en/travel/" lang="en" hreflang="en">EN</a>
+        <a href="/ja/travel/" lang="ja" hreflang="ja">日本語</a>
+        <a href="/zh-hant/travel/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+      </nav>
       <div class="title-block">
         <h1>오늘 뭐 열어볼까요?</h1>
       </div>

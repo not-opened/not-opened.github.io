@@ -40,6 +40,11 @@
 .theme-hint{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--gold);background:#fbf7e6;border-radius:0 10px 10px 0;font-size:.9rem;color:var(--muted);max-width:72ch}
 .theme-hint strong{color:var(--ink)}
 .about-updated{margin:16px 0 0;font-size:.86rem;color:var(--muted)}
+/* 2026-12-25: 상단 한국 여행 언어별 허브(EN · 日本語 · 繁體中文)와 2027 도구·음력 .ics 바로가기 */
+.travel-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:0 0 8px;font-size:.84rem;color:var(--muted)}
+.travel-bar .tb-label{font-weight:750;color:var(--muted)}
+.travel-bar a{display:inline-flex;align-items:center;min-height:40px;padding:4px 11px;border:1px solid var(--line);border-radius:30px;color:var(--ink);font-weight:750;text-decoration:none;white-space:nowrap}
+.travel-bar a:hover,.travel-bar a:focus-visible{border-color:var(--gold)}
 </style>
 <style id="dq-r4-1218">/* 2026-12-18 새벽 4차: 영문 홈 'Today's 1 Korea question' — 날짜(KST)로만 문제가 정해지고, 고른 답은 저장·전송하지 않는다. */
 .daily-q{margin-top:22px;background:linear-gradient(160deg,#fffdf7,#f3f7ee);border-color:#e2d6b0}
@@ -155,6 +160,7 @@
 </head>
 <body>
 <header class="bar wrap"><a class="brand" href="./"><span class="mark" aria-hidden="true">▶</span>notopened</a><a class="lang" href="/" lang="ko" hreflang="ko">한국어</a></header>
+<nav class="travel-bar wrap" aria-label="Korea travel guides by language"><span class="tb-label">Korea travel</span><a href="/en/travel/" lang="en" hreflang="en">EN</a><a href="/ja/travel/" lang="ja" hreflang="ja">日本語</a><a href="/zh-hant/travel/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="/en/travel/#plan-2027">2027 tools &amp; guides</a><a href="/en/tools/lunar-ics/">Lunar .ics calendar</a></nav>
 <main class="wrap">
 <section class="hero" aria-labelledby="intro"><div class="hero-copy"><p class="eyebrow">A little more Korea</p><h1 id="intro">Explore Korea by playing</h1><p class="lede">Five Korea questions a day, 24 landmark photos with a hint when you need one, Janggi one move at a time, and 78 dream guides you can search.</p><div class="action-row"><a class="button gold" href="./daily/">Play the Daily Korea Quiz</a><a class="button gold" href="./guess-korea/?region=all24">Play all 24 photos</a></div></div><img src="./assets/wolji.webp" alt="Donggung Palace and Wolji Pond: a traditional Korean pavilion reflected in the water" fetchpriority="high" decoding="async"></section>
 <p class="credit">Cover photo: Bernard Gagnon, <a href="https://commons.wikimedia.org/wiki/File:Donggung_Palace_01.jpg">Wikimedia Commons (CC0)</a>.</p>

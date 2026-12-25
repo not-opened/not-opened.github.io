@@ -225,6 +225,13 @@
   .travel-page .budget-row { font-size: .8rem; gap: 4px 7px; }
   .travel-page .budget-row .b-d { font-size: .74rem; }
 }
+/* 2026-12-25: 상단 언어 전환(EN · 日本語 · 繁體中文) — 같은 페이지의 다른 언어판으로 1:1 이동 */
+.travel-page header.bar { flex-wrap: wrap; row-gap: 6px; }
+.travel-page header.bar .head-lang { margin-inline-start: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.travel-page header.bar .lang-sw { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .84rem; }
+.travel-page header.bar .lang-sw a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px; border: 1px solid var(--line); border-radius: 30px; font-weight: 700; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.travel-page header.bar .lang-sw a:hover, .travel-page header.bar .lang-sw a:focus-visible { border-color: var(--gold); }
+.travel-page header.bar .lang-sw a.cur { background: var(--green); border-color: var(--green); color: var(--paper); }
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="notopened">
@@ -252,7 +259,7 @@
 </script>
 </head>
 <body class="travel-page">
-<header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a href="/" class="lang" lang="ko" hreflang="ko">한국어 홈</a></header>
+<header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><div class="head-lang"><nav class="lang-sw" aria-label="Language switch"><a href="/en/travel/" class="cur" aria-current="page" hreflang="en" lang="en">EN</a><a href="/ja/travel/" hreflang="ja" lang="ja">日本語</a><a href="/zh-hant/travel/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav><a href="/" class="lang" lang="ko" hreflang="ko">한국어 홈</a></div></header>
 <main class="narrow travel-main">
 <a class="back" href="../">← English home</a><h1 class="page-title">Korea travel guides: plan your trip</h1>
 <p class="lede">Start with the question you need answered next. Every card below opens a full English guide on <a href="https://ktrip-notes.blogspot.com/">K-Trip Notes</a>, our travel notebook.</p>
