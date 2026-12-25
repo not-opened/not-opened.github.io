@@ -40,9 +40,12 @@
 .theme-hint{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--gold);background:#fbf7e6;border-radius:0 10px 10px 0;font-size:.9rem;color:var(--muted);max-width:72ch}
 .theme-hint strong{color:var(--ink)}
 .about-updated{margin:16px 0 0;font-size:.86rem;color:var(--muted)}
-/* 2026-12-25: 상단 한국 여행 언어별 허브(EN · 日本語 · 繁體中文)와 2027 도구·음력 .ics 바로가기 */
+/* 2026-12-25: 우상단 언어 전환을 브랜드와 한 줄로 통합(KO · EN(현재) · 日本語 · 繁體中文), 아래에는 2027 도구·음력 .ics 칩만 */
+.lang-sw{display:flex;align-items:center;gap:5px;margin-inline-start:auto}
+.lang-sw a,.lang-sw .is-current{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:.78rem;font-weight:750;line-height:1;letter-spacing:0;white-space:nowrap;text-decoration:none}
+.lang-sw a:hover,.lang-sw a:focus-visible{border-color:var(--gold)}
+.lang-sw .is-current{border-color:var(--gold);background:var(--gold);color:var(--ink);font-weight:850}
 .travel-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:0 0 8px;font-size:.84rem;color:var(--muted)}
-.travel-bar .tb-label{font-weight:750;color:var(--muted)}
 .travel-bar a{display:inline-flex;align-items:center;min-height:40px;padding:4px 11px;border:1px solid var(--line);border-radius:30px;color:var(--ink);font-weight:750;text-decoration:none;white-space:nowrap}
 .travel-bar a:hover,.travel-bar a:focus-visible{border-color:var(--gold)}
 </style>
@@ -159,8 +162,8 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
-<header class="bar wrap"><a class="brand" href="./"><span class="mark" aria-hidden="true">▶</span>notopened</a><a class="lang" href="/" lang="ko" hreflang="ko">한국어</a></header>
-<nav class="travel-bar wrap" aria-label="Korea travel guides by language"><span class="tb-label">Korea travel</span><a href="/en/travel/" lang="en" hreflang="en">EN</a><a href="/ja/travel/" lang="ja" hreflang="ja">日本語</a><a href="/zh-hant/travel/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="/en/travel/#plan-2027">2027 tools &amp; guides</a><a href="/en/tools/lunar-ics/">Lunar .ics calendar</a></nav>
+<header class="bar wrap"><a class="brand" href="./"><span class="mark" aria-hidden="true">▶</span>notopened</a><nav class="lang-sw" aria-label="Language"><a href="/" lang="ko" hreflang="ko">KO</a><span class="is-current" aria-current="page" lang="en">EN</span><a href="/ja/travel/" lang="ja" hreflang="ja">日本語</a><a href="/zh-hant/travel/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav></header>
+<nav class="travel-bar wrap" aria-label="Korea travel tools"><a href="/en/travel/#plan-2027">2027 tools &amp; guides</a><a href="/en/tools/lunar-ics/">Lunar .ics calendar</a></nav>
 <main class="wrap">
 <section class="hero" aria-labelledby="intro"><div class="hero-copy"><p class="eyebrow">A little more Korea</p><h1 id="intro">Explore Korea by playing</h1><p class="lede">Five Korea questions a day, 24 landmark photos with a hint when you need one, Janggi one move at a time, and 78 dream guides you can search.</p><div class="action-row"><a class="button gold" href="./daily/">Play the Daily Korea Quiz</a><a class="button gold" href="./guess-korea/?region=all24">Play all 24 photos</a></div></div><img src="./assets/wolji.webp" alt="Donggung Palace and Wolji Pond: a traditional Korean pavilion reflected in the water" fetchpriority="high" decoding="async"></section>
 <p class="credit">Cover photo: Bernard Gagnon, <a href="https://commons.wikimedia.org/wiki/File:Donggung_Palace_01.jpg">Wikimedia Commons (CC0)</a>.</p>
