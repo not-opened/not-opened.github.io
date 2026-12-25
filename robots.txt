@@ -4,6 +4,8 @@ Allow: /
 Sitemap: https://notopened.com/sitemap.xml
 Sitemap: https://notopened.com/sitemap-pages.xml
 Sitemap: https://notopened.com/en/sitemap.xml
+Sitemap: https://notopened.com/ja/sitemap.xml
+Sitemap: https://notopened.com/zh-hant/sitemap.xml
 Sitemap: https://notopened.com/quiz/sitemap.xml
 Sitemap: https://notopened.com/fortune/sitemap.xml
 Sitemap: https://notopened.com/go-chess/sitemap.xml

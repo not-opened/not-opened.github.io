@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韓國旅遊預算計算機 (2027)：韓元・新台幣・港幣即時換算 | NotOpened</title>
+  <meta name="description" content="依據天數、人數、住宿等級與城市組合，即時估算 2027 韓國自由行機票外總預算，支援韓元(KRW)、新台幣(TWD)、港幣(HKD)與美元自動換算。">
+  <link rel="canonical" href="https://notopened.com/zh-hant/tools/korea-trip-budget-calculator/">
+  <link rel="alternate" hreflang="en" href="https://notopened.com/en/tools/korea-trip-budget-calculator/">
+  <link rel="alternate" hreflang="ja" href="https://notopened.com/ja/tools/korea-trip-budget-calculator/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://notopened.com/zh-hant/tools/korea-trip-budget-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://notopened.com/en/tools/korea-trip-budget-calculator/">
+<meta property="og:type" content="article">
+  <meta property="og:site_name" content="NotOpened">
+  <meta property="og:title" content="韓國旅遊預算計算機 (2027)">
+  <meta property="og:description" content="即時算出 2027 韓國自由行住宿、餐飲、交通與門票總預算，支援 KRW/TWD/HKD/USD。">
+  <meta property="og:url" content="https://notopened.com/zh-hant/tools/korea-trip-budget-calculator/">
+  <meta property="og:image" content="https://notopened.com/en/assets/og-korea-travel-zh-hant.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="韓國旅遊預算計算機 (2027)">
+  <meta name="twitter:description" content="即時算出 2027 韓國自由行住宿、餐飲、交通與門票總預算，支援 KRW/TWD/HKD/USD。">
+  <meta name="twitter:image" content="https://notopened.com/en/assets/og-korea-travel-zh-hant.png">
+  <!-- PICKLE_INTEGRATION_NOTE: Preserve shared site AdSense (adsbygoogle.js) and Cloudflare Web Analytics beacon from not-opened/not-opened.github.io when deploying. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "headline": "韓國旅遊預算計算機 (2027)", "name": "韓國旅遊預算計算機 (2027)", "description": "依據天數、人數、住宿等級與城市組合，即時估算 2027 韓國自由行機票外總預算，支援韓元(KRW)、新台幣(TWD)、港幣(HKD)與美元自動換算。", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "zh-Hant", "author": {"@type": "Organization", "name": "NotOpened"}, "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/"}, "mainEntityOfPage": "https://notopened.com/zh-hant/tools/korea-trip-budget-calculator/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "韓國自由行一天大概要抓多少預算？", "acceptedAnswer": {"@type": "Answer", "text": "不含機票，中階舒適旅遊每人每日約 16 萬至 22 萬韓元（約新台幣 3,700~5,100 元），包含商務飯店分攤、三餐咖啡廳與市區交通。"}}, {"@type": "Question", "name": "這台預算計算機的匯率基準是多少？", "acceptedAnswer": {"@type": "Answer", "text": "本工具以 2027 旅遊常用參考匯率（1 TWD ≈ 43 KRW、1 HKD ≈ 177 KRW）估算，實際刷卡請以發卡銀行即時匯率為準。"}}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --accent-soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; line-height:1.78; overflow-x:hidden; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; }
+    .header-inner { max-width:920px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { font-weight:700; font-size:1.05rem; color:var(--text); }
+    .top-nav { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
+    .top-nav a { color:var(--muted); }
+    main { max-width:920px; margin:24px auto; padding:0 18px 48px; }
+    article { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 22px; }
+    h1 { font-size:clamp(1.45rem,3.4vw,2rem); margin:0 0 10px; line-height:1.35; }
+    .meta-row { font-size:0.87rem; color:var(--muted); margin-bottom:16px; }
+    .disclosure { background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:11px 14px; font-size:0.86rem; color:#78350f; margin-bottom:18px; }
+    .card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:16px 0 22px; }
+    .card { border:1px solid var(--border); border-radius:12px; padding:16px; background:#fbfdff; display:flex; flex-direction:column; justify-content:space-between; }
+    .card .tag { display:inline-block; font-size:0.75rem; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px; margin-bottom:8px; width:fit-content; }
+    .card h3 { margin:0 0 6px; font-size:1.02rem; }
+    .card p { font-size:0.89rem; color:var(--muted); margin:0 0 10px; }
+    .table-wrap { width:100%; overflow-x:auto; margin:14px 0 20px; }
+    table { width:100%; border-collapse:collapse; font-size:0.91rem; min-width:460px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:#f1f5f9; }
+    .callout { background:#f8fafc; border-left:4px solid var(--accent); padding:14px 16px; border-radius:0 10px 10px 0; margin:16px 0; }
+    .panel { border:1px solid var(--border); border-radius:12px; padding:16px; background:#fbfdff; margin:14px 0; }
+    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+    label { display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px; }
+    select, input { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.94rem; }
+    .btn-primary { padding:11px 18px; border:none; border-radius:9px; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; font-size:0.93rem; }
+    h2 { font-size:1.28rem; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    dl.faq dt { font-weight:700; margin-top:14px; }
+    dl.faq dd { margin:5px 0 0; color:#334155; }
+    .site-footer { max-width:920px; margin:0 auto 36px; padding:0 18px; font-size:0.86rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; }
+    
+  
+@media print {
+  .site-header, .top-nav, .site-footer, .pill-row, .btn-row, .ctrl-row, .cta-row, .mode-grid, .month-pills, .filter-pills, button { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 11pt; line-height: 1.5; }
+  main { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  article { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  a { color: #000 !important; text-decoration: underline !important; }
+  table, .panel, .detail-card, .verdict-box, .grade-card, .hero-card, .score-board { break-inside: avoid; page-break-inside: avoid; }
+}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://notopened.com/zh-hant/"}, {"@type": "ListItem", "position": 2, "name": "韓國旅遊總覽", "item": "https://notopened.com/zh-hant/travel/"}, {"@type": "ListItem", "position": 3, "name": "韓國旅遊預算計算機 (2027)：韓元・新台幣・港幣即時換算", "item": "https://notopened.com/zh-hant/tools/korea-trip-budget-calculator/"}]}</script>
+</head>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/zh-hant/travel/">NotOpened 韓國旅遊</a>
+      <nav class="top-nav" aria-label="Primary"><a href="/zh-hant/travel/">旅遊總覽</a><a href="/zh-hant/tools/ktx-vs-rental-car-calculator/">KTX vs 租車</a><a href="/zh-hant/tools/korea-itinerary-builder/">行程規劃</a><a href="/zh-hant/tools/korea-trip-budget-calculator/">預算計算機</a><a href="/en/travel/">EN</a><a href="/ja/travel/">日本語</a></nav>
+    </div>
+  </header>
+  <main>
+    <article>
+      <h1>韓國旅遊預算計算機 (2027)</h1>
+      <div class="meta-row">即時估算住宿・餐飲・交通・體驗總花費 · 支援韓元(KRW) / 新台幣(TWD) / 港幣(HKD)</div>
+      <div class="panel">
+        <div class="form-grid">
+          <div><label for="b-days">旅遊天數</label><input type="number" id="b-days" value="5" min="2" max="14" onchange="calcBudget()"></div>
+          <div><label for="b-ppl">同行人數</label><input type="number" id="b-ppl" value="2" min="1" max="8" onchange="calcBudget()"></div>
+          <div><label for="b-tier">旅遊風格</label><select id="b-tier" onchange="calcBudget()"><option value="budget">精省背包客</option><option value="mid" selected>舒適中階（推薦）</option><option value="lux">質感輕奢</option></select></div>
+          <div><label for="b-ktx">跨城 KTX / 國內線</label><select id="b-ktx" onchange="calcBudget()"><option value="0">僅首爾市區</option><option value="1" selected>首爾＋釜山或慶州</option><option value="2">首爾＋濟州島自駕</option></select></div>
+        </div>
+      </div>
+      <div id="budget-out"></div>
+      <h2 id="faq">常見問題 (FAQ)</h2>
+      <dl class="faq">
+      <dt>韓國自由行一天大概要抓多少預算？</dt>
+      <dd>不含機票，中階舒適旅遊每人每日約 16 萬至 22 萬韓元（約新台幣 3,700~5,100 元），包含商務飯店分攤、三餐咖啡廳與市區交通。</dd>
+      <dt>這台預算計算機的匯率基準是多少？</dt>
+      <dd>本工具以 2027 旅遊常用參考匯率（1 TWD ≈ 43 KRW、1 HKD ≈ 177 KRW）估算，實際刷卡請以發卡銀行即時匯率為準。</dd>
+      </dl>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <span>&copy; 2026 NotOpened 韓國旅遊指南.</span>
+    <div><a href="/zh-hant/travel/">繁體中文首頁</a> &middot; <a href="/en/travel/">English</a> &middot; <a href="/ja/travel/">日本語</a></div>
+  </footer>
+<script>
+function calcBudget() {
+  const d = Math.max(2, Math.min(14, Number(document.getElementById("b-days").value)||5));
+  const p = Math.max(1, Math.min(8, Number(document.getElementById("b-ppl").value)||2));
+  const tier = document.getElementById("b-tier").value;
+  const ktxMode = Number(document.getElementById("b-ktx").value);
+  const room = {budget:75000, mid:145000, lux:310000}[tier] * Math.ceil(p/2) * (d-1);
+  const food = {budget:38000, mid:65000, lux:130000}[tier] * p * d;
+  const local = 16000 * p * d;
+  const inter = ktxMode===1 ? 120000*p : (ktxMode===2 ? (160000*p + 75000*3) : 0);
+  const act = {budget:18000, mid:35000, lux:70000}[tier] * p * d;
+  const tot = room + food + local + inter + act;
+  const twd = Math.round(tot / 43), hkd = Math.round(tot / 177);
+  document.getElementById("budget-out").innerHTML = `<div class="panel" style="background:#0f172a;color:#fff;">
+    <div style="font-size:0.9rem;color:#93c5fd;">預估總預算（不含國際機票 · ${d}天 ${p}人）</div>
+    <div style="font-size:2rem;font-weight:800;color:#fbbf24;margin:6px 0;">₩${tot.toLocaleString()}</div>
+    <div style="font-size:1rem;color:#e2e8f0;">約 NT$${twd.toLocaleString()} / HK$${hkd.toLocaleString()}（每人約 NT$${Math.round(twd/p).toLocaleString()}）</div>
+    <ul style="margin-top:12px;font-size:0.9rem;color:#cbd5e1;">
+      <li>住宿 (${d-1}晚)：₩${room.toLocaleString()}</li>
+      <li>餐飲與咖啡廳：₩${food.toLocaleString()}</li>
+      <li>市區交通與門票體驗：₩${(local+act).toLocaleString()}</li>
+      <li>跨城交通／濟州移動：₩${inter.toLocaleString()}</li>
+    </ul>
+  </div>`;
+}
+calcBudget();
+</script>
+</body>
+</html>

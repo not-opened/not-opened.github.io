@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韓國自由行行程規劃器 (2027)：3~10天自動排程工具 | NotOpened</title>
+  <meta name="description" content="自由勾選首爾、釜山、濟州島、慶州、全州等城市與天數，一鍵產生 2027 韓國自由行每日順遊行程與交通建議。">
+  <link rel="canonical" href="https://notopened.com/zh-hant/tools/korea-itinerary-builder/">
+  <link rel="alternate" hreflang="en" href="https://notopened.com/en/tools/korea-itinerary-builder/">
+  <link rel="alternate" hreflang="ja" href="https://notopened.com/ja/tools/korea-itinerary-builder/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://notopened.com/zh-hant/tools/korea-itinerary-builder/">
+  <link rel="alternate" hreflang="x-default" href="https://notopened.com/en/tools/korea-itinerary-builder/">
+<meta property="og:type" content="article">
+  <meta property="og:site_name" content="NotOpened">
+  <meta property="og:title" content="韓國自由行行程規劃器 (2027)">
+  <meta property="og:description" content="3~10天首爾・釜山・濟州・慶州自動排程，含交通建議與一鍵複製。">
+  <meta property="og:url" content="https://notopened.com/zh-hant/tools/korea-itinerary-builder/">
+  <meta property="og:image" content="https://notopened.com/en/assets/og-korea-travel-zh-hant.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="韓國自由行行程規劃器 (2027)">
+  <meta name="twitter:description" content="3~10天首爾・釜山・濟州・慶州自動排程，含交通建議與一鍵複製。">
+  <meta name="twitter:image" content="https://notopened.com/en/assets/og-korea-travel-zh-hant.png">
+  <!-- PICKLE_INTEGRATION_NOTE: Preserve shared site AdSense (adsbygoogle.js) and Cloudflare Web Analytics beacon from not-opened/not-opened.github.io when deploying. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "headline": "韓國自由行行程規劃器 (2027)", "name": "韓國自由行行程規劃器 (2027)", "description": "自由勾選首爾、釜山、濟州島、慶州、全州等城市與天數，一鍵產生 2027 韓國自由行每日順遊行程與交通建議。", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "zh-Hant", "author": {"@type": "Organization", "name": "NotOpened"}, "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/"}, "mainEntityOfPage": "https://notopened.com/zh-hant/tools/korea-itinerary-builder/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "首爾和釜山雙城遊建議安排幾天？", "acceptedAnswer": {"@type": "Answer", "text": "建議至少安排 6~7 天（首爾 4 天＋釜山 2~3 天），搭乘 KTX 單程僅需 2.5 小時，非常適合雙城串聯。"}}, {"@type": "Question", "name": "濟州島自由行不租車可行嗎？", "acceptedAnswer": {"@type": "Answer", "text": "濟州島公車班距較長且景點分散，建議2人以上優先選擇租車自駕，或搭配 GetYourGuide 東西線一日包車團。"}}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --accent-soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; line-height:1.78; overflow-x:hidden; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; }
+    .header-inner { max-width:920px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { font-weight:700; font-size:1.05rem; color:var(--text); }
+    .top-nav { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
+    .top-nav a { color:var(--muted); }
+    main { max-width:920px; margin:24px auto; padding:0 18px 48px; }
+    article { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 22px; }
+    h1 { font-size:clamp(1.45rem,3.4vw,2rem); margin:0 0 10px; line-height:1.35; }
+    .meta-row { font-size:0.87rem; color:var(--muted); margin-bottom:16px; }
+    .disclosure { background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:11px 14px; font-size:0.86rem; color:#78350f; margin-bottom:18px; }
+    .card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:16px 0 22px; }
+    .card { border:1px solid var(--border); border-radius:12px; padding:16px; background:#fbfdff; display:flex; flex-direction:column; justify-content:space-between; }
+    .card .tag { display:inline-block; font-size:0.75rem; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px; margin-bottom:8px; width:fit-content; }
+    .card h3 { margin:0 0 6px; font-size:1.02rem; }
+    .card p { font-size:0.89rem; color:var(--muted); margin:0 0 10px; }
+    .table-wrap { width:100%; overflow-x:auto; margin:14px 0 20px; }
+    table { width:100%; border-collapse:collapse; font-size:0.91rem; min-width:460px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:#f1f5f9; }
+    .callout { background:#f8fafc; border-left:4px solid var(--accent); padding:14px 16px; border-radius:0 10px 10px 0; margin:16px 0; }
+    .panel { border:1px solid var(--border); border-radius:12px; padding:16px; background:#fbfdff; margin:14px 0; }
+    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+    label { display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px; }
+    select, input { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.94rem; }
+    .btn-primary { padding:11px 18px; border:none; border-radius:9px; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; font-size:0.93rem; }
+    h2 { font-size:1.28rem; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    dl.faq dt { font-weight:700; margin-top:14px; }
+    dl.faq dd { margin:5px 0 0; color:#334155; }
+    .site-footer { max-width:920px; margin:0 auto 36px; padding:0 18px; font-size:0.86rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; }
+    
+  
+@media print {
+  .site-header, .top-nav, .site-footer, .pill-row, .btn-row, .ctrl-row, .cta-row, .mode-grid, .month-pills, .filter-pills, button { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 11pt; line-height: 1.5; }
+  main { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  article { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  a { color: #000 !important; text-decoration: underline !important; }
+  table, .panel, .detail-card, .verdict-box, .grade-card, .hero-card, .score-board { break-inside: avoid; page-break-inside: avoid; }
+}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://notopened.com/zh-hant/"}, {"@type": "ListItem", "position": 2, "name": "韓國旅遊總覽", "item": "https://notopened.com/zh-hant/travel/"}, {"@type": "ListItem", "position": 3, "name": "韓國自由行行程規劃器 (2027)：3~10天自動排程工具", "item": "https://notopened.com/zh-hant/tools/korea-itinerary-builder/"}]}</script>
+</head>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/zh-hant/travel/">NotOpened 韓國旅遊</a>
+      <nav class="top-nav" aria-label="Primary"><a href="/zh-hant/travel/">旅遊總覽</a><a href="/zh-hant/tools/ktx-vs-rental-car-calculator/">KTX vs 租車</a><a href="/zh-hant/tools/korea-itinerary-builder/">行程規劃</a><a href="/zh-hant/tools/korea-trip-budget-calculator/">預算計算機</a><a href="/en/travel/">EN</a><a href="/ja/travel/">日本語</a></nav>
+    </div>
+  </header>
+  <main>
+    <article>
+      <h1>韓國自由行行程規劃器 (2027)</h1>
+      <div class="meta-row">3~10天自動排程 · 首爾・釜山・濟州・慶州・全州自由組合 · 一鍵複製行程</div>
+      <div class="panel">
+        <div class="form-grid">
+          <div><label for="i-days">行程天數</label><select id="i-days" onchange="buildItin()"><option value="4">4 天 3 夜</option><option value="5" selected>5 天 4 夜</option><option value="7">7 天 6 夜</option><option value="10">10 天 9 夜</option></select></div>
+          <div><label for="i-route">城市組合</label><select id="i-route" onchange="buildItin()"><option value="seoul">經典首爾＋近郊</option><option value="seoul_busan" selected>首爾＋釜山（KTX雙城）</option><option value="seoul_jeju">首爾＋濟州島（自駕）</option><option value="grand">首爾＋慶州＋釜山（深度）</option></select></div>
+        </div>
+      </div>
+      <div id="itin-out"></div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn-primary" href="https://www.discovercars.com/?a_aid=notopened" target="_blank" rel="noopener sponsored">比價濟州／韓國租車 (DiscoverCars) →</a>
+        <a class="btn-primary" style="background:#0369a1;" href="https://www.getyourguide.com/south-korea-l169025/?partner_id=K20DYSN" target="_blank" rel="noopener sponsored">預訂韓國一日遊門票 (GetYourGuide) →</a>
+      </div>
+      <h2 id="faq">常見問題 (FAQ)</h2>
+      <dl class="faq">
+      <dt>首爾和釜山雙城遊建議安排幾天？</dt>
+      <dd>建議至少安排 6~7 天（首爾 4 天＋釜山 2~3 天），搭乘 KTX 單程僅需 2.5 小時，非常適合雙城串聯。</dd>
+      <dt>濟州島自由行不租車可行嗎？</dt>
+      <dd>濟州島公車班距較長且景點分散，建議2人以上優先選擇租車自駕，或搭配 GetYourGuide 東西線一日包車團。</dd>
+      </dl>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <span>&copy; 2026 NotOpened 韓國旅遊指南.</span>
+    <div><a href="/zh-hant/travel/">繁體中文首頁</a> &middot; <a href="/en/travel/">English</a> &middot; <a href="/ja/travel/">日本語</a></div>
+  </footer>
+<script>
+const PLANS = {
+  seoul: ["抵達仁川→AREX進市區→明洞換錢與夜市","景福宮韓服→北村韓屋→益善洞咖啡→廣藏市場","聖水洞選物店→首爾林→漢江公園野餐","弘大商圈→延南洞→南山首爾塔夜景","近郊一日遊（南怡島或水原華城）","梨泰院／漢南洞逛街→樂天世界塔","東大門採買→仁川機場返程"],
+  seoul_busan: ["抵達首爾→弘大或明洞入住→晚餐烤肉","景福宮→北村→聖水洞→漢江夜景","上午搭KTX赴釜山(2.5h)→海雲台膠囊列車→廣安里大橋","甘川洞文化村→札嘎其市場→南浦洞BIFF廣場","海東龍宮寺→青沙浦→搭KTX返回首爾","首爾近郊一日遊或漢南洞選物採買","最後伴手禮採買→仁川機場返程"],
+  seoul_jeju: ["抵達首爾→明洞／弘大入住→商圈巡禮","景福宮→聖水洞→首爾林→南山塔","金浦飛濟州→機場取車→涯月邑海景咖啡→挾才海水浴場","濟州東線：城山日出峰→涉地可支→牛島半日遊","濟州南線：西歸浦偶來市場→柱狀節理帶→黑豬肉烤肉","飛回首爾→弘大延南洞最後血拚","仁川機場退稅與返程"],
+  grand: ["抵達首爾→市區入住與夜市美食","景福宮→北村→聖水洞文青巡禮","搭KTX前往慶州→皇理團路→大陵苑→東宮與月池夜景","慶州佛國寺→石窟庵→傍晚搭車赴釜山","釜山海雲台→青沙浦天空步道→廣安里夜景","甘川洞文化村→札嘎其市場→南浦洞","搭KTX回首爾→漢南洞逛街→返程"]
+};
+function buildItin() {
+  const days = Number(document.getElementById("i-days").value);
+  const key = document.getElementById("i-route").value;
+  const base = PLANS[key];
+  let html = '<div class="panel"><ol>';
+  for (let i = 0; i < days; i++) {
+    const item = base[i % base.length];
+    html += `<li style="margin-bottom:8px;"><strong>Day ${i+1}：</strong>${item}</li>`;
+  }
+  html += '</ol></div>';
+  document.getElementById("itin-out").innerHTML = html;
+}
+buildItin();
+</script>
+</body>
+</html>

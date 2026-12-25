@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韓国旅行モデルコース自動作成ツール 2027（3〜10日間）| NotOpened</title>
+  <meta name="description" content="日数・都市を選ぶだけでソウル・釜山・済州島・慶州の韓国旅行モデルコースとウォン/円予算目安を自動作成し、1080×1350 PNGカードで保存できる無料ツールです。">
+  <link rel="canonical" href="https://notopened.com/ja/tools/korea-itinerary-builder/">
+  <link rel="alternate" hreflang="en" href="https://notopened.com/en/tools/korea-itinerary-builder/">
+  <link rel="alternate" hreflang="ja" href="https://notopened.com/ja/tools/korea-itinerary-builder/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://notopened.com/zh-hant/tools/korea-itinerary-builder/">
+  <link rel="alternate" hreflang="x-default" href="https://notopened.com/en/tools/korea-itinerary-builder/">
+<meta property="og:type" content="website">
+  <meta property="og:site_name" content="NotOpened">
+  <meta property="og:title" content="韓国旅行モデルコース自動作成ツール 2027（3〜10日間）">
+  <meta property="og:description" content="ソウル・釜山・済州島・慶州の日程と予算を自動作成＆PNGカード保存。">
+  <meta property="og:url" content="https://notopened.com/ja/tools/korea-itinerary-builder/">
+  <meta property="og:image" content="https://notopened.com/en/assets/og-korea-travel-2027.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="韓国旅行モデルコース自動作成ツール 2027（3〜10日間）">
+  <meta name="twitter:description" content="ソウル・釜山・済州島・慶州の日程と予算を自動作成＆PNGカード保存。">
+  <meta name="twitter:image" content="https://notopened.com/en/assets/og-korea-travel-2027.png">
+  <!-- PICKLE_INTEGRATION_NOTE: Preserve shared site AdSense (adsbygoogle.js) and Cloudflare Web Analytics beacon from not-opened/not-opened.github.io when deploying. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "韓国旅行モデルコース自動作成ツール 2027", "headline": "ソウル・釜山・済州島・慶州 3〜10日間の韓国旅行プラン作成", "description": "日数・都市・移動スタイルを選ぶだけでソウル・釜山・済州島・慶州・全州の韓国旅行モデルコースと予算目安を自動作成し、PNG画像で保存できる無料ツールです。", "applicationCategory": "TravelApplication", "operatingSystem": "Web", "inLanguage": "ja", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "url": "https://notopened.com/ja/tools/korea-itinerary-builder/", "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "初めての韓国旅行は何日間がおすすめですか？", "acceptedAnswer": {"@type": "Answer", "text": "ソウル中心＋日帰り観光なら3〜5日、ソウル・釜山・済州島の周遊なら7〜10日間が無理なく楽しめる目安です。"}}, {"@type": "Question", "name": "韓国の都市間移動はKTXとレンタカーのどちらが良いですか？", "acceptedAnswer": {"@type": "Answer", "text": "ソウル・慶州・釜山などの本土主要都市間は高速鉄道KTXが最速で便利です。一方、済州島や江原道・束草エリアは公共交通が少ないためレンタカーが圧倒的に快適です。"}}, {"@type": "Question", "name": "表示される予算目安には何が含まれていますか？", "acceptedAnswer": {"@type": "Answer", "text": "航空券を除く1人あたりの中級ホテル宿泊費・食費・現地交通費・主要観光入場料の現実的な目安（ウォン・円換算）を算出しています。"}}, {"@type": "Question", "name": "作成したモデルコースは保存できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。テキストの一括コピーに加え、1080×1350サイズの旅行プランカードPNG画像をワンクリックで端末に保存できます。"}}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.72; overflow-x:hidden; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; }
+    .header-inner { max-width:920px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { font-weight:700; font-size:1.05rem; color:var(--text); }
+    .top-nav { display:flex; flex-wrap:wrap; gap:14px; font-size:0.92rem; }
+    .top-nav a { color:var(--muted); }
+    main { max-width:920px; margin:24px auto; padding:0 18px 48px; }
+    article { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 22px; }
+    h1 { font-size:clamp(1.45rem,3.4vw,2rem); margin:0 0 8px; line-height:1.3; }
+    .meta-row { font-size:0.88rem; color:var(--muted); margin-bottom:16px; }
+    .disclosure { font-size:0.84rem; color:#475569; background:#f1f5f9; border-left:3px solid var(--accent); padding:10px 14px; border-radius:6px; margin-bottom:18px; }
+    .panel { border:1px solid var(--border); border-radius:12px; padding:18px; background:#fbfdff; margin:14px 0; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 14px; }
+    .pill { padding:8px 14px; border:1px solid #cbd5e1; border-radius:999px; background:#fff; cursor:pointer; font-size:0.9rem; font-weight:600; color:var(--text); }
+    .pill.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .btn-primary { padding:11px 20px; border:none; border-radius:10px; background:var(--accent); color:#fff; font-size:0.96rem; font-weight:700; cursor:pointer; }
+    .btn-gold { padding:10px 16px; border:none; border-radius:10px; background:#d97706; color:#fff; font-size:0.92rem; font-weight:700; cursor:pointer; }
+    .btn-ghost { padding:10px 16px; border:1px solid #cbd5e1; border-radius:10px; background:#fff; color:var(--text); font-size:0.92rem; font-weight:600; cursor:pointer; }
+    .summary-bar { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:16px 0; }
+    .stat-box { background:#0f172a; color:#fff; border-radius:10px; padding:14px; }
+    .stat-box small { color:#94a3b8; display:block; font-size:0.78rem; }
+    .stat-box strong { font-size:1.12rem; }
+    .day-card { border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:12px; background:#fff; }
+    .day-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:8px; }
+    .badge { background:var(--soft); color:var(--accent); font-weight:700; font-size:0.8rem; padding:3px 10px; border-radius:999px; }
+    .slot { font-size:0.94rem; margin:4px 0; }
+    .book-box { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-top:16px; font-size:0.92rem; }
+    h2 { font-size:1.28rem; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    dl.faq dt { font-weight:700; margin-top:14px; }
+    dl.faq dd { margin:5px 0 0; color:#334155; }
+    .site-footer { max-width:920px; margin:0 auto 36px; padding:0 18px; font-size:0.86rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; }
+  
+@media print {
+  .site-header, .top-nav, .site-footer, .pill-row, .btn-row, .ctrl-row, .cta-row, .mode-grid, .month-pills, .filter-pills, button { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 11pt; line-height: 1.5; }
+  main { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  article { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  a { color: #000 !important; text-decoration: underline !important; }
+  table, .panel, .detail-card, .verdict-box, .grade-card, .hero-card, .score-board { break-inside: avoid; page-break-inside: avoid; }
+}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://notopened.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "韓国旅行ハブ", "item": "https://notopened.com/ja/travel/"}, {"@type": "ListItem", "position": 3, "name": "韓国旅行モデルコース自動作成ツール 2027（3〜10日間）", "item": "https://notopened.com/ja/tools/korea-itinerary-builder/"}]}</script>
+</head>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/ja/travel/">NotOpened 韓国旅行ガイド</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/ja/travel/">旅行ハブ</a>
+        <a href="/ja/tools/korea-trip-budget-calculator/">予算計算機</a>
+        <a href="/ja/guides/seoul-busan-gyeongju-ktx-vs-rental-car/">KTX vs レンタカー</a>
+        <a href="/en/tools/korea-itinerary-builder/">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <h1>韓国旅行モデルコース自動作成ツール（2027年版）</h1>
+      <div class="meta-row">3〜10日間の周遊ルート自動生成 &middot; ウォン／円予算目安 &middot; 1080&times;1350 PNGカード保存</div>
+      <div class="disclosure"><strong>アフィリエイト表記:</strong> 本ページの一部予約リンク（DiscoverCars・GetYourGuide）にはアフィリエイト広告が含まれます。追加費用なしでサイト運営を支援いただけます。</div>
+
+      <div class="panel">
+        <div><strong>1. 旅行日数</strong></div>
+        <div class="pill-row" id="dur-row"></div>
+        <div><strong>2. 訪れたい都市（複数選択可）</strong></div>
+        <div class="pill-row" id="city-row"></div>
+        <div><strong>3. 移動スタイル</strong></div>
+        <div class="pill-row" id="trans-row"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+          <button type="button" class="btn-primary" onclick="buildPlan()">モデルコース作成 &rarr;</button>
+          <button type="button" class="btn-ghost" onclick="copyText()">テキストをコピー</button>
+          <button type="button" class="btn-gold" onclick="downloadPng()">旅程カードPNG保存 (1080&times;1350)</button>
+        </div>
+        <div id="copy-msg" style="font-size:0.85rem;color:#15803d;margin-top:8px;"></div>
+      </div>
+
+      <div id="plan-output"></div>
+
+      <h2 id="faq">よくある質問（FAQ）</h2>
+      <dl class="faq">
+      <dt>初めての韓国旅行は何日間がおすすめですか？</dt>
+      <dd>ソウル中心＋日帰り観光なら3〜5日、ソウル・釜山・済州島の周遊なら7〜10日間が無理なく楽しめる目安です。</dd>
+      <dt>韓国の都市間移動はKTXとレンタカーのどちらが良いですか？</dt>
+      <dd>ソウル・慶州・釜山などの本土主要都市間は高速鉄道KTXが最速で便利です。一方、済州島や江原道・束草エリアは公共交通が少ないためレンタカーが圧倒的に快適です。</dd>
+      <dt>表示される予算目安には何が含まれていますか？</dt>
+      <dd>航空券を除く1人あたりの中級ホテル宿泊費・食費・現地交通費・主要観光入場料の現実的な目安（ウォン・円換算）を算出しています。</dd>
+      <dt>作成したモデルコースは保存できますか？</dt>
+      <dd>はい。テキストの一括コピーに加え、1080×1350サイズの旅行プランカードPNG画像をワンクリックで端末に保存できます。</dd>
+      </dl>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 NotOpened.</span>
+    <div><a href="/ja/travel/">韓国旅行ハブ</a> &middot; <a href="/en/privacy/">Privacy</a> &middot; <a href="/en/tools/korea-itinerary-builder/">English</a></div>
+  </footer>
+
+<script>
+const CITIES = {"seoul": {"name": "ソウル", "dailyKrw": 135000, "transit": "空港鉄道A'REX直通(43分)＋地下鉄移動", "days": [{"title": "古宮と北村韓屋・広蔵市場グルメ", "am": "景福宮（守門将交代式）＆国立民俗博物館", "pm": "北村韓屋村＆仁寺洞の伝統茶カフェ散策", "eve": "広蔵市場の食べ歩き（ピンデトッ・麻薬キンパ）＆清渓川ナイトウォーク"}, {"title": "南山タワーと最旬スポット聖水洞", "am": "Nソウルタワー展望台＆明洞ショッピング", "pm": "聖水洞（ソンス）の人気カフェ・ポップアップ＆ソウルの森", "eve": "漢江・盤浦大橋レインボー噴水＆チメク体験"}, {"title": "弘大カルチャー＆蚕室サンセット", "am": "国立中央博物館（龍山・入場無料）", "pm": "弘大・延南洞カフェ通り＆望遠市場", "eve": "ロッテワールドタワー「ソウルスカイ」夜景鑑賞"}]}, "busan": {"name": "釜山", "dailyKrw": 125000, "transit": "ソウル駅からKTX約2時間40分（約59,800ウォン）", "days": [{"title": "海東龍宮寺＆海雲台ブルーライン", "am": "海辺の絶景寺院・海東龍宮寺参拝", "pm": "海雲台ブルーラインパーク（スカイカプセル）乗車", "eve": "海雲台伝統市場＆広安里ビーチの夜景鑑賞"}, {"title": "甘川文化村＆チャガルチ海鮮ランチ", "am": "カラフルな甘川文化村のフォトスポット散策", "pm": "BIFF広場＆チャガルチ市場で新鮮な海鮮ランチ", "eve": "影島・ヒンヨウル文化村の海辺サンセット"}]}, "jeju": {"name": "済州島", "dailyKrw": 150000, "transit": "金浦・釜山から国内線約1時間＋レンタカー移動推奨", "days": [{"title": "済州東部・世界自然遺産ドライブ", "am": "城山日出峰（世界自然遺産）トレッキング", "pm": "渉地コジ海岸＆月汀里エメラルドビーチカフェ", "eve": "済州市内で本場の済州黒豚焼肉ディナー"}, {"title": "済州南部・茶畑と柱状節理", "am": "漢拏山ショートトレイルまたは椿の丘（カメリアヒル）", "pm": "オ설록（オソルロク）ティーミュージアム＆柱状節理帯", "eve": "西帰浦毎日オルレ市場でみかんスイーツ食べ歩き"}]}, "gyeongju": {"name": "慶州", "dailyKrw": 115000, "transit": "ソウルからKTX約2時間05分／釜山からKTX約30分", "days": [{"title": "新羅千年の古都と幻想夜景", "am": "世界遺産・仏国寺＆石窟庵", "pm": "大陵苑古墳群＆皇理団ギルの韓屋カフェ", "eve": "東宮と月池（雁鴨池）のライトアップ鑑賞"}]}, "jeonju": {"name": "全州", "dailyKrw": 110000, "transit": "龍山駅からKTX約1時間45分", "days": [{"title": "全州韓屋村＆美食の旅", "am": "全州韓屋村・慶基殿・梧木台散策", "pm": "本場の全州ビビンバランチ＆韓紙工芸体験", "eve": "南部市場夜市＆マッコリ横丁"}]}, "sokcho": {"name": "束草・雪岳山", "dailyKrw": 120000, "transit": "ソウルから高速バス約2時間20分またはレンタカー", "days": [{"title": "雪岳山絶景＆東海グルメ", "am": "雪岳山国立公園ケーブルカーで権金城へ", "pm": "アバイ村渡し舟＆束草観光水産市場", "eve": "束草アイ観覧車＆海辺の夕景"}]}};
+const DURS = [3, 5, 7, 10];
+const TRANS = [
+  { id:"mixed", label:"KTX＋済州レンタカー（おすすめ）" },
+  { id:"rail", label:"公共交通＆KTX中心" },
+  { id:"car", label:"レンタカー周遊ドライブ" }
+];
+let selDur = 5;
+let selCities = ["seoul", "busan"];
+let selTrans = "mixed";
+let currentPlan = null;
+
+function renderControls() {
+  document.getElementById("dur-row").innerHTML = DURS.map(d =>
+    `<button type="button" class="pill ${selDur===d?'active':''}" onclick="setDur(${d})">${d}日間</button>`
+  ).join("");
+  document.getElementById("city-row").innerHTML = Object.keys(CITIES).map(k =>
+    `<button type="button" class="pill ${selCities.includes(k)?'active':''}" onclick="toggleCity('${k}')">${CITIES[k].name}</button>`
+  ).join("");
+  document.getElementById("trans-row").innerHTML = TRANS.map(t =>
+    `<button type="button" class="pill ${selTrans===t.id?'active':''}" onclick="setTrans('${t.id}')">${t.label}</button>`
+  ).join("");
+}
+function setDur(d) { selDur = d; renderControls(); buildPlan(); }
+function setTrans(t) { selTrans = t; renderControls(); buildPlan(); }
+function toggleCity(k) {
+  if (selCities.includes(k)) {
+    if (selCities.length === 1) return;
+    selCities = selCities.filter(x => x !== k);
+  } else {
+    selCities.push(k);
+  }
+  renderControls(); buildPlan();
+}
+
+function buildPlan() {
+  const schedule = [];
+  let totalKrw = 0;
+  let dayIdx = 1;
+  const alloc = {};
+  selCities.forEach(c => alloc[c] = 1);
+  let rem = selDur - selCities.length;
+  let ptr = 0;
+  while (rem > 0) {
+    alloc[selCities[ptr % selCities.length]]++;
+    rem--; ptr++;
+  }
+  selCities.forEach(cKey => {
+    const city = CITIES[cKey];
+    const count = alloc[cKey];
+    for (let i = 0; i < count && dayIdx <= selDur; i++) {
+      const tpl = city.days[i % city.days.length];
+      schedule.push({
+        day: dayIdx, city: city.name, title: tpl.title,
+        am: tpl.am, pm: tpl.pm, eve: tpl.eve,
+        transit: i === 0 ? city.transit : "市内地下鉄・タクシー・レンタカー"
+      });
+      totalKrw += city.dailyKrw;
+      dayIdx++;
+    }
+  });
+  const jpy = Math.round(totalKrw * 0.11);
+  const needsCar = selCities.includes("jeju") || selCities.includes("sokcho") || selTrans === "car";
+  currentPlan = { selDur, selCities: selCities.map(k => CITIES[k].name), schedule, totalKrw, jpy, needsCar };
+
+  const cardsHtml = schedule.map(s => `
+    <div class="day-card">
+      <div class="day-head">
+        <strong>Day ${s.day}：${s.city} — ${s.title}</strong>
+        <span class="badge">${s.city}</span>
+      </div>
+      <div class="slot"><strong>午前：</strong>${s.am}</div>
+      <div class="slot"><strong>午後：</strong>${s.pm}</div>
+      <div class="slot"><strong>夜：</strong>${s.eve}</div>
+      <div class="slot" style="color:#475569;font-size:0.86rem;"><strong>移動ポイント：</strong>${s.transit}</div>
+    </div>`).join("");
+
+  const carHtml = needsCar
+    ? `<p><strong>レンタカー推奨ルート：</strong>済州島や地方ドライブが含まれています。<a href="https://www.discovercars.com/?a_aid=notopened" target="_blank" rel="sponsored noopener noreferrer">DiscoverCarsで韓国レンタカー料金を比較</a>（国際運転免許証が必要）。</p>`
+    : `<p><strong>郊外ドライブを追加する場合：</strong><a href="https://www.discovercars.com/?a_aid=notopened" target="_blank" rel="sponsored noopener noreferrer">DiscoverCarsで韓国レンタカーを検索</a>できます。</p>`;
+
+  document.getElementById("plan-output").innerHTML = `
+    <div class="summary-bar">
+      <div class="stat-box"><small>周遊ルート</small><strong>${currentPlan.selCities.join(" → ")}</strong></div>
+      <div class="stat-box"><small>日程</small><strong>${selDur}日間</strong></div>
+      <div class="stat-box"><small>1人あたり現地予算目安</small><strong>₩${totalKrw.toLocaleString()}（約¥${jpy.toLocaleString()}）</strong></div>
+    </div>
+    ${cardsHtml}
+    <div class="book-box">
+      ${carHtml}
+      <p style="margin-bottom:0;"><strong>現地ツアー・入場チケット：</strong>DMZ・南怡島・慶州・済州島の日帰りツアーは<a href="https://www.getyourguide.com/south-korea-l169025/?partner_id=K20DYSN" target="_blank" rel="sponsored noopener noreferrer">GetYourGuide 韓国ツアー一覧</a>から予約できます。</p>
+    </div>`;
+}
+
+function copyText() {
+  if (!currentPlan) return;
+  const lines = [`韓国旅行 ${currentPlan.selDur}日間モデルコース（${currentPlan.selCities.join(" → ")}）`, `予算目安: ₩${currentPlan.totalKrw.toLocaleString()}（約¥${currentPlan.jpy.toLocaleString()}）`, ""];
+  currentPlan.schedule.forEach(s => {
+    lines.push(`Day ${s.day} [${s.city}] ${s.title}`);
+    lines.push(`・午前: ${s.am}`);
+    lines.push(`・午後: ${s.pm}`);
+    lines.push(`・夜: ${s.eve}`);
+  });
+  navigator.clipboard?.writeText(lines.join("\n")).then(() => {
+    document.getElementById("copy-msg").textContent = "モデルコースをクリップボードにコピーしました！";
+    setTimeout(() => document.getElementById("copy-msg").textContent = "", 2500);
+  });
+}
+
+function downloadPng() {
+  if (!currentPlan) return;
+  const W = 1080, H = 1350;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#0f172a"); g.addColorStop(1, "#1e3a8a");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 6; ctx.strokeRect(42, 42, W-84, H-84);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#fbbf24"; ctx.font = "700 26px sans-serif";
+  ctx.fillText("NOTOPENED KOREA TRAVEL PLANNER 2027", W/2, 130);
+  ctx.fillStyle = "#ffffff"; ctx.font = "800 50px sans-serif";
+  ctx.fillText("韓国旅行 " + currentPlan.selDur + "日間モデルコース", W/2, 210);
+  ctx.fillStyle = "#93c5fd"; ctx.font = "600 32px sans-serif";
+  ctx.fillText(currentPlan.selCities.join("  →  "), W/2, 270);
+  ctx.fillStyle = "#e2e8f0"; ctx.font = "600 28px sans-serif";
+  ctx.fillText("現地予算目安：₩" + currentPlan.totalKrw.toLocaleString() + "（約¥" + currentPlan.jpy.toLocaleString() + "）", W/2, 330);
+
+  ctx.textAlign = "left";
+  let y = 415;
+  currentPlan.schedule.slice(0, 8).forEach(s => {
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.fillRect(90, y - 34, W - 180, 84);
+    ctx.fillStyle = "#fbbf24"; ctx.font = "700 26px sans-serif";
+    ctx.fillText("Day " + s.day + " · " + s.city, 114, y);
+    ctx.fillStyle = "#ffffff"; ctx.font = "500 24px sans-serif";
+    ctx.fillText(s.title.slice(0, 32), 114, y + 34);
+    y += 98;
+  });
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#94a3b8"; ctx.font = "500 24px sans-serif";
+  ctx.fillText("notopened.com/ja/tools/korea-itinerary-builder/", W/2, 1265);
+  const a = document.createElement("a");
+  a.download = "korea-itinerary-ja-" + currentPlan.selDur + "days.png";
+  a.href = c.toDataURL("image/png");
+  a.click();
+}
+
+renderControls();
+buildPlan();
+</script>
+</body>
+</html>

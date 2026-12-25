@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韓國 KTX 高鐵 vs 租車費用與時間比較計算機 (2027) | NotOpened</title>
+  <meta name="description" content="即時比較首爾往返釜山、慶州、全州、江陵與麗水的 KTX 高鐵票價與自駕租車總費用（含油資、過路費、停車費），支援韓元與新台幣換算及混合方案建議。">
+  <link rel="canonical" href="https://notopened.com/zh-hant/tools/ktx-vs-rental-car-calculator/">
+  <link rel="alternate" hreflang="en" href="https://notopened.com/en/tools/ktx-vs-rental-car-calculator/">
+  <link rel="alternate" hreflang="ja" href="https://notopened.com/ja/tools/ktx-vs-rental-car-calculator/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://notopened.com/zh-hant/tools/ktx-vs-rental-car-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://notopened.com/en/tools/ktx-vs-rental-car-calculator/">
+<meta property="og:type" content="website">
+  <meta property="og:site_name" content="NotOpened">
+  <meta property="og:title" content="韓國 KTX 高鐵 vs 租車費用與時間比較計算機 (2027)">
+  <meta property="og:description" content="輸入人數與天數，立即比較韓國 KTX、自駕租車與 KTX+當地租車混合方案的費用與時間（KRW / TWD）。">
+  <meta property="og:url" content="https://notopened.com/zh-hant/tools/ktx-vs-rental-car-calculator/">
+  <meta property="og:image" content="https://notopened.com/en/assets/og-ktx-vs-rental-car.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="韓國 KTX 高鐵 vs 租車費用與時間比較計算機 (2027)">
+  <meta name="twitter:description" content="輸入人數與天數，立即比較韓國 KTX、自駕租車與 KTX+當地租車混合方案的費用與時間（KRW / TWD）。">
+  <meta name="twitter:image" content="https://notopened.com/en/assets/og-ktx-vs-rental-car.png">
+  <!-- PICKLE_INTEGRATION_NOTE: Preserve shared site AdSense (adsbygoogle.js) and Cloudflare Web Analytics beacon from not-opened/not-opened.github.io when deploying. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "韓國 KTX 高鐵 vs 租車費用與時間比較計算機 (2027)", "headline": "韓國 KTX 高鐵 vs 租車費用與時間比較計算機 (2027)", "description": "即時比較首爾往返釜山、慶州、全州、江陵與麗水的 KTX 高鐵票價與自駕租車總費用（含油資、過路費、停車費），支援韓元與新台幣換算及混合方案建議。", "applicationCategory": "TravelApplication", "operatingSystem": "Web", "inLanguage": "zh-Hant", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "url": "https://notopened.com/zh-hant/tools/ktx-vs-rental-car-calculator/", "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2人從首爾去釜山，搭 KTX 高鐵還是租車比較划算？", "acceptedAnswer": {"@type": "Answer", "text": "1至2人進行2~3天旅程時，加計油資、高速公路過路費與市區停車費後，通常搭乘 KTX 既省錢又快速（約2小時35分，開車需5小時以上）。"}}, {"@type": "Question", "name": "什麼情況下在韓國租車自駕比搭 KTX 更划算？", "acceptedAnswer": {"@type": "Answer", "text": "當同行人數達3至5人，或行程涵蓋慶州郊區、江原道海岸等大眾運輸較分散的景點時，分攤租車費用往往比購買多張高鐵票更省錢且彈性更高。"}}, {"@type": "Question", "name": "什麼是「混合方案（KTX + 當地租車）」？", "acceptedAnswer": {"@type": "Answer", "text": "長途幹線（首爾往返釜山或慶州）搭乘 KTX 避開塞車，抵達目的地車站後再租車1天探索郊區佛國寺、海岸線等景點，兼顧速度與機動性。"}}, {"@type": "Question", "name": "計算結果是否包含韓國高速公路過路費與油資？", "acceptedAnswer": {"@type": "Answer", "text": "是的。本計算機已納入各路線實際距離的高速公路過路費、估算油資、每日市區停車費以及單程異地還車附加費。"}}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Noto Sans JP","Segoe UI",sans-serif; line-height:1.72; overflow-x:hidden; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; }
+    .header-inner { max-width:940px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { font-weight:700; font-size:1.05rem; color:var(--text); }
+    .top-nav { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
+    .top-nav a { color:var(--muted); }
+    main { max-width:940px; margin:24px auto; padding:0 18px 48px; }
+    article { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 22px; }
+    h1 { font-size:clamp(1.45rem,3.4vw,2rem); margin:0 0 8px; line-height:1.3; }
+    .meta-row { font-size:0.88rem; color:var(--muted); margin-bottom:14px; }
+    .disclosure { background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:11px 14px; font-size:0.86rem; color:#78350f; margin-bottom:18px; }
+    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; background:#fbfdff; border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px; }
+    label { display:block; font-size:0.85rem; font-weight:700; margin-bottom:5px; color:#334155; }
+    select, input { width:100%; padding:10px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; background:#fff; }
+    .verdict-box { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); color:#fff; border-radius:14px; padding:20px; margin-bottom:18px; }
+    .verdict-badge { display:inline-block; background:#f59e0b; color:#fff; font-weight:800; font-size:0.82rem; padding:3px 10px; border-radius:999px; margin-bottom:6px; }
+    .cmp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-bottom:18px; }
+    .cmp-card { border:2px solid var(--border); border-radius:12px; padding:16px; background:#fff; }
+    .cmp-card.win { border-color:#1d4ed8; background:#eff6ff; }
+    .price-big { font-size:1.55rem; font-weight:800; color:#0f172a; margin:6px 0 2px; }
+    .sub-price { font-size:0.88rem; color:var(--muted); margin-bottom:10px; }
+    .bk-list { margin:0; padding-left:18px; font-size:0.87rem; color:#334155; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 20px; }
+    .btn { padding:10px 16px; border-radius:9px; border:1px solid #cbd5e1; background:#fff; font-weight:700; font-size:0.9rem; cursor:pointer; color:var(--text); }
+    .btn-primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .btn-gold { background:#d97706; color:#fff; border-color:#d97706; }
+    .copy-msg { font-size:0.86rem; color:#15803d; font-weight:700; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+    .cta-link { display:inline-block; padding:11px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; background:#0f172a; color:#fff; }
+    .cta-link.alt { background:#0369a1; }
+    h2 { font-size:1.28rem; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    dl.faq dt { font-weight:700; margin-top:14px; }
+    dl.faq dd { margin:5px 0 0; color:#334155; }
+    .site-footer { max-width:940px; margin:0 auto 36px; padding:0 18px; font-size:0.86rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; }
+  
+@media print {
+  .site-header, .top-nav, .site-footer, .pill-row, .btn-row, .ctrl-row, .cta-row, .mode-grid, .month-pills, .filter-pills, button { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 11pt; line-height: 1.5; }
+  main { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  article { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  a { color: #000 !important; text-decoration: underline !important; }
+  table, .panel, .detail-card, .verdict-box, .grade-card, .hero-card, .score-board { break-inside: avoid; page-break-inside: avoid; }
+}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://notopened.com/zh-hant/"}, {"@type": "ListItem", "position": 2, "name": "韓國旅遊總覽", "item": "https://notopened.com/zh-hant/travel/"}, {"@type": "ListItem", "position": 3, "name": "韓國 KTX 高鐵 vs 租車費用與時間比較計算機 (2027)", "item": "https://notopened.com/zh-hant/tools/ktx-vs-rental-car-calculator/"}]}</script>
+</head>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/zh-hant/travel/">NotOpened 韓國旅遊</a>
+      <nav class="top-nav" aria-label="Primary"><a href="/zh-hant/travel/">旅遊總覽</a><a href="/zh-hant/tools/ktx-vs-rental-car-calculator/">KTX vs 租車</a><a href="/zh-hant/tools/korea-itinerary-builder/">行程規劃</a><a href="/zh-hant/tools/korea-trip-budget-calculator/">預算計算機</a><a href="/en/tools/ktx-vs-rental-car-calculator/">EN</a><a href="/ja/tools/ktx-vs-rental-car-calculator/">日本語</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <h1>韓國 KTX 高鐵 vs 租車費用與時間比較計算機 (2027)</h1>
+      <div class="meta-row">2027 KTX 票價 · 高速公路過路費與油資 · 混合方案建議 · 韓元 / 新台幣換算 · 1080&times;1350 PNG 匯出</div>
+      <div class="disclosure"><strong>聯盟行銷揭露：</strong>本頁部分預訂連結（DiscoverCars、GetYourGuide）包含合作夥伴分潤，不會增加您的預訂費用。</div>
+
+      <div class="form-grid">
+        <div>
+          <label for="f-route">選擇路線</label>
+          <select id="f-route" onchange="calc()"></select>
+        </div>
+        <div>
+          <label for="f-party">同行人數</label>
+          <input type="number" id="f-party" value="2" min="1" max="6" onchange="calc()">
+        </div>
+        <div>
+          <label for="f-days">行程天數</label>
+          <input type="number" id="f-days" value="3" min="1" max="7" onchange="calc()">
+        </div>
+        <div>
+          <label for="f-trip">往返方式</label>
+          <select id="f-trip" onchange="calc()">
+            <option value="rt">來回（首爾出發返回）</option>
+            <option value="ow">單程（含異地還車費）</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-car">租車車型</label>
+          <select id="f-car" onchange="calc()">
+            <option value="compact">精巧房車 (Avante/K3)</option>
+            <option value="mid">中型房車 (Sonata/K5)</option>
+            <option value="suv">休旅 / 廂型車 (Sorento/Carnival)</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-ktx">KTX 艙等</label>
+          <select id="f-ktx" onchange="calc()">
+            <option value="econ">普通艙 (Economy)</option>
+            <option value="first">頭等艙 (First +40%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="result-area"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="copySummary()">複製比較摘要</button>
+        <button type="button" class="btn btn-gold" onclick="downloadPNG()">儲存 1080×1350 PNG</button>
+        <span class="copy-msg" id="copy-msg"></span>
+      </div>
+
+      <div class="cta-row">
+        <a class="cta-link" href="https://www.discovercars.com/?a_aid=notopened" target="_blank" rel="noopener sponsored">比價韓國租車優惠 (DiscoverCars) →</a>
+        <a class="cta-link alt" href="https://www.getyourguide.com/south-korea-l169025/?partner_id=K20DYSN" target="_blank" rel="noopener sponsored">瀏覽韓國一日遊行程 (GetYourGuide) →</a>
+      </div>
+
+      <h2 id="faq">FAQ</h2>
+      <dl class="faq">
+      <dt>2人從首爾去釜山，搭 KTX 高鐵還是租車比較划算？</dt>
+      <dd>1至2人進行2~3天旅程時，加計油資、高速公路過路費與市區停車費後，通常搭乘 KTX 既省錢又快速（約2小時35分，開車需5小時以上）。</dd>
+      <dt>什麼情況下在韓國租車自駕比搭 KTX 更划算？</dt>
+      <dd>當同行人數達3至5人，或行程涵蓋慶州郊區、江原道海岸等大眾運輸較分散的景點時，分攤租車費用往往比購買多張高鐵票更省錢且彈性更高。</dd>
+      <dt>什麼是「混合方案（KTX + 當地租車）」？</dt>
+      <dd>長途幹線（首爾往返釜山或慶州）搭乘 KTX 避開塞車，抵達目的地車站後再租車1天探索郊區佛國寺、海岸線等景點，兼顧速度與機動性。</dd>
+      <dt>計算結果是否包含韓國高速公路過路費與油資？</dt>
+      <dd>是的。本計算機已納入各路線實際距離的高速公路過路費、估算油資、每日市區停車費以及單程異地還車附加費。</dd>
+      </dl>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 NotOpened.</span>
+    <div><a href="/zh-hant/travel/">NotOpened 韓國旅遊</a> &middot; <a href="/en/travel/">EN</a> &middot; <a href="/ja/travel/">JA</a> &middot; <a href="/zh-hant/travel/">繁體中文</a></div>
+  </footer>
+
+<script>
+const ROUTES = [{"id": "busan", "name": "首爾 ↔ 釜山 (417 km)", "ktx": 59800, "ktxMin": 155, "driveMin": 310, "toll": 21600, "fuel": 58000, "parkDay": 18000}, {"id": "gyeongju", "name": "首爾 ↔ 慶州 (356 km)", "ktx": 49300, "ktxMin": 130, "driveMin": 260, "toll": 18400, "fuel": 49000, "parkDay": 12000}, {"id": "jeonju", "name": "首爾 ↔ 全州 (232 km)", "ktx": 34600, "ktxMin": 105, "driveMin": 185, "toll": 12400, "fuel": 32000, "parkDay": 10000}, {"id": "gangneung", "name": "首爾 ↔ 江陵・束草 (237 km)", "ktx": 27600, "ktxMin": 118, "driveMin": 190, "toll": 12800, "fuel": 33000, "parkDay": 12000}, {"id": "yeosu", "name": "首爾 ↔ 麗水 (374 km)", "ktx": 47500, "ktxMin": 180, "driveMin": 280, "toll": 19500, "fuel": 52000, "parkDay": 10000}];
+const T = {"recBadge": "最推薦方案", "recKtx": "KTX 高鐵", "recCar": "租車自駕", "recHyb": "混合方案（KTX＋當地租車1天）", "unitP": "人", "unitD": "天", "perPerson": "/每人", "oneWayVs": "單程比較", "bestVal": "最低總費用", "cardKtx": "🚄 KTX 高速鐵路", "cardCar": "🚗 自駕租車", "cardHyb": "⚡ 混合方案（KTX＋當地1日租車）", "ktxTickets": "KTX 車票總計", "localTransit": "市區地鐵與計程車", "oneWayTime": "單程車程", "carRent": "租車租金", "tollsFuel": "過路費＋預估油資", "parking": "停車費", "oneWayFee": "＋異地還車費", "oneWayDrive": "單程自駕時間", "ktxInter": "城際 KTX 車票", "localCar1d": "當地1日租車＋油資停車", "hybNote": "長途高鐵免塞車＋郊區自駕最彈性", "copied": "比較摘要已複製到剪貼簿！", "hUnit": "小時", "mUnit": "分", "pngHeader": "NotOpened 韓國旅遊 · 2027", "pngTitle": "KTX 高鐵 vs 租車費用比較", "pngRec": "推薦方案"};
+const CAR_DAY = { compact: 68000, mid: 88000, suv: 125000 };
+const CUR_RATE = 43.0;
+const CUR_SYM = "NT$";
+const CUR_CODE = "TWD";
+let lastCalc = null;
+
+function fmtKRW(n) { return "₩" + Math.round(n).toLocaleString("en-US"); }
+function fmtAlt(n) { return CUR_SYM + Math.round(n / CUR_RATE).toLocaleString("en-US") + " " + CUR_CODE; }
+function fmtMin(m) { const h = Math.floor(m / 60), r = m % 60; return h + T.hUnit + r + T.mUnit; }
+
+function init() {
+  const sel = document.getElementById("f-route");
+  ROUTES.forEach((r, i) => {
+    const o = document.createElement("option");
+    o.value = i; o.textContent = r.name;
+    sel.appendChild(o);
+  });
+  calc();
+}
+
+function calc() {
+  const r = ROUTES[Number(document.getElementById("f-route").value) || 0];
+  const party = Math.max(1, Math.min(6, Number(document.getElementById("f-party").value) || 2));
+  const days = Math.max(1, Math.min(7, Number(document.getElementById("f-days").value) || 3));
+  const isRT = document.getElementById("f-trip").value === "rt";
+  const carKey = document.getElementById("f-car").value;
+  const ktxMult = document.getElementById("f-ktx").value === "first" ? 1.4 : 1.0;
+  const legs = isRT ? 2 : 1;
+
+  const ktxTickets = Math.round(r.ktx * ktxMult) * party * legs;
+  const ktxLocal = 15000 * party * days;
+  const ktxTotal = ktxTickets + ktxLocal;
+
+  const carBase = CAR_DAY[carKey] * days;
+  const carToll = r.toll * legs;
+  const carFuel = Math.round(r.fuel * (carKey === "suv" ? 1.25 : 1.0)) * legs;
+  const carPark = r.parkDay * days;
+  const carOW = isRT ? 0 : 95000;
+  const carTotal = carBase + carToll + carFuel + carPark + carOW;
+
+  const hybTotal = ktxTickets + CAR_DAY[carKey] + 18000 + r.parkDay;
+
+  const cheapest = Math.min(ktxTotal, carTotal, hybTotal);
+  let recKey = "ktx";
+  if (carTotal === cheapest && party >= 3) recKey = "car";
+  else if (hybTotal < carTotal && r.id === "gyeongju") recKey = "hyb";
+  else if (carTotal < ktxTotal) recKey = "car";
+  const recLabel = recKey === "ktx" ? T.recKtx : (recKey === "car" ? T.recCar : T.recHyb);
+
+  lastCalc = { r, party, days, isRT, ktxTotal, carTotal, hybTotal, recKey, recLabel };
+
+  document.getElementById("result-area").innerHTML = `
+    <div class="verdict-box">
+      <span class="verdict-badge">${T.recBadge}: ${recLabel}</span>
+      <div style="font-size:1.35rem;font-weight:800;">${r.name} · ${party}${T.unitP} · ${days}${T.unitD}</div>
+      <div style="font-size:0.92rem;color:#cbd5e1;margin-top:4px;">${T.oneWayVs}: KTX ${fmtMin(r.ktxMin)} vs ${fmtMin(r.driveMin)} · ${T.bestVal}: ${fmtKRW(cheapest)} (${fmtAlt(cheapest)})</div>
+    </div>
+    <div class="cmp-grid">
+      <div class="cmp-card ${recKey==='ktx'?'win':''}">
+        <div style="font-weight:800;color:#1d4ed8;">${T.cardKtx}</div>
+        <div class="price-big">${fmtKRW(ktxTotal)}</div>
+        <div class="sub-price">${fmtAlt(ktxTotal)} · ${fmtKRW(ktxTotal/party)}${T.perPerson}</div>
+        <ul class="bk-list">
+          <li>${T.ktxTickets}: ${fmtKRW(ktxTickets)}</li>
+          <li>${T.localTransit}: ${fmtKRW(ktxLocal)}</li>
+          <li>${T.oneWayTime}: <strong>${fmtMin(r.ktxMin)}</strong></li>
+        </ul>
+      </div>
+      <div class="cmp-card ${recKey==='car'?'win':''}">
+        <div style="font-weight:800;color:#b45309;">${T.cardCar}</div>
+        <div class="price-big">${fmtKRW(carTotal)}</div>
+        <div class="sub-price">${fmtAlt(carTotal)} · ${fmtKRW(carTotal/party)}${T.perPerson}</div>
+        <ul class="bk-list">
+          <li>${T.carRent} (${days}${T.unitD}): ${fmtKRW(carBase)}</li>
+          <li>${T.tollsFuel}: ${fmtKRW(carToll + carFuel)}</li>
+          <li>${T.parking}${carOW ? T.oneWayFee : ""}: ${fmtKRW(carPark + carOW)}</li>
+          <li>${T.oneWayDrive}: <strong>${fmtMin(r.driveMin)}</strong></li>
+        </ul>
+      </div>
+      <div class="cmp-card ${recKey==='hyb'?'win':''}">
+        <div style="font-weight:800;color:#15803d;">${T.cardHyb}</div>
+        <div class="price-big">${fmtKRW(hybTotal)}</div>
+        <div class="sub-price">${fmtAlt(hybTotal)} · ${fmtKRW(hybTotal/party)}${T.perPerson}</div>
+        <ul class="bk-list">
+          <li>${T.ktxInter}: ${fmtKRW(ktxTickets)}</li>
+          <li>${T.localCar1d}: ${fmtKRW(CAR_DAY[carKey] + 18000 + r.parkDay)}</li>
+          <li>${T.hybNote}</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function copySummary() {
+  if (!lastCalc) return;
+  const c = lastCalc;
+  const txt = `[NotOpened 2027] ${c.r.name} (${c.party}${T.unitP} / ${c.days}${T.unitD})\n- ${T.recKtx}: ${fmtKRW(c.ktxTotal)} (${fmtAlt(c.ktxTotal)})\n- ${T.recCar}: ${fmtKRW(c.carTotal)} (${fmtAlt(c.carTotal)})\n- ${T.recHyb}: ${fmtKRW(c.hybTotal)} (${fmtAlt(c.hybTotal)})\n${T.pngRec}: ${c.recLabel}`;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  const el = document.getElementById("copy-msg");
+  if (el) { el.textContent = T.copied; setTimeout(() => { el.textContent = ""; }, 2500); }
+}
+
+function downloadPNG() {
+  if (!lastCalc) return;
+  const c = lastCalc;
+  const cv = document.createElement("canvas");
+  cv.width = 1080; cv.height = 1350;
+  const ctx = cv.getContext("2d");
+  const g = ctx.createLinearGradient(0, 0, 1080, 1350);
+  g.addColorStop(0, "#0f172a"); g.addColorStop(1, "#1e3a8a");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = "#38bdf8"; ctx.font = "bold 34px sans-serif";
+  ctx.fillText(T.pngHeader, 72, 115);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 54px sans-serif";
+  ctx.fillText(T.pngTitle, 72, 200);
+  ctx.fillStyle = "#fde68a"; ctx.font = "bold 34px sans-serif";
+  ctx.fillText(c.r.name + " (" + c.party + T.unitP + " / " + c.days + T.unitD + ")", 72, 275);
+  const rows = [
+    [T.recKtx, fmtKRW(c.ktxTotal) + " (" + fmtAlt(c.ktxTotal) + ")", "#3b82f6"],
+    [T.recCar, fmtKRW(c.carTotal) + " (" + fmtAlt(c.carTotal) + ")", "#f59e0b"],
+    [T.recHyb, fmtKRW(c.hybTotal) + " (" + fmtAlt(c.hybTotal) + ")", "#22c55e"]
+  ];
+  rows.forEach((row, i) => {
+    const y = 360 + i * 200;
+    ctx.fillStyle = "rgba(255,255,255,0.1)";
+    ctx.fillRect(72, y, 936, 160);
+    ctx.fillStyle = row[2]; ctx.fillRect(72, y, 16, 160);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 32px sans-serif";
+    ctx.fillText(row[0], 116, y + 60);
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 46px sans-serif";
+    ctx.fillText(row[1], 116, y + 125);
+  });
+  ctx.fillStyle = "#4ade80"; ctx.font = "bold 38px sans-serif";
+  ctx.fillText(T.pngRec + ": " + c.recLabel, 72, 1040);
+  ctx.fillStyle = "#94a3b8"; ctx.font = "26px sans-serif";
+  ctx.fillText("notopened.com", 72, 1240);
+  const a = document.createElement("a");
+  a.download = "ktx-vs-rental-car-2027.png";
+  a.href = cv.toDataURL("image/png");
+  a.click();
+}
+
+init();
+</script>
+</body>
+</html>
