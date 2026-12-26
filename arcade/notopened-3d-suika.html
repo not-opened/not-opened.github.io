@@ -227,6 +227,7 @@
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="/assets/notopened-leaderboard.js" data-endpoint="https://notopened-leaderboard.notopened.workers.dev"></script>
 </head>
 <body>
 <div id="canvas-wrap"></div>
@@ -284,6 +285,14 @@
       <div class="stat-box"><div class="stat-k">최고 과일</div><div class="stat-v" id="stat-max">🍒</div></div>
       <div class="stat-box"><div class="stat-k">최대 콤보</div><div class="stat-v" id="stat-combo">1x</div></div>
       <div class="stat-box"><div class="stat-k">수박 완성</div><div class="stat-v" id="stat-wm">0개</div></div>
+    </div>
+    <div id="suika-lb-box" class="no-lb-box">
+      <div class="no-lb-head"><span>🌍 글로벌 순위 (TOP 5)</span><span id="suika-lb-rank" class="no-lb-rank"></span></div>
+      <div id="suika-lb-form" class="no-lb-form">
+        <input id="suika-lb-nick" class="no-lb-nick" maxlength="10" placeholder="닉네임 (최대 10자)" autocomplete="off" />
+        <button id="suika-lb-save" class="no-lb-save" type="button">등록</button>
+      </div>
+      <div id="suika-lb-list" class="no-lb-list"></div>
     </div>
     <div class="btn-row">
       <button class="btn-primary" id="btn-retry">↺ 다시 도전</button>
@@ -881,6 +890,53 @@
     document.getElementById('stat-wm').textContent = watermelonCount + '개';
     document.getElementById('over-modal').classList.add('open');
     updateHud();
+    showSuikaLeaderboard(score);
+  }
+
+  /* ============================================================
+     6.5 GLOBAL LEADERBOARD (NotOpenedLB — fetchTop / submitScore)
+  ============================================================ */
+  const LB_GAME = '3d-suika';
+  const LB_BOARD = 'score';
+  function showSuikaLeaderboard(finalScore) {
+    if (!window.NotOpenedLB) return;
+    const boxEl = document.getElementById('suika-lb-box');
+    const formEl = document.getElementById('suika-lb-form');
+    const nickIn = document.getElementById('suika-lb-nick');
+    const rankEl = document.getElementById('suika-lb-rank');
+    const listEl = document.getElementById('suika-lb-list');
+    const saveBtn = document.getElementById('suika-lb-save');
+    if (!boxEl || !formEl || !listEl || !saveBtn) return;
+    boxEl.style.display = 'block';
+    if (nickIn) nickIn.value = window.NotOpenedLB.getSavedNick();
+    if (rankEl) rankEl.textContent = '';
+    saveBtn.disabled = false;
+    formEl.style.display = finalScore > 0 ? 'flex' : 'none';
+    const draw = (res) => {
+      const rows = (res && Array.isArray(res.top)) ? res.top.slice(0, 5) : [];
+      listEl.innerHTML = rows.length
+        ? rows.map((r, i) => `<div class="no-lb-row"><span>#${i + 1} ${String(r.nick || '').replace(/[<>&"]/g, '')}</span><span class="no-lb-score">${Math.round(Number(r.score) || 0).toLocaleString()}점</span></div>`).join('')
+        : '<div class="no-lb-empty">첫 기록을 등록해 보세요!</div>';
+    };
+    window.NotOpenedLB.fetchTop({ game: LB_GAME, board: LB_BOARD, order: 'desc', limit: 5 }).then(draw);
+    saveBtn.onclick = async () => {
+      if (saveBtn.disabled) return;
+      saveBtn.disabled = true;
+      try {
+        const res = await window.NotOpenedLB.submitScore({
+          game: LB_GAME, board: LB_BOARD,
+          nick: nickIn ? nickIn.value : '',
+          score: Math.round(finalScore), order: 'desc', meta: `${maxCombo}x`
+        });
+        if (res && res.ok) {
+          formEl.style.display = 'none';
+          if (rankEl) rankEl.textContent = `${res.mode === 'global' ? '🌍' : '🏆'} #${res.rank}/${res.total}`;
+          draw(res);
+        } else {
+          saveBtn.disabled = false;
+        }
+      } catch (e) { saveBtn.disabled = false; }
+    };
   }
 
   /* ============================================================
@@ -1284,6 +1340,24 @@
 })();
 </script>
 
+<style id="no-lb-style">
+  /* NotOpened Global Leaderboard (NotOpenedLB — Cloudflare D1, localStorage fallback) */
+  .no-lb-box { background: rgba(128,128,128,0.10); border: 1px solid rgba(128,128,128,0.20); border-radius: 14px; padding: 9px 10px; margin: 0 0 12px; text-align: left; }
+  .no-lb-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; color: var(--text-sub); margin-bottom: 6px; }
+  .no-lb-rank { color: var(--accent-2, var(--accent)); white-space: nowrap; }
+  .no-lb-form { display: flex; gap: 6px; margin-bottom: 6px; }
+  .no-lb-nick { flex: 1; min-width: 0; border-radius: 9px; border: 1px solid rgba(128,128,128,0.34); background: rgba(255,255,255,0.62); color: var(--text-main, var(--text)); padding: 6px 9px; font-size: 12px; font-weight: 700; font-family: inherit; }
+  .no-lb-nick::placeholder { color: var(--text-sub); opacity: 0.85; }
+  .no-lb-save { border: none; border-radius: 9px; padding: 6px 12px; background: linear-gradient(135deg, #22d3ee, #34d399); color: #04101c; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap; font-family: inherit; }
+  .no-lb-save:disabled { opacity: 0.55; cursor: default; }
+  .no-lb-list { display: grid; gap: 3px; font-size: 11.5px; font-weight: 700; }
+  .no-lb-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 7px; border-radius: 7px; background: rgba(128,128,128,0.12); }
+  .no-lb-score { color: var(--accent-2, var(--accent)); white-space: nowrap; }
+  .no-lb-empty { opacity: 0.6; padding: 3px 4px; }
+  body.night .no-lb-nick, body.dark-ui .no-lb-nick { background: rgba(5,8,20,0.55); }
+  #over-modal .modal-card { max-height: calc(100vh - 32px); overflow-y: auto; }
+</style>
+
 <!-- NotOpened Global Kit (4-Lang + PNG Share Card + Daily Streak) -->
 <style id="no-kit-style">
   :root { --no-kit-h: 50px; }
@@ -1347,6 +1421,10 @@
   let lang = savedLang();
 
   const DICT = [
+    ["🌍 글로벌 순위 (TOP 5)", "🌍 Global Ranking (TOP 5)", "🌍 グローバルランキング (TOP 5)", "🌍 全球排行榜 (TOP 5)"],
+    ["닉네임 (최대 10자)", "Nickname (max 10)", "ニックネーム（最大10文字）", "暱稱（最多10字）"],
+    ["첫 기록을 등록해 보세요!", "Be the first to post a record!", "最初の記録を登録してみましょう！", "快來登記第一筆紀錄吧！"],
+    ["등록", "Save", "登録", "登記"],
     ["마우스·터치 조준 · 클릭/Space 드롭 · 우클릭 드래그 또는 Q/E 박스 회전", "Aim with mouse/touch · Click/Space to drop · Right-drag or Q/E to rotate box", "マウス・タッチで照準 · クリック/Space でドロップ · 右ドラッグまたは Q/E でボックス回転", "滑鼠·觸控瞄準 · 點擊/Space 投放 · 右鍵拖曳或 Q/E 旋轉盒子"],
     ["🍉 대박! 3D 수박 완성! (+흔들기 1회 충전)", "🍉 Huge! 3D Watermelon complete! (+1 Shake)", "🍉 大成功！3D スイカ完成！(+シェイク 1回チャージ)", "🍉 太棒了！完成 3D 西瓜！(+1 次搖晃)"],
     ["3D 수박게임 Deluxe — NotOpened", "3D Suika Game Deluxe — NotOpened", "3D スイカゲーム Deluxe — NotOpened", "3D 西瓜遊戲 Deluxe — NotOpened"],

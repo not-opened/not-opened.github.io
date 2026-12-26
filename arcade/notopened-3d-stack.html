@@ -371,6 +371,7 @@
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="/assets/notopened-leaderboard.js" data-endpoint="https://notopened-leaderboard.notopened.workers.dev"></script>
 </head>
 <body>
 
@@ -433,6 +434,14 @@
       <div class="stat-box"><div class="l" id="ov-l3">총점</div><div class="v" id="ov-v3">0</div></div>
     </div>
     <div class="ach-strip" id="ov-achs"></div>
+    <div id="stack-lb-box" class="no-lb-box">
+      <div class="no-lb-head"><span>🌍 글로벌 순위 (TOP 5)</span><span id="stack-lb-rank" class="no-lb-rank"></span></div>
+      <div id="stack-lb-form" class="no-lb-form">
+        <input id="stack-lb-nick" class="no-lb-nick" maxlength="10" placeholder="닉네임 (최대 10자)" autocomplete="off" />
+        <button id="stack-lb-save" class="no-lb-save" type="button">등록</button>
+      </div>
+      <div id="stack-lb-list" class="no-lb-list"></div>
+    </div>
     <div class="btn-row">
       <button class="btn-primary" id="btn-retry">↺ 다시 쌓기</button>
       <button class="btn-secondary" id="btn-share">📋 결과 복사</button>
@@ -1111,6 +1120,54 @@
     });
 
     setTimeout(() => document.getElementById('over-modal').classList.add('open'), 650);
+    showStackLeaderboard(floorCount);
+  }
+
+  /* ============================================================
+     5.5 GLOBAL LEADERBOARD (NotOpenedLB — fetchTop / submitScore)
+  ============================================================ */
+  const LB_GAME = '3d-stack';
+  const LB_BOARD = 'score';
+  function showStackLeaderboard(finalFloors) {
+    if (!window.NotOpenedLB) return;
+    const boxEl = document.getElementById('stack-lb-box');
+    const formEl = document.getElementById('stack-lb-form');
+    const nickIn = document.getElementById('stack-lb-nick');
+    const rankEl = document.getElementById('stack-lb-rank');
+    const listEl = document.getElementById('stack-lb-list');
+    const saveBtn = document.getElementById('stack-lb-save');
+    if (!boxEl || !formEl || !listEl || !saveBtn) return;
+    boxEl.style.display = 'block';
+    if (nickIn) nickIn.value = window.NotOpenedLB.getSavedNick();
+    if (rankEl) rankEl.textContent = '';
+    saveBtn.disabled = false;
+    formEl.style.display = finalFloors > 0 ? 'flex' : 'none';
+    const metaTag = gameMode === 'daily' ? 'DAILY' : (gameMode === 'rush' ? 'RUSH' : 'ENDLESS');
+    const draw = (res) => {
+      const rows = (res && Array.isArray(res.top)) ? res.top.slice(0, 5) : [];
+      listEl.innerHTML = rows.length
+        ? rows.map((r, i) => `<div class="no-lb-row"><span>#${i + 1} ${String(r.nick || '').replace(/[<>&"]/g, '')}</span><span class="no-lb-score">${Math.round(Number(r.score) || 0)}층</span></div>`).join('')
+        : '<div class="no-lb-empty">첫 기록을 등록해 보세요!</div>';
+    };
+    window.NotOpenedLB.fetchTop({ game: LB_GAME, board: LB_BOARD, order: 'desc', limit: 5 }).then(draw);
+    saveBtn.onclick = async () => {
+      if (saveBtn.disabled) return;
+      saveBtn.disabled = true;
+      try {
+        const res = await window.NotOpenedLB.submitScore({
+          game: LB_GAME, board: LB_BOARD,
+          nick: nickIn ? nickIn.value : '',
+          score: Math.round(finalFloors), order: 'desc', meta: metaTag
+        });
+        if (res && res.ok) {
+          formEl.style.display = 'none';
+          if (rankEl) rankEl.textContent = `${res.mode === 'global' ? '🌍' : '🏆'} #${res.rank}/${res.total}`;
+          draw(res);
+        } else {
+          saveBtn.disabled = false;
+        }
+      } catch (e) { saveBtn.disabled = false; }
+    };
   }
 
   /* ============================================================
@@ -1341,6 +1398,23 @@
 })();
 </script>
 
+<style id="no-lb-style">
+  /* NotOpened Global Leaderboard (NotOpenedLB — Cloudflare D1, localStorage fallback) */
+  .no-lb-box { background: rgba(128,128,128,0.10); border: 1px solid rgba(128,128,128,0.20); border-radius: 14px; padding: 9px 10px; margin: 0 0 12px; text-align: left; }
+  .no-lb-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; color: var(--text-sub); margin-bottom: 6px; }
+  .no-lb-rank { color: var(--accent-2, var(--accent)); white-space: nowrap; }
+  .no-lb-form { display: flex; gap: 6px; margin-bottom: 6px; }
+  .no-lb-nick { flex: 1; min-width: 0; border-radius: 9px; border: 1px solid rgba(128,128,128,0.34); background: rgba(255,255,255,0.62); color: var(--text-main, var(--text)); padding: 6px 9px; font-size: 12px; font-weight: 700; font-family: inherit; }
+  .no-lb-nick::placeholder { color: var(--text-sub); opacity: 0.85; }
+  .no-lb-save { border: none; border-radius: 9px; padding: 6px 12px; background: linear-gradient(135deg, #22d3ee, #34d399); color: #04101c; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap; font-family: inherit; }
+  .no-lb-save:disabled { opacity: 0.55; cursor: default; }
+  .no-lb-list { display: grid; gap: 3px; font-size: 11.5px; font-weight: 700; }
+  .no-lb-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 7px; border-radius: 7px; background: rgba(128,128,128,0.12); }
+  .no-lb-score { color: var(--accent-2, var(--accent)); white-space: nowrap; }
+  .no-lb-empty { opacity: 0.6; padding: 3px 4px; }
+  body.night .no-lb-nick, body.dark-ui .no-lb-nick { background: rgba(5,8,20,0.55); }
+</style>
+
 <!-- NotOpened Global Kit (4-Lang + PNG Share Card + Daily Streak) -->
 <style id="no-kit-style">
   :root { --no-kit-h: 50px; }
@@ -1397,6 +1471,10 @@
   let lang = savedLang();
 
   const DICT = [
+    ["🌍 글로벌 순위 (TOP 5)", "🌍 Global Ranking (TOP 5)", "🌍 グローバルランキング (TOP 5)", "🌍 全球排行榜 (TOP 5)"],
+    ["닉네임 (최대 10자)", "Nickname (max 10)", "ニックネーム（最大10文字）", "暱稱（最多10字）"],
+    ["첫 기록을 등록해 보세요!", "Be the first to post a record!", "最初の記録を登録してみましょう！", "快來登記第一筆紀錄吧！"],
+    ["등록", "Save", "登録", "登記"],
     ["높이 올라갈수록 초원 → 구름 → 노을 → 오로라 → 우주로 변합니다", "The higher you go, the scene shifts: meadow → clouds → sunset → aurora → space", "高く積むほど 草原 → 雲 → 夕焼け → オーロラ → 宇宙 へと変わります", "越往上，草原 → 雲層 → 日落 → 極光 → 宇宙 依序變換"],
     ["매일 새로운 색상·속도 시드 · 🥉15 / 🥈25 / 🥇40층 메달", "New colors & speed seed daily · 🥉15 / 🥈25 / 🥇40F medals", "毎日新しい色・速度シード · 🥉15 / 🥈25 / 🥇40階 メダル", "每天新色彩·速度種子 · 🥉15 / 🥈25 / 🥇40 層獎牌"],
     ["NotOpened 3D 스태킹 Deluxe — 구름 너머 우주까지", "NotOpened 3D Stack Deluxe — Beyond Clouds to Space", "NotOpened 3D スタッキング Deluxe — 雲を越え宇宙まで", "NotOpened 3D 堆疊塔 Deluxe — 穿越雲海直上太空"],
