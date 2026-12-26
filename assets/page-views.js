@@ -9,7 +9,9 @@
     ['/en/janggi/','en-janggi'],['/en/travel/','en-travel'],['/en/dreams/','en-dreams'],
     ['/en/saju/','en-saju'],['/en/mbti/','en-mbti'],
     ['/quiz/daily-games/','daily-games'],['/en/daily-games/','en-daily-games'],
-    ['/ja/daily-games/','ja-daily-games'],['/zh-hant/daily-games/','zh-daily-games']
+    ['/ja/daily-games/','ja-daily-games'],['/zh-hant/daily-games/','zh-daily-games'],
+    ['/ja/','ja-home'],['/zh-hant/','zh-hant-home'],
+    ['/ja/travel/','ja-travel'],['/zh-hant/travel/','zh-hant-travel']
   ]);
   const path=location.pathname.replace(/\/index\.html$/,'/').replace(/([^/])$/,'$1/');
   const page=pages.get(path), configured=script.dataset.counter;
