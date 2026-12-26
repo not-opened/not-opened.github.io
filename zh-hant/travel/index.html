@@ -134,6 +134,17 @@
   a { color: #000000 !important; text-decoration: underline !important; }
 }
 </style>
+<style id="hub-nav-1226">/* 2026-12-26: 홈 3묶음으로 바로 가는 허브 내비 + 360px 4칩 1줄 바 */
+.topbar .lang-sw { display:flex; flex-wrap:nowrap; gap:4px; align-items:center; font-size:.78rem; }
+.topbar .lang-sw a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 8px; border-radius:999px; white-space:nowrap; line-height:1; font-size:.78rem; }
+.topbar .brand { white-space:nowrap; }
+.hub-nav { background:#fff; border-bottom:1px solid var(--border); }
+.hub-nav-in { max-width:980px; margin:0 auto; padding:8px 16px; display:flex; flex-wrap:wrap; gap:6px; }
+.hub-nav a { display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border:1px solid var(--border); border-radius:999px; background:#f8fafc; color:#0f172a; font-weight:700; font-size:.86rem; text-decoration:none; white-space:nowrap; }
+.hub-nav a:hover, .hub-nav a:focus-visible { border-color:var(--accent); color:var(--accent-dark); }
+@media(max-width:420px) { .topbar { padding:8px 12px; gap:6px 8px; } .topbar .lang-sw a { padding:0 7px; } .hub-nav-in { padding:8px 12px; } }
+@media print { .hub-nav { display:none; } }
+</style>
 </head>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -143,13 +154,14 @@
 <nav class="topbar" aria-label="Primary">
   <a href="/zh-hant/travel/"><strong>NotOpened 韓國旅遊</strong></a>
   <div class="nav-links">
-    <div class="lang-sw"><a href="/" hreflang="ko" lang="ko">KO</a>
-      <a href="/en/travel/" class="">EN</a>
-      <a href="/ja/travel/" class="">日本語</a>
-      <a href="/zh-hant/travel/" class="cur">繁體中文</a>
+    <div class="lang-sw" aria-label="Language"><a href="/" hreflang="ko" lang="ko">KO</a>
+      <a href="/en/travel/" class="" hreflang="en" lang="en">EN</a>
+      <a href="/ja/travel/" class="" hreflang="ja" lang="ja">日本語</a>
+      <a href="/zh-hant/travel/" class="cur" aria-current="page" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
     </div>
   </div>
 </nav>
+<nav class="hub-nav" aria-label="三個入口"><div class="hub-nav-in"><a href="/zh-hant/#daily-games">每日遊戲</a><a href="/zh-hant/#tools">旅遊工具</a><a href="/zh-hant/#guides">韓國旅遊指南</a></div></nav>
 <main class="wrap">
   <section class="hero">
     <h1>2027 韓國旅遊互動總覽中心</h1>

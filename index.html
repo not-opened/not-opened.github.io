@@ -10,6 +10,11 @@
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#0b1220">
   <link rel="canonical" href="https://notopened.com/">
+  <link rel="alternate" hreflang="ko" href="https://notopened.com/">
+  <link rel="alternate" hreflang="en" href="https://notopened.com/en/">
+  <link rel="alternate" hreflang="ja" href="https://notopened.com/ja/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://notopened.com/zh-hant/">
+  <link rel="alternate" hreflang="x-default" href="https://notopened.com/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23facc15'/%3E%3Cpolygon points='13,10 13,22 23,16' fill='%230b1220'/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
@@ -97,16 +102,29 @@
     .story-link { display:inline-flex; min-height:44px; align-items:center; color:#ffe591; font-size:.89rem; font-weight:700; text-underline-offset:3px; }
     .story-links { display:flex; flex-wrap:wrap; gap:0 14px; margin-top:auto; padding-top:10px; border-top:1px solid rgba(255,255,255,.09); }
     .archive-link { color:#d9e4fb; }
-    .services { margin-top:18px; }
-    .services h2 { margin-bottom:8px; font-size:1rem; }
-    .service-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-    .service-grid a { display:flex; flex-direction:column; justify-content:center; min-height:58px; padding:7px 10px; border:1px solid var(--line); background:var(--card); border-radius:12px; text-decoration:none; font-weight:750; line-height:1.3; font-size:.96rem; transition:border-color .18s ease, background-color .18s ease; }
-    .service-grid a:hover, .service-grid a:focus-visible { border-color:var(--gold); }
-    .service-grid small { display:block; margin-top:3px; color:var(--muted); font-size:.76rem; font-weight:500; }
+    /* 2026-12-26: '바로 열기' 여섯 칸 → 역할별 3묶음(매일 하는 게임 / 퀴즈·도구 / 운세·여행). 한 번의 클릭으로 핵심 코너에 닿게 묶었습니다. */
+    .services { margin-top:22px; }
+    .services-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; margin-bottom:10px; }
+    .services h2 { font-size:1.12rem; letter-spacing:-.03em; }
+    .services-sub { color:var(--muted); font-size:.82rem; }
+    .service-grid { display:grid; gap:10px; }
+    .bundle { padding:13px 12px 12px; border:1px solid var(--line); border-radius:16px; background:var(--card); }
+    .bundle-head { display:flex; align-items:center; gap:8px; }
+    .bundle-no { flex:none; display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--gold); color:#1a1403; font-size:.74rem; font-weight:800; font-variant-numeric:tabular-nums; }
+    .bundle h3 { font-size:1rem; letter-spacing:-.03em; }
+    .bundle-sub { margin:3px 0 8px; color:var(--muted); font-size:.78rem; line-height:1.45; }
+    .bundle-list { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+    .bundle-list li { display:flex; flex-direction:column; }
+    .bundle-list > li > a, .bundle-travel { display:flex; flex-direction:column; justify-content:center; flex:1; min-height:52px; padding:8px 11px; border:1px solid var(--line); background:#131c30; border-radius:12px; text-decoration:none; font-weight:750; line-height:1.3; font-size:.94rem; transition:border-color .18s ease, background-color .18s ease; }
+    .bundle-list > li > a:hover, .bundle-list > li > a:focus-visible { border-color:var(--gold); background:#17223a; }
+    .bundle-list small { display:block; margin-top:3px; color:var(--muted); font-size:.76rem; font-weight:500; }
     .svc-head { display:flex; align-items:center; gap:6px; }
     .card-badge { flex:none; padding:1px 6px; border-radius:999px; background:var(--gold); color:#0b1220; font-size:.6rem; font-weight:800; letter-spacing:.02em; }
-    .service-grid a.is-pick { border-color:rgba(250,204,21,.7); background:linear-gradient(160deg,#1f2d4a,#172139); }
-    .service-grid a.is-pick .svc-head::before { content:''; flex:none; width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 3px rgba(250,204,21,.18); }
+    .bundle-list > li > a.is-pick { border-color:rgba(250,204,21,.7); background:linear-gradient(160deg,#1f2d4a,#172139); }
+    .bundle-list > li > a.is-pick .svc-head::before { content:''; flex:none; width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 3px rgba(250,204,21,.18); }
+    .travel-langs { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .travel-langs a { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 12px; border:1px solid var(--line); border-radius:999px; background:#162037; color:#ffe591; font-size:.8rem; font-weight:700; text-decoration:none; white-space:nowrap; }
+    .travel-langs a:hover, .travel-langs a:focus-visible { border-color:var(--gold); background:#1c2a47; }
     /* 2026-12-11 4차: 여섯 칸 아래에 무료 상담으로 가는 한 줄 통로 — 홈에는 상담 진입점이 없었다. */
     .consult-row { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:center; margin-top:8px; padding:10px 12px; min-height:56px; border:1px solid rgba(250,204,21,.45); border-radius:12px; background:linear-gradient(120deg,rgba(250,204,21,.10),rgba(22,32,55,.9) 62%); text-decoration:none; transition:border-color .18s ease, background-color .18s ease; }
     .consult-row:hover, .consult-row:focus-visible { border-color:var(--gold); }
@@ -176,20 +194,20 @@
     @media(min-width:740px) {
       .wrap { max-width:1000px; }
       .title-block { margin:24px 0 14px; }
-      .home-grid { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); grid-template-rows:auto 1fr; gap:14px 18px; align-items:start; }
-      #today-story { grid-row:1 / span 2; align-self:stretch; }
-      .services { grid-column:2; grid-row:1; margin:0; }
-      .today-pick { grid-column:2; grid-row:2; align-self:stretch; display:flex; flex-direction:column; }
+      .home-grid { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:16px; align-items:stretch; }
+      #today-story { align-self:stretch; }
+      .today-pick { display:flex; flex-direction:column; }
       .today-pick .pick-foot { margin-top:auto; padding-top:9px; border-top:1px solid rgba(250,204,21,.18); }
-      .service-grid { gap:9px; }
-      .service-grid a { min-height:64px; padding-inline:12px; }
+      .service-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; align-items:stretch; }
+      .bundle { padding:16px 14px 14px; }
+      .bundle-list > li > a, .bundle-travel { min-height:58px; padding:9px 12px; }
       .intro { max-width:70ch; }
     }
     /* 2026-12-10 새벽 3차: 폰에서 카드 항목을 한 줄에 몰아넣지 않아 문장이 잘리지 않게, 폴더블은 폭을 조금 더 쓴다. */
     @media(min-width:600px) and (max-width:739px) {
       .wrap { max-width:640px; }
       .home-grid { gap:16px; }
-      .service-grid a { min-height:62px; }
+      .bundle { padding:14px; }
     }
     @media(max-width:479px) {
       .story-facts { grid-template-columns:minmax(0,1fr); gap:1px; }
@@ -197,7 +215,7 @@
       .story-facts dt:first-child { margin-top:0; }
       .story-facts dd { margin:0; }
     }
-    @media(max-width:330px) { .service-grid a { font-size:.90rem; } .story-copy { font-size:.9rem; } }
+    @media(max-width:330px) { .bundle-list > li > a, .bundle-travel { font-size:.9rem; } .story-copy { font-size:.9rem; } }
 
     /* 2026-12-18 새벽 2차: 홈 '오늘의 1문제' — 날짜(KST)로만 문제가 정해지는 하루 한 문제 위젯 */
     .daily-q { margin-top:18px; padding:clamp(14px,4vw,20px); border:1px solid rgba(250,204,21,.42); border-radius:18px; background:radial-gradient(ellipse at 108% -8%,rgba(250,204,21,.14),transparent 62%),var(--card); }
@@ -247,8 +265,8 @@
         <nav class="lang-sw" aria-label="언어 선택">
           <span class="is-current" aria-current="page" lang="ko">KO</span>
           <a href="/en/" lang="en" hreflang="en">EN</a>
-          <a href="/ja/travel/" lang="ja" hreflang="ja">日本語</a>
-          <a href="/zh-hant/travel/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+          <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+          <a href="/zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
         </nav>
       </div>
       <div class="title-block">
@@ -275,23 +293,6 @@
           </div>
         </article>
 
-        <nav class="services" aria-labelledby="services-title">
-          <h2 id="services-title">바로 열기</h2>
-          <div class="service-grid">
-            <a href="/fortune/?tab=dream" data-key="dream"><span class="svc-head"><span>꿈풀이</span></span><small>78편 · 장면부터 찾기</small></a>
-            <a href="/fortune/" data-key="saju"><span class="svc-head"><span>사주·오늘의 운세</span></span><small>생년월일로 바로 보기</small></a>
-            <a href="/fortune/?tab=mbti" data-key="mbti"><span class="svc-head"><span>MBTI 궁합</span></span><small>16×16 · 두 유형 비교</small></a>
-            <a href="/go-chess/" data-key="chess"><span class="svc-head"><span>바둑·체스·장기</span></span><small>57문제 · 한 수씩</small></a>
-            <a href="/quiz/" data-key="quiz"><span class="svc-head"><span>상식 퀴즈</span></span><small>98문항 · 5문제 한 판</small></a>
-            <a href="/quiz/places/" data-key="places"><span class="svc-head"><span>여기 어디게?</span></span><small>사진 퀴즈 23곳 · 🎲 랜덤 1문제</small></a>
-          </div>
-          <!-- 2026-12-11 4차: 상담은 이메일 한 줄로 신청하고 답장으로 받는 선택 코너입니다. -->
-          <a class="consult-row" href="/fortune/consult/" data-consult-cta="home">
-            <span class="consult-ico" aria-hidden="true">✉</span>
-            <span class="consult-copy"><strong>궁금한 고민 한 줄, 무료로 풀이 받기</strong><small>운세·꿈 상담 · 이메일 답변 · 로그인 없이</small></span>
-            <span class="consult-go" aria-hidden="true">→</span>
-          </a>
-        </nav>
 
         <aside class="today-pick" id="today-pick" aria-labelledby="pick-title">
           <p class="pick-eyebrow"><span>오늘의 추천 한 판</span><time id="pick-day">오늘</time></p>
@@ -305,6 +306,50 @@
           </div>
         </aside>
       </div>
+
+      <nav class="services" aria-labelledby="services-title">
+        <div class="services-head">
+          <h2 id="services-title">바로 열기</h2>
+          <p class="services-sub">하고 싶은 것부터 고르세요 · 세 묶음이면 충분합니다</p>
+        </div>
+        <div class="service-grid">
+          <section class="bundle" aria-labelledby="bundle-games">
+            <div class="bundle-head"><span class="bundle-no" aria-hidden="true">1</span><h3 id="bundle-games">매일 하는 게임</h3></div>
+            <p class="bundle-sub">하루에 한 판씩, 짧게 즐기는 놀이</p>
+            <ul class="bundle-list">
+              <li><a href="/quiz/daily-games/" data-key="daily"><span class="svc-head"><span>데일리 게임즈</span></span><small>680제 · 낱말퍼즐·체스·스도쿠·지뢰찾기·커넥션스</small></a></li>
+              <li><a href="/go-chess/" data-key="chess"><span class="svc-head"><span>바둑·체스·장기</span></span><small>57문제 · 한 수씩 푸는 퍼즐</small></a></li>
+              <li><a href="/quiz/places/" data-key="places"><span class="svc-head"><span>여기 어디게?</span></span><small>사진 퀴즈 23곳 · 🎲 랜덤 1문제</small></a></li>
+            </ul>
+          </section>
+          <section class="bundle" aria-labelledby="bundle-quiz">
+            <div class="bundle-head"><span class="bundle-no" aria-hidden="true">2</span><h3 id="bundle-quiz">퀴즈 · 도구</h3></div>
+            <p class="bundle-sub">머리 깨우기와 생활에 쓰는 계산 도구</p>
+            <ul class="bundle-list">
+              <li><a href="/quiz/" data-key="quiz"><span class="svc-head"><span>상식 퀴즈</span></span><small>98문항 · 5문제 한 판</small></a></li>
+              <li><a href="/quiz/hub/"><span class="svc-head"><span>퀴즈 전체 허브</span></span><small>400문제 · 연표 게임 · 핵심 가이드</small></a></li>
+              <li><a href="/fortune/lunar-ics/"><span class="svc-head"><span>음력·기념일 달력 .ics</span></span><small>생신·제사 일정을 캘린더로</small></a></li>
+            </ul>
+          </section>
+          <section class="bundle" aria-labelledby="bundle-fortune">
+            <div class="bundle-head"><span class="bundle-no" aria-hidden="true">3</span><h3 id="bundle-fortune">운세 · 여행</h3></div>
+            <p class="bundle-sub">오늘의 운과 떠날 준비</p>
+            <ul class="bundle-list">
+              <li><a href="/fortune/" data-key="saju"><span class="svc-head"><span>사주·오늘의 운세</span></span><small>생년월일로 바로 보기</small></a></li>
+              <li><a href="/fortune/?tab=dream" data-key="dream"><span class="svc-head"><span>꿈풀이</span></span><small>78편 · 장면부터 찾기</small></a></li>
+              <li><a href="/fortune/?tab=mbti" data-key="mbti"><span class="svc-head"><span>MBTI 궁합</span></span><small>16×16 · 두 유형 비교</small></a></li>
+              <li><a href="/fortune/hub/"><span class="svc-head"><span>2027 길일·절기</span></span><small>정미년 운세 허브 · 만세력·택일·띠 달력</small></a></li>
+              <li><div class="bundle-travel"><span class="svc-head"><span>여행 가이드</span></span><small>벚꽃·제주·KTX 도구 5종 + 가이드 9편</small><span class="travel-langs"><a href="/en/travel/" lang="en" hreflang="en">English</a><a href="/ja/travel/" lang="ja" hreflang="ja">日本語</a><a href="/zh-hant/travel/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></span></div></li>
+            </ul>
+          </section>
+        </div>
+        <!-- 2026-12-11 4차: 상담은 이메일 한 줄로 신청하고 답장으로 받는 선택 코너입니다. -->
+        <a class="consult-row" href="/fortune/consult/" data-consult-cta="home">
+          <span class="consult-ico" aria-hidden="true">✉</span>
+          <span class="consult-copy"><strong>궁금한 고민 한 줄, 무료로 풀이 받기</strong><small>운세·꿈 상담 · 이메일 답변 · 로그인 없이</small></span>
+          <span class="consult-go" aria-hidden="true">→</span>
+        </a>
+      </nav>
       <section class="recent-cards" id="recent-cards" aria-labelledby="recent-cards-title" hidden>
         <div class="recent-head">
           <h2 id="recent-cards-title">지난 카드 세 장</h2>
@@ -327,14 +372,14 @@
         </div>
       </section>
       <section class="intro" aria-label="사이트 안내">
-        <p>홈에는 오늘의 카드 한 장, 바로 열기 여섯 칸과 무료 상담 한 줄, 오늘의 추천 한 판, 그리고 하루 한 문제가 놓여 있어요. 카드와 문제는 하루에 하나씩 새로 바뀌고, 칸을 누르면 그 코너가 바로 열립니다.</p>
+        <p>홈에는 오늘의 카드 한 장, 역할별로 묶은 바로 열기 세 묶음(매일 하는 게임 · 퀴즈와 도구 · 운세와 여행)과 무료 상담 한 줄, 오늘의 추천 한 판, 그리고 하루 한 문제가 놓여 있어요. 카드와 문제는 하루에 하나씩 새로 바뀌고, 묶음 안의 칸을 누르면 그 코너가 바로 열립니다.</p>
         <p>무엇부터 할지 고르기 어려우면 추천 한 판부터 눌러 보세요. 날짜로만 정해지고, ‘다른 코너 보기’를 누르면 나머지 코너도 볼 수 있습니다.</p>
       </section>
 
       <div class="editorial">
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">낫오픈드는 어떤 곳인가요</h2>
-        <p>낫오픈드는 문을 굳이 열지 않아도 잠깐 들를 수 있는 작은 웹 놀이터를 만들자는 생각에서 시작했습니다. 주소창에 notopened.com을 입력하면 오늘의 카드와 함께 <span class="nb">꿈풀이·사주·MBTI</span>, 상식 퀴즈, 사진 퀴즈, <span class="nb">바둑·체스·장기</span>로 가는 칸이 바로 열립니다.</p>
+        <p>낫오픈드는 문을 굳이 열지 않아도 잠깐 들를 수 있는 작은 웹 놀이터를 만들자는 생각에서 시작했습니다. 주소창에 notopened.com을 입력하면 오늘의 카드와 함께 <span class="nb">매일 하는 게임</span>, <span class="nb">퀴즈·도구</span>, <span class="nb">운세·여행</span> 세 묶음이 바로 열립니다. <span class="nb">꿈풀이·사주·MBTI</span>, 상식 퀴즈, 사진 퀴즈, <span class="nb">바둑·체스·장기</span>는 모두 이 세 묶음 안에 있습니다.</p>
         <p>이름의 ‘not opened’는 ‘아직 열지 않은 것’을 뜻합니다. 닫아 둔 문 너머에 무엇이 있는지 궁금해하는 마음, 아직 꺼내 보지 않은 이야기를 꺼내 보는 일이 이 사이트의 태도입니다. 그래서 화면에는 설치 유도나 로그인 창 대신, 오늘 읽을 카드 한 장과 지금 바로 시작할 수 있는 버튼 몇 개만 둡니다.</p>
         <p>사이트는 notopened AI ENTERPRISE가 운영합니다. AI 도구가 초안과 번역, 그림 작업을 돕지만 무엇을 올릴지는 정하지 않고, 공개 전에 사람이 읽고 책임집니다. 만드는 순서와 확인 원칙은 <a href="/about/">사이트 소개</a>에 적어 두었습니다.</p>
       </section>
