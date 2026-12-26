@@ -1284,19 +1284,38 @@
 })();
 </script>
 
-
 <!-- NotOpened Global Kit (4-Lang + PNG Share Card + Daily Streak) -->
-<div id="no-kit-bar" style="position:fixed;bottom:16px;left:14px;z-index:45;display:flex;align-items:center;gap:6px;">
-  <a href="./index.html" id="no-home-btn" title="NotOpened 3D Arcade" style="height:34px;padding:0 11px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 12px/34px Inter,sans-serif;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.16);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;">← 아케이드</a>
-  <button id="no-lang-btn" type="button" title="Language / 언어" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">🌐 KO</button>
-  <button id="no-snap-btn" type="button" title="Save Share Card PNG" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">📸 카드</button>
+<style id="no-kit-style">
+  :root { --no-kit-h: 50px; }
+  #no-kit-bar { position: fixed; left: 0; right: 0; bottom: 0; top: auto; transform: none; z-index: 25;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+  #no-kit-bar > * { pointer-events: auto; }
+  #no-kit-bar > *:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .hud-bottom { bottom: calc(16px + var(--no-kit-h)); }
+  #hint-bar { bottom: calc(72px + var(--no-kit-h)); }
+  @media (max-width: 680px) {
+    .evo-strip { bottom: calc(72px + var(--no-kit-h)); }
+  }
+  @media (max-width: 480px) {
+    .hud-left .pill { flex-direction: column; align-items: stretch; gap: 4px; padding: 7px 11px; }
+    .score-sub { white-space: nowrap; }
+    .next-box { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 5px; justify-content: space-between; }
+    .next-box > div { display: flex; align-items: baseline; gap: 6px; }
+    .next-label, #next-name { white-space: nowrap; }
+  }
+</style>
+<div id="no-kit-bar">
+  <a href="./index.html" id="no-home-btn" title="NotOpened 3D Arcade" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 11px;font:800 12px/32px Inter,sans-serif;">← 아케이드</a>
+  <button id="no-lang-btn" type="button" title="Language / 언어" aria-label="Language" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">🌐 KO</button>
+  <button id="no-snap-btn" type="button" title="Save Share Card PNG" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">📸 카드</button>
 </div>
 <script>
 (() => {
   const GID = "suika";
   const GICON = "🍉";
   const GACCENT = "#ff5e5b";
-  const GTITLES = {'ko': '3D 수박게임 Deluxe', 'en': '3D Suika Game Deluxe', 'ja': '3D スイカゲーム Deluxe', 'zh': '3D 西瓜遊戲 Deluxe'};
+  const GTITLES = {"ko": "3D 수박게임 Deluxe", "en": "3D Suika Game Deluxe", "ja": "3D スイカゲーム Deluxe", "zh": "3D 西瓜遊戲 Deluxe"};
   const LANGS = ["ko", "en", "ja", "zh"];
   const LLAB = { ko: "🌐 KO", en: "🌐 EN", ja: "🌐 JA", zh: "🌐 繁體" };
 
@@ -1320,94 +1339,143 @@
     } catch (e) {}
   })();
 
-  // 2. 4-Language Live Dictionary Translator
-  function detectLang() {
-    try {
-      const saved = localStorage.getItem("notopened_lang");
-      if (LANGS.includes(saved)) return saved;
-    } catch (e) {}
-    const nav = (navigator.language || "ko").toLowerCase();
-    if (nav.startsWith("ko")) return "ko";
-    if (nav.startsWith("ja")) return "ja";
-    if (nav.startsWith("zh")) return "zh";
-    return "en";
+  // 2. 4-Language Live Translator (default KO — pages are Korean; only an explicit saved choice switches)
+  function savedLang() {
+    try { const s = localStorage.getItem("notopened_lang"); if (LANGS.includes(s)) return s; } catch (e) {}
+    return "ko";
   }
-  let lang = detectLang();
+  let lang = savedLang();
 
   const DICT = [
-    ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
-    ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
-    ["📸 카드 저장", "📸 Save Card", "📸 カード保存", "📸 儲存卡片"],
+    ["마우스·터치 조준 · 클릭/Space 드롭 · 우클릭 드래그 또는 Q/E 박스 회전", "Aim with mouse/touch · Click/Space to drop · Right-drag or Q/E to rotate box", "マウス・タッチで照準 · クリック/Space でドロップ · 右ドラッグまたは Q/E でボックス回転", "滑鼠·觸控瞄準 · 點擊/Space 投放 · 右鍵拖曳或 Q/E 旋轉盒子"],
+    ["🍉 대박! 3D 수박 완성! (+흔들기 1회 충전)", "🍉 Huge! 3D Watermelon complete! (+1 Shake)", "🍉 大成功！3D スイカ完成！(+シェイク 1回チャージ)", "🍉 太棒了！完成 3D 西瓜！(+1 次搖晃)"],
+    ["🍈 멜론 완성! 수박까지 딱 한 단계!", "🍈 Melon complete! One step from watermelon!", "🍈 メロン完成！スイカまであと一歩！", "🍈 完成哈密瓜！距離西瓜只差一步！"],
+    ["🏆 신기록 달성! 3D 수박 마스터!", "🏆 New record! 3D Suika Master!", "🏆 新記録達成！3D スイカマスター！", "🏆 新紀錄！3D 西瓜大師！"],
     ["과일 떨어뜨리기 (Space)", "Drop Fruit (Space)", "フルーツを落とす (Space)", "投下水果 (Space)"],
+    ["3D 수박게임 Deluxe", "3D Suika Game Deluxe", "3D スイカゲーム Deluxe", "3D 西瓜遊戲 Deluxe"],
+    ["🫨 박스를 흔들었습니다!", "🫨 Shook the box!", "🫨 ボックスを揺らしました！", "🫨 搖了盒子！"],
+    ["📋 결과를 복사했습니다!", "📋 Result copied!", "📋 結果をコピーしました！", "📋 已複製結果！"],
     ["⚙️ 다리 회전 (R)", "⚙️ Rotate Bridge (R)", "⚙️ 橋を回転 (R)", "⚙️ 旋轉橋樑 (R)"],
-    ["📋 스테이지", "📋 Stages", "📋 ステージ", "📋 關卡"],
-    ["🏁 서킷", "🏁 Circuits", "🏁 サーキット", "🏁 賽道"],
-    ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
-    ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
-    ["감속", "Brake", "ブレーキ", "減速"],
-    ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
-    ["↺ 다시 도전", "↺ Play Again", "↺ もう一度", "↺ 再次挑戰"],
+    ["점에 도전해 보세요", " pts — try to beat it", "点に挑戦してみましょう", " 分，來挑戰看看吧"],
     ["↺ 고스트와 재도전", "↺ Race Ghost Again", "↺ ゴーストと再戦", "↺ 再戰幽靈車"],
+    ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
+    ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
+    ["📸 카드 저장", "📸 Save Card", "📸 カード保存", "📸 儲存卡片"],
+    ["↺ 다시 도전", "↺ Play Again", "↺ もう一度", "↺ 再次挑戰"],
     ["📋 결과 복사", "📋 Copy Result", "📋 結果をコピー", "📋 複製成績"],
     ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
-    ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
-    ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
     ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
-    ["닫기", "Close", "閉じる", "關閉"],
-    ["진화", "EVO", "進化", "進化"],
-    ["흔들기", "Shake", "シェイク", "搖晃"],
-    ["최고", "Best", "ベスト", "最高"],
-    ["행동", "Moves", "手数", "步數"],
+    ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
+    ["📋 스테이지", "📋 Stages", "📋 ステージ", "📋 關卡"],
+    ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
     ["넘침 주의!", "Overflow Warning!", "あふれ注意！", "注意溢出！"],
-    ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
-    ["해안", "Coast", "海岸", "海岸"],
-    ["설산", "Snow", "雪山", "雪山"],
-    ["네온", "Neon", "ネオン", "霓虹"],
-    ["노을", "Sunset", "夕暮れ", "日落"],
-    ["쿠페", "Coupe", "クーペ", "跑車"],
+    ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
+    ["최고 기록", "Best score", "最高記録", "最高紀錄"],
+    ["COMBO", "COMBO", "コンボ", "連擊"],
+    ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
+    ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
+    ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
+    ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"],
+    ["NEXT", "NEXT", "次", "下一個"],
+    ["파인애플", "Pineapple", "パイナップル", "鳳梨"],
+    ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
+    ["🏁 서킷", "🏁 Circuits", "🏁 サーキット", "🏁 賽道"],
+    ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
+    ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
+    ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
+    ["한라봉", "Hallabong", "ハラボン", "漢拏峰"],
+    ["복숭아", "Peach", "もも", "水蜜桃"],
+    ["흔들기", "Shake", "シェイク", "搖晃"],
     ["캠퍼밴", "Van", "バン", "露營車"],
     ["체이스", "Chase", "チェイス", "追尾"],
     ["로파이", "Lo-Fi", "ローファイ", "Lo-Fi"],
     ["빗소리", "Rain", "雨音", "雨聲"],
     ["시티팝", "CityPop", "シティポップ", "城市流行"],
-    ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
-    ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
-    ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
-    ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
-    ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"]
+    ["체리", "Cherry", "チェリー", "櫻桃"],
+    ["딸기", "Strawberry", "いちご", "草莓"],
+    ["포도", "Grape", "ぶどう", "葡萄"],
+    ["단감", "Persimmon", "柿", "甜柿"],
+    ["사과", "Apple", "りんご", "蘋果"],
+    ["멜론", "Melon", "メロン", "哈密瓜"],
+    ["수박", "Watermelon", "スイカ", "西瓜"],
+    ["감속", "Brake", "ブレーキ", "減速"],
+    ["닫기", "Close", "閉じる", "關閉"],
+    ["진화", "EVO", "進化", "進化"],
+    ["최고", "Best", "ベスト", "最高"],
+    ["행동", "Moves", "手数", "步數"],
+    ["해안", "Coast", "海岸", "海岸"],
+    ["설산", "Snow", "雪山", "雪山"],
+    ["네온", "Neon", "ネオン", "霓虹"],
+    ["노을", "Sunset", "夕暮れ", "日落"],
+    ["쿠페", "Coupe", "クーペ", "跑車"],
+    ["배", "Pear", "梨", "梨"]
+  ];
+  const PRE = [
+
+  ];
+  const RX = [
+    [/(\d[\d,]*)\s*점/g, "$1 pts", "$1点", "$1 分"],
+    [/(\d+)\s*개/g, "$1", "$1個", "$1 個"]
+  ];
+  const KOFIX = [
+    ["NEXT", "다음"],
+    ["COMBO", "콤보"]
   ];
 
-  const origTextMap = new WeakMap();
+  const origMap = new WeakMap();
+  const shownMap = new WeakMap();
+  function koFix(t) {
+    let out = t;
+    for (const r of KOFIX) { if (out.indexOf(r[0]) !== -1) out = out.split(r[0]).join(r[1]); }
+    return out;
+  }
   function translateString(koText, targetLang) {
-    if (targetLang === "ko") return koText;
+    if (targetLang === "ko") return koFix(koText);
     const idx = LANGS.indexOf(targetLang);
     if (idx < 1) return koText;
     let out = koText;
-    for (const row of DICT) {
-      if (out.includes(row[0])) out = out.split(row[0]).join(row[idx]);
-    }
+    for (const rule of PRE) { out = out.replace(rule[0], rule[idx]); }
+    for (const row of DICT) { if (out.indexOf(row[0]) !== -1) out = out.split(row[0]).join(row[idx]); }
+    for (const rule of RX) { out = out.replace(rule[0], rule[idx]); }
     return out;
   }
-
+  const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
+  function processNode(node) {
+    const p = node.parentElement;
+    if (!p || SKIP_TAGS[p.tagName]) return;
+    if (p.id === "no-lang-btn") return;
+    const raw = node.nodeValue;
+    if (!raw || !raw.trim()) return;
+    let base = origMap.get(node);
+    if (base === undefined) { base = raw; origMap.set(node, base); }
+    else if (raw !== base && raw !== shownMap.get(node)) { base = raw; origMap.set(node, base); }
+    const next = translateString(base, lang);
+    if (next !== raw) { node.nodeValue = next; shownMap.set(node, next); }
+  }
+  let mo = null, applying = false, scheduled = 0;
   function applyLangToDOM() {
-    document.getElementById("no-lang-btn").textContent = LLAB[lang];
-    document.title = GTITLES[lang] + " — NotOpened";
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-    let node;
-    while ((node = walker.nextNode())) {
-      if (!node.parentElement || node.parentElement.tagName === "SCRIPT" || node.parentElement.tagName === "STYLE") continue;
-      if (node.parentElement.id === "no-lang-btn") continue;
-      const raw = node.nodeValue;
-      if (!raw || !raw.trim()) continue;
-      if (!origTextMap.has(node)) {
-        if (/[\uAC00-\uD7A3]/.test(raw)) origTextMap.set(node, raw);
-      }
-      if (origTextMap.has(node)) {
-        const koOrig = origTextMap.get(node);
-        const next = translateString(koOrig, lang);
-        if (node.nodeValue !== next) node.nodeValue = next;
-      }
-    }
+    applying = true;
+    try {
+      const lb = document.getElementById("no-lang-btn");
+      if (lb) lb.textContent = LLAB[lang];
+      document.documentElement.lang = (lang === "zh") ? "zh-Hant" : lang;
+      document.title = GTITLES[lang] + " — NotOpened";
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      const nodes = [];
+      let node;
+      while ((node = walker.nextNode())) nodes.push(node);
+      for (const n of nodes) processNode(n);
+      if (mo) mo.takeRecords();
+    } finally { applying = false; }
+  }
+  function scheduleApply() {
+    if (scheduled) return;
+    scheduled = setTimeout(() => { scheduled = 0; applyLangToDOM(); }, 60);
+  }
+  function startObserver() {
+    if (mo || typeof MutationObserver === "undefined") return;
+    mo = new MutationObserver(() => { if (!applying) scheduleApply(); });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   // 3. Viral PNG Share Card Generator
@@ -1428,15 +1496,11 @@
     const c = document.createElement("canvas");
     c.width = 1200; c.height = 750;
     const g = c.getContext("2d");
-
-    // Card background
     const bg = g.createLinearGradient(0, 0, 1200, 750);
     bg.addColorStop(0, "#0f172a");
     bg.addColorStop(1, "#1e293b");
     g.fillStyle = bg;
     g.fillRect(0, 0, 1200, 750);
-
-    // 3D snapshot frame
     if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
       g.save();
       g.beginPath();
@@ -1453,22 +1517,16 @@
       g.drawImage(srcCanvas, sx, sy, sw, sh, rx, ry, rw, rh);
       g.restore();
     }
-
-    // Bottom editorial info strip
     g.fillStyle = GACCENT;
     g.fillRect(36, 598, 10, 114);
-
     g.fillStyle = "#ffffff";
     g.font = "900 40px Inter, sans-serif";
     g.fillText(GICON + "  " + GTITLES[lang], 66, 646);
-
     g.fillStyle = "#94a3b8";
     g.font = "700 22px Inter, sans-serif";
     const dt = new Date();
     const dateStr = dt.getFullYear() + "." + String(dt.getMonth()+1).padStart(2,"0") + "." + String(dt.getDate()).padStart(2,"0");
     g.fillText("notopened.com  ·  3D Web Arcade  ·  " + dateStr, 66, 694);
-
-    // Right badge (Live Best/Score)
     const stat = getBestSummaryText();
     g.font = "900 32px Inter, sans-serif";
     const tw = g.measureText(stat).width;
@@ -1477,7 +1535,6 @@
     g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 20) : g.fillRect(bx, by, bw, bh); g.fill();
     g.fillStyle = "#ffffff";
     g.fillText(stat, bx + 28, by + 48);
-
     try {
       const url = c.toDataURL("image/png");
       const a = document.createElement("a");
@@ -1493,7 +1550,6 @@
     } catch (e) {}
   }
 
-  // Also inject a PNG Save button into any result modal's .btn-row next to share button
   function attachModalSnapBtn() {
     const shareBtn = document.querySelector('[id="btn-share"]');
     if (shareBtn && shareBtn.parentElement && !document.getElementById("no-modal-snap")) {
@@ -1501,7 +1557,7 @@
       b.id = "no-modal-snap";
       b.type = "button";
       b.className = shareBtn.className || "btn-secondary";
-      b.textContent = translateString("📸 카드 저장", lang);
+      b.textContent = "📸 카드 저장";
       b.addEventListener("click", downloadShareCard);
       shareBtn.parentElement.appendChild(b);
     }
@@ -1517,6 +1573,7 @@
   window.addEventListener("load", () => {
     attachModalSnapBtn();
     applyLangToDOM();
+    startObserver();
   });
   setTimeout(() => { attachModalSnapBtn(); applyLangToDOM(); }, 600);
 })();

@@ -1197,19 +1197,34 @@
 })();
 </script>
 
-
 <!-- NotOpened Global Kit (4-Lang + PNG Share Card + Daily Streak) -->
-<div id="no-kit-bar" style="position:fixed;bottom:16px;left:14px;z-index:45;display:flex;align-items:center;gap:6px;">
-  <a href="./index.html" id="no-home-btn" title="NotOpened 3D Arcade" style="height:34px;padding:0 11px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 12px/34px Inter,sans-serif;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.16);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;">← 아케이드</a>
-  <button id="no-lang-btn" type="button" title="Language / 언어" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">🌐 KO</button>
-  <button id="no-snap-btn" type="button" title="Save Share Card PNG" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">📸 카드</button>
+<style id="no-kit-style">
+  :root { --no-kit-h: 50px; }
+  #no-kit-bar { position: fixed; left: 0; right: 0; bottom: 0; top: auto; transform: none; z-index: 25;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+  #no-kit-bar > * { pointer-events: auto; }
+  #no-kit-bar > *:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .hud-bottom { bottom: calc(16px + var(--no-kit-h)); }
+  #hint-bar { bottom: calc(72px + var(--no-kit-h)); }
+  .lvl-badge { flex: 0 0 auto; white-space: nowrap; }
+  .chap-tag { white-space: nowrap; }
+  @media (max-width: 640px) {
+    #hint-bar { bottom: calc(70px + var(--no-kit-h)); white-space: normal; text-overflow: clip; line-height: 1.4; border-radius: 16px; font-size: 10.5px; padding: 6px 12px; }
+    .pill { padding: 8px 11px; }
+  }
+</style>
+<div id="no-kit-bar">
+  <a href="./index.html" id="no-home-btn" title="NotOpened 3D Arcade" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 11px;font:800 12px/32px Inter,sans-serif;">← 아케이드</a>
+  <button id="no-lang-btn" type="button" title="Language / 언어" aria-label="Language" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">🌐 KO</button>
+  <button id="no-snap-btn" type="button" title="Save Share Card PNG" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">📸 카드</button>
 </div>
 <script>
 (() => {
   const GID = "monument";
   const GICON = "🏛️";
   const GACCENT = "#7c3aed";
-  const GTITLES = {'ko': '3D 모뉴먼트 퍼즐', 'en': '3D Monument Puzzle', 'ja': '3D モニュメントパズル', 'zh': '3D 紀念碑解謎'};
+  const GTITLES = {"ko": "3D 모뉴먼트 퍼즐", "en": "3D Monument Puzzle", "ja": "3D モニュメントパズル", "zh": "3D 紀念碑解謎"};
   const LANGS = ["ko", "en", "ja", "zh"];
   const LLAB = { ko: "🌐 KO", en: "🌐 EN", ja: "🌐 JA", zh: "🌐 繁體" };
 
@@ -1233,94 +1248,162 @@
     } catch (e) {}
   })();
 
-  // 2. 4-Language Live Dictionary Translator
-  function detectLang() {
-    try {
-      const saved = localStorage.getItem("notopened_lang");
-      if (LANGS.includes(saved)) return saved;
-    } catch (e) {}
-    const nav = (navigator.language || "ko").toLowerCase();
-    if (nav.startsWith("ko")) return "ko";
-    if (nav.startsWith("ja")) return "ja";
-    if (nav.startsWith("zh")) return "zh";
-    return "en";
+  // 2. 4-Language Live Translator (default KO — pages are Korean; only an explicit saved choice switches)
+  function savedLang() {
+    try { const s = localStorage.getItem("notopened_lang"); if (LANGS.includes(s)) return s; } catch (e) {}
+    return "ko";
   }
-  let lang = detectLang();
+  let lang = savedLang();
 
   const DICT = [
-    ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
-    ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
-    ["📸 카드 저장", "📸 Save Card", "📸 カード保存", "📸 儲存卡片"],
+    ["기어 다리를 직접 탭하거나 R로 회전시켜 길을 잇고, 타일을 눌러 황금 제단으로 이동하세요", "Tap a gear bridge or press R to rotate it and connect the path, then tap a tile to move toward the golden altar", "歯車の橋をタップするかRで回して道をつなぎ、タイルを押して金色の祭壇へ移動しましょう", "點擊齒輪橋或按 R 旋轉以連接道路，再點擊磁磚前往黃金祭壇"],
+    ["⟲/⟳ (Q/E)로 시점을 90° 돌려 끊어진 두 탑이 착시로 맞물리는 각도를 찾으세요!", "Turn the camera 90° with ⟲/⟳ (Q/E) to find the angle where the two broken towers align!", "⟲/⟳ (Q/E)で視点を90°回転させ、途切れた2つの塔が錯視でつながる角度を探しましょう！", "用 ⟲/⟳ (Q/E) 將視角旋轉 90°，找出讓兩座斷塔以錯覺相接的角度！"],
+    ["회전 다리·스위치·차원문·마지막 원근 착시 계단까지 모두 조합해 하늘 제단에 오르세요!", "Combine rotating bridges, switches, portals and the final illusion stairs to reach the sky altar!", "回転橋・スイッチ・次元門・最後の錯視階段をすべて組み合わせて天空の祭壇に上りましょう！", "結合旋轉橋、開關、傳送門與最後的錯覺階梯，登上天空祭壇！"],
+    ["시점을 돌려 착시 다리로 스위치 탑에 오른 뒤, 떠오른 계단으로 제단에 가세요", "Turn the camera to cross the illusion bridge to the switch tower, then take the risen stairs to the altar", "視点を回して錯視の橋からスイッチの塔へ上り、浮かび上がった階段で祭壇へ向かいましょう", "旋轉視角，經由錯覺橋登上開關塔，再沿浮起的階梯前往祭壇"],
+    ["기어 다리를 돌려 서쪽 스위치 탑에 오른 뒤, 동쪽 계단으로 제단을 향하세요", "Turn the gear bridge to climb the west switch tower, then head for the altar via the east stairs", "歯車の橋を回して西のスイッチ塔に上り、東の階段から祭壇を目指しましょう", "轉動齒輪橋登上西側開關塔，再從東側階梯前往祭壇"],
+    ["다리를 돌려 푸른 차원문을 타고 스위치를 누른 뒤 황금 차원문으로 도약하세요", "Turn the bridge, ride the blue portal to hit the switch, then leap through the golden portal", "橋を回して青い次元門でスイッチを押し、金色の次元門へ飛び移りましょう", "轉動橋樑，乘藍色傳送門按下開關，再躍入黃金傳送門"],
+    ["시점을 두 번 바꿔(⟲/⟳) 두 개의 원근 착시 다리를 차례로 건너세요!", "Switch the camera twice (⟲/⟳) to cross the two optical-illusion bridges one after the other!", "視点を2回切り替えて(⟲/⟳)、2つの錯視の橋を順に渡りましょう！", "切換視角兩次 (⟲/⟳)，依序跨越兩座錯覺橋！"],
+    ["가운데 섬에 올라탄 뒤 두 번째 회전 다리를 돌려 높은 제단에 오르세요", "Climb onto the middle island, then turn the second bridge to reach the high altar", "中央の島に乗ったら2つ目の回転橋を回して高い祭壇に上りましょう", "登上中央島後轉動第二座旋轉橋，前往高處的祭壇"],
+    ["보라색 다리를 90° 회전시켜 두 섬을 이은 뒤 황금 제단을 탭하세요", "Rotate the purple bridge 90° to link the two islands, then tap the golden altar", "紫の橋を90°回転させて2つの島をつなぎ、金色の祭壇をタップしてください", "將紫色橋樑旋轉 90° 連接兩座島，然後點擊黃金祭壇"],
+    ["L자 다리를 돌려 남쪽 섬에서 동쪽 제단으로 이어지는 길을 만드세요", "Turn the L-shaped bridge to build a path from the south island to the east altar", "L字の橋を回して南の島から東の祭壇へ続く道を作りましょう", "轉動 L 形橋樑，鋪出從南島通往東側祭壇的道路"],
+    ["길이 끊겨 있습니다 — 다리를 회전하거나 시점(Q/E)을 돌려보세요", "The path is broken — rotate a bridge or turn the camera (Q/E)", "道が途切れています — 橋を回すか視点(Q/E)を回してみましょう", "道路中斷了 — 請旋轉橋樑或視角(Q/E)"],
+    ["다리를 돌려 차원문까지 이동한 뒤 북쪽 높은 제단으로 건너가세요", "Turn the bridge to reach the portal, then cross over to the high northern altar", "橋を回して次元門まで移動し、北の高い祭壇へ渡りましょう", "轉動橋樑前往傳送門，再跨越到北側高處的祭壇"],
+    ["먼저 청록색 스위치를 밟아 물속에 잠긴 계단 다리를 떠올리세요", "First step on the teal switch to raise the staircase bridge from underwater", "まず青緑のスイッチを踏んで、水に沈んだ階段の橋を浮かび上がらせましょう", "先踩下青綠色開關，讓沉在水中的階梯橋浮出水面"],
+    ["중앙 다리로 서쪽 스위치를 밟아 숨겨진 차원문 발판을 깨우세요", "Take the central bridge to step on the west switch and wake the hidden portal pad", "中央の橋から西のスイッチを踏んで、隠された次元門の足場を目覚めさせましょう", "走中央橋樑踩下西側開關，喚醒隱藏的傳送門踏板"],
+    ["⚠️ 다리 위에 서 있을 때는 회전할 수 없습니다!", "⚠️ You can't rotate while standing on the bridge!", "⚠️ 橋の上に立っている間は回転できません！", "⚠️ 站在橋上時無法旋轉！"],
+    ["4개 챕터 · 입체 계단 & 원근 착시 브릿지", "4 chapters · 3D stairs & optical-illusion bridges", "4チャプター · 立体階段＆錯視ブリッジ", "4 章 · 立體階梯 & 錯覺橋樑"],
+    ["✨ 원근 착시로 숨겨진 길이 이어졌습니다!", "✨ A hidden path linked by optical illusion!", "✨ 錯視で隠された道がつながりました！", "✨ 錯覺讓隱藏的道路連接起來了！"],
+    ["✨ 비밀 돌다리가 수면 위로 떠올랐습니다!", "✨ A secret stone bridge rose above the water!", "✨ 秘密の石橋が水面に浮かび上がりました！", "✨ 秘密石橋浮出水面了！"],
     ["과일 떨어뜨리기 (Space)", "Drop Fruit (Space)", "フルーツを落とす (Space)", "投下水果 (Space)"],
+    ["🏛️ 12스테이지 올클리어!", "🏛️ All 12 stages cleared!", "🏛️ 全12ステージクリア！", "🏛️ 12 關全部通關！"],
+    ["🏛️ 모뉴먼트 12 스테이지", "🏛️ Monument 12 Stages", "🏛️ モニュメント 12ステージ", "🏛️ 紀念碑 12 關卡"],
+    ["✨ 착시와 스위치의 천문대", "✨ Observatory of Illusion and Switches", "✨ 錯視とスイッチの天文台", "✨ 錯覺與開關的天文台"],
+    ["별빛의 계단과 십자 교차로", "Starlight Stairs and the Crossroads", "星光の階段と十字交差路", "星光階梯與十字路口"],
+    ["✨ 이중 착시의 하늘 계단", "✨ Sky Stairs of Double Illusion", "✨ 二重錯視の天空階段", "✨ 雙重錯覺的天空階梯"],
+    ["✨ 그랜드 모뉴먼트 피날레", "✨ Grand Monument Finale", "✨ グランドモニュメント・フィナーレ", "✨ 大紀念碑終章"],
+    ["🌀 차원문으로 순간이동!", "🌀 Teleported through the portal!", "🌀 次元門でワープ！", "🌀 傳送到傳送門了！"],
+    ["📋 결과를 복사했습니다!", "📋 Result copied!", "📋 結果をコピーしました！", "📋 已複製結果！"],
+    ["쌍둥이 기어의 고공 춤", "High Dance of the Twin Gears", "双子の歯車の高空ダンス", "雙子齒輪的高空之舞"],
     ["⚙️ 다리 회전 (R)", "⚙️ Rotate Bridge (R)", "⚙️ 橋を回転 (R)", "⚙️ 旋轉橋樑 (R)"],
-    ["📋 스테이지", "📋 Stages", "📋 ステージ", "📋 關卡"],
-    ["🏁 서킷", "🏁 Circuits", "🏁 サーキット", "🏁 賽道"],
-    ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
-    ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
-    ["감속", "Brake", "ブレーキ", "減速"],
-    ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
-    ["↺ 다시 도전", "↺ Play Again", "↺ もう一度", "↺ 再次挑戰"],
+    ["잠긴 돌계단의 스위치", "Switch of the Sunken Stairs", "沈んだ石階段のスイッチ", "沉沒石階的開關"],
+    ["✨ 원근 착시의 다리", "✨ Bridge of Optical Illusion", "✨ 錯視の橋", "✨ 錯覺之橋"],
+    ["회전과 차원문의 조화", "Harmony of Bridges and Portals", "回転橋と次元門の調和", "旋轉橋與傳送門的和諧"],
+    ["제단에 도달했습니다!", "You reached the altar!", "祭壇に到達しました！", "抵達祭壇了！"],
+    ["첫 번째 회전 다리", "First Rotating Bridge", "最初の回転橋", "第一座旋轉橋"],
+    ["기억의 기역자 다리", "L-Bridge of Memory", "記憶のL字橋", "記憶的 L 形橋"],
     ["↺ 고스트와 재도전", "↺ Race Ghost Again", "↺ ゴーストと再戦", "↺ 再戰幽靈車"],
+    ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
+    ["비취빛 이중 회랑", "Jade Twin Corridor", "翡翠の二重回廊", "翡翠雙重迴廊"],
+    ["하늘궁의 쌍차원문", "Twin Portals of the Sky Palace", "天空宮の双次元門", "天空宮的雙傳送門"],
+    ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
+    ["자수정 천문대", "Amethyst Observatory", "アメジスト天文台", "紫水晶天文台"],
+    ["황금빛 하늘궁", "Golden Sky Palace", "黄金の天空宮", "黃金天空宮"],
+    ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
+    ["📸 카드 저장", "📸 Save Card", "📸 カード保存", "📸 儲存卡片"],
+    ["↺ 다시 도전", "↺ Play Again", "↺ もう一度", "↺ 再次挑戰"],
     ["📋 결과 복사", "📋 Copy Result", "📋 結果をコピー", "📋 複製成績"],
     ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
-    ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
-    ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
-    ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
-    ["닫기", "Close", "閉じる", "關閉"],
-    ["진화", "EVO", "進化", "進化"],
-    ["흔들기", "Shake", "シェイク", "搖晃"],
-    ["최고", "Best", "ベスト", "最高"],
-    ["행동", "Moves", "手数", "步數"],
+    ["산호빛 신전", "Coral Sanctuary", "珊瑚の神殿", "珊瑚神殿"],
+    ["비취빛 정원", "Jade Garden", "翡翠の庭園", "翡翠花園"],
+    ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
+    ["📋 스테이지", "📋 Stages", "📋 ステージ", "📋 關卡"],
+    ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
     ["넘침 주의!", "Overflow Warning!", "あふれ注意！", "注意溢出！"],
-    ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
-    ["해안", "Coast", "海岸", "海岸"],
-    ["설산", "Snow", "雪山", "雪山"],
-    ["네온", "Neon", "ネオン", "霓虹"],
-    ["노을", "Sunset", "夕暮れ", "日落"],
-    ["쿠페", "Coupe", "クーペ", "跑車"],
+    ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
+    ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
+    ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
+    ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
+    ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"],
+    ["클리어!", "Cleared!", "クリア！", "通關！"],
+    ["스테이지", "Stage", "ステージ", "關卡"],
+    ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
+    ["🏁 서킷", "🏁 Circuits", "🏁 サーキット", "🏁 賽道"],
+    ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
+    ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
+    ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
+    ["흔들기", "Shake", "シェイク", "搖晃"],
     ["캠퍼밴", "Van", "バン", "露營車"],
     ["체이스", "Chase", "チェイス", "追尾"],
     ["로파이", "Lo-Fi", "ローファイ", "Lo-Fi"],
     ["빗소리", "Rain", "雨音", "雨聲"],
     ["시티팝", "CityPop", "シティポップ", "城市流行"],
-    ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
-    ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
-    ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
-    ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
-    ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"]
+    ["행동", "Moves", "手数", "步數"],
+    ["감속", "Brake", "ブレーキ", "減速"],
+    ["닫기", "Close", "閉じる", "關閉"],
+    ["진화", "EVO", "進化", "進化"],
+    ["최고", "Best", "ベスト", "最高"],
+    ["해안", "Coast", "海岸", "海岸"],
+    ["설산", "Snow", "雪山", "雪山"],
+    ["네온", "Neon", "ネオン", "霓虹"],
+    ["노을", "Sunset", "夕暮れ", "日落"],
+    ["쿠페", "Coupe", "クーペ", "跑車"],
+    ["회", "", "", ""]
+  ];
+  const PRE = [
+    [/총 (\d+)회 행동 \(목표 (\d+)회\)/g, "Total $1 moves (par $2)", "計 $1手 (目標 $2手)", "共 $1 步 (目標 $2 步)"]
+  ];
+  const RX = [
+
+  ];
+  const KOFIX = [
+    ["STAGE ", "스테이지 "],
+    ["Ch.", "챕터 "]
   ];
 
-  const origTextMap = new WeakMap();
+  const origMap = new WeakMap();
+  const shownMap = new WeakMap();
+  function koFix(t) {
+    let out = t;
+    for (const r of KOFIX) { if (out.indexOf(r[0]) !== -1) out = out.split(r[0]).join(r[1]); }
+    return out;
+  }
   function translateString(koText, targetLang) {
-    if (targetLang === "ko") return koText;
+    if (targetLang === "ko") return koFix(koText);
     const idx = LANGS.indexOf(targetLang);
     if (idx < 1) return koText;
     let out = koText;
-    for (const row of DICT) {
-      if (out.includes(row[0])) out = out.split(row[0]).join(row[idx]);
-    }
+    for (const rule of PRE) { out = out.replace(rule[0], rule[idx]); }
+    for (const row of DICT) { if (out.indexOf(row[0]) !== -1) out = out.split(row[0]).join(row[idx]); }
+    for (const rule of RX) { out = out.replace(rule[0], rule[idx]); }
     return out;
   }
-
+  const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
+  function processNode(node) {
+    const p = node.parentElement;
+    if (!p || SKIP_TAGS[p.tagName]) return;
+    if (p.id === "no-lang-btn") return;
+    const raw = node.nodeValue;
+    if (!raw || !raw.trim()) return;
+    let base = origMap.get(node);
+    if (base === undefined) { base = raw; origMap.set(node, base); }
+    else if (raw !== base && raw !== shownMap.get(node)) { base = raw; origMap.set(node, base); }
+    const next = translateString(base, lang);
+    if (next !== raw) { node.nodeValue = next; shownMap.set(node, next); }
+  }
+  let mo = null, applying = false, scheduled = 0;
   function applyLangToDOM() {
-    document.getElementById("no-lang-btn").textContent = LLAB[lang];
-    document.title = GTITLES[lang] + " — NotOpened";
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-    let node;
-    while ((node = walker.nextNode())) {
-      if (!node.parentElement || node.parentElement.tagName === "SCRIPT" || node.parentElement.tagName === "STYLE") continue;
-      if (node.parentElement.id === "no-lang-btn") continue;
-      const raw = node.nodeValue;
-      if (!raw || !raw.trim()) continue;
-      if (!origTextMap.has(node)) {
-        if (/[\uAC00-\uD7A3]/.test(raw)) origTextMap.set(node, raw);
-      }
-      if (origTextMap.has(node)) {
-        const koOrig = origTextMap.get(node);
-        const next = translateString(koOrig, lang);
-        if (node.nodeValue !== next) node.nodeValue = next;
-      }
-    }
+    applying = true;
+    try {
+      const lb = document.getElementById("no-lang-btn");
+      if (lb) lb.textContent = LLAB[lang];
+      document.documentElement.lang = (lang === "zh") ? "zh-Hant" : lang;
+      document.title = GTITLES[lang] + " — NotOpened";
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      const nodes = [];
+      let node;
+      while ((node = walker.nextNode())) nodes.push(node);
+      for (const n of nodes) processNode(n);
+      if (mo) mo.takeRecords();
+    } finally { applying = false; }
+  }
+  function scheduleApply() {
+    if (scheduled) return;
+    scheduled = setTimeout(() => { scheduled = 0; applyLangToDOM(); }, 60);
+  }
+  function startObserver() {
+    if (mo || typeof MutationObserver === "undefined") return;
+    mo = new MutationObserver(() => { if (!applying) scheduleApply(); });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   // 3. Viral PNG Share Card Generator
@@ -1341,15 +1424,11 @@
     const c = document.createElement("canvas");
     c.width = 1200; c.height = 750;
     const g = c.getContext("2d");
-
-    // Card background
     const bg = g.createLinearGradient(0, 0, 1200, 750);
     bg.addColorStop(0, "#0f172a");
     bg.addColorStop(1, "#1e293b");
     g.fillStyle = bg;
     g.fillRect(0, 0, 1200, 750);
-
-    // 3D snapshot frame
     if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
       g.save();
       g.beginPath();
@@ -1366,22 +1445,16 @@
       g.drawImage(srcCanvas, sx, sy, sw, sh, rx, ry, rw, rh);
       g.restore();
     }
-
-    // Bottom editorial info strip
     g.fillStyle = GACCENT;
     g.fillRect(36, 598, 10, 114);
-
     g.fillStyle = "#ffffff";
     g.font = "900 40px Inter, sans-serif";
     g.fillText(GICON + "  " + GTITLES[lang], 66, 646);
-
     g.fillStyle = "#94a3b8";
     g.font = "700 22px Inter, sans-serif";
     const dt = new Date();
     const dateStr = dt.getFullYear() + "." + String(dt.getMonth()+1).padStart(2,"0") + "." + String(dt.getDate()).padStart(2,"0");
     g.fillText("notopened.com  ·  3D Web Arcade  ·  " + dateStr, 66, 694);
-
-    // Right badge (Live Best/Score)
     const stat = getBestSummaryText();
     g.font = "900 32px Inter, sans-serif";
     const tw = g.measureText(stat).width;
@@ -1390,7 +1463,6 @@
     g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 20) : g.fillRect(bx, by, bw, bh); g.fill();
     g.fillStyle = "#ffffff";
     g.fillText(stat, bx + 28, by + 48);
-
     try {
       const url = c.toDataURL("image/png");
       const a = document.createElement("a");
@@ -1406,7 +1478,6 @@
     } catch (e) {}
   }
 
-  // Also inject a PNG Save button into any result modal's .btn-row next to share button
   function attachModalSnapBtn() {
     const shareBtn = document.querySelector('[id="btn-share"]');
     if (shareBtn && shareBtn.parentElement && !document.getElementById("no-modal-snap")) {
@@ -1414,7 +1485,7 @@
       b.id = "no-modal-snap";
       b.type = "button";
       b.className = shareBtn.className || "btn-secondary";
-      b.textContent = translateString("📸 카드 저장", lang);
+      b.textContent = "📸 카드 저장";
       b.addEventListener("click", downloadShareCard);
       shareBtn.parentElement.appendChild(b);
     }
@@ -1430,6 +1501,7 @@
   window.addEventListener("load", () => {
     attachModalSnapBtn();
     applyLangToDOM();
+    startObserver();
   });
   setTimeout(() => { attachModalSnapBtn(); applyLangToDOM(); }, 600);
 })();

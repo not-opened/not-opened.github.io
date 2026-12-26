@@ -3224,19 +3224,38 @@
 })();
 </script>
 
-
 <!-- NotOpened Global Kit (4-Lang + PNG Share Card + Daily Streak) -->
-<div id="no-kit-bar" style="position:fixed;bottom:16px;left:14px;z-index:45;display:flex;align-items:center;gap:6px;">
-  <a href="./index.html" id="no-home-btn" title="NotOpened 3D Arcade" style="height:34px;padding:0 11px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 12px/34px Inter,sans-serif;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.16);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;">← 아케이드</a>
-  <button id="no-lang-btn" type="button" title="Language / 언어" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">🌐 KO</button>
-  <button id="no-snap-btn" type="button" title="Save Share Card PNG" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">📸 카드</button>
+<style id="no-kit-style">
+  :root { --no-kit-h: 50px; }
+  #no-kit-bar { position: fixed; left: 0; right: 0; bottom: 0; top: auto; transform: none; z-index: 25;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+  #no-kit-bar > * { pointer-events: auto; }
+  #no-kit-bar > *:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .hud-bottom { bottom: calc(12px + var(--no-kit-h)); }
+  #hint-bar { bottom: calc(64px + var(--no-kit-h)); }
+  #power-pill { bottom: calc(102px + var(--no-kit-h)); }
+  @media (max-width: 540px) {
+    #hint-bar { bottom: calc(56px + var(--no-kit-h)); }
+    .hud-top { gap: 6px; }
+    .hud-card { flex: 1 1 auto; min-width: 0; max-width: none; flex-wrap: wrap; row-gap: 4px; }
+    .brand-col { flex: 1 1 100%; }
+    .hole-sub { white-space: nowrap; overflow: visible; text-overflow: clip; }
+    .score-group { flex: 1 1 100%; justify-content: space-between; }
+    .stat-pill { flex: 1 1 0; }
+  }
+</style>
+<div id="no-kit-bar">
+  <a href="./index.html" id="no-home-btn" title="NotOpened 3D Arcade" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 11px;font:800 12px/32px Inter,sans-serif;">← 아케이드</a>
+  <button id="no-lang-btn" type="button" title="Language / 언어" aria-label="Language" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">🌐 KO</button>
+  <button id="no-snap-btn" type="button" title="Save Share Card PNG" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">📸 카드</button>
 </div>
 <script>
 (() => {
   const GID = "golf";
   const GICON = "⛳";
   const GACCENT = "#10b981";
-  const GTITLES = {'ko': '3D 파스텔 미니골프', 'en': '3D Pastel Mini Golf', 'ja': '3D パステルミニゴルフ', 'zh': '3D 粉彩迷你高爾夫'};
+  const GTITLES = {"ko": "3D 파스텔 미니골프", "en": "3D Pastel Mini Golf", "ja": "3D パステルミニゴルフ", "zh": "3D 粉彩迷你高爾夫"};
   const LANGS = ["ko", "en", "ja", "zh"];
   const LLAB = { ko: "🌐 KO", en: "🌐 EN", ja: "🌐 JA", zh: "🌐 繁體" };
 
@@ -3260,94 +3279,248 @@
     } catch (e) {}
   })();
 
-  // 2. 4-Language Live Dictionary Translator
-  function detectLang() {
-    try {
-      const saved = localStorage.getItem("notopened_lang");
-      if (LANGS.includes(saved)) return saved;
-    } catch (e) {}
-    const nav = (navigator.language || "ko").toLowerCase();
-    if (nav.startsWith("ko")) return "ko";
-    if (nav.startsWith("ja")) return "ja";
-    if (nav.startsWith("zh")) return "zh";
-    return "en";
+  // 2. 4-Language Live Translator (default KO — pages are Korean; only an explicit saved choice switches)
+  function savedLang() {
+    try { const s = localStorage.getItem("notopened_lang"); if (LANGS.includes(s)) return s; } catch (e) {}
+    return "ko";
   }
-  let lang = detectLang();
+  let lang = savedLang();
 
   const DICT = [
-    ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
-    ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
-    ["📸 카드 저장", "📸 Save Card", "📸 カード保存", "📸 儲存卡片"],
+    ["매일 KST 자정에 완전히 새로운 파스텔 섬이 생성됩니다. 5개의 색깔 깃발을", "Every KST midnight a brand-new pastel island is generated. Clear all 5 colored flags in", "毎日KSTの深夜0時に全く新しいパステル島が生成されます。5色のフラッグを", "每天 KST 午夜都會生成全新的粉彩島。將 5 面彩色旗"],
+    ["뒤로 드래그해서 퍼팅 · 깃발 5개를 원하는 순서로 공략하세요", "Drag back to putt · Clear the 5 flags in any order", "後ろにドラッグしてパット · 5つのフラッグを好きな順で攻略", "向後拖曳推桿 · 依任意順序攻略 5 面旗"],
+    ["중앙 다이아몬드 블록의 좌·우 어느 쪽으로 우회할지 선택하세요", "Choose whether to go left or right around the central diamond block", "中央のダイヤブロックを左から回るか右から回るか選びましょう", "選擇從中央鑽石方塊的左側或右側繞行"],
+    ["보라색 포털로 들어가면 막힌 벽 너머 그린으로 순간이동합니다!", "Enter the purple portal to teleport beyond the wall onto the green!", "紫のポータルに入ると壁の向こうのグリーンへワープします！", "進入紫色傳送門，就會傳送到牆後的果嶺！"],
+    ["물길 사이 좁은 S자 페어웨이에서 정확한 힘 조절이 승부입니다", "Precise power control wins on the narrow S-shaped fairway between water lanes", "水路の間の狭いS字フェアウェイでは、正確な力加減が勝負です", "在水道間的窄 S 形球道上，精準控力決定勝負"],
+    ["8각형 아레나에서 빙판 + 범퍼 콤보로 시원하게 튕겨 넣으세요", "In the octagonal arena, combine ice and bumpers for a satisfying bounce-in", "八角形アリーナで氷＋バンパーのコンボで気持ちよく弾き入れましょう", "在八邊形競技場中，用冰面 + 緩衝塊連招痛快彈入"],
+    ["30홀 월드 투어의 대미를 장식하는 올스타 파스텔 마스터 코스", "The all-star pastel master course that crowns the 30-hole World Tour", "30ホールのワールドツアーを締めくくるオールスターパステルマスターコース", "為 30 洞世界巡迴畫下句點的明星粉彩大師球場"],
+    ["왼쪽·오른쪽 두 포털 중 그린에 더 유리한 출구를 찾아보세요", "Pick whichever portal — left or right — gives the better line to the green", "左右2つのポータルのうち、グリーンに有利な出口を探しましょう", "在左右兩個傳送門中，找出對果嶺更有利的出口"],
+    ["에메랄드 라군 위의 좁은 다리를 건너 섬 그린에 안착하세요", "Cross the narrow bridge over the emerald lagoon to the island green", "エメラルドのラグーンの上の細い橋を渡って島グリーンへ", "跨過翡翠潟湖上的窄橋，登上島嶼果嶺"],
+    ["S자 커브와 측면 경사가 어우러진 챕터 1의 테크니컬 코스", "Chapter 1's technical hole with S-curves and side slopes", "S字カーブと側面の傾斜が織りなすチャプター1のテクニカルコース", "S 彎與側坡交織的第 1 章技巧洞"],
+    ["엇갈려 움직이는 3중 슬라이딩 게이트를 한 번에 통과하세요", "Pass all three staggered sliding gates in one go", "すれ違うように動く3重スライディングゲートを一気に通過しましょう", "一口氣通過交錯移動的三重滑動閘門"],
+    ["포털로 나온 속도를 그대로 살려 45° 벽에 튕겨 넣으세요", "Keep the speed from the portal and bounce off the 45° wall", "ポータルから出た勢いをそのままに45°の壁に当てましょう", "保留傳送門送出的速度，撞向 45° 牆面"],
+    ["미끄러운 빙판 위에서는 평소보다 훨씬 부드럽게 퍼팅하세요", "On slippery ice, putt much more gently than usual", "滑りやすい氷の上ではいつもよりずっとやさしくパットしましょう", "在濕滑的冰面上，推桿要比平時輕柔得多"],
+    ["부스트 → 회전바 → 슬라이딩 게이트를 연달아 돌파하세요", "Chain through boost → spinning bar → sliding gate", "ブースト → 回転バー → スライディングゲートを連続で突破しましょう", "連續突破加速 → 旋轉桿 → 滑動閘門"],
+    ["언덕 정상에서 부드러운 내리막 경사로 그린에 안착하세요", "Glide down the gentle slope from the hilltop onto the green", "丘の頂上からなだらかな下り坂でグリーンに乗せましょう", "從山頂沿平緩下坡滑上果嶺"],
+    ["통통 튀는 파스텔 범퍼 사이로 정교한 각도를 찾아보세요", "Find the precise angle between the bouncy pastel bumpers", "弾むパステルバンパーの間で精密な角度を見つけましょう", "在彈跳的粉彩緩衝塊之間找出精準角度"],
+    ["모래 벙커 지대를 피해 좁은 페어웨이 라인을 지켜내세요", "Stay on the narrow fairway line to avoid the sand bunkers", "砂のバンカー地帯を避けて狭いフェアウェイラインを守りましょう", "避開沙坑區，守住狹窄的球道線"],
+    ["움직이는 게이트 타이밍을 맞춰 부스트 패드로 질주하세요", "Time the moving gate and dash over the boost pad", "動くゲートのタイミングを合わせてブーストパッドで疾走しましょう", "抓準移動閘門的時機，衝過加速板"],
+    ["포털 → 빙판 → 슬라이딩 게이트까지 챕터 2 피날레!", "Portal → ice → sliding gate: the Chapter 2 finale!", "ポータル → 氷 → スライディングゲートまで、チャプター2のフィナーレ！", "傳送門 → 冰面 → 滑動閘門，第 2 章終章！"],
+    ["L자 코너의 45° 리플렉터를 노려 원샷에 접근하세요", "Aim for the 45° reflector at the L corner to set up a one-putt", "L字コーナーの45°リフレクターを狙ってワンパットに近づけましょう", "瞄準 L 形轉角的 45° 反射板，一桿逼近果嶺"],
+    ["경사·범퍼·워터 해저드가 총출동하는 챕터 1 보스 홀", "Chapter 1 boss hole featuring slopes, bumpers and water hazards", "傾斜・バンパー・ウォーターハザードが総出演するチャプター1のボスホール", "斜坡、緩衝塊與水池齊聚的第 1 章首領洞"],
+    ["부스트 패드와 빙판이 만나 초고속 뱅크샷이 펼쳐집니다", "Boost pad meets ice for a high-speed bank shot", "ブーストパッドと氷が重なり、超高速バンクショットが広がります", "加速板遇上冰面，展開超高速反射球"],
+    ["부스트로 발사해 범퍼 군단을 뚫고 홀인원을 노려보세요", "Launch with boost, blast through the bumper squad and go for a hole in one", "ブーストで発射し、バンパー軍団を抜けてホールインワンを狙いましょう", "用加速發射，穿過緩衝塊大軍，挑戰一桿進洞"],
+    ["양쪽 움직이는 게이트와 중앙 해자 사이를 돌파하세요", "Break through between the moving gates and the central moat", "両側の動くゲートと中央の堀の間を突破しましょう", "突破兩側移動閘門與中央護城河之間"],
+    ["반대 방향으로 도는 2개의 회전바 리듬을 읽어보세요", "Read the rhythm of the two bars spinning in opposite directions", "逆方向に回る2本の回転バーのリズムを読みましょう", "讀懂兩根反向旋轉橫桿的節奏"],
+    ["물 위의 좁은 통로와 회전바를 넘어 반대편 섬으로!", "Cross the narrow water path and spinning bar to the far island!", "水の上の細い通路と回転バーを越えて反対側の島へ！", "越過水面上的窄道與旋轉桿，前往對岸的島！"],
+    ["세 개의 풍차가 삼각형으로 맞물린 정밀 타이밍 코스", "A precision-timing hole where three windmills mesh in a triangle", "3つの風車が三角形に噛み合う精密タイミングコース", "三座風車呈三角形咬合的精密時機洞"],
+    ["매일 새 5-깃발 섬 + 수작업 30홀 월드 투어", "A new 5-flag island every day + a hand-crafted 30-hole World Tour", "毎日新しい5フラッグ島 ＋ 手作り30ホールのワールドツアー", "每天全新 5 旗島 + 手工 30 洞世界巡迴"],
+    ["45° 뱅크 코너와 중앙 범퍼가 반기는 오프닝 홀", "Opening hole with 45° bank corners and a central bumper", "45°バンクコーナーと中央バンパーが迎えるオープニングホール", "以 45° 反彈轉角與中央緩衝塊迎賓的開場洞"],
+    ["3단 지그재그 벽을 부드러운 뱅크샷으로 통과하세요", "Thread the 3-step zigzag walls with soft bank shots", "3段ジグザグの壁をやわらかなバンクショットで抜けましょう", "以柔和的反射球穿過 3 段鋸齒牆"],
+    ["중앙에서 회전하는 풍차 날개 사이를 꿰뚫어 보세요", "Shoot between the windmill blades spinning at the center", "中央で回転する風車の羽根の間を抜きましょう", "穿透中央旋轉的風車葉片之間"],
+    ["오르막 경사 뒤에 빙판과 워터 해저드가 기다립니다", "Beyond the uphill slope, ice and water hazards await", "上り坂の先には氷とウォーターハザードが待っています", "上坡之後，等著你的是冰面與水池"],
+    ["세 개의 떠 있는 섬을 두 번의 워프로 건너뛰세요", "Skip across three floating islands with two warps", "3つの浮かぶ島を2回のワープで渡りましょう", "用兩次傳送跳過三座漂浮島嶼"],
+    ["💧 워터 해저드! (+1타 페널티)", "💧 Water hazard! (+1 stroke penalty)", "💧 ウォーターハザード！(+1打ペナルティ)", "💧 落水！(+1 桿罰則)"],
+    ["최소 타수로 모두 공략해 보세요!", "as few strokes as possible!", "最少打数で攻略してみましょう！", "以最少桿數全部攻略吧！"],
+    ["📋 스코어카드가 복사되었습니다!", "📋 Scorecard copied!", "📋 スコアカードをコピーしました！", "📋 已複製計分卡！"],
+    ["Ch.3 마스터 (21-30)", "Ch.3 Master (21-30)", "Ch.3 マスター (21-30)", "Ch.3 大師 (21-30)"],
+    ["🎥 드래그로 카메라 회전 모드", "🎥 Drag to rotate camera", "🎥 ドラッグでカメラ回転モード", "🎥 拖曳旋轉鏡頭模式"],
     ["과일 떨어뜨리기 (Space)", "Drop Fruit (Space)", "フルーツを落とす (Space)", "投下水果 (Space)"],
+    ["Ch.2 기믹 (11-20)", "Ch.2 Gimmick (11-20)", "Ch.2 ギミック (11-20)", "Ch.2 機關 (11-20)"],
+    ["Ch.1 밸리 (1-10)", "Ch.1 Valley (1-10)", "Ch.1 バレー (1-10)", "Ch.1 山谷 (1-10)"],
+    ["🏝️ 데일리 5-깃발 섬", "🏝️ Daily 5-Flag Island", "🏝️ デイリー5フラッグ島", "🏝️ 每日 5 旗島"],
+    ["처음부터 다시 시작합니다", "Restarting from the beginning", "最初からやり直します", "從頭開始"],
+    ["⛳ 드래그로 퍼팅 모드", "⛳ Drag to putt mode", "⛳ ドラッグでパットモード", "⛳ 拖曳推桿模式"],
     ["⚙️ 다리 회전 (R)", "⚙️ Rotate Bridge (R)", "⚙️ 橋を回転 (R)", "⚙️ 旋轉橋樑 (R)"],
-    ["📋 스테이지", "📋 Stages", "📋 ステージ", "📋 關卡"],
-    ["🏁 서킷", "🏁 Circuits", "🏁 サーキット", "🏁 賽道"],
-    ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
-    ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
-    ["감속", "Brake", "ブレーキ", "減速"],
-    ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
-    ["↺ 다시 도전", "↺ Play Again", "↺ もう一度", "↺ 再次挑戰"],
+    ["5개 깃발 자유 공략", "5-Flag Free Run", "5フラッグ自由攻略", "5 旗自由攻略"],
+    ["🏆 월드 투어 30홀", "🏆 World Tour 30 Holes", "🏆 ワールドツアー30ホール", "🏆 世界巡迴 30 洞"],
+    ["그랜드 마스터 피날레", "Grand Master Finale", "グランドマスターフィナーレ", "大師總決賽"],
+    ["5-깃발 자유 공략", "5-Flag Free Run", "5フラッグ自由攻略", "5 旗自由攻略"],
+    ["모드 & 코스 선택", "Mode & Course Select", "モード＆コース選択", "模式 & 球場選擇"],
+    ["↺ 기록 갱신 도전", "↺ Beat Your Record", "↺ 記録更新に挑戦", "↺ 挑戰刷新紀錄"],
     ["↺ 고스트와 재도전", "↺ Race Ghost Again", "↺ ゴーストと再戦", "↺ 再戰幽靈車"],
+    ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
+    ["오늘의 파스텔 섬", "Today's Pastel Island", "今日のパステル島", "今日粉彩島"],
+    ["오늘의 데일리 섬", "Today's Daily Island", "今日のデイリー島", "今日每日島"],
+    ["오늘의 섬 플레이", "Play Today's Island", "今日の島をプレイ", "玩今日島"],
+    ["🥉 브론즈 메달!", "🥉 Bronze Medal!", "🥉 ブロンズメダル！", "🥉 銅牌！"],
+    ["다이아몬드 캐니언", "Diamond Canyon", "ダイヤモンドキャニオン", "鑽石峽谷"],
+    ["글래스 아이스링크", "Glass Ice Rink", "グラスアイスリンク", "玻璃溜冰場"],
+    ["네온 뱅크 아레나", "Neon Bank Arena", "ネオンバンクアリーナ", "霓虹反射競技場"],
+    ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
+    ["5개 깃발 완주", "5 flags cleared", "5フラッグ完走", "5 旗完賽"],
+    ["원하는 순서대로", "any order you like", "好きな順番で", "依任意順序"],
+    ["🥇 골드 메달!", "🥇 Gold Medal!", "🥇 ゴールドメダル！", "🥇 金牌！"],
+    ["🥈 실버 메달!", "🥈 Silver Medal!", "🥈 シルバーメダル！", "🥈 銀牌！"],
+    ["🏝️ 섬 완주!", "🏝️ Island Complete!", "🏝️ 島を制覇！", "🏝️ 島嶼完成！"],
+    ["스파이럴 테라스", "Spiral Terrace", "スパイラルテラス", "螺旋露台"],
+    ["슬라이딩 게이트", "Sliding Gate", "スライディングゲート", "滑動閘門"],
+    ["워프 포털 입문", "Warp Portal 101", "ワープポータル入門", "傳送門入門"],
+    ["트와일라잇 아치", "Twilight Arch", "トワイライトアーチ", "暮光拱門"],
+    ["트윈 포털 선택", "Twin Portal Choice", "ツインポータル選択", "雙傳送門抉擇"],
+    ["핀볼 익스프레스", "Pinball Express", "ピンボールエクスプレス", "彈珠特快"],
+    ["미러 포털 뱅크", "Mirror Portal Bank", "ミラーポータルバンク", "鏡面傳送門反射"],
+    ["스카이 가운틀릿", "Sky Gauntlet", "スカイガントレット", "天空試煉"],
+    ["랜덤 연습 섬", "Random Practice Island", "ランダム練習島", "隨機練習島"],
+    ["랜덤 섬 연습", "Random Island Practice", "ランダム島練習", "隨機島練習"],
+    ["파 (PAR)", "Par (PAR)", "パー (PAR)", "標準桿 (PAR)"],
+    ["보기 (+1)", "Bogey (+1)", "ボギー (+1)", "柏忌 (+1)"],
+    ["↺ 다시 치기", "↺ Play Again", "↺ もう一度打つ", "↺ 再打一次"],
+    ["파스텔 브리지", "Pastel Bridge", "パステルブリッジ", "粉彩橋"],
+    ["라군 아일랜드", "Lagoon Island", "ラグーンアイランド", "潟湖島"],
+    ["지그재그 가든", "Zigzag Garden", "ジグザグガーデン", "鋸齒花園"],
+    ["아이스 부스터", "Ice Booster", "アイスブースター", "冰面加速器"],
+    ["프로펠러 라군", "Propeller Lagoon", "プロペララグーン", "螺旋槳潟湖"],
+    ["기믹 페스티벌", "Gimmick Festival", "ギミックフェスティバル", "機關嘉年華"],
+    ["크로스 게이트", "Cross Gate", "クロスゲート", "交叉閘門"],
+    ["트리플 윈드밀", "Triple Windmill", "トリプルウィンドミル", "三重風車"],
+    ["아일랜드 호핑", "Island Hopping", "アイランドホッピング", "跳島"],
+    ["라군 스네이크", "Lagoon Snake", "ラグーンスネーク", "潟湖蛇道"],
+    ["📸 카드 저장", "📸 Save Card", "📸 カード保存", "📸 儲存卡片"],
+    ["↺ 다시 도전", "↺ Play Again", "↺ もう一度", "↺ 再次挑戰"],
     ["📋 결과 복사", "📋 Copy Result", "📋 結果をコピー", "📋 複製成績"],
     ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
-    ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
-    ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
     ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
-    ["닫기", "Close", "閉じる", "關閉"],
-    ["진화", "EVO", "進化", "進化"],
-    ["흔들기", "Shake", "シェイク", "搖晃"],
-    ["최고", "Best", "ベスト", "最高"],
-    ["행동", "Moves", "手数", "步數"],
+    ["⛳ 미니골프", "⛳ Mini Golf", "⛳ ミニゴルフ", "⛳ 迷你高爾夫"],
+    ["라운드 완료", "Round Complete", "ラウンド完了", "回合結束"],
+    ["🥇 ≤12타", "🥇 ≤12 strokes", "🥇 ≤12打", "🥇 ≤12 桿"],
+    ["🥈 ≤15타", "🥈 ≤15 strokes", "🥈 ≤15打", "🥈 ≤15 桿"],
+    ["🥉 ≤18타", "🥉 ≤18 strokes", "🥉 ≤18打", "🥉 ≤18 桿"],
+    ["타로 클리어", " strokes · cleared", "打でクリア", " 桿通關"],
+    ["트윈 뱅크샷", "Twin Bank Shot", "ツインバンクショット", "雙重反射球"],
+    ["밸리 피날레", "Valley Finale", "バレーフィナーレ", "山谷終章"],
+    ["파스텔 풍차", "Pastel Windmill", "パステル風車", "粉彩風車"],
+    ["더블 스피너", "Double Spinner", "ダブルスピナー", "雙旋轉桿"],
+    ["프로즌 릿지", "Frozen Ridge", "フローズンリッジ", "冰封山脊"],
+    ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
+    ["📋 스테이지", "📋 Stages", "📋 ステージ", "📋 關卡"],
+    ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
     ["넘침 주의!", "Overflow Warning!", "あふれ注意！", "注意溢出！"],
-    ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
-    ["해안", "Coast", "海岸", "海岸"],
-    ["설산", "Snow", "雪山", "雪山"],
-    ["네온", "Neon", "ネオン", "霓虹"],
-    ["노을", "Sunset", "夕暮れ", "日落"],
-    ["쿠페", "Coupe", "クーペ", "跑車"],
+    ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
+    ["모드·코스", "Mode·Course", "モード·コース", "模式·球場"],
+    ["이글! 🦅", "Eagle! 🦅", "イーグル！🦅", "老鷹球！🦅"],
+    ["버디! 🐦", "Birdie! 🐦", "バーディー！🐦", "小鳥球！🐦"],
+    ["🎲 새 섬", "🎲 New Island", "🎲 新しい島", "🎲 新島嶼"],
+    ["오늘 최고", "Today's Best", "今日のベスト", "今日最佳"],
+    ["연속 출석", "Streak", "連続出席", "連續出席"],
+    ["타 완주!", " strokes — finished!", "打で完走！", " 桿完賽！"],
+    ["월드 투어", "World Tour", "ワールドツアー", "世界巡迴"],
+    ["선셋 램프", "Sunset Ramp", "サンセットランプ", "日落坡道"],
+    ["코랄 핀볼", "Coral Pinball", "コーラルピンボール", "珊瑚彈珠台"],
+    ["샌드 듄즈", "Sand Dunes", "サンドデューン", "沙丘"],
+    ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
+    ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
+    ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
+    ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"],
+    ["랜덤 섬", "Random Island", "ランダム島", "隨機島"],
+    ["연습 섬", "Practice Island", "練習島", "練習島"],
+    ["홀인원!", "Hole in One!", "ホールインワン！", "一桿進洞！"],
+    ["다음 홀", "Next Hole", "次のホール", "下一洞"],
+    ["클리어!", "Cleared!", "クリア！", "通關！"],
+    ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
+    ["🏁 서킷", "🏁 Circuits", "🏁 サーキット", "🏁 賽道"],
+    ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
+    ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
+    ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
+    ["데일리", "Daily", "デイリー", "每日"],
+    ["완료!", "Complete!", "クリア！", "完成！"],
+    [" 오버", " Over", " オーバー", " 超標"],
+    ["미도전", "Not played", "未挑戦", "未挑戰"],
+    ["흔들기", "Shake", "シェイク", "搖晃"],
     ["캠퍼밴", "Van", "バン", "露營車"],
     ["체이스", "Chase", "チェイス", "追尾"],
     ["로파이", "Lo-Fi", "ローファイ", "Lo-Fi"],
     ["빗소리", "Rain", "雨音", "雨聲"],
     ["시티팝", "CityPop", "シティポップ", "城市流行"],
-    ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
-    ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
-    ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
-    ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
-    ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"]
+    ["골드", "Gold", "ゴールド", "金牌"],
+    ["목표", "Target", "目標", "目標"],
+    ["타수", "Strokes", "打数", "桿數"],
+    ["깃발", "Flags", "フラッグ", "旗子"],
+    ["파워", "Power", "パワー", "力道"],
+    ["회전", "Rotate", "回転", "旋轉"],
+    ["탑뷰", "Top View", "俯瞰", "俯視"],
+    ["리셋", "Reset", "リセット", "重來"],
+    ["야간", "Night", "夜", "夜晚"],
+    ["홀 ", "Hole ", "ホール ", "第 "],
+    ["총 ", "Total ", "計 ", "共 "],
+    ["감속", "Brake", "ブレーキ", "減速"],
+    ["닫기", "Close", "閉じる", "關閉"],
+    ["진화", "EVO", "進化", "進化"],
+    ["최고", "Best", "ベスト", "最高"],
+    ["행동", "Moves", "手数", "步數"],
+    ["해안", "Coast", "海岸", "海岸"],
+    ["설산", "Snow", "雪山", "雪山"],
+    ["네온", "Neon", "ネオン", "霓虹"],
+    ["노을", "Sunset", "夕暮れ", "日落"],
+    ["쿠페", "Coupe", "クーペ", "跑車"],
+    ["낮", "Day", "昼", "日間"],
+    ["타", " strokes", "打", "桿"],
+    ["일", " days", "日", " 天"]
+  ];
+  const PRE = [
+
+  ];
+  const RX = [
+
+  ];
+  const KOFIX = [
+
   ];
 
-  const origTextMap = new WeakMap();
+  const origMap = new WeakMap();
+  const shownMap = new WeakMap();
+  function koFix(t) {
+    let out = t;
+    for (const r of KOFIX) { if (out.indexOf(r[0]) !== -1) out = out.split(r[0]).join(r[1]); }
+    return out;
+  }
   function translateString(koText, targetLang) {
-    if (targetLang === "ko") return koText;
+    if (targetLang === "ko") return koFix(koText);
     const idx = LANGS.indexOf(targetLang);
     if (idx < 1) return koText;
     let out = koText;
-    for (const row of DICT) {
-      if (out.includes(row[0])) out = out.split(row[0]).join(row[idx]);
-    }
+    for (const rule of PRE) { out = out.replace(rule[0], rule[idx]); }
+    for (const row of DICT) { if (out.indexOf(row[0]) !== -1) out = out.split(row[0]).join(row[idx]); }
+    for (const rule of RX) { out = out.replace(rule[0], rule[idx]); }
     return out;
   }
-
+  const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
+  function processNode(node) {
+    const p = node.parentElement;
+    if (!p || SKIP_TAGS[p.tagName]) return;
+    if (p.id === "no-lang-btn") return;
+    const raw = node.nodeValue;
+    if (!raw || !raw.trim()) return;
+    let base = origMap.get(node);
+    if (base === undefined) { base = raw; origMap.set(node, base); }
+    else if (raw !== base && raw !== shownMap.get(node)) { base = raw; origMap.set(node, base); }
+    const next = translateString(base, lang);
+    if (next !== raw) { node.nodeValue = next; shownMap.set(node, next); }
+  }
+  let mo = null, applying = false, scheduled = 0;
   function applyLangToDOM() {
-    document.getElementById("no-lang-btn").textContent = LLAB[lang];
-    document.title = GTITLES[lang] + " — NotOpened";
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-    let node;
-    while ((node = walker.nextNode())) {
-      if (!node.parentElement || node.parentElement.tagName === "SCRIPT" || node.parentElement.tagName === "STYLE") continue;
-      if (node.parentElement.id === "no-lang-btn") continue;
-      const raw = node.nodeValue;
-      if (!raw || !raw.trim()) continue;
-      if (!origTextMap.has(node)) {
-        if (/[\uAC00-\uD7A3]/.test(raw)) origTextMap.set(node, raw);
-      }
-      if (origTextMap.has(node)) {
-        const koOrig = origTextMap.get(node);
-        const next = translateString(koOrig, lang);
-        if (node.nodeValue !== next) node.nodeValue = next;
-      }
-    }
+    applying = true;
+    try {
+      const lb = document.getElementById("no-lang-btn");
+      if (lb) lb.textContent = LLAB[lang];
+      document.documentElement.lang = (lang === "zh") ? "zh-Hant" : lang;
+      document.title = GTITLES[lang] + " — NotOpened";
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      const nodes = [];
+      let node;
+      while ((node = walker.nextNode())) nodes.push(node);
+      for (const n of nodes) processNode(n);
+      if (mo) mo.takeRecords();
+    } finally { applying = false; }
+  }
+  function scheduleApply() {
+    if (scheduled) return;
+    scheduled = setTimeout(() => { scheduled = 0; applyLangToDOM(); }, 60);
+  }
+  function startObserver() {
+    if (mo || typeof MutationObserver === "undefined") return;
+    mo = new MutationObserver(() => { if (!applying) scheduleApply(); });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   // 3. Viral PNG Share Card Generator
@@ -3368,15 +3541,11 @@
     const c = document.createElement("canvas");
     c.width = 1200; c.height = 750;
     const g = c.getContext("2d");
-
-    // Card background
     const bg = g.createLinearGradient(0, 0, 1200, 750);
     bg.addColorStop(0, "#0f172a");
     bg.addColorStop(1, "#1e293b");
     g.fillStyle = bg;
     g.fillRect(0, 0, 1200, 750);
-
-    // 3D snapshot frame
     if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
       g.save();
       g.beginPath();
@@ -3393,22 +3562,16 @@
       g.drawImage(srcCanvas, sx, sy, sw, sh, rx, ry, rw, rh);
       g.restore();
     }
-
-    // Bottom editorial info strip
     g.fillStyle = GACCENT;
     g.fillRect(36, 598, 10, 114);
-
     g.fillStyle = "#ffffff";
     g.font = "900 40px Inter, sans-serif";
     g.fillText(GICON + "  " + GTITLES[lang], 66, 646);
-
     g.fillStyle = "#94a3b8";
     g.font = "700 22px Inter, sans-serif";
     const dt = new Date();
     const dateStr = dt.getFullYear() + "." + String(dt.getMonth()+1).padStart(2,"0") + "." + String(dt.getDate()).padStart(2,"0");
     g.fillText("notopened.com  ·  3D Web Arcade  ·  " + dateStr, 66, 694);
-
-    // Right badge (Live Best/Score)
     const stat = getBestSummaryText();
     g.font = "900 32px Inter, sans-serif";
     const tw = g.measureText(stat).width;
@@ -3417,7 +3580,6 @@
     g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 20) : g.fillRect(bx, by, bw, bh); g.fill();
     g.fillStyle = "#ffffff";
     g.fillText(stat, bx + 28, by + 48);
-
     try {
       const url = c.toDataURL("image/png");
       const a = document.createElement("a");
@@ -3433,7 +3595,6 @@
     } catch (e) {}
   }
 
-  // Also inject a PNG Save button into any result modal's .btn-row next to share button
   function attachModalSnapBtn() {
     const shareBtn = document.querySelector('[id="btn-share"]');
     if (shareBtn && shareBtn.parentElement && !document.getElementById("no-modal-snap")) {
@@ -3441,7 +3602,7 @@
       b.id = "no-modal-snap";
       b.type = "button";
       b.className = shareBtn.className || "btn-secondary";
-      b.textContent = translateString("📸 카드 저장", lang);
+      b.textContent = "📸 카드 저장";
       b.addEventListener("click", downloadShareCard);
       shareBtn.parentElement.appendChild(b);
     }
@@ -3457,6 +3618,7 @@
   window.addEventListener("load", () => {
     attachModalSnapBtn();
     applyLangToDOM();
+    startObserver();
   });
   setTimeout(() => { attachModalSnapBtn(); applyLangToDOM(); }, 600);
 })();
