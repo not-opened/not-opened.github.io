@@ -1209,7 +1209,7 @@
   document.getElementById('btn-share').onclick = () => {
     const z = getZoneForFloor(floorCount);
     const modeStr = gameMode === 'daily' ? `데일리 #${KST.dayNum}` : (gameMode === 'rush' ? '20층 타임러시' : '무한 클라임');
-    const txt = `🧱 NotOpened 3D 스태킹 (${modeStr})\n${z.label} · ${floorCount}층 (${floorCount * 3}m) · 최대 콤보 ${maxCombo} ✨\nnotopened.com`;
+    const txt = `🧱 NotOpened 3D 스태킹 (${modeStr})\n${z.label} · ${floorCount}층 (${floorCount * 3}m) · 최대 콤보 ${maxCombo} ✨\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com'}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => showToast('📋 타워 기록이 복사되었습니다!')).catch(() => fallbackCopy(txt));
     } else fallbackCopy(txt);

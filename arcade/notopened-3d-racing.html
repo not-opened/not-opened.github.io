@@ -1015,7 +1015,7 @@
   document.getElementById('btn-share').onclick = () => {
     const tr = activeTrack;
     const m = raceTime <= tr.gold ? '🥇' : (raceTime <= tr.silver ? '🥈' : '🥉');
-    const txt = `🏎️ NotOpened 3D 타임어택 — ${tr.name}\n⏱️ 3랩 기록: ${fmtTime(raceTime)} ${m}\nnotopened.com`;
+    const txt = `🏎️ NotOpened 3D 타임어택 — ${tr.name}\n⏱️ 3랩 기록: ${fmtTime(raceTime)} ${m}\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com'}`;
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast('📋 기록이 복사되었습니다!'));
   };
   document.getElementById('btn-daily').onclick = () => startDailyTrack();

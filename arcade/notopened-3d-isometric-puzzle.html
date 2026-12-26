@@ -1400,7 +1400,7 @@
       : (playMode === 'endless'
         ? `무한 랜덤 #${endlessRound} 클리어!`
         : `STAGE ${curLvlIdx + 1}/${LEVELS.length} 클리어! (누적 ★${totalStars}/${LEVELS.length * 3})`);
-    const txt = `🏛️ NotOpened 3D 모뉴먼트 퍼즐 Ultimate\n${tag} · ${moves}회 행동\nhttps://notopened.com`;
+    const txt = `🏛️ NotOpened 3D 모뉴먼트 퍼즐 Ultimate\n${tag} · ${moves}회 행동\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com'}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => showToast('📋 결과를 복사했습니다!')).catch(() => fallbackCopy(txt));
     } else fallbackCopy(txt);

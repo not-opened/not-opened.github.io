@@ -1023,7 +1023,7 @@ function cyInit(){
   document.getElementById("cyShareBtn").addEventListener("click", ()=>{
     const p = DB.chengyu[cy.idx];
     const rows = cy.guesses.map(g=>cyEvaluate(g,p.word).map(s=>s==="correct"?"🟩":s==="present"?"🟨":"⬜").join("")).join("\n");
-    copyText(`NotOpened 成語猜猜 #${p.id} (${cy.won?cy.guesses.length:"X"}/6)\n${rows}\nhttps://notopened.com/zh-hant/daily-games/`);
+    copyText(`NotOpened 成語猜猜 #${p.id} (${cy.won?cy.guesses.length:"X"}/6)\n${rows}\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/zh-hant/daily-games/'}`);
   });
   cyRender();
 }
@@ -1148,7 +1148,7 @@ function crInit(){
   document.getElementById("crShareBtn").addEventListener("click", ()=>{
     const p = DB.cross[cr.idx];
     const dots = "✖️".repeat(cr.wrong.length) + "💮";
-    copyText(`NotOpened 成語十字 #${p.id}\n${dots}（失誤${cr.wrong.length}次${cr.hintUsed?"・使用提示":""}）\nhttps://notopened.com/zh-hant/daily-games/`);
+    copyText(`NotOpened 成語十字 #${p.id}\n${dots}（失誤${cr.wrong.length}次${cr.hintUsed?"・使用提示":""}）\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/zh-hant/daily-games/'}`);
   });
   crRender();
 }
@@ -1299,7 +1299,7 @@ function cgInit(){
     const p = DB.connections[cg.idx];
     const em = ["🟨","🟩","🟦","🟪"];
     const rows = cg.history.map(r=>r.map(l=>em[l]).join("")).join("\n");
-    copyText(`NotOpened 中文關聯分組 #${p.id}「${p.title}」\n${rows}\nhttps://notopened.com/zh-hant/daily-games/`);
+    copyText(`NotOpened 中文關聯分組 #${p.id}「${p.title}」\n${rows}\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/zh-hant/daily-games/'}`);
   });
 }
 
@@ -1566,7 +1566,7 @@ function chInit(){
   });
   document.getElementById("chShareBtn").addEventListener("click", ()=>{
     const p = chCur();
-    copyText(`NotOpened 每日將殺 ${p.title}\n♟️ 將殺成功！（嘗試${Math.max(1,ch.attempts)}次）\nhttps://notopened.com/zh-hant/daily-games/`);
+    copyText(`NotOpened 每日將殺 ${p.title}\n♟️ 將殺成功！（嘗試${Math.max(1,ch.attempts)}次）\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/zh-hant/daily-games/'}`);
   });
 }
 
@@ -1665,7 +1665,7 @@ function suInit(){
   });
   document.getElementById("suShareBtn").addEventListener("click", ()=>{
     const p = DB.sudoku[su.idx];
-    copyText(`NotOpened 迷你數獨 #${p.id}（${p.diff}）\n🔢 通關！（提示${su.hints}次）\nhttps://notopened.com/zh-hant/daily-games/`);
+    copyText(`NotOpened 迷你數獨 #${p.id}（${p.diff}）\n🔢 通關！（提示${su.hints}次）\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/zh-hant/daily-games/'}`);
   });
 }
 
@@ -1816,7 +1816,7 @@ function msInit(){
   document.getElementById("msFlagToggle").addEventListener("click", ()=>{ ms.flagMode = !ms.flagMode; playSfx("tap"); msUpdateHud(); });
   document.getElementById("msShareBtn").addEventListener("click", ()=>{
     const label = ms.mode==="daily" ? `零運氣 #${DB.msNoGuess[ms.idx].id}` : `自由練習`;
-    copyText(`NotOpened 邏輯踩地雷（${label}）\n💣 完美通關！耗時 ${ms.sec} 秒\nhttps://notopened.com/zh-hant/daily-games/`);
+    copyText(`NotOpened 邏輯踩地雷（${label}）\n💣 完美通關！耗時 ${ms.sec} 秒\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/zh-hant/daily-games/'}`);
   });
 }
 
@@ -2013,7 +2013,7 @@ window.addEventListener("DOMContentLoaded", ()=>{
     });
     document.getElementById("s9ShareBtn").addEventListener("click", ()=>{
       const p = LIST[s9.idx];
-      s9Copy(`NotOpened 9×9 Sudoku #${p.id} (${p.diff})\n🔢 ${s9.solved ? "✅" : "⏳"} (提示 ${s9.hints})\nhttps://notopened.com/zh-hant/daily-games/`);
+      s9Copy(`NotOpened 9×9 Sudoku #${p.id} (${p.diff})\n🔢 ${s9.solved ? "✅" : "⏳"} (提示 ${s9.hints})\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/zh-hant/daily-games/'}`);
     });
     document.querySelectorAll("#s9Pad .s9-key").forEach(b=>b.addEventListener("click", ()=>s9Input(Number(b.dataset.n))));
     document.addEventListener("keydown", e=>{

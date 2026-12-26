@@ -868,7 +868,7 @@ function initWord5(){
   document.getElementById('w5Share').addEventListener('click', ()=>{
     const ans = DATA.word5Answers[w5Idx];
     const lines = w5Rows.map(g=>evalWord5(g, ans).map(s=>s==='correct'?'🟩':s==='present'?'🟨':'⬛').join(''));
-    copyText(`NotOpened Word5 #${w5Idx+1} ${w5Won?w5Rows.length:'X'}/6\n${lines.join('\n')}\nhttps://notopened.com/en/daily-games/`);
+    copyText(`NotOpened Word5 #${w5Idx+1} ${w5Won?w5Rows.length:'X'}/6\n${lines.join('\n')}\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/en/daily-games/'}`);
   });
   buildW5Kb();
   loadWord5();
@@ -973,7 +973,7 @@ function initHive(){
   document.getElementById('hiveShare').addEventListener('click', ()=>{
     const h = DATA.wordHives[hiveIdx];
     const rk = getHiveRank(hivePts, h.maxPoints);
-    copyText(`NotOpened Word Hive #${h.id} 🐝\nRank: ${rk} (${hivePts} pts · ${hiveFound.size} words)\nhttps://notopened.com/en/daily-games/`);
+    copyText(`NotOpened Word Hive #${h.id} 🐝\nRank: ${rk} (${hivePts} pts · ${hiveFound.size} words)\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/en/daily-games/'}`);
   });
   loadHive();
 }
@@ -1062,7 +1062,7 @@ function initWeb(){
   document.getElementById('webShare').addEventListener('click', ()=>{
     const p = DATA.wordWebs[webIdx];
     const icons = [...webFound].map(w=>w===p.spangram?'🟡':'🔵').join('');
-    copyText(`NotOpened Word Web #${p.id} "${p.theme}"\n${icons} (${webFound.size}/${p.words.length+1})\nhttps://notopened.com/en/daily-games/`);
+    copyText(`NotOpened Word Web #${p.id} "${p.theme}"\n${icons} (${webFound.size}/${p.words.length+1})\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/en/daily-games/'}`);
   });
   window.addEventListener('mouseup', ()=>{ if(webDragging){ webDragging=false; if(webSel.length>=3) submitWeb(); } });
   const wbWrap = document.getElementById('webBoardWrap');
@@ -1252,7 +1252,7 @@ function initCrossword(){
   document.getElementById('cwReset').addEventListener('click', ()=>loadCw(true));
   document.getElementById('cwShare').addEventListener('click', ()=>{
     const cw = DATA.crosswords[cwIdx];
-    copyText(`NotOpened Mini Crossword #${cw.id} "${cw.title}" (${cw.rows}×${cw.cols}) ✏️\nhttps://notopened.com/en/daily-games/`);
+    copyText(`NotOpened Mini Crossword #${cw.id} "${cw.title}" (${cw.rows}×${cw.cols}) ✏️\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/en/daily-games/'}`);
   });
   loadCw();
 }
@@ -1377,7 +1377,7 @@ function initGroups(){
     const p = DATA.connections[cgIdx];
     const em = ['🟨','🟩','🟦','🟪'];
     const rows = cgHistory.map(lvls=>lvls.map(l=>em[l]).join('')).join('\n');
-    copyText(`NotOpened Word Groups #${p.id} "${p.title}"\n${rows}\nhttps://notopened.com/en/daily-games/`);
+    copyText(`NotOpened Word Groups #${p.id} "${p.title}"\n${rows}\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/en/daily-games/'}`);
   });
   loadGroups();
 }
@@ -1481,7 +1481,7 @@ function initChess(){
   document.getElementById('chReset').addEventListener('click', loadChess);
   document.getElementById('chShare').addEventListener('click', ()=>{
     const p = getChPuzzle();
-    copyText(`NotOpened Daily Chess ${chMode==='m1'?'Mate-in-1':'Mate-in-2'} #${p.id} ♟️\n${p.tactic}\nhttps://notopened.com/en/daily-games/`);
+    copyText(`NotOpened Daily Chess ${chMode==='m1'?'Mate-in-1':'Mate-in-2'} #${p.id} ♟️\n${p.tactic}\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/en/daily-games/'}`);
   });
   document.getElementById('closePromo').addEventListener('click', ()=>{ chPendingPromo=null; document.getElementById('promoModal').classList.remove('open'); });
   populateChSel(); loadChess();
@@ -1683,7 +1683,7 @@ function initSudoku(){
   });
   document.getElementById('suShare').addEventListener('click', ()=>{
     const s = DATA.sudoku[suIdx];
-    copyText(`NotOpened Mini Sudoku #${s.id} (${s.diff}) 🔢\nhttps://notopened.com/en/daily-games/`);
+    copyText(`NotOpened Mini Sudoku #${s.id} (${s.diff}) 🔢\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/en/daily-games/'}`);
   });
   document.querySelectorAll('.su-num').forEach(b=>b.addEventListener('click', ()=>setSuVal(+b.dataset.val)));
   loadSudoku();
@@ -1753,7 +1753,7 @@ function initMines(){
     sfxTap();
   });
   document.getElementById('msShare').addEventListener('click', ()=>{
-    copyText(`NotOpened No-Guess Minesweeper ${msMode==='daily'?'#'+(msIdx+1):msMode} 💣\n${msWon?'Cleared in '+msSec+'s!':'In progress'}\nhttps://notopened.com/en/daily-games/`);
+    copyText(`NotOpened No-Guess Minesweeper ${msMode==='daily'?'#'+(msIdx+1):msMode} 💣\n${msWon?'Cleared in '+msSec+'s!':'In progress'}\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/en/daily-games/'}`);
   });
   loadMines();
 }
@@ -2074,7 +2074,7 @@ window.addEventListener('load', ()=>{
     });
     document.getElementById("s9ShareBtn").addEventListener("click", ()=>{
       const p = LIST[s9.idx];
-      s9Copy(`NotOpened 9×9 Sudoku #${p.id} (${p.diff})\n🔢 ${s9.solved ? "✅" : "⏳"} (Hint ${s9.hints})\nhttps://notopened.com/en/daily-games/`);
+      s9Copy(`NotOpened 9×9 Sudoku #${p.id} (${p.diff})\n🔢 ${s9.solved ? "✅" : "⏳"} (Hint ${s9.hints})\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/en/daily-games/'}`);
     });
     document.querySelectorAll("#s9Pad .s9-key").forEach(b=>b.addEventListener("click", ()=>s9Input(Number(b.dataset.n))));
     document.addEventListener("keydown", e=>{

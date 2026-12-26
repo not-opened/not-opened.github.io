@@ -1086,7 +1086,7 @@ function k4Init(){
   document.getElementById("k4ShareBtn").addEventListener("click", ()=>{
     const ans = DB.kotoba4Answers[k4.idx];
     const rows = k4.guesses.map(g=>k4Evaluate(g,ans).map(s=>s==="correct"?"🟩":s==="present"?"🟨":"⬜").join("")).join("\n");
-    copyText(`NotOpened ことば4 #${k4.idx+1} (${k4.won?k4.guesses.length:"X"}/6)\n${rows}\nhttps://notopened.com/ja/daily-games/`);
+    copyText(`NotOpened ことば4 #${k4.idx+1} (${k4.won?k4.guesses.length:"X"}/6)\n${rows}\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/ja/daily-games/'}`);
   });
   k4Render();
 }
@@ -1194,7 +1194,7 @@ function wdInit(){
   document.getElementById("wdShareBtn").addEventListener("click", ()=>{
     const p = DB.wado[wd.idx];
     const dots = "✖️".repeat(wd.wrong.length) + "💮";
-    copyText(`NotOpened 和同開珎 #${p.id}\n${dots}（ミス${wd.wrong.length}回${wd.hintUsed?"・ヒント使用":""}）\nhttps://notopened.com/ja/daily-games/`);
+    copyText(`NotOpened 和同開珎 #${p.id}\n${dots}（ミス${wd.wrong.length}回${wd.hintUsed?"・ヒント使用":""}）\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/ja/daily-games/'}`);
   });
   wdRender();
 }
@@ -1345,7 +1345,7 @@ function cgInit(){
     const p = DB.connections[cg.idx];
     const em = ["🟨","🟩","🟦","🟪"];
     const rows = cg.history.map(r=>r.map(l=>em[l]).join("")).join("\n");
-    copyText(`NotOpened 日本語コネクションズ #${p.id}「${p.title}」\n${rows}\nhttps://notopened.com/ja/daily-games/`);
+    copyText(`NotOpened 日本語コネクションズ #${p.id}「${p.title}」\n${rows}\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/ja/daily-games/'}`);
   });
 }
 
@@ -1649,7 +1649,7 @@ function chInit(){
   });
   document.getElementById("chShareBtn").addEventListener("click", ()=>{
     const p = chCur();
-    copyText(`NotOpened 詰チェス ${p.title}\n♟️ チェックメイト達成！（試行${Math.max(1,ch.attempts)}回）\nhttps://notopened.com/ja/daily-games/`);
+    copyText(`NotOpened 詰チェス ${p.title}\n♟️ チェックメイト達成！（試行${Math.max(1,ch.attempts)}回）\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/ja/daily-games/'}`);
   });
 }
 
@@ -1776,7 +1776,7 @@ function suInit(){
   });
   document.getElementById("suShareBtn").addEventListener("click", ()=>{
     const p = DB.sudoku[su.idx];
-    copyText(`NotOpened ミニナンプレ #${p.id}（${p.diff}）\n🔢 クリア！（ヒント${su.hints}回）\nhttps://notopened.com/ja/daily-games/`);
+    copyText(`NotOpened ミニナンプレ #${p.id}（${p.diff}）\n🔢 クリア！（ヒント${su.hints}回）\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/ja/daily-games/'}`);
   });
 }
 
@@ -1971,7 +1971,7 @@ function msInit(){
   document.getElementById("msFlagToggle").addEventListener("click", ()=>{ ms.flagMode = !ms.flagMode; playSfx("tap"); msUpdateHud(); });
   document.getElementById("msShareBtn").addEventListener("click", ()=>{
     const label = ms.mode==="daily" ? `運ゼロ #${DB.msNoGuess[ms.idx].id}` : `フリー練習`;
-    copyText(`NotOpened 論理マインスイーパー（${label}）\n💣 完全クリア！タイム ${ms.sec}秒\nhttps://notopened.com/ja/daily-games/`);
+    copyText(`NotOpened 論理マインスイーパー（${label}）\n💣 完全クリア！タイム ${ms.sec}秒\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/ja/daily-games/'}`);
   });
 }
 
@@ -2168,7 +2168,7 @@ window.addEventListener("DOMContentLoaded", ()=>{
     });
     document.getElementById("s9ShareBtn").addEventListener("click", ()=>{
       const p = LIST[s9.idx];
-      s9Copy(`NotOpened 9×9 Sudoku #${p.id} (${p.diff})\n🔢 ${s9.solved ? "✅" : "⏳"} (ヒント ${s9.hints})\nhttps://notopened.com/ja/daily-games/`);
+      s9Copy(`NotOpened 9×9 Sudoku #${p.id} (${p.diff})\n🔢 ${s9.solved ? "✅" : "⏳"} (ヒント ${s9.hints})\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/ja/daily-games/'}`);
     });
     document.querySelectorAll("#s9Pad .s9-key").forEach(b=>b.addEventListener("click", ()=>s9Input(Number(b.dataset.n))));
     document.addEventListener("keydown", e=>{

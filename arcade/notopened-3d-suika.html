@@ -969,7 +969,7 @@
   document.getElementById('btn-theme').addEventListener('click', () => { themeIdx = (themeIdx + 1) % THEMES.length; applyTheme(); });
   document.getElementById('btn-sound').addEventListener('click', e => { e.currentTarget.textContent = SFX.toggle() ? '🔇' : '🔊'; });
   document.getElementById('btn-share').addEventListener('click', () => {
-    const txt = `🍉 NotOpened 3D 수박게임 Deluxe\n점수: ${score.toLocaleString()}점 | 최고 과일: ${FRUITS[highestTier].emoji}${FRUITS[highestTier].name} | 최대 콤보: ${maxCombo}x\nhttps://notopened.com`;
+    const txt = `🍉 NotOpened 3D 수박게임 Deluxe\n점수: ${score.toLocaleString()}점 | 최고 과일: ${FRUITS[highestTier].emoji}${FRUITS[highestTier].name} | 최대 콤보: ${maxCombo}x\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com'}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => showToast('📋 결과를 복사했습니다!')).catch(() => fallbackCopy(txt));
     } else fallbackCopy(txt);

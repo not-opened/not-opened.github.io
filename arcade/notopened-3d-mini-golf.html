@@ -2696,10 +2696,10 @@
       const medal = getDailyMedal(totalStrokes);
       const orderStr = dailyClearLog.map(c => `${c.meta.emoji}${c.strokes}`).join(' ');
       const tag = appMode === 'daily' ? `데일리 #${KST.dayNum}` : `연습 섬`;
-      return `⛳ NotOpened 3D 미니골프 (${tag}) ${themeIcon}\n${orderStr}\n총 ${totalStrokes}타 ${medal.icon}\nnotopened.com`;
+      return `⛳ NotOpened 3D 미니골프 (${tag}) ${themeIcon}\n${orderStr}\n총 ${totalStrokes}타 ${medal.icon}\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com'}`;
     } else {
       const info = getTourScoreLabel(totalStrokes, activeHole.par);
-      return `⛳ NotOpened 3D 미니골프 — 투어 #${tourIndex + 1} ${activeHole.name} ${themeIcon}\nPAR ${activeHole.par} · ${totalStrokes}타 (${info.text})\nnotopened.com`;
+      return `⛳ NotOpened 3D 미니골프 — 투어 #${tourIndex + 1} ${activeHole.name} ${themeIcon}\nPAR ${activeHole.par} · ${totalStrokes}타 (${info.text})\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com'}`;
     }
   }
 
