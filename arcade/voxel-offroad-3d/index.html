@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>VOXEL OFFROAD 3D — 100-Stage Master Arcade</title>
+<meta name="description" content="100스테이지 3D 복셀 오프로드 · 무한 연료 원정 · 저중력/화산/화물 · 고스트 대전" />
+<meta property="og:title" content="VOXEL OFFROAD 3D — NotOpened" />
+<meta property="og:description" content="100스테이지 3D 복셀 오프로드 · 무한 연료 원정 · 저중력/화산/화물 · 고스트 대전" />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://notopened.com/arcade/voxel-offroad-3d/" />
+<meta property="og:site_name" content="NotOpened" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://notopened.com/arcade/voxel-offroad-3d/" />
+<meta property="og:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="VOXEL OFFROAD 3D — NotOpened" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="VOXEL OFFROAD 3D — NotOpened" />
+<meta name="twitter:description" content="100스테이지 3D 복셀 오프로드 · 무한 연료 원정 · 저중력/화산/화물 · 고스트 대전" />
+<meta name="twitter:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta name="theme-color" content="#6ec6ff" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script defer src="/assets/notopened-leaderboard.js" data-endpoint="https://notopened-leaderboard.notopened.workers.dev"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root {
+    --panel: rgba(14, 23, 42, 0.88);
+    --border: rgba(255, 255, 255, 0.22);
+    --accent: #ffbe2e;
+    --accent2: #2dd4bf;
+    --danger: #ff4d6d;
+    --cyan: #38bdf8;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #6ec6ff;
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+    touch-action: none;
+  }
+
+  #gl-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+
+  /* Top HUD */
+  .hud-top {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top));
+    left: 12px;
+    right: 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .hud-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hud-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 5px 10px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  }
+
+  .pill-k { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .pill-v { font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; color: #fff; }
+  .pill-v.gold { color: var(--accent); }
+  .pill-v.teal { color: var(--accent2); }
+  .pill-v.danger { color: var(--danger); }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .progress-wrap {
+    width: min(230px, 52vw);
+    height: 8px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffbe2e, #2dd4bf);
+    border-radius: 999px;
+    transition: width 0.08s linear;
+  }
+
+  .progress-fill.fuel {
+    background: linear-gradient(90deg, #ff4d6d, #ffbe2e, #22ff88);
+  }
+
+  .hud-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255, 190, 46, 0.55);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .hud-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .icon-btn:hover { background: rgba(30, 48, 78, 0.94); }
+  .icon-btn:active { transform: scale(0.92); }
+  .icon-btn.ghost-on { border-color: var(--cyan); color: var(--cyan); }
+
+  /* Toast Banner */
+  #toast {
+    position: fixed;
+    top: 68px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background: rgba(15, 23, 42, 0.94);
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 35;
+    white-space: nowrap;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* 2-Button Pedals */
+  .pedal-dock {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .pedal-dock.active { opacity: 1; }
+
+  .pedal {
+    pointer-events: auto;
+    width: min(144px, 38vw);
+    height: 74px;
+    border-radius: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    background: rgba(15, 23, 42, 0.74);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+    transition: transform 0.08s ease, background 0.1s ease, border-color 0.1s ease;
+    touch-action: none;
+  }
+  .pedal .arrow { font-size: 22px; font-weight: 900; line-height: 1; }
+  .pedal .lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .pedal.brake.pressed { background: rgba(255, 77, 109, 0.88); border-color: #fff; transform: scale(0.95) translateY(2px); }
+  .pedal.gas.pressed { background: rgba(45, 212, 191, 0.9); border-color: #fff; color: #062129; transform: scale(0.95) translateY(2px); }
+  .pedal.gas.pressed .lbl { color: #062129; }
+
+  .air-hint {
+    background: rgba(15, 23, 42, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 12px;
+    white-space: nowrap;
+  }
+
+  /* Overlay Modals */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(10, 18, 34, 0.58);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    z-index: 30;
+  }
+  .overlay.hidden { display: none; }
+
+  .card {
+    width: 100%;
+    max-width: 460px;
+    max-height: 94dvh;
+    overflow-y: auto;
+    background: rgba(14, 23, 42, 0.96);
+    border: 1.5px solid rgba(255, 190, 46, 0.45);
+    border-radius: 22px;
+    padding: 15px 17px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    text-align: center;
+  }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .lang-bar { display: flex; gap: 4px; }
+  .lang-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--muted);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .lang-btn.active { background: rgba(255, 190, 46, 0.2); border-color: var(--accent); color: var(--accent); }
+
+  .star-counter {
+    background: rgba(255, 190, 46, 0.14);
+    border: 1px solid rgba(255, 190, 46, 0.45);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .title { margin: 0 0 2px; font-size: 26px; font-weight: 900; letter-spacing: -0.02em; color: #fff; line-height: 1.1; }
+  .title span { color: var(--accent); }
+  .desc { margin: 0 0 10px; font-size: 11.5px; color: var(--muted); }
+
+  .sec-label {
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--accent2);
+    letter-spacing: 0.05em;
+    margin: 0 0 5px;
+    text-transform: uppercase;
+  }
+
+  /* Mode Switcher */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .m-tab {
+    padding: 7px 6px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .m-tab.active { border-color: var(--accent); background: rgba(255, 190, 46, 0.18); color: var(--accent); }
+  .m-tab.endless.active { border-color: var(--danger); background: rgba(255, 77, 109, 0.18); color: #ff8ca3; }
+  .m-tab.daily.active { border-color: var(--accent2); background: rgba(45, 212, 191, 0.18); color: var(--accent2); }
+
+  /* Garage */
+  .garage-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .veh-btn {
+    padding: 6px 4px;
+    border-radius: 11px;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    cursor: pointer;
+    text-align: center;
+  }
+  .veh-btn .v-ico { font-size: 17px; display: block; line-height: 1.1; margin-bottom: 2px; }
+  .veh-btn .v-name { display: block; font-size: 10px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .veh-btn .v-sub { display: block; font-size: 9px; color: var(--muted); margin-top: 1px; }
+  .veh-btn.selected { border-color: var(--accent2); background: rgba(45, 212, 191, 0.16); }
+  .veh-btn.selected .v-name { color: var(--accent2); }
+  .veh-btn.locked { opacity: 0.55; border-style: dashed; }
+  .veh-btn.locked .v-sub { color: var(--accent); font-weight: 800; }
+
+  /* Chapter Stepper */
+  .ch-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 4px 6px;
+  }
+  .ch-arrow {
+    width: 30px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .ch-arrow:hover { background: rgba(255, 190, 46, 0.22); border-color: var(--accent); }
+  .ch-title { font-size: 12px; font-weight: 900; color: var(--accent); }
+
+  .stage-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .stage-btn {
+    padding: 7px 3px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--muted);
+    cursor: pointer;
+    text-align: center;
+  }
+  .stage-btn .s-num { display: block; font-size: 12.5px; font-weight: 900; color: #fff; }
+  .stage-btn .s-stars { display: block; font-size: 10.5px; color: var(--accent); margin: 2px 0; }
+  .stage-btn .s-time { display: block; font-size: 9px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .stage-btn.selected { border-color: var(--accent); background: rgba(255, 190, 46, 0.18); }
+  .stage-btn.selected .s-num { color: var(--accent); }
+
+  .stage-preview-bar {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 11px;
+    padding: 8px 11px;
+    margin-bottom: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+  }
+  .sp-title { font-size: 13px; font-weight: 900; color: #fff; }
+  .sp-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .sp-right { text-align: right; font-size: 11px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+
+  .btn-primary {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 13px;
+    border: none;
+    background: linear-gradient(90deg, #ffbe2e 0%, #ff8c38 100%);
+    color: #141722;
+    font-size: 15.5px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(255, 168, 46, 0.35);
+    transition: transform 0.1s ease, filter 0.15s ease;
+  }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .btn-secondary {
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.15); }
+
+  .clear-stars { font-size: 34px; letter-spacing: 6px; margin: 5px 0 8px; color: var(--accent); text-shadow: 0 0 18px rgba(255, 190, 46, 0.55); }
+  .clear-stars .dim { color: rgba(255, 255, 255, 0.2); text-shadow: none; }
+  .star-checks { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .star-chip { font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: var(--muted); }
+  .star-chip.ok { border-color: rgba(45, 212, 191, 0.6); background: rgba(45, 212, 191, 0.16); color: var(--accent2); }
+
+  .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 13px; }
+  .res-box { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 11px; padding: 8px 6px; }
+  .res-box .k { font-size: 10px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+  .res-box .v { font-size: 16px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .res-box .v.gold { color: var(--accent); }
+  .res-box .v.teal { color: var(--accent2); }
+
+  .hint-line { margin-top: 9px; font-size: 11px; color: var(--muted); }
+  .hint-line b { color: #fff; }
+
+  @media (max-width: 440px) {
+    .air-hint { display: none; }
+    .pedal { height: 68px; }
+    .title { font-size: 23px; }
+    .card { padding: 13px 12px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="gl-canvas"></canvas>
+
+<!-- HUD -->
+<div class="hud-top">
+  <div class="hud-left">
+    <div class="hud-pills">
+      <div class="pill"><span class="pill-v gold" id="hud-stage">STAGE 1</span></div>
+      <div class="pill"><span class="pill-k" id="hud-m1-k">시간</span><span class="pill-v teal" id="hud-m1-v">0.0s</span></div>
+      <div class="pill"><span class="pill-k" id="hud-m2-k">전복</span><span class="pill-v" id="hud-m2-v">0</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
+      <span class="hud-badge" id="hud-cargo-badge" style="display:none;">📦 화물 유지</span>
+    </div>
+  </div>
+
+  <div class="hud-actions">
+    <button class="icon-btn ghost-on" id="btn-ghost" title="Toggle Ghost" aria-label="Toggle Ghost">👻</button>
+    <button class="icon-btn" id="btn-mute" title="Sound" aria-label="Toggle Sound">🔊</button>
+    <button class="icon-btn" id="btn-quick-restart" title="Restart" aria-label="Restart">↻</button>
+    <button class="icon-btn" id="btn-open-menu" title="Menu" aria-label="Menu">☰</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- 2-Button Pedals -->
+<div class="pedal-dock" id="pedal-dock">
+  <button class="pedal brake" id="pedal-brake" type="button" aria-label="Reverse and Nose Down">
+    <span class="arrow">◀</span>
+    <span class="lbl" data-i18n="brakeLbl">후진 / 앞숙임</span>
+  </button>
+  <div class="air-hint" data-i18n="airHint">공중에서도 2버튼으로 수평 조절!</div>
+  <button class="pedal gas" id="pedal-gas" type="button" aria-label="Gas and Nose Up">
+    <span class="arrow">▶</span>
+    <span class="lbl" data-i18n="gasLbl">가속 / 앞들기</span>
+  </button>
+</div>
+
+<!-- Main Menu Overlay -->
+<div class="overlay" id="overlay-menu">
+  <div class="card">
+    <div class="top-row">
+      <div class="lang-bar" id="lang-bar">
+        <button class="lang-btn active" data-lang="ko">KO</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="zh">繁體中文</button>
+      </div>
+      <div class="star-counter" id="total-stars-pill">★ 0 / 300</div>
+    </div>
+
+    <h1 class="title">VOXEL <span>OFFROAD</span></h1>
+    <p class="desc" data-i18n="desc">100스테이지 · 저중력/화산/화물 · 무한 원정 · 👻 고스트</p>
+
+    <div class="sec-label" data-i18n="garageTitle">차량 선택 (별 해금)</div>
+    <div class="garage-grid" id="garage-grid"></div>
+
+    <div class="mode-tabs" id="mode-tabs">
+      <button class="m-tab active" data-mode="campaign" type="button" data-i18n="modeCampaign">캠페인 100</button>
+      <button class="m-tab endless" data-mode="endless" type="button" data-i18n="modeEndless">⛽ 무한 원정</button>
+      <button class="m-tab daily" data-mode="daily" type="button" data-i18n="modeDaily">📅 오늘의 험로</button>
+    </div>
+
+    <div id="campaign-picker">
+      <div class="ch-stepper">
+        <button class="ch-arrow" id="ch-prev" type="button" aria-label="Prev Chapter">◀</button>
+        <span class="ch-title" id="ch-title">CH.1 · 초원 &amp; 다리</span>
+        <button class="ch-arrow" id="ch-next" type="button" aria-label="Next Chapter">▶</button>
+      </div>
+      <div class="stage-grid" id="stage-grid"></div>
+    </div>
+
+    <div class="stage-preview-bar" id="stage-preview-bar">
+      <div>
+        <div class="sp-title" id="sp-title">1. 통나무 언덕</div>
+        <div class="sp-sub" id="sp-sub">기본 밸런스</div>
+      </div>
+      <div class="sp-right" id="sp-par">★★★ ≤ 10s</div>
+    </div>
+
+    <button class="btn-primary" id="btn-play" type="button" data-i18n="playBtn">주행 시작</button>
+    <div class="hint-line" id="hint-line"></div>
+  </div>
+</div>
+
+<!-- Stage Clear / Endless Summary Overlay -->
+<div class="overlay hidden" id="overlay-clear">
+  <div class="card">
+    <div class="sec-label" style="text-align:center;" id="clear-stage-tag">STAGE 1</div>
+    <h2 class="title" style="font-size:25px;" id="clear-heading">스테이지 <span>클리어!</span></h2>
+    <div class="clear-stars" id="clear-stars-row">★★★</div>
+    <div class="star-checks" id="star-checks"></div>
+
+    <div class="result-grid">
+      <div class="res-box">
+        <div class="k" id="res-k1">기록</div>
+        <div class="v teal" id="res-v1">0.0s</div>
+      </div>
+      <div class="res-box">
+        <div class="k" id="res-k2">전복</div>
+        <div class="v gold" id="res-v2">0</div>
+      </div>
+      <div class="res-box">
+        <div class="k" id="res-k3">최고 기록</div>
+        <div class="v" id="res-v3">0.0s</div>
+      </div>
+    </div>
+
+          <div id="vo-lb-box" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:9px;margin-bottom:10px;text-align:left;display:none;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#9eb5cc;margin-bottom:6px;">
+          <span>🌍 글로벌 순위표 (TOP 5)</span><span id="vo-lb-rank" style="color:#ffbe2e;"></span>
+        </div>
+        <div id="vo-lb-form" style="display:flex;gap:6px;margin-bottom:6px;">
+          <input id="vo-lb-nick" maxlength="10" placeholder="닉네임 (최대 10자)" style="flex:1;min-width:0;border-radius:8px;border:1px solid rgba(255,255,255,0.18);background:rgba(9,16,28,0.85);color:#fff;padding:6px 8px;font-size:12px;font-weight:700;" />
+          <button id="vo-lb-save" type="button" style="border:none;border-radius:8px;padding:6px 10px;background:linear-gradient(135deg,#ffbe2e,#ff8a1f);color:#1d1103;font-size:12px;font-weight:900;cursor:pointer;">등록</button>
+        </div>
+        <div id="vo-lb-list" style="display:grid;gap:3px;font-size:11.5px;font-weight:700;"></div>
+      </div>
+
+      <button class="btn-primary" id="btn-next-stage" type="button" data-i18n="nextBtn">다음 스테이지</button>
+    <div class="btn-row">
+      <button class="btn-secondary" id="btn-share" type="button" data-i18n="shareBtn">결과 복사</button>
+      <button class="btn-secondary" id="btn-clear-retry" type="button" data-i18n="retryBtn">다시 기록 단축</button>
+    </div>
+  </div>
+</div>
+
+<!-- NotOpened Global Kit (Bottom Dock + PNG Share Card + Daily Streak) -->
+<style id="no-kit-style">
+  :root { --no-kit-h: 50px; }
+  #no-kit-bar { position: fixed; left: 0; right: 0; bottom: 0; top: auto; transform: none; z-index: 45;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+  #no-kit-bar > * { pointer-events: auto; }
+  #no-kit-bar > *:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .pedal-dock { bottom: calc(14px + var(--no-kit-h)); }
+  .overlay { padding-bottom: calc(12px + var(--no-kit-h)); }
+  .card { max-height: calc(100dvh - 24px - var(--no-kit-h)); }
+</style>
+<div id="no-kit-bar">
+  <a href="../index.html" id="no-home-btn" title="NotOpened 3D Arcade" data-i18n="backArcade" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 11px;font:800 12px/32px Inter,sans-serif;">← 아케이드</a>
+  <button id="no-snap-btn" type="button" title="Save Share Card PNG" data-i18n="cardBtn" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">📸 카드</button>
+</div>
+<script>
+(() => {
+  const GID = "voxel-offroad";
+  const GICON = "🚙";
+  const GACCENT = "#ffbe2e";
+  const GTITLES = { "ko": "VOXEL OFFROAD 3D", "en": "VOXEL OFFROAD 3D", "ja": "VOXEL OFFROAD 3D", "zh": "VOXEL OFFROAD 3D" };
+  const LANGS = ["ko", "en", "ja", "zh"];
+
+  // 1. Daily Streak & Play Tracker (shared with /arcade/ hub)
+  (function trackDaily() {
+    try {
+      const d = new Date();
+      const today = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+      const y = new Date(d.getTime() - 86400000);
+      const yest = y.getFullYear() + "-" + String(y.getMonth()+1).padStart(2,"0") + "-" + String(y.getDate()).padStart(2,"0");
+      const st = JSON.parse(localStorage.getItem("notopened_daily_v1") || "{}") || {};
+      if (st.date !== today) {
+        st.streak = (st.date === yest) ? (st.streak || 0) + 1 : 1;
+        st.bestStreak = Math.max(st.bestStreak || 0, st.streak);
+        st.date = today;
+        st.played = [];
+      }
+      if (!Array.isArray(st.played)) st.played = [];
+      if (!st.played.includes(GID)) st.played.push(GID);
+      localStorage.setItem("notopened_daily_v1", JSON.stringify(st));
+    } catch (e) {}
+  })();
+
+  function curLang() {
+    try { const s = localStorage.getItem("notopened_lang"); if (LANGS.includes(s)) return s; } catch (e) {}
+    const d = (document.documentElement.lang || "").toLowerCase();
+    if (d.startsWith("ja")) return "ja";
+    if (d.startsWith("zh")) return "zh";
+    if (d.startsWith("en")) return "en";
+    return "ko";
+  }
+
+  // 2. PNG Share Card Generator
+  function getBestSummaryText() {
+    try {
+      const d = JSON.parse(localStorage.getItem("notopened_3d_voxel_offroad_v1") || "{}") || {};
+      const stars = Object.values(d.stars || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+      const best = Math.round(Number(d.endlessBest) || 0);
+      return best > 0 ? ("★ " + stars + " / 300 · " + best + "m") : ("★ " + stars + " / 300");
+    } catch (e) {}
+    return "NOTOPENED 3D";
+  }
+
+  function downloadShareCard() {
+    const srcCanvas = document.getElementById("gl-canvas") || document.querySelector("#canvas-wrap canvas") || document.querySelector("canvas");
+    const c = document.createElement("canvas");
+    c.width = 1200; c.height = 750;
+    const g = c.getContext("2d");
+    const bg = g.createLinearGradient(0, 0, 1200, 750);
+    bg.addColorStop(0, "#0f172a");
+    bg.addColorStop(1, "#1e293b");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 1200, 750);
+    if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
+      g.save();
+      g.beginPath();
+      const rx = 36, ry = 32, rw = 1128, rh = 540, rad = 28;
+      g.moveTo(rx + rad, ry); g.lineTo(rx + rw - rad, ry); g.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rad);
+      g.lineTo(rx + rw, ry + rh - rad); g.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rad, ry + rh);
+      g.lineTo(rx + rad, ry + rh); g.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rad);
+      g.lineTo(rx, ry + rad); g.quadraticCurveTo(rx, ry, rx + rad, ry); g.closePath();
+      g.clip();
+      const sAsp = srcCanvas.width / srcCanvas.height, dAsp = rw / rh;
+      let sx = 0, sy = 0, sw = srcCanvas.width, sh = srcCanvas.height;
+      if (sAsp > dAsp) { sw = sh * dAsp; sx = (srcCanvas.width - sw) / 2; }
+      else { sh = sw / dAsp; sy = (srcCanvas.height - sh) / 2; }
+      g.drawImage(srcCanvas, sx, sy, sw, sh, rx, ry, rw, rh);
+      g.restore();
+    }
+    const lang = curLang();
+    g.fillStyle = GACCENT;
+    g.fillRect(36, 598, 10, 114);
+    g.fillStyle = "#ffffff";
+    g.font = "900 40px Inter, sans-serif";
+    g.fillText(GICON + "  " + GTITLES[lang], 66, 646);
+    g.fillStyle = "#94a3b8";
+    g.font = "700 22px Inter, sans-serif";
+    const dt = new Date();
+    const dateStr = dt.getFullYear() + "." + String(dt.getMonth()+1).padStart(2,"0") + "." + String(dt.getDate()).padStart(2,"0");
+    g.fillText("notopened.com  ·  3D Web Arcade  ·  " + dateStr, 66, 694);
+    const stat = getBestSummaryText();
+    g.font = "900 32px Inter, sans-serif";
+    const tw = g.measureText(stat).width;
+    const bx = 1164 - tw - 56, by = 616, bw = tw + 56, bh = 74;
+    g.fillStyle = GACCENT;
+    g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 20) : g.fillRect(bx, by, bw, bh); g.fill();
+    g.fillStyle = "#ffffff";
+    g.fillText(stat, bx + 28, by + 48);
+    try {
+      const url = c.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.download = "notopened-3d-" + GID + "-" + dateStr.replace(/\./g, "") + ".png";
+      a.href = url;
+      document.body.appendChild(a); a.click(); a.remove();
+      const t = document.getElementById("toast") || document.getElementById("banner-toast");
+      if (t) {
+        const msgs = { ko: "📸 공유용 결과 카드 PNG를 저장했습니다!", en: "📸 Saved PNG Share Card!", ja: "📸 シェア用PNGカードを保存しました！", zh: "📸 已儲存分享用 PNG 卡片！" };
+        t.textContent = msgs[lang]; t.classList.add("show");
+        clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+    } catch (e) {}
+  }
+
+  document.getElementById("no-snap-btn").addEventListener("click", downloadShareCard);
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================
+  // 1. VEHICLES (4 Unlockable Voxel Rides)
+  // =========================================================
+  const VEHICLES = [
+    {
+      id: 'monster', icon: '🚚', unlockStars: 0,
+      wheelBase: 2.45, wheelR: 0.68, chassisDrop: 0.72,
+      maxSpd: 19.2, revSpd: -10.5, accel: 3.35, wheelie: 3.85,
+      springK: 108, damperC: 11.2, inertia: 1.25, airPitch: 9.2, iceBonus: 1.0, axles: 2,
+      names: { ko: '몬스터', en: 'Monster', ja: 'モンスター', zh: '怪獸卡車' },
+      subs: { ko: '밸런스형', en: 'Balanced', ja: 'バランス', zh: '均衡型' }
+    },
+    {
+      id: 'buggy', icon: '🏎️', unlockStars: 6,
+      wheelBase: 2.25, wheelR: 0.60, chassisDrop: 0.68,
+      maxSpd: 21.0, revSpd: -11.5, accel: 3.9, wheelie: 4.2,
+      springK: 118, damperC: 10.6, inertia: 1.08, airPitch: 11.4, iceBonus: 1.05, axles: 2,
+      names: { ko: '듄 버기', en: 'Buggy', ja: 'バギー', zh: '沙丘越野' },
+      subs: { ko: '경량·공중제어', en: 'Air Nimble', ja: '軽量・空中', zh: '輕量靈活' }
+    },
+    {
+      id: 'heavy6', icon: '🚛', unlockStars: 15,
+      wheelBase: 3.05, wheelR: 0.72, chassisDrop: 0.76,
+      maxSpd: 18.4, revSpd: -9.8, accel: 3.65, wheelie: 2.75,
+      springK: 122, damperC: 12.6, inertia: 1.52, airPitch: 7.5, iceBonus: 1.15, axles: 3,
+      names: { ko: '6×6 트럭', en: '6x6 Rig', ja: '6×6重機', zh: '6×6 重卡' },
+      subs: { ko: '초안정·화물최강', en: 'Ultra Stable', ja: '超安定', zh: '超穩載貨' }
+    },
+    {
+      id: 'rally', icon: '🏁', unlockStars: 27,
+      wheelBase: 2.55, wheelR: 0.56, chassisDrop: 0.60,
+      maxSpd: 23.2, revSpd: -12.0, accel: 4.2, wheelie: 3.1,
+      springK: 132, damperC: 12.2, inertia: 1.22, airPitch: 9.8, iceBonus: 1.45, axles: 2,
+      names: { ko: '랠리 GT', en: 'Rally GT', ja: 'ラリーGT', zh: '拉力賽車' },
+      subs: { ko: '최고속·빙판강함', en: 'Top Speed', ja: '最高速・氷強', zh: '極速防滑' }
+    }
+  ];
+
+  // =========================================================
+  // 2. 20 CHAPTERS (100 STAGES) + ENDLESS + DAILY METADATA
+  // =========================================================
+  const TOTAL_CHAPTERS = 20;
+  const TOTAL_STAGES = 100;
+  const CHAPTER_NAMES = {
+    ko: [
+      'CH.1 초원 & 다리', 'CH.2 빙판 & 리프트', 'CH.3 익스트림 오프로드', 'CH.4 마스터 챌린지',
+      'CH.5 📦 화물 운송', 'CH.6 🚧 로우 터널', 'CH.7 📦 화물 붕괴교', 'CH.8 🚧 터널 리프트',
+      'CH.9 ⚡ 익스트림 믹스', 'CH.10 👑 레전드 마스터',
+      'CH.11 🌙 저중력 달 표면', 'CH.12 🌋 화산 용암 협곡', 'CH.13 📦 저중력 화물', 'CH.14 🧊 극지 빙하 터널',
+      'CH.15 🏗️ 스카이 리프트 타워', 'CH.16 ⚖️ 시소 악몽', 'CH.17 📦 화산 화물 특송', 'CH.18 🚧 초저고도 터널',
+      'CH.19 ⚡ 그랜드 마스터 믹스', 'CH.20 👑 드라이브 매드 100'
+    ],
+    en: [
+      'CH.1 Hills & Bridges', 'CH.2 Ice & Lifts', 'CH.3 Extreme Offroad', 'CH.4 Master Challenge',
+      'CH.5 📦 Cargo Run', 'CH.6 🚧 Low Tunnels', 'CH.7 📦 Cargo Bridges', 'CH.8 🚧 Tunnel Lifts',
+      'CH.9 ⚡ Extreme Mix', 'CH.10 👑 Legend Master',
+      'CH.11 🌙 Lunar Low-G', 'CH.12 🌋 Volcano Canyon', 'CH.13 📦 Lunar Cargo', 'CH.14 🧊 Arctic Tunnels',
+      'CH.15 🏗️ Sky Lift Towers', 'CH.16 ⚖️ Seesaw Nightmare', 'CH.17 📦 Volcano Cargo', 'CH.18 🚧 Ultra-Low Tunnels',
+      'CH.19 ⚡ Grand Master Mix', 'CH.20 👑 Drive Legend 100'
+    ],
+    ja: [
+      'CH.1 丘と橋', 'CH.2 氷とリフト', 'CH.3 極限オフロード', 'CH.4 マスター挑戦',
+      'CH.5 📦 貨物輸送', 'CH.6 🚧 低いトンネル', 'CH.7 📦 貨物崩落橋', 'CH.8 🚧 トンネルリフト',
+      'CH.9 ⚡ 極限ミックス', 'CH.10 👑 レジェンド',
+      'CH.11 🌙 低重力ムーン', 'CH.12 🌋 火山溶岩渓谷', 'CH.13 📦 低重力貨物', 'CH.14 🧊 極地氷トンネル',
+      'CH.15 🏗️ スカイリフト塔', 'CH.16 ⚖️ シーソー悪夢', 'CH.17 📦 火山貨物特急', 'CH.18 🚧 超低空トンネル',
+      'CH.19 ⚡ グランドマスター', 'CH.20 👑 伝説の100面'
+    ],
+    zh: [
+      'CH.1 丘陵與危橋', 'CH.2 冰道與電梯', 'CH.3 極限越野', 'CH.4 大師挑戰',
+      'CH.5 📦 貨運任務', 'CH.6 🚧 低矮隧道', 'CH.7 📦 貨運危橋', 'CH.8 🚧 隧道升降',
+      'CH.9 ⚡ 極限綜合', 'CH.10 👑 傳奇終極',
+      'CH.11 🌙 月球低重力', 'CH.12 🌋 火山熔岩谷', 'CH.13 📦 低重力貨運', 'CH.14 🧊 極地冰隧道',
+      'CH.15 🏗️ 天空電梯塔', 'CH.16 ⚖️ 蹺蹺板惡夢', 'CH.17 📦 火山貨運特快', 'CH.18 🚧 超低矮隧道',
+      'CH.19 ⚡ 終極大師綜合', 'CH.20 👑 傳奇百關終章'
+    ]
+  };
+
+  // Build 50 stage descriptors cleanly
+  const BASE_20 = [
+    { par: 10, ko: ['1. 통나무 언덕', '기본 밸런스'], en: ['1. Log Hills', 'Basic Balance'], ja: ['1. 丸太の丘', '基本バランス'], zh: ['1. 原木丘陵', '基礎平衡'] },
+    { par: 12, ko: ['2. 낡은 다리', '무너지는 판자'], en: ['2. Rickety Bridge', 'Falling Planks'], ja: ['2. 崩れる橋', '落ちる板'], zh: ['2. 危橋木板', '塌陷橋面'] },
+    { par: 15, ko: ['3. 시소 계곡', '기울어지는 발판'], en: ['3. Seesaw Valley', 'Tilting Beams'], ja: ['3. シーソー谷', '傾く足場'], zh: ['3. 蹺蹺板谷', '傾斜平衡木'] },
+    { par: 12, ko: ['4. 점프 캐니언', '공중 수평 착지'], en: ['4. Jump Canyon', 'Air Leveling'], ja: ['4. ジャンプ渓谷', '空中着地'], zh: ['4. 飛躍峽谷', '空中調平'] },
+    { par: 14, ko: ['5. 계단 절벽', '정밀 가속 제어'], en: ['5. Stairway Cliff', 'Throttle Control'], ja: ['5. 階段の崖', '精密アクセル'], zh: ['5. 階梯峭壁', '精準控油'] },
+    { par: 12, ko: ['6. 빙판 언덕', '미끄러운 얼음'], en: ['6. Ice Slopes', 'Slippery Ice'], ja: ['6. 氷の坂道', '滑る氷面'], zh: ['6. 冰面斜坡', '超滑冰道'] },
+    { par: 16, ko: ['7. 리프트 타워', '상하 엘리베이터'], en: ['7. Lift Tower', 'Elevators'], ja: ['7. リフト塔', '上下リフト'], zh: ['7. 升降高塔', '上下電梯'] },
+    { par: 12, ko: ['8. 터보 메가점프', '부스트 패드'], en: ['8. Turbo Canyon', 'Boost Pads'], ja: ['8. ターボ渓谷', 'ブースト台'], zh: ['8. 渦輪峽谷', '加速墊'] },
+    { par: 16, ko: ['9. 빙판 시소', '얼음+다리+시소'], en: ['9. Frozen Seesaw', 'Ice + Bridge'], ja: ['9. 氷結シーソー', '氷＋橋'], zh: ['9. 冰封蹺蹺板', '冰＋橋＋蹺蹺板'] },
+    { par: 18, ko: ['10. 그랜드 파이널', '올 기믹 총집합'], en: ['10. Grand Finale', 'All Gimmicks'], ja: ['10. グランド最終', '全ギミック'], zh: ['10. 終極大挑戰', '全機關合集'] },
+    { par: 14, ko: ['11. 더블 붕괴교', '연속 판자 점프'], en: ['11. Double Collapse', 'Twin Bridges'], ja: ['11. 二重崩落橋', '連続崩れ橋'], zh: ['11. 雙重危橋', '連續塌陷橋'] },
+    { par: 13, ko: ['12. 빙판 점프대', '얼음 터보 도약'], en: ['12. Ice Kicker', 'Frozen Boost'], ja: ['12. 氷のジャンプ', '氷ターボ'], zh: ['12. 冰面飛躍', '冰道加速跳'] },
+    { par: 17, ko: ['13. 트윈 리프트', '교차 엘리베이터'], en: ['13. Twin Lifts', 'Sync Elevators'], ja: ['13. ツインリフト', '交差リフト'], zh: ['13. 雙重電梯', '交錯升降'] },
+    { par: 13, ko: ['14. 낙타 등 능선', '5연속 급경사'], en: ['14. Camelback Ridge', '5 Steep Humps'], ja: ['14. ラクダの尾根', '5連続急坂'], zh: ['14. 駱駝山脊', '5連急坡'] },
+    { par: 16, ko: ['15. 스카이 부스트', '고공 터보 활주'], en: ['15. Sky Boost', 'High Altitude'], ja: ['15. スカイターボ', '高空ブースト'], zh: ['15. 天空加速', '高空飛躍'] },
+    { par: 18, ko: ['16. 절벽 시소', '고공 3연 시소'], en: ['16. Cliff Seesaws', 'High Beams'], ja: ['16. 絶壁シーソー', '高空3連'], zh: ['16. 峭壁蹺蹺板', '高空三連'] },
+    { par: 16, ko: ['17. 빙판 계단', '얼음 돌계단'], en: ['17. Frozen Stairs', 'Icy Steps'], ja: ['17. 氷の階段', '氷の石段'], zh: ['17. 冰封階梯', '滑冰石階'] },
+    { par: 16, ko: ['18. 리프트 런치', '엘리베이터+부스트'], en: ['18. Lift & Launch', 'Lift + Boost'], ja: ['18. リフト発射', 'リフト+加速'], zh: ['18. 升降彈射', '電梯+加速'] },
+    { par: 19, ko: ['19. 지옥의 다리', '붕괴교+시소 복합'], en: ['19. Bridge of Doom', 'Plank + Seesaw'], ja: ['19. 地獄の橋', '崩れ橋複合'], zh: ['19. 地獄危橋', '危橋複合'] },
+    { par: 22, ko: ['20. 챔피언 로드', '마스터 코스'], en: ['20. Champion Road', 'Master Course'], ja: ['20. 覇者の道', 'マスターコース'], zh: ['20. 冠軍之路', '大師賽道'] }
+  ];
+
+  const STAGE_META = [];
+  for (let i = 0; i < TOTAL_STAGES; i++) {
+    if (i < 20) {
+      STAGE_META.push({ ...BASE_20[i], cargo: false, tunnel: false, lowG: false, biome: 'default' });
+    } else {
+      const ch = Math.floor(i / 5); // 4..19
+      const num = i + 1;
+      const isCargo = (ch === 4 || ch === 6 || ch === 12 || ch === 16 || (ch === 9 && i % 2 === 0) || (ch === 19 && i === 97));
+      const isTunnel = (ch === 5 || ch === 7 || ch === 13 || ch === 17 || (ch === 9 && i % 2 === 1) || (ch === 19 && i === 98));
+      const isLowG = (ch === 10 || ch === 12 || (ch === 19 && (i === 96 || i === 99)));
+      const biome = (ch === 10 || ch === 12) ? 'lunar'
+        : (ch === 11 || ch === 16) ? 'volcano'
+        : (ch === 13 || ch === 17) ? 'arctic'
+        : (ch === 15 || ch === 18) ? 'dusk'
+        : (ch === 19) ? 'finale' : 'default';
+      const par = 15 + Math.min(10, Math.floor((ch - 4) * 1.15)) + (i % 5);
+      const tagKo = isLowG && isCargo ? '🌙 저중력 · 📦 화물' : isLowG ? '🌙 저중력 점프' : isCargo ? '📦 화물 운송' : isTunnel ? '🚧 로우 터널' : (biome === 'volcano' ? '🌋 화산 붕괴교' : biome === 'finale' ? '👑 100스테이지 최종전' : '⚡ 익스트림 믹스');
+      const tagEn = isLowG && isCargo ? '🌙 Low-G · 📦 Cargo' : isLowG ? '🌙 Lunar Low-G' : isCargo ? '📦 Cargo Delivery' : isTunnel ? '🚧 Low Tunnel' : (biome === 'volcano' ? '🌋 Lava Bridges' : biome === 'finale' ? '👑 Stage 100 Finale' : '⚡ Extreme Mix');
+      const tagJa = isLowG && isCargo ? '🌙 低重力・📦 貨物' : isLowG ? '🌙 低重力ジャンプ' : isCargo ? '📦 貨物輸送' : isTunnel ? '🚧 低いトンネル' : (biome === 'volcano' ? '🌋 火山崩落橋' : biome === 'finale' ? '👑 100面最終決戦' : '⚡ 極限ミックス');
+      const tagZh = isLowG && isCargo ? '🌙 低重力・📦 貨運' : isLowG ? '🌙 月球低重力' : isCargo ? '📦 貨物運送' : isTunnel ? '🚧 低矮隧道' : (biome === 'volcano' ? '🌋 火山危橋' : biome === 'finale' ? '👑 百關終極決戰' : '⚡ 極限綜合');
+      STAGE_META.push({
+        par, cargo: isCargo, tunnel: isTunnel, lowG: isLowG, biome,
+        ko: [`${num}. ${CHAPTER_NAMES.ko[ch].replace(/^CH\.\d+\s*/, '')} #${(i % 5) + 1}`, tagKo],
+        en: [`${num}. ${CHAPTER_NAMES.en[ch].replace(/^CH\.\d+\s*/, '')} #${(i % 5) + 1}`, tagEn],
+        ja: [`${num}. ${CHAPTER_NAMES.ja[ch].replace(/^CH\.\d+\s*/, '')} #${(i % 5) + 1}`, tagJa],
+        zh: [`${num}. ${CHAPTER_NAMES.zh[ch].replace(/^CH\.\d+\s*/, '')} #${(i % 5) + 1}`, tagZh]
+      });
+    }
+  }
+
+  const I18N = {
+    ko: {
+      backArcade: '← 아케이드',
+      cardBtn: '📸 카드',
+      desc: '100스테이지 · 저중력/화산/화물 · 무한 원정 · 👻 고스트',
+      garageTitle: '차량 선택 (별 해금)',
+      modeCampaign: '캠페인 100',
+      modeEndless: '⛽ 무한 원정',
+      modeDaily: '📅 오늘의 험로',
+      playBtn: '주행 시작',
+      time: '시간',
+      flips: '전복',
+      dist: '거리',
+      fuel: '연료',
+      best: '최고 기록',
+      brakeLbl: '후진 / 앞숙임',
+      gasLbl: '가속 / 앞들기',
+      airHint: '공중에서도 2버튼으로 수평 조절!',
+      cargoBadge: '📦 화물 유지',
+      lowGBadge: '🌙 저중력',
+      stageClear: '스테이지 <span>클리어!</span>',
+      endlessOver: '무한 원정 <span>종료!</span>',
+      nextBtn: '다음 스테이지',
+      endlessRetryBtn: '다시 원정 출발',
+      allClearBtn: '오늘의 험로 도전',
+      shareBtn: '결과 복사',
+      retryBtn: '다시 기록 단축',
+      copied: '결과를 클립보드에 복사했어요!',
+      flippedMsg: '전복! 즉시 재시작...',
+      waterMsg: '입수! 즉시 재시작...',
+      cargoDropMsg: '📦 화물 낙하! 재시작...',
+      fuelOutMsg: '⛽ 연료 소진!',
+      fuelGetMsg: '⛽ 연료 +45%!',
+      boostMsg: '⚡ 터보 부스트!',
+      ghostOn: '👻 최고 기록 고스트 ON',
+      ghostOff: '👻 고스트 OFF',
+      unlockNeed: (n) => `별 ${n}개를 모으면 해금됩니다!`,
+      unlockedToast: (name) => `🎉 신규 차량 해금: ${name}!`,
+      chClear: '완주',
+      chNoFlip: '무전복',
+      chPar: (s) => `${s}초 이내`,
+      endlessTitle: '⛽ 무한 오프로드 원정',
+      endlessSub: '연료통을 먹으며 끝없는 험로 최고 거리 도전',
+      dailyTitle: '📅 오늘의 험로',
+      dailySub: '매일 자정 새로 생성되는 글로벌 동일 시드',
+      hintHtml: '<b>모바일:</b> 좌/우 페달 터치 · <b>PC:</b> ← / → (A / D) · R 재시작',
+      shareStage: (name, starsStr, sec, flips, veh) => `🚚 VOXEL OFFROAD · ${name} ${starsStr}\n⏱️ ${sec}초 · 🔄 ${flips}전복 · ${veh}`,
+      shareEndless: (m, veh) => `🚚 VOXEL OFFROAD · ⛽ 무한 원정 ${m}m 돌파!\n🚙 ${veh}`
+    },
+    en: {
+      backArcade: '← Arcade',
+      cardBtn: '📸 Card',
+      desc: '100 Stages · Low-G/Volcano/Cargo · Endless · 👻 Ghost',
+      garageTitle: 'Vehicle Garage (Earn Stars)',
+      modeCampaign: '100 Stages',
+      modeEndless: '⛽ Endless',
+      modeDaily: '📅 Daily',
+      playBtn: 'DRIVE NOW',
+      time: 'TIME',
+      flips: 'FLIPS',
+      dist: 'DIST',
+      fuel: 'FUEL',
+      best: 'BEST',
+      brakeLbl: 'Brake / Pitch ↓',
+      gasLbl: 'Gas / Pitch ↑',
+      airHint: 'Use both pedals mid-air to level your ride!',
+      cargoBadge: '📦 KEEP CARGO',
+      lowGBadge: '🌙 LOW-G',
+      stageClear: 'STAGE <span>CLEAR!</span>',
+      endlessOver: 'EXPEDITION <span>OVER!</span>',
+      nextBtn: 'Next Stage',
+      endlessRetryBtn: 'Drive Again',
+      allClearBtn: 'Play Daily Track',
+      shareBtn: 'Copy Result',
+      retryBtn: 'Retry',
+      copied: 'Result copied to clipboard!',
+      flippedMsg: 'FLIPPED! Instant retry...',
+      waterMsg: 'SPLASH! Instant retry...',
+      cargoDropMsg: '📦 CARGO DROPPED!',
+      fuelOutMsg: '⛽ OUT OF FUEL!',
+      fuelGetMsg: '⛽ FUEL +45%!',
+      boostMsg: '⚡ TURBO BOOST!',
+      ghostOn: '👻 Personal Best Ghost ON',
+      ghostOff: '👻 Ghost OFF',
+      unlockNeed: (n) => `Collect ${n}★ to unlock this vehicle!`,
+      unlockedToast: (name) => `🎉 Vehicle Unlocked: ${name}!`,
+      chClear: 'Clear',
+      chNoFlip: '0 Flips',
+      chPar: (s) => `≤ ${s}s`,
+      endlessTitle: '⛽ Endless Offroad Expedition',
+      endlessSub: 'Collect fuel cans and push your max distance',
+      dailyTitle: '📅 Daily Offroad Track',
+      dailySub: 'Shared daily seeded gauntlet for everyone',
+      hintHtml: '<b>Mobile:</b> Hold Left/Right pedals · <b>PC:</b> ← / → (A / D) · R retry',
+      shareStage: (name, starsStr, sec, flips, veh) => `🚚 VOXEL OFFROAD · ${name} ${starsStr}\n⏱️ ${sec}s · 🔄 ${flips} flips · ${veh}`,
+      shareEndless: (m, veh) => `🚚 VOXEL OFFROAD · ⛽ Endless ${m}m!\n🚙 ${veh}`
+    },
+    ja: {
+      backArcade: '← アーケード',
+      cardBtn: '📸 カード',
+      desc: '全100面 · 低重力/火山/貨物 · 無限遠征 · 👻 ゴースト',
+      garageTitle: 'ガレージ (星で解放)',
+      modeCampaign: '全100面',
+      modeEndless: '⛽ 無限遠征',
+      modeDaily: '📅 今日の難所',
+      playBtn: 'ドライブ開始',
+      time: 'タイム',
+      flips: '転倒',
+      dist: '距離',
+      fuel: '燃料',
+      best: 'ベスト',
+      brakeLbl: '後退 / 前傾',
+      gasLbl: '加速 / ウィリー',
+      airHint: '空中でも2ボタンで水平を調整！',
+      cargoBadge: '📦 貨物キープ',
+      lowGBadge: '🌙 低重力',
+      stageClear: 'ステージ <span>クリア！</span>',
+      endlessOver: '無限遠征 <span>終了！</span>',
+      nextBtn: '次のステージ',
+      endlessRetryBtn: 'もう一度走る',
+      allClearBtn: '今日の難所へ',
+      shareBtn: '結果をコピー',
+      retryBtn: 'リトライ',
+      copied: '結果をコピーしました！',
+      flippedMsg: '転倒！すぐリトライ...',
+      waterMsg: '水没！すぐリトライ...',
+      cargoDropMsg: '📦 貨物落下！やり直し...',
+      fuelOutMsg: '⛽ ガス欠！',
+      fuelGetMsg: '⛽ 燃料 +45%!',
+      boostMsg: '⚡ ターボブースト！',
+      ghostOn: '👻 ベストゴースト ON',
+      ghostOff: '👻 ゴースト OFF',
+      unlockNeed: (n) => `星を${n}個集めると解放！`,
+      unlockedToast: (name) => `🎉 新車種解放: ${name}!`,
+      chClear: 'クリア',
+      chNoFlip: '無転倒',
+      chPar: (s) => `${s}秒以内`,
+      endlessTitle: '⛽ 無限オフロード遠征',
+      endlessSub: '燃料缶を取りながら最長距離を目指そう',
+      dailyTitle: '📅 今日の難所コース',
+      dailySub: '毎日変わる共通シードコース',
+      hintHtml: '<b>スマホ:</b> 左右ペダル長押し · <b>PC:</b> ← / → (A / D) · Rやり直し',
+      shareStage: (name, starsStr, sec, flips, veh) => `🚚 VOXEL OFFROAD · ${name} ${starsStr}\n⏱️ ${sec}秒 · 🔄 ${flips}転倒 · ${veh}`,
+      shareEndless: (m, veh) => `🚚 VOXEL OFFROAD · ⛽ 無限遠征 ${m}m 突破！\n🚙 ${veh}`
+    },
+    zh: {
+      backArcade: '← 街機大廳',
+      cardBtn: '📸 卡片',
+      desc: '100關卡 · 低重力/火山/貨運 · 無限遠征 · 👻 幽靈車',
+      garageTitle: '車庫選擇 (星星解鎖)',
+      modeCampaign: '戰役 100關',
+      modeEndless: '⛽ 無限遠征',
+      modeDaily: '📅 今日險道',
+      playBtn: '開始駕駛',
+      time: '時間',
+      flips: '翻車',
+      dist: '距離',
+      fuel: '燃料',
+      best: '最佳紀錄',
+      brakeLbl: '倒車 / 壓頭',
+      gasLbl: '加速 / 抬頭',
+      airHint: '空中也能用雙鍵調整車身水平！',
+      cargoBadge: '📦 保護貨物',
+      lowGBadge: '🌙 低重力',
+      stageClear: '關卡 <span>通過！</span>',
+      endlessOver: '無限遠征 <span>結束！</span>',
+      nextBtn: '下一關',
+      endlessRetryBtn: '再次出發',
+      allClearBtn: '挑戰今日險道',
+      shareBtn: '複製成績',
+      retryBtn: '重玩刷新',
+      copied: '已複製成績到剪貼簿！',
+      flippedMsg: '翻車！立即重試...',
+      waterMsg: '落水！立即重試...',
+      cargoDropMsg: '📦 貨物掉落！重試...',
+      fuelOutMsg: '⛽ 燃料耗盡！',
+      fuelGetMsg: '⛽ 燃料 +45%!',
+      boostMsg: '⚡ 渦輪加速！',
+      ghostOn: '👻 最佳幽靈車 ON',
+      ghostOff: '👻 幽靈車 OFF',
+      unlockNeed: (n) => `收集 ${n} 顆星即可解鎖！`,
+      unlockedToast: (name) => `🎉 解鎖新車：${name}！`,
+      chClear: '通關',
+      chNoFlip: '零翻車',
+      chPar: (s) => `${s}秒內`,
+      endlessTitle: '⛽ 無限越野遠征',
+      endlessSub: '沿途補充燃料桶，挑戰最遠行駛距離',
+      dailyTitle: '📅 今日險道',
+      dailySub: '每日午夜更新的全球同步種子賽道',
+      hintHtml: '<b>手機:</b> 長按左右踏板 · <b>電腦:</b> ← / → (A / D) · R 重來',
+      shareStage: (name, starsStr, sec, flips, veh) => `🚚 VOXEL OFFROAD · ${name} ${starsStr}\n⏱️ ${sec}秒 · 🔄 ${flips}翻車 · ${veh}`,
+      shareEndless: (m, veh) => `🚚 VOXEL OFFROAD · ⛽ 無限遠征 ${m}m！\n🚙 ${veh}`
+    }
+  };
+
+  // =========================================================
+  // 3. PERSISTENCE & SEED
+  // =========================================================
+  const STORAGE_KEY = 'notopened_3d_voxel_offroad_v1';
+
+  function getTodayKey() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  function hashSeed(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a |= 0; a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function savedLang() {
+    try { const s = localStorage.getItem('notopened_lang'); if (I18N[s]) return s; } catch (_) {}
+    return 'ko';
+  }
+
+  function loadStore() {
+    const fb = { lang: savedLang(), muted: false, ghostOn: true, vehicleIdx: 0, endlessBest: 0, bests: {}, stars: {}, ghosts: {} };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return fb;
+      const p = JSON.parse(raw);
+      return {
+        lang: I18N[p.lang] ? p.lang : savedLang(),
+        muted: Boolean(p.muted),
+        ghostOn: p.ghostOn !== false,
+        vehicleIdx: Number(p.vehicleIdx) >= 0 && Number(p.vehicleIdx) < VEHICLES.length ? Number(p.vehicleIdx) : 0,
+        endlessBest: Number(p.endlessBest) || 0,
+        bests: p.bests && typeof p.bests === 'object' ? p.bests : {},
+        stars: p.stars && typeof p.stars === 'object' ? p.stars : {},
+        ghosts: p.ghosts && typeof p.ghosts === 'object' ? p.ghosts : {}
+      };
+    } catch (_) { return fb; }
+  }
+
+  function saveStore() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
+  }
+
+  const store = loadStore();
+  const todayKey = getTodayKey();
+
+  function getTotalStars() {
+    let sum = 0;
+    for (let i = 0; i < TOTAL_STAGES; i++) sum += Number(store.stars[`s${i}`]) || 0;
+    return sum;
+  }
+
+  function getActiveVehicle() {
+    if (getTotalStars() < VEHICLES[store.vehicleIdx].unlockStars) store.vehicleIdx = 0;
+    return VEHICLES[store.vehicleIdx];
+  }
+
+  // =========================================================
+  // 4. PROCEDURAL AUDIO (ENGINE + FUEL + SFX)
+  // =========================================================
+  class AudioFX {
+    constructor() {
+      this.ctx = null; this.muted = store.muted;
+      this.engOsc1 = null; this.engOsc2 = null; this.engFilter = null; this.engGain = null; this.engRpm = 0;
+    }
+    ensure() {
+      if (this.muted) return null;
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        this.ctx = new AC();
+      }
+      if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      this.initEngine();
+      return this.ctx;
+    }
+    initEngine() {
+      if (!this.ctx || this.engOsc1) return;
+      const ctx = this.ctx, now = ctx.currentTime;
+      const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      o1.type = 'sawtooth'; o2.type = 'triangle';
+      o1.frequency.setValueAtTime(44, now); o2.frequency.setValueAtTime(22, now);
+      f.type = 'lowpass'; f.frequency.setValueAtTime(160, now); f.Q.setValueAtTime(2.5, now);
+      g.gain.setValueAtTime(0.0001, now);
+      o1.connect(f); o2.connect(f); f.connect(g); g.connect(ctx.destination);
+      o1.start(now); o2.start(now);
+      this.engOsc1 = o1; this.engOsc2 = o2; this.engFilter = f; this.engGain = g;
+    }
+    updateEngine(active, speedAbs, throttleAbs, airborne, pitchShift, dt) {
+      if (!this.ctx || !this.engGain) return;
+      const now = this.ctx.currentTime;
+      if (!active || this.muted) {
+        this.engGain.gain.setTargetAtTime(0.0001, now, 0.06);
+        this.engRpm += (0 - this.engRpm) * Math.min(1, dt * 8);
+        return;
+      }
+      const targetRpm = Math.min(1, (speedAbs / 21) * 0.55 + throttleAbs * (airborne ? 0.65 : 0.45));
+      this.engRpm += (targetRpm - this.engRpm) * Math.min(1, dt * (throttleAbs > 0 ? 7.5 : 4.2));
+      const baseFreq = (42 + this.engRpm * 78) * pitchShift;
+      this.engOsc1.frequency.setTargetAtTime(baseFreq, now, 0.03);
+      this.engOsc2.frequency.setTargetAtTime(baseFreq * 0.502, now, 0.03);
+      this.engFilter.frequency.setTargetAtTime(140 + this.engRpm * 440 + throttleAbs * 140, now, 0.04);
+      this.engGain.gain.setTargetAtTime(0.03 + this.engRpm * 0.052 + throttleAbs * 0.024, now, 0.05);
+    }
+    playBounce(intensity = 0.5) {
+      const ctx = this.ensure(); if (!ctx) return;
+      const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(110 + intensity * 60, now); o.frequency.exponentialRampToValueAtTime(48, now + 0.09);
+      g.gain.setValueAtTime(Math.min(0.14, 0.05 + intensity * 0.08), now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.11);
+    }
+    playCreak() {
+      const ctx = this.ensure(); if (!ctx) return;
+      const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'square'; o.frequency.setValueAtTime(190, now); o.frequency.exponentialRampToValueAtTime(72, now + 0.075);
+      g.gain.setValueAtTime(0.06, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.085);
+    }
+    playFuel() {
+      const ctx = this.ensure(); if (!ctx) return;
+      const now = ctx.currentTime;
+      [587.3, 880].forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.06);
+        g.gain.setValueAtTime(0.12, now + i * 0.06); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.16);
+        o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.17);
+      });
+    }
+    playBoost() {
+      const ctx = this.ensure(); if (!ctx) return;
+      const now = ctx.currentTime;
+      [280, 440, 620].forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(f, now + i * 0.025); o.frequency.exponentialRampToValueAtTime(f * 2.1, now + 0.22);
+        g.gain.setValueAtTime(0.06, now + i * 0.025); g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.025); o.stop(now + 0.25);
+      });
+    }
+    playCrash() {
+      const ctx = this.ensure(); if (!ctx) return;
+      const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(140, now); o.frequency.exponentialRampToValueAtTime(34, now + 0.28);
+      g.gain.setValueAtTime(0.2, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.31);
+    }
+    playWin() {
+      const ctx = this.ensure(); if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.07);
+        g.gain.setValueAtTime(0.12, now + i * 0.07); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.24);
+        o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.25);
+      });
+    }
+  }
+  const fx = new AudioFX();
+
+  // =========================================================
+  // 5. THREE.JS SCENE, VEHICLES, CARGO CRATE & GHOST TRUCK
+  // =========================================================
+  const canvas = document.getElementById('gl-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x74c6ff, 1);
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x74c6ff, 58, 178);
+  const camera = new THREE.PerspectiveCamera(46, 1, 0.2, 240);
+
+  scene.add(new THREE.HemisphereLight(0xdff4ff, 0x3b6e4c, 0.92));
+  const sunLight = new THREE.DirectionalLight(0xfff7e2, 0.95);
+  sunLight.position.set(18, 36, 22);
+  scene.add(sunLight);
+
+  const waterMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(540, 140),
+    new THREE.MeshStandardMaterial({ color: 0x1d8cf8, roughness: 0.25, transparent: true, opacity: 0.88 })
+  );
+  waterMesh.rotation.x = -Math.PI / 2;
+  waterMesh.position.set(60, -3.5, 0);
+  scene.add(waterMesh);
+
+  const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+  const clouds = [];
+  for (let i = 0; i < 20; i++) {
+    const cg = new THREE.Group();
+    const w = 3.5 + (i % 4) * 1.4;
+    cg.add(new THREE.Mesh(new THREE.BoxGeometry(w, 1.3, 2.2), cloudMat));
+    const m2 = new THREE.Mesh(new THREE.BoxGeometry(w * 0.65, 1.2, 1.8), cloudMat);
+    m2.position.set(0.5, 0.8, 0); cg.add(m2);
+    cg.position.set(-15 + i * 16, 13 + (i % 3) * 3.5, -14 - (i % 4) * 5);
+    scene.add(cg);
+    clouds.push(cg);
+  }
+
+  const BIOME_PALETTES = {
+    default: { sky: 0x74c6ff, water: 0x1d8cf8, cloud: 0xffffff },
+    lunar:   { sky: 0x0f172a, water: 0x020617, cloud: 0x475569 },
+    volcano: { sky: 0x7c2d12, water: 0xea580c, cloud: 0xfdba74 },
+    arctic:  { sky: 0xbae6fd, water: 0x0284c7, cloud: 0xf0f9ff },
+    dusk:    { sky: 0x3b2f63, water: 0x1e3a8a, cloud: 0xc4b5fd },
+    finale:  { sky: 0x1e1b4b, water: 0x9333ea, cloud: 0xfde047 }
+  };
+  let isLowGravStage = false;
+  function applyBiomeTheme(biome) {
+    const p = BIOME_PALETTES[biome] || BIOME_PALETTES.default;
+    renderer.setClearColor(p.sky, 1);
+    scene.fog.color.setHex(p.sky);
+    waterMesh.material.color.setHex(p.water);
+    cloudMat.color.setHex(p.cloud);
+  }
+
+  // Materials
+  const bodyYellow = new THREE.MeshStandardMaterial({ color: 0xffbe2e, roughness: 0.35 });
+  const bodyOrange = new THREE.MeshStandardMaterial({ color: 0xff7b29, roughness: 0.4 });
+  const bodyCyan = new THREE.MeshStandardMaterial({ color: 0x06d6a0, roughness: 0.3 });
+  const bodyOlive = new THREE.MeshStandardMaterial({ color: 0x65a30d, roughness: 0.48 });
+  const bodyRed = new THREE.MeshStandardMaterial({ color: 0xef233c, roughness: 0.25, metalness: 0.25 });
+  const cabinGlass = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.2, metalness: 0.4 });
+  const darkMetal = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 });
+  const tireMat = new THREE.MeshStandardMaterial({ color: 0x181c24, roughness: 0.85 });
+  const rimMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.3, metalness: 0.5 });
+  const headlightMat = new THREE.MeshBasicMaterial({ color: 0xfff8b0 });
+  const taillightMat = new THREE.MeshBasicMaterial({ color: 0xff3b5c });
+  const finishMatW = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const finishMatB = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+
+  const truckGroup = new THREE.Group();
+  scene.add(truckGroup);
+
+  const frontWheelGroup = new THREE.Group();
+  const midWheelGroup = new THREE.Group();
+  const rearWheelGroup = new THREE.Group();
+  scene.add(frontWheelGroup, midWheelGroup, rearWheelGroup);
+
+  // Cargo Crate Mesh (sits in/on truck bed during Cargo stages!)
+  const cargoMesh = new THREE.Group();
+  const crateMat = new THREE.MeshStandardMaterial({ color: 0xffa62b, emissive: 0x804200, emissiveIntensity: 0.3, roughness: 0.4 });
+  const crateBox = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.95, 1.35), crateMat);
+  const crateBand = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.18, 1.38), finishMatW);
+  cargoMesh.add(crateBox, crateBand);
+  cargoMesh.visible = false;
+  scene.add(cargoMesh);
+
+  // Translucent Ghost Truck (replays personal best!)
+  const ghostGroup = new THREE.Group();
+  const ghostMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.34, wireframe: false });
+  const ghostWireMat = new THREE.MeshBasicMaterial({ color: 0x93f5ff, transparent: true, opacity: 0.65, wireframe: true });
+  const gBody = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.82, 1.85), ghostMat);
+  const gCab = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.72, 1.62), ghostMat);
+  gCab.position.set(-0.1, 0.75, 0);
+  const gWire = new THREE.Mesh(new THREE.BoxGeometry(3.35, 0.86, 1.9), ghostWireMat);
+  ghostGroup.add(gBody, gCab, gWire);
+  ghostGroup.visible = false;
+  scene.add(ghostGroup);
+
+  function fillWheelPair(group, radius) {
+    while (group.children.length) {
+      const ch = group.children[0]; group.remove(ch);
+      ch.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
+    }
+    [-1.02, 1.02].forEach((zOff) => {
+      const wg = new THREE.Group();
+      const tire = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 0.56, 12), tireMat);
+      tire.rotation.x = Math.PI / 2; wg.add(tire);
+      wg.add(new THREE.Mesh(new THREE.BoxGeometry(radius * 0.82, radius * 0.82, 0.6), rimMat));
+      wg.position.z = zOff; group.add(wg);
+    });
+    const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 2.0, 6), darkMetal);
+    axle.rotation.x = Math.PI / 2; group.add(axle);
+  }
+
+  function rebuildVehicleMesh(v) {
+    while (truckGroup.children.length) {
+      const ch = truckGroup.children[0]; truckGroup.remove(ch);
+      ch.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
+    }
+    const addPart = (w, h, d, mat, x, y, z = 0) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); truckGroup.add(m);
+    };
+    if (v.id === 'monster') {
+      addPart(3.2, 0.52, 1.75, darkMetal, 0, -0.05); addPart(3.35, 0.68, 1.88, bodyYellow, 0, 0.42);
+      addPart(3.4, 0.2, 1.92, bodyOrange, 0, 0.32); addPart(1.55, 0.78, 1.66, bodyYellow, -0.15, 1.1);
+      addPart(1.62, 0.48, 1.46, cabinGlass, -0.12, 1.12); addPart(0.18, 0.52, 1.56, darkMetal, -1.12, 1.0);
+      addPart(0.12, 0.24, 1.5, headlightMat, 1.68, 0.46); addPart(0.12, 0.22, 1.5, taillightMat, -1.68, 0.46);
+    } else if (v.id === 'buggy') {
+      addPart(2.9, 0.36, 1.55, darkMetal, 0, -0.02); addPart(2.85, 0.46, 1.68, bodyCyan, 0.05, 0.32);
+      addPart(1.35, 0.14, 1.5, darkMetal, -0.1, 1.18); addPart(0.14, 0.72, 1.5, darkMetal, 0.52, 0.84);
+      addPart(0.14, 0.72, 1.5, darkMetal, -0.72, 0.84); addPart(0.7, 0.22, 1.72, bodyYellow, -1.25, 0.72);
+      addPart(0.12, 0.2, 1.2, headlightMat, 1.48, 0.35); addPart(0.12, 0.18, 1.2, taillightMat, -1.42, 0.35);
+    } else if (v.id === 'heavy6') {
+      addPart(4.1, 0.55, 1.85, darkMetal, 0, -0.05); addPart(1.5, 1.18, 1.92, bodyOlive, 1.2, 0.72);
+      addPart(0.55, 0.52, 1.72, cabinGlass, 1.72, 0.92); addPart(2.55, 0.95, 1.9, bodyOrange, -0.82, 0.68);
+      addPart(2.6, 0.18, 1.94, darkMetal, -0.82, 1.16); addPart(0.14, 0.28, 1.6, headlightMat, 1.98, 0.45);
+      addPart(0.14, 0.24, 1.6, taillightMat, -2.12, 0.45);
+    } else {
+      addPart(3.4, 0.38, 1.82, darkMetal, 0, -0.08); addPart(3.55, 0.52, 1.92, bodyRed, 0, 0.3);
+      addPart(3.6, 0.16, 0.55, finishMatW, 0, 0.52); addPart(1.65, 0.56, 1.66, bodyRed, -0.1, 0.82);
+      addPart(1.72, 0.36, 1.5, cabinGlass, -0.06, 0.84); addPart(0.32, 0.14, 1.96, darkMetal, -1.62, 0.94);
+      addPart(0.12, 0.36, 1.5, darkMetal, -1.55, 0.72); addPart(0.12, 0.2, 1.55, headlightMat, 1.78, 0.32);
+      addPart(0.12, 0.2, 1.55, taillightMat, -1.78, 0.32);
+    }
+    fillWheelPair(frontWheelGroup, v.wheelR);
+    fillWheelPair(rearWheelGroup, v.wheelR);
+    if (v.axles === 3) { fillWheelPair(midWheelGroup, v.wheelR); midWheelGroup.visible = true; }
+    else midWheelGroup.visible = false;
+  }
+
+  const debris = [];
+  const debrisGeo = new THREE.BoxGeometry(0.38, 0.38, 0.38);
+  function spawnDebris(x, y) {
+    for (let i = 0; i < 18; i++) {
+      const m = new THREE.Mesh(debrisGeo, i % 2 === 0 ? bodyYellow : (i % 3 === 0 ? bodyOrange : darkMetal));
+      m.position.set(x + (Math.random() - 0.5) * 1.6, y + (Math.random() - 0.5) * 1.0, (Math.random() - 0.5) * 1.4);
+      scene.add(m);
+      debris.push({ mesh: m, vx: (Math.random() - 0.5) * 12, vy: Math.random() * 10 + 3, vz: (Math.random() - 0.5) * 8, life: 0.9 });
+    }
+  }
+  function clearDebris() { while (debris.length) scene.remove(debris.pop().mesh); }
+
+  // =========================================================
+  // 6. WORLD BUILDER (ALL GIMMICKS + TUNNELS + FUEL CANS)
+  // =========================================================
+  const worldGroup = new THREE.Group();
+  scene.add(worldGroup);
+
+  const grassMat = new THREE.MeshStandardMaterial({ color: 0x39b86c, roughness: 0.75 });
+  const dirtMat = new THREE.MeshStandardMaterial({ color: 0x8b5a3c, roughness: 0.9 });
+  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.7 });
+  const plankMat = new THREE.MeshStandardMaterial({ color: 0xd9823b, roughness: 0.7 });
+  const seesawMat = new THREE.MeshStandardMaterial({ color: 0xff5a5f, roughness: 0.45 });
+  const treeLeafMat = new THREE.MeshStandardMaterial({ color: 0x229954, roughness: 0.8 });
+  const iceMat = new THREE.MeshStandardMaterial({ color: 0x93ebff, emissive: 0x1b6d8a, emissiveIntensity: 0.25, roughness: 0.08, metalness: 0.2 });
+  const iceBaseMat = new THREE.MeshStandardMaterial({ color: 0x3894b8, roughness: 0.4 });
+  const elevMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.45, metalness: 0.4 });
+  const elevTrimMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+  const boostMat = new THREE.MeshBasicMaterial({ color: 0x22ff88 });
+  const ceilingMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 });
+  const hazardMat = new THREE.MeshBasicMaterial({ color: 0xffbe2e });
+  const fuelCanMat = new THREE.MeshStandardMaterial({ color: 0xff2e55, emissive: 0xb01030, emissiveIntensity: 0.5, roughness: 0.3 });
+
+  let solids = [], planks = [], seesaws = [], elevators = [], boostPads = [], ceilings = [], fuelCans = [];
+  let finishX = 80;
+  let endlessNextX = 10, endlessLastY = 0, endlessRng = null, endlessChunkCount = 0;
+
+  function clearStage() {
+    while (worldGroup.children.length > 0) {
+      const ch = worldGroup.children[0]; worldGroup.remove(ch);
+      ch.traverse((obj) => { if (obj.geometry) obj.geometry.dispose(); });
+    }
+    solids = []; planks = []; seesaws = []; elevators = []; boostPads = []; ceilings = []; fuelCans = [];
+  }
+
+  function addSolid(x1, y1, x2, y2, style = 'grass') {
+    const g = new THREE.Group();
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx), cx = (x1 + x2) * 0.5, cy = (y1 + y2) * 0.5;
+    const topMat = style === 'ice' ? iceMat : (style === 'stone' ? stoneMat : (style === 'wood' ? plankMat : grassMat));
+    const topSlab = new THREE.Mesh(new THREE.BoxGeometry(len + 0.08, 0.55, 5.2), topMat);
+    topSlab.position.set(cx, cy - 0.275, 0); topSlab.rotation.z = angle; g.add(topSlab);
+
+    const bodyH = Math.max(2, Math.min(y1, y2) + 5.5);
+    const subMat = style === 'ice' ? iceBaseMat : (style === 'stone' ? stoneMat : dirtMat);
+    const base = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.5, dx), bodyH, 4.9), subMat);
+    base.position.set(cx, Math.min(y1, y2) - bodyH * 0.5 - 0.2, 0); g.add(base);
+
+    if (style === 'grass' && dx >= 6 && Math.abs(dy) < 1.2) {
+      const trunk = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.8, 0.55), dirtMat); trunk.position.set(cx, cy + 0.9, -3.5);
+      const leaf = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.9, 1.9), treeLeafMat); leaf.position.set(cx, cy + 2.3, -3.5);
+      g.add(trunk, leaf);
+    }
+    worldGroup.add(g);
+    solids.push({ x1, y1, x2, y2, style, mesh: g });
+  }
+
+  function addCeiling(x1, y1, x2, y2) {
+    // Low overhead concrete beam: bottom surface is along (x1,y1)-(x2,y2)
+    const g = new THREE.Group();
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx), cx = (x1 + x2) * 0.5, cy = (y1 + y2) * 0.5;
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(len, 1.2, 5.2), ceilingMat);
+    slab.position.set(cx, cy + 0.6, 0); slab.rotation.z = angle; g.add(slab);
+    const trim = new THREE.Mesh(new THREE.BoxGeometry(len, 0.16, 5.3), hazardMat);
+    trim.position.set(cx, cy + 0.08, 0); trim.rotation.z = angle; g.add(trim);
+    // Back wall pillars supporting the tunnel roof
+    const p1 = new THREE.Mesh(new THREE.BoxGeometry(0.7, 7, 0.7), ceilingMat); p1.position.set(x1 + 0.4, y1 - 2.5, -2.5);
+    const p2 = p1.clone(); p2.position.set(x2 - 0.4, y2 - 2.5, -2.5);
+    g.add(p1, p2);
+    worldGroup.add(g);
+    ceilings.push({ x1, y1, x2, y2, mesh: g });
+  }
+
+  function addFuelCan(x, y) {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.05, 0.65), fuelCanMat);
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.25, 0.32), hazardMat);
+    cap.position.set(0.18, 0.62, 0);
+    g.add(body, cap);
+    g.position.set(x, y + 1.25, 0);
+    worldGroup.add(g);
+    fuelCans.push({ x, y: y + 1.25, collected: false, mesh: g });
+  }
+
+  function addPlankBridge(startX, y, count, plankW = 2.25) {
+    let x = startX;
+    for (let i = 0; i < count; i++) {
+      const cx = x + plankW * 0.5;
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(plankW - 0.22, 0.34, 4.4), plankMat);
+      mesh.position.set(cx, y - 0.17, 0);
+      worldGroup.add(mesh);
+      planks.push({
+        cx, y, baseY: y, w: plankW - 0.14,
+        vy: 0, rotZ: 0, rotVel: (i % 2 === 0 ? -1 : 1) * (1.8 + (i % 3) * 0.6),
+        triggered: false, timer: 0, mesh
+      });
+      x += plankW;
+    }
+    return x;
+  }
+
+  function addSeesaw(cx, cy, halfLen = 5.4, initAngle = 0.34) {
+    const g = new THREE.Group();
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(halfLen * 2, 0.46, 4.5), seesawMat);
+    beam.position.set(0, -0.23, 0); g.add(beam);
+    const midStripe = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.49, 4.6), finishMatW);
+    midStripe.position.set(0, -0.23, 0); g.add(midStripe);
+    g.position.set(cx, cy, 0); g.rotation.z = initAngle;
+    worldGroup.add(g);
+
+    const wrap = new THREE.Group();
+    const pillar = new THREE.Mesh(new THREE.BoxGeometry(1.1, cy + 6, 1.4), stoneMat);
+    pillar.position.set(cx, (cy - 6) * 0.5 - 0.45, 0);
+    const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 4.9, 10), bodyYellow);
+    hinge.rotation.x = Math.PI / 2; hinge.position.set(cx, cy - 0.32, 0);
+    wrap.add(pillar, hinge); worldGroup.add(wrap);
+
+    seesaws.push({ cx, cy, halfLen, angle: initAngle, omega: 0, maxAngle: 0.48, mesh: g, support: wrap });
+  }
+
+  function addElevator(cx, baseY, amp = 2.4, speed = 1.65, w = 5.4, phase = 0) {
+    const g = new THREE.Group();
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(w, 0.48, 4.8), elevMat);
+    deck.position.set(0, -0.24, 0); g.add(deck);
+    const trimF = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.14, 4.92), elevTrimMat);
+    trimF.position.set(0, -0.24, 0); g.add(trimF);
+    const initY = baseY + Math.sin(phase) * amp;
+    g.position.set(cx, initY, 0); worldGroup.add(g);
+
+    const railH = baseY + amp + 6.5;
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.65, railH, 0.65), stoneMat);
+    rail.position.set(cx, (baseY + amp - 6.5) * 0.5, -2.55); worldGroup.add(rail);
+
+    elevators.push({ cx, baseY, y: initY, vy: 0, amp, speed, w, phase, mesh: g, support: rail });
+  }
+
+  function addBoostPad(x1, y1, x2, y2, power = 13.5) {
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx), cx = (x1 + x2) * 0.5, cy = (y1 + y2) * 0.5;
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(len, 0.18, 4.3), boostMat);
+    pad.position.set(cx, cy + 0.08, 0); pad.rotation.z = angle; worldGroup.add(pad);
+    boostPads.push({ x1, y1, x2, y2, power, cooldown: 0, tx: dx / len, ty: dy / len, mesh: pad });
+  }
+
+  function addFinishArch(x, y) {
+    finishX = x;
+    const g = new THREE.Group();
+    const p1 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 5.4, 0.45), finishMatW); p1.position.set(x, y + 2.7, -2.3);
+    const p2 = p1.clone(); p2.position.z = 2.3; g.add(p1, p2);
+    for (let i = 0; i < 8; i++) {
+      const sq = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.65, 0.62), i % 2 === 0 ? finishMatW : finishMatB);
+      sq.position.set(x, y + 5.1, -2.18 + i * 0.62); g.add(sq);
+    }
+    worldGroup.add(g);
+  }
+
+  // Procedural module spawner (used for Stages 21..50, Daily, and Endless!)
+  function appendModule(rng, x, y, opts) {
+    const pick = opts.forcePick !== undefined ? opts.forcePick : Math.floor(rng() * 7);
+    if (pick === 0) {
+      // Rolling hills (gentler if cargo)
+      const rise = opts.cargo ? (1.4 + rng() * 0.9) : (2.2 + rng() * 1.2);
+      const w1 = opts.cargo ? 6.2 : 4.8;
+      const w2 = opts.cargo ? 6.4 : 5.2;
+      addSolid(x, y, x + w1, y + rise, opts.ice ? 'ice' : 'grass');
+      addSolid(x + w1, y + rise, x + w1 + w2, y + rise * 0.25, opts.ice ? 'ice' : 'grass');
+      if (opts.tunnel) addCeiling(x + 1, y + 4.3, x + w1 + w2 - 1, y + rise + 3.8);
+      return { x: x + w1 + w2, y: y + rise * 0.25 };
+    } else if (pick === 1) {
+      // Collapsing plank bridge
+      const cnt = 5 + Math.floor(rng() * 3);
+      let nx = addPlankBridge(x, y, cnt, 2.25);
+      const hump = opts.cargo ? 1.2 : 2.2;
+      addSolid(nx, y, nx + 5.0, y + hump, 'wood');
+      addSolid(nx + 5.0, y + hump, nx + 10.5, y + 0.3, 'grass');
+      return { x: nx + 10.5, y: y + 0.3 };
+    } else if (pick === 2) {
+      // Seesaw bridge
+      const hl = 5.4;
+      addSeesaw(x + hl + 0.7, y + 1.4, hl, 0.35);
+      const nx = x + hl * 2 + 1.5;
+      const ny = Math.max(0, y - 0.2);
+      addSolid(nx, ny, nx + 7.0, ny, opts.ice ? 'ice' : 'grass');
+      return { x: nx + 7.0, y: ny };
+    } else if (pick === 3) {
+      // Vertical Elevator lift
+      const amp = 1.9;
+      addElevator(x + 3.4, y + amp, amp, 1.65, 5.5, rng() * 3.14);
+      const nx = x + 7.0;
+      const ny = y + amp * 1.75;
+      addSolid(nx, ny, nx + 7.0, ny, 'stone');
+      if (opts.tunnel) addCeiling(nx + 0.5, ny + 3.4, nx + 6.5, ny + 3.4);
+      return { x: nx + 7.0, y: ny };
+    } else if (pick === 4) {
+      // Boost pad mega-jump (skipped for cargo -> becomes flat ice tunnel)
+      if (opts.cargo) {
+        addSolid(x, y, x + 13, y + 0.6, 'ice');
+        addCeiling(x + 1, y + 4.1, x + 12, y + 4.6);
+        return { x: x + 13, y: y + 0.6 };
+      }
+      const rampH = 2.4 + rng() * 0.7;
+      addSolid(x, y, x + 7.8, y + rampH, 'wood');
+      addBoostPad(x + 1.8, y + rampH * 0.23, x + 7.0, y + rampH * 0.9, 13.0);
+      const nx = x + 7.8 + 8.4;
+      const landY = Math.max(0.4, y + rampH - 1.2);
+      addSolid(nx, landY, nx + 9.2, Math.max(0.2, landY - 1.2), 'grass');
+      return { x: nx + 9.2, y: Math.max(0.2, landY - 1.2) };
+    } else if (pick === 5) {
+      // Low Ceiling Tunnel Run (bumpy road with overhead concrete roof!)
+      addSolid(x, y, x + 5.5, y + 1.1, 'stone');
+      addSolid(x + 5.5, y + 1.1, x + 11.5, y + 0.2, opts.ice ? 'ice' : 'stone');
+      addSolid(x + 11.5, y + 0.2, x + 17.5, y + 1.0, 'stone');
+      addCeiling(x + 0.6, y + 3.9, x + 16.8, y + 4.2);
+      return { x: x + 17.5, y: y + 1.0 };
+    } else {
+      // Stepped climb
+      let cx = x, cy = y;
+      const stepH = opts.cargo ? 0.65 : 1.05;
+      for (let k = 0; k < 3; k++) {
+        addSolid(cx, cy, cx + 2.1, cy + stepH, opts.ice ? 'ice' : 'stone');
+        addSolid(cx + 2.1, cy + stepH, cx + 4.6, cy + stepH, opts.ice ? 'ice' : 'stone');
+        cx += 4.6; cy += stepH;
+      }
+      return { x: cx, y: cy };
+    }
+  }
+
+  function buildStage(mode, idx) {
+    clearStage();
+    isLowGravStage = (mode === 'campaign' && Boolean(STAGE_META[idx] && STAGE_META[idx].lowG));
+    applyBiomeTheme(mode === 'campaign' && STAGE_META[idx] ? STAGE_META[idx].biome : 'default');
+    addSolid(-10, 0, 10, 0, 'grass');
+
+    if (mode === 'endless') {
+      finishX = 999999;
+      endlessNextX = 10;
+      endlessLastY = 0;
+      endlessChunkCount = 0;
+      endlessRng = mulberry32((Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
+      for (let i = 0; i < 6; i++) spawnEndlessChunk();
+      return;
+    }
+
+    if (mode === 'daily') {
+      const rng = mulberry32(hashSeed('notopened-voxel-offroad-daily-' + todayKey));
+      let x = 10, y = 0;
+      for (let m = 0; m < 6; m++) {
+        const res = appendModule(rng, x, y, { cargo: false, tunnel: m === 2, ice: m === 0 });
+        x = res.x; y = res.y;
+      }
+      addSolid(x, y, x + 15, y, 'grass');
+      addFinishArch(x + 9, y);
+      return;
+    }
+
+    // Campaign 0..49
+    let x = 10, y = 0;
+    if (idx < 20) {
+      // Preserved handcrafted Stages 1..20
+      if (idx === 0) {
+        addSolid(10, 0, 15.5, 2.7, 'grass'); addSolid(15.5, 2.7, 21, 0.2, 'grass');
+        addSolid(21, 0.2, 26.5, 3.2, 'wood'); addSolid(26.5, 3.2, 32, 0.6, 'grass');
+        addSolid(32, 0.6, 36.5, 3.5, 'grass'); addSolid(36.5, 3.5, 42, 0.8, 'grass');
+        addSolid(42, 0.8, 48, 3.9, 'wood'); addSolid(48, 3.9, 55, 1.0, 'grass');
+        addSolid(55, 1.0, 72, 1.0, 'grass'); addFinishArch(66, 1.0);
+      } else if (idx === 1) {
+        addSolid(10, 0, 14.5, 1.8, 'grass'); x = addPlankBridge(14.5, 1.8, 8, 2.25);
+        addSolid(x, 1.5, x + 4.6, 4.2, 'wood'); addSolid(x + 4.6, 4.2, x + 10.0, 1.6, 'grass');
+        x = addPlankBridge(x + 10.0, 1.6, 9, 2.25);
+        addSolid(x, 1.3, x + 4.6, 4.1, 'wood'); addSolid(x + 4.6, 4.1, x + 18, 2.0, 'grass'); addFinishArch(x + 13, 2.6);
+      } else if (idx === 2) {
+        addSolid(10, 0, 14.5, 0.2, 'grass'); addSeesaw(20.2, 1.8, 5.6, 0.36);
+        addSolid(26.6, 0.0, 34.5, 0.0, 'grass'); addSolid(34.5, 0.0, 39.5, 2.2, 'stone');
+        addSeesaw(45.5, 3.8, 5.8, 0.38); addSolid(52.2, 1.6, 59.0, 1.6, 'grass');
+        addSeesaw(65.0, 3.1, 5.8, 0.36); addSolid(71.8, 1.2, 86.0, 1.2, 'grass'); addFinishArch(80.5, 1.2);
+      } else if (idx === 3) {
+        addSolid(10, 0, 16.2, 3.4, 'wood'); addSolid(21.4, 2.2, 29.5, 0.6, 'grass');
+        addSolid(29.5, 0.6, 36.2, 4.2, 'wood'); addSolid(42.4, 2.8, 50.5, 1.0, 'grass');
+        addSolid(50.5, 1.0, 56.8, 4.8, 'wood'); addSolid(63.2, 3.4, 71.5, 1.4, 'grass');
+        addSolid(71.5, 1.4, 84, 1.4, 'grass'); addFinishArch(78, 1.4);
+      } else if (idx === 4) {
+        for (let i = 0; i < 4; i++) { addSolid(x, y, x + 1.8, y + 1.35, 'stone'); addSolid(x + 1.8, y + 1.35, x + 4.4, y + 1.35, 'stone'); x += 4.4; y += 1.35; }
+        addSolid(x, y, x + 3.6, y + 2.8, 'stone'); addSolid(x + 3.6, y + 2.8, x + 8.6, y - 2.4, 'stone');
+        x += 15.0; y -= 3.0; addSolid(x, y, x + 9.5, y, 'grass'); x += 9.5;
+        addSeesaw(x + 5.4, y + 0.3, 4.8, 0.30); x += 11.4;
+        addSolid(x, y - 0.5, x + 15, y - 0.5, 'grass'); addFinishArch(x + 10, y - 0.5);
+      } else if (idx === 5) {
+        addSolid(10, 0, 17, 2.6, 'ice'); addSolid(17, 2.6, 25, 0.4, 'ice');
+        addSolid(25, 0.4, 32, 3.0, 'ice'); addSolid(32, 3.0, 41, 0.2, 'ice');
+        addSolid(45.2, 0.2, 54, 2.2, 'ice'); addSolid(54, 2.2, 62, 0.8, 'ice');
+        addSolid(62, 0.8, 76, 0.8, 'grass'); addFinishArch(70, 0.8);
+      } else if (idx === 6) {
+        addSolid(10, 0, 15.5, 0.4, 'stone'); addElevator(19.2, 2.2, 2.0, 1.55, 5.6, 0);
+        addSolid(22.8, 4.0, 31.0, 4.0, 'stone'); addElevator(34.8, 2.0, 2.3, 1.75, 5.6, 1.6);
+        addSolid(38.4, 0.0, 46.5, 1.2, 'grass'); addElevator(50.3, 3.2, 2.4, 1.85, 5.6, 3.1);
+        addSolid(54.0, 5.4, 68.0, 5.4, 'grass'); addFinishArch(63.0, 5.4);
+      } else if (idx === 7) {
+        addSolid(10, 0, 18.5, 2.6, 'wood'); addBoostPad(12.2, 0.68, 17.5, 2.3, 12.5);
+        addSolid(27.0, 1.8, 37.0, 0.4, 'grass'); addSolid(37.0, 0.4, 45.0, 3.2, 'wood');
+        addBoostPad(39.0, 1.1, 44.2, 2.92, 13.5);
+        addSolid(54.2, 2.2, 65.0, 0.8, 'grass'); addSolid(65.0, 0.8, 73.0, 3.8, 'wood');
+        addBoostPad(67.2, 1.62, 72.2, 3.5, 14.0);
+        addSolid(82.6, 2.6, 98.0, 1.6, 'grass'); addFinishArch(92.0, 1.9);
+      } else if (idx === 8) {
+        addSolid(10, 0, 17, 1.8, 'ice'); x = addPlankBridge(17, 1.8, 6, 2.25);
+        addSolid(x, 1.6, x + 7.5, 1.6, 'ice'); x += 7.5; addSeesaw(x + 5.8, 2.8, 5.6, 0.36); x += 12.2;
+        addSolid(x, 1.0, x + 8.5, 1.0, 'ice'); x += 8.5; x = addPlankBridge(x, 1.0, 5, 2.25);
+        addSolid(x, 1.0, x + 15, 1.0, 'grass'); addFinishArch(x + 10, 1.0);
+      } else if (idx === 9) {
+        addSolid(10, 0, 16.5, 2.2, 'ice'); addSolid(16.5, 2.2, 22.5, 0.6, 'ice');
+        addElevator(26.2, 2.4, 2.1, 1.75, 5.5, 0.4); addSolid(29.8, 4.2, 37.5, 5.4, 'wood');
+        addBoostPad(31.8, 4.5, 36.8, 5.3, 12.5); addSolid(46.3, 3.6, 54.0, 2.2, 'grass');
+        x = addPlankBridge(54.0, 2.2, 6, 2.25); addSolid(x, 2.0, x + 6.5, 2.0, 'stone'); x += 6.5;
+        addSeesaw(x + 5.8, 3.4, 5.6, 0.36); x += 12.2; addSolid(x, 1.6, x + 16, 1.6, 'grass'); addFinishArch(x + 10.5, 1.6);
+      } else if (idx === 10) {
+        addSolid(10, 0, 15, 1.6, 'wood'); x = addPlankBridge(15, 1.6, 9, 2.25);
+        addSolid(x, 1.4, x + 5.5, 3.6, 'wood'); x += 9.9; addSolid(x, 2.4, x + 6.0, 2.4, 'grass');
+        x = addPlankBridge(x + 6.0, 2.4, 10, 2.25); addSolid(x, 2.0, x + 15, 2.0, 'grass'); addFinishArch(x + 10, 2.0);
+      } else if (idx === 11) {
+        addSolid(10, 0, 19, 2.6, 'ice'); addBoostPad(13, 0.85, 18.2, 2.38, 13.0);
+        addSolid(27.5, 1.8, 37.5, 0.4, 'ice'); addSolid(37.5, 0.4, 46.0, 3.4, 'ice');
+        addBoostPad(40.0, 1.28, 45.2, 3.12, 13.5); addSolid(55.0, 2.4, 68.0, 1.2, 'ice');
+        addSolid(68.0, 1.2, 80.0, 1.2, 'grass'); addFinishArch(75, 1.2);
+      } else if (idx === 12) {
+        addSolid(10, 0, 15, 0.5, 'stone'); addElevator(18.6, 2.0, 2.2, 1.7, 5.5, 0);
+        addElevator(25.0, 2.8, 2.2, 1.7, 5.5, Math.PI); addSolid(28.8, 4.4, 36.0, 3.4, 'stone');
+        addSeesaw(42.0, 4.2, 5.6, 0.36); addSolid(48.6, 2.2, 55.0, 2.2, 'stone');
+        addElevator(58.8, 3.6, 2.2, 1.85, 5.5, 0.8); addSolid(62.5, 5.4, 76.0, 5.4, 'grass'); addFinishArch(71, 5.4);
+      } else if (idx === 13) {
+        for (let i = 0; i < 5; i++) { const hp = 2.8 + (i % 2) * 0.9; addSolid(x, y, x + 4.4, y + hp, i % 2 === 0 ? 'grass' : 'wood'); addSolid(x + 4.4, y + hp, x + 9.2, y + 0.3, 'grass'); x += 9.2; y += 0.3; }
+        addSolid(x, y, x + 15, y, 'grass'); addFinishArch(x + 10, y);
+      } else if (idx === 14) {
+        addSolid(10, 0, 15, 0.8, 'stone'); addElevator(18.8, 2.8, 2.3, 1.7, 5.6, 0);
+        addSolid(22.6, 4.8, 31.0, 6.2, 'wood'); addBoostPad(24.5, 5.1, 30.2, 6.08, 13.5);
+        addSolid(40.5, 4.4, 50.0, 3.2, 'stone'); addSolid(50.0, 3.2, 58.0, 5.6, 'wood');
+        addBoostPad(52.0, 3.8, 57.2, 5.36, 13.8); addSolid(67.8, 4.0, 82.0, 2.6, 'grass'); addFinishArch(76.5, 3.0);
+      } else if (idx === 15) {
+        addSolid(10, 0, 14.5, 2.2, 'stone'); addSeesaw(20.5, 3.5, 5.6, 0.36);
+        addSolid(27.0, 1.8, 33.5, 3.2, 'stone'); addSeesaw(39.5, 4.5, 5.6, 0.38);
+        addSolid(46.0, 2.6, 52.5, 4.0, 'stone'); addSeesaw(58.5, 5.2, 5.8, 0.38);
+        addSolid(65.2, 3.2, 80.0, 3.2, 'grass'); addFinishArch(74.5, 3.2);
+      } else if (idx === 16) {
+        for (let i = 0; i < 4; i++) { addSolid(x, y, x + 2.1, y + 1.15, 'ice'); addSolid(x + 2.1, y + 1.15, x + 4.8, y + 1.15, 'ice'); x += 4.8; y += 1.15; }
+        addSolid(x, y, x + 6.5, y + 1.2, 'ice'); addBoostPad(x + 1.2, y + 0.2, x + 5.8, y + 1.08, 11.5);
+        x += 13.7; y -= 1.0; addSolid(x, y, x + 7.5, y, 'ice'); x += 7.5;
+        x = addPlankBridge(x, y, 6, 2.25); addSolid(x, y, x + 15, y, 'grass'); addFinishArch(x + 10, y);
+      } else if (idx === 17) {
+        addSolid(10, 0, 15.5, 0.6, 'stone'); addElevator(19.3, 2.6, 2.2, 1.8, 5.5, 0);
+        addSolid(23.0, 4.6, 30.5, 5.8, 'wood'); addBoostPad(24.6, 4.85, 29.8, 5.68, 13.5);
+        addSolid(39.8, 3.8, 46.5, 3.8, 'stone'); addElevator(50.3, 2.2, 2.2, 1.9, 5.5, 2.0);
+        addSolid(54.0, 4.2, 61.5, 5.8, 'wood'); addBoostPad(55.8, 4.58, 60.8, 5.65, 13.5);
+        addSolid(71.0, 3.6, 85.0, 2.6, 'grass'); addFinishArch(79.5, 2.9);
+      } else if (idx === 18) {
+        addSolid(10, 0, 15, 2.2, 'wood'); x = addPlankBridge(15, 2.2, 7, 2.25);
+        addSolid(x, 2.0, x + 4.4, 4.4, 'wood'); addSolid(x + 4.4, 4.4, x + 9.2, 2.2, 'stone'); x += 9.2;
+        addSeesaw(x + 5.8, 3.6, 5.6, 0.38); x += 12.4; addSolid(x, 1.8, x + 5.5, 1.8, 'ice'); x += 5.5;
+        x = addPlankBridge(x, 1.8, 8, 2.25); addSolid(x, 1.5, x + 15, 1.5, 'grass'); addFinishArch(x + 10, 1.5);
+      } else {
+        addSolid(10, 0, 16.5, 2.6, 'ice'); addSolid(16.5, 2.6, 22.5, 0.8, 'ice');
+        addElevator(26.3, 2.6, 2.2, 1.9, 5.4, 0); addSolid(30.0, 4.6, 37.5, 6.2, 'wood');
+        addBoostPad(31.8, 4.98, 36.8, 6.05, 13.8); addSolid(47.2, 4.2, 54.0, 2.6, 'ice');
+        x = addPlankBridge(54.0, 2.6, 7, 2.25); addSolid(x, 2.4, x + 5.2, 4.6, 'stone');
+        addSolid(x + 5.2, 4.6, x + 10.5, 2.6, 'stone'); x += 10.5;
+        addSeesaw(x + 5.8, 4.0, 5.8, 0.38); x += 12.6; addSolid(x, 2.0, x + 16, 2.0, 'grass'); addFinishArch(x + 11, 2.0);
+      }
+      return;
+    }
+
+    // Stages 21..100 (Deterministic 20-chapter courses: Cargo, Low Tunnels, Lunar Low-G, Volcano, Finale!)
+    const meta = STAGE_META[idx];
+    const ch = Math.floor(idx / 5);
+    const rng = mulberry32(hashSeed(`voxel-offroad-stage-${idx + 1}`));
+    const modCount = 5 + (ch >= 18 ? 3 : ch >= 14 ? 2 : ch >= 8 ? 2 : ch >= 6 ? 1 : 0);
+    for (let m = 0; m < modCount; m++) {
+      let forcePick;
+      if (ch === 5 && m % 2 === 0) forcePick = 5;           // Low Tunnel
+      else if (ch === 6 && m % 2 === 1) forcePick = 1;      // Cargo Bridge
+      else if (ch === 7 && m % 2 === 0) forcePick = 3;      // Tunnel Lift
+      else if (ch === 10 && m % 2 === 0) forcePick = 4;     // Lunar Low-G Boost Jumps
+      else if (ch === 11 && m % 2 === 0) forcePick = 1;     // Volcano Collapsing Bridges
+      else if (ch === 13 && m % 2 === 0) forcePick = 5;     // Arctic Ice Tunnels
+      else if (ch === 14 && m % 2 === 0) forcePick = 3;     // Sky Lift Towers
+      else if (ch === 15 && m % 2 === 0) forcePick = 2;     // Seesaw Nightmare
+      else if (ch === 16 && m % 2 === 1) forcePick = 1;     // Volcano Cargo Express
+      else if (ch === 17 && m % 2 === 0) forcePick = 5;     // Ultra-Low Tunnels
+      const res = appendModule(rng, x, y, {
+        cargo: meta.cargo,
+        tunnel: meta.tunnel,
+        ice: (ch === 5 || ch === 8 || ch === 9 || ch === 13 || ch === 17 || ch === 18 || ch === 19) && rng() < (ch === 13 ? 0.85 : 0.45),
+        forcePick
+      });
+      x = res.x; y = res.y;
+    }
+    addSolid(x, y, x + 15, y, 'grass');
+    addFinishArch(x + 9.5, y);
+  }
+
+  function spawnEndlessChunk() {
+    const idx = endlessChunkCount++;
+    const res = appendModule(endlessRng, endlessNextX, endlessLastY, {
+      cargo: false,
+      tunnel: idx > 1 && idx % 4 === 2,
+      ice: idx > 2 && endlessRng() < 0.3
+    });
+    // Place Fuel Can every 2 chunks (roughly every ~28-36m)
+    if (idx % 2 === 1) {
+      addFuelCan((endlessNextX + res.x) * 0.5, Math.max(endlessLastY, res.y) + 0.5);
+    }
+    endlessNextX = res.x;
+    endlessLastY = res.y;
+  }
+
+  function recycleEndlessBehind(minX) {
+    const prune = (arr, getX) => {
+      while (arr.length && getX(arr[0]) < minX) {
+        const item = arr.shift();
+        if (item.mesh) worldGroup.remove(item.mesh);
+        if (item.support) worldGroup.remove(item.support);
+      }
+    };
+    prune(solids, (s) => s.x2);
+    prune(planks, (p) => p.cx + p.w);
+    prune(seesaws, (s) => s.cx + s.halfLen);
+    prune(elevators, (e) => e.cx + e.w);
+    prune(boostPads, (b) => b.x2);
+    prune(ceilings, (c) => c.x2);
+    prune(fuelCans, (f) => f.x + 2);
+  }
+
+  function sampleGround(wx) {
+    let best = null;
+    for (let i = 0; i < solids.length; i++) {
+      const s = solids[i];
+      if (wx >= s.x1 - 0.15 && wx <= s.x2 + 0.15) {
+        const t = Math.max(0, Math.min(1, (wx - s.x1) / Math.max(0.001, s.x2 - s.x1)));
+        const y = s.y1 + (s.y2 - s.y1) * t;
+        const dx = s.x2 - s.x1, dy = s.y2 - s.y1, len = Math.hypot(dx, dy);
+        if (!best || y > best.y) best = { y, nx: -dy / len, ny: dx / len, kind: 'solid', ref: s };
+      }
+    }
+    for (let i = 0; i < planks.length; i++) {
+      const p = planks[i];
+      if (Math.abs(wx - p.cx) <= p.w * 0.52 && (!best || p.y > best.y)) best = { y: p.y, nx: 0, ny: 1, kind: 'plank', ref: p };
+    }
+    for (let i = 0; i < seesaws.length; i++) {
+      const ss = seesaws[i];
+      const dx = wx - ss.cx, maxX = Math.cos(ss.angle) * ss.halfLen;
+      if (Math.abs(dx) <= maxX + 0.1) {
+        const y = ss.cy + dx * Math.tan(ss.angle);
+        if (!best || y > best.y) best = { y, nx: -Math.sin(ss.angle), ny: Math.cos(ss.angle), kind: 'seesaw', ref: ss };
+      }
+    }
+    for (let i = 0; i < elevators.length; i++) {
+      const el = elevators[i];
+      if (Math.abs(wx - el.cx) <= el.w * 0.52 && (!best || el.y > best.y)) best = { y: el.y, nx: 0, ny: 1, kind: 'elevator', ref: el, vySurf: el.vy };
+    }
+    return best;
+  }
+
+  function sampleCeiling(wx) {
+    for (let i = 0; i < ceilings.length; i++) {
+      const c = ceilings[i];
+      if (wx >= c.x1 && wx <= c.x2) {
+        const t = (wx - c.x1) / Math.max(0.001, c.x2 - c.x1);
+        return c.y1 + (c.y2 - c.y1) * t;
+      }
+    }
+    return null;
+  }
+
+  // =========================================================
+  // 7. GAMEPLAY, CARGO PHYSICS, FUEL & GHOST RECORDING/REPLAY
+  // =========================================================
+  let gameMode = 'campaign'; // 'campaign' | 'endless' | 'daily'
+  let gameState = 'menu';    // 'menu' | 'playing' | 'crashed' | 'cleared'
+  let activeChapter = 0;     // 0..9
+  let currentStage = 0;      // 0..49
+  let flipsCount = 0;
+  let stageTimer = 0;
+  let fuel = 100;
+  let maxDist = 0;
+  let retryTimeout = null;
+
+  const car = {
+    x: 0, y: 1.65, vx: 0, vy: 0, theta: 0, omega: 0,
+    wheelSpin: 0, frontDrop: 0.72, midDrop: 0.72, rearDrop: 0.72,
+    groundedCount: 0, wasGrounded: true
+  };
+
+  // Cargo state (relative slide offset on truck bed)
+  const cargo = { active: false, localX: 0, localVx: 0, dropped: false, wx: 0, wy: 0, vx: 0, vy: 0 };
+
+  // Ghost recording & playback
+  let runGhostFrames = [];
+  let ghostRecTimer = 0;
+  let activeGhostFrames = null;
+
+  const controls = { gas: false, brake: false };
+
+  function currentStageKey() {
+    if (gameMode === 'daily') return `daily_${todayKey}`;
+    if (gameMode === 'campaign') return `s${currentStage}`;
+    return 'endless';
+  }
+
+  function resetCarOnly() {
+    if (retryTimeout) { clearTimeout(retryTimeout); retryTimeout = null; }
+    clearDebris();
+    const v = getActiveVehicle();
+    rebuildVehicleMesh(v);
+    buildStage(gameMode, currentStage);
+
+    car.x = 0; car.y = 1.65; car.vx = 0; car.vy = 0; car.theta = 0; car.omega = 0;
+    car.wheelSpin = 0; car.frontDrop = v.chassisDrop; car.midDrop = v.chassisDrop; car.rearDrop = v.chassisDrop;
+    car.groundedCount = 0; car.wasGrounded = true;
+
+    fuel = 100;
+    maxDist = 0;
+
+    // Setup Cargo if stage requires it
+    cargo.active = (gameMode === 'campaign' && STAGE_META[currentStage].cargo);
+    cargo.localX = -0.35; cargo.localVx = 0; cargo.dropped = false;
+    cargoMesh.visible = cargo.active;
+    document.getElementById('hud-cargo-badge').style.display = (cargo.active || isLowGravStage) ? 'inline-block' : 'none';
+
+    // Setup Ghost playback
+    runGhostFrames = [];
+    ghostRecTimer = 0;
+    const savedG = store.ghosts[currentStageKey()];
+    activeGhostFrames = (gameMode !== 'endless' && store.ghostOn && Array.isArray(savedG) && savedG.length > 2) ? savedG : null;
+    ghostGroup.visible = Boolean(activeGhostFrames);
+
+    truckGroup.visible = true;
+    frontWheelGroup.visible = true;
+    rearWheelGroup.visible = true;
+    midWheelGroup.visible = v.axles === 3;
+    syncTruckVisuals();
+  }
+
+  function startRun(resetAttempts = true) {
+    fx.ensure();
+    if (resetAttempts) { flipsCount = 0; stageTimer = 0; }
+    resetCarOnly();
+    gameState = 'playing';
+    overlayMenu.classList.add('hidden');
+    overlayClear.classList.add('hidden');
+    pedalDock.classList.add('active');
+    updateHud();
+  }
+
+  function triggerCrash(msgKey) {
+    if (gameState !== 'playing') return;
+    gameState = 'crashed';
+    fx.playCrash();
+    showToast(I18N[store.lang][msgKey], '#ff4d6d');
+
+    if (gameMode === 'endless') {
+      // End Endless Expedition & show summary
+      pedalDock.classList.remove('active');
+      controls.gas = false; controls.brake = false;
+      pedalGas.classList.remove('pressed'); pedalBrake.classList.remove('pressed');
+      spawnDebris(car.x, car.y);
+      truckGroup.visible = false; frontWheelGroup.visible = false; midWheelGroup.visible = false; rearWheelGroup.visible = false;
+      const distM = Math.max(0, Math.floor(maxDist));
+      if (distM > store.endlessBest) { store.endlessBest = distM; saveStore(); }
+      setTimeout(() => showEndlessOver(distM), 420);
+      return;
+    }
+
+    flipsCount += 1;
+    spawnDebris(car.x, car.y);
+    truckGroup.visible = false; frontWheelGroup.visible = false; midWheelGroup.visible = false; rearWheelGroup.visible = false;
+    updateHud();
+
+    retryTimeout = setTimeout(() => {
+      if (gameState === 'crashed') {
+        resetCarOnly();
+        gameState = 'playing';
+      }
+    }, 620);
+  }
+
+  function showEndlessOver(distM) {
+    gameState = 'cleared';
+    const t = I18N[store.lang];
+    document.getElementById('clear-stage-tag').textContent = t.endlessTitle;
+    document.getElementById('clear-heading').innerHTML = t.endlessOver;
+    document.getElementById('clear-stars-row').innerHTML = '⛽';
+    document.getElementById('star-checks').innerHTML = '';
+    document.getElementById('res-k1').textContent = t.dist;
+    document.getElementById('res-v1').textContent = `${distM}m`;
+    document.getElementById('res-k2').textContent = t.time;
+    document.getElementById('res-v2').textContent = `${stageTimer.toFixed(1)}s`;
+    document.getElementById('res-k3').textContent = t.best;
+    document.getElementById('res-v3').textContent = `${store.endlessBest}m`;
+    document.getElementById('btn-next-stage').textContent = t.endlessRetryBtn;
+    overlayClear.classList.remove('hidden');
+    const voBox = document.getElementById('vo-lb-box');
+    if (voBox && window.NotOpenedLB && (gameMode === 'daily' || gameMode === 'endless')) {
+      voBox.style.display = 'block';
+      const isEnd = gameMode === 'endless';
+      const bKey = isEnd ? 'endless_dist' : `daily_${todayKey}`;
+      const order = isEnd ? 'desc' : 'asc';
+      const val = isEnd ? Math.floor(maxDist) : Number(stageTimer.toFixed(2));
+      const fmtV = (v) => isEnd ? `${Math.round(v)}m` : `${Number(v).toFixed(2)}s`;
+      const nickIn = document.getElementById('vo-lb-nick');
+      const formEl = document.getElementById('vo-lb-form');
+      const rankEl = document.getElementById('vo-lb-rank');
+      const listEl = document.getElementById('vo-lb-list');
+      if (nickIn) nickIn.value = window.NotOpenedLB.getSavedNick();
+      if (formEl) formEl.style.display = val > 0 ? 'flex' : 'none';
+      if (rankEl) rankEl.textContent = '';
+      const draw = (res) => {
+        if (!listEl) return;
+        const rows = (res && res.top) ? res.top.slice(0, 5) : [];
+        listEl.innerHTML = rows.length
+          ? rows.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,0.04);"><span>#${i+1} ${String(r.nick).replace(/[<>&]/g,'')}</span><span style="color:#ffbe2e;">${fmtV(r.score)}</span></div>`).join('')
+          : '<div style="opacity:0.6;padding:3px 4px;">첫 기록을 등록해 보세요!</div>';
+      };
+      window.NotOpenedLB.fetchTop({ game: 'voxel-offroad', board: bKey, order, limit: 5 }).then(draw);
+      const saveBtn = document.getElementById('vo-lb-save');
+      if (saveBtn) {
+        saveBtn.onclick = async () => {
+          const res = await window.NotOpenedLB.submitScore({ game: 'voxel-offroad', board: bKey, nick: nickIn ? nickIn.value : '', score: val, order, meta: getActiveVehicle().id });
+          if (formEl) formEl.style.display = 'none';
+          if (rankEl && res.ok) rankEl.textContent = `${res.mode === 'global' ? '🌍' : '🏆'} ${res.total}명 중 ${res.rank}위!`;
+          draw(res);
+        };
+      }
+    } else if (voBox) {
+      voBox.style.display = 'none';
+    }
+  }
+
+  function triggerClear() {
+    if (gameState !== 'playing') return;
+    gameState = 'cleared';
+    pedalDock.classList.remove('active');
+    controls.gas = false; controls.brake = false;
+    pedalGas.classList.remove('pressed'); pedalBrake.classList.remove('pressed');
+    fx.playWin();
+
+    const sec = Number(stageTimer.toFixed(1));
+    const par = gameMode === 'daily' ? 18 : STAGE_META[currentStage].par;
+    const noFlip = flipsCount === 0;
+    const underPar = sec <= par;
+    const earnedStars = 1 + (noFlip ? 1 : 0) + (underPar ? 1 : 0);
+
+    const prevTotalStars = getTotalStars();
+    const key = currentStageKey();
+    const isNewBestTime = (store.bests[key] === undefined || sec < store.bests[key]);
+    if (isNewBestTime) {
+      store.bests[key] = sec;
+      // Save compact ghost frames for personal best replay!
+      if (runGhostFrames.length > 2) {
+        store.ghosts[key] = runGhostFrames.slice(0, 420);
+      }
+    }
+    if (earnedStars > (Number(store.stars[key]) || 0)) store.stars[key] = earnedStars;
+    saveStore();
+
+    const newTotalStars = getTotalStars();
+    const t = I18N[store.lang];
+    VEHICLES.forEach((v) => {
+      if (v.unlockStars > prevTotalStars && v.unlockStars <= newTotalStars) {
+        setTimeout(() => showToast(t.unlockedToast(v.names[store.lang]), '#2dd4bf'), 400);
+      }
+    });
+
+    const stageName = gameMode === 'daily' ? `${t.dailyTitle} (${todayKey})` : STAGE_META[currentStage][store.lang][0];
+    document.getElementById('clear-stage-tag').textContent = stageName;
+    document.getElementById('clear-heading').innerHTML = t.stageClear;
+    document.getElementById('clear-stars-row').innerHTML =
+      '★'.repeat(earnedStars) + `<span class="dim">${'★'.repeat(3 - earnedStars)}</span>`;
+    document.getElementById('star-checks').innerHTML =
+      `<span class="star-chip ok">✓ ${t.chClear}</span>` +
+      `<span class="star-chip ${noFlip ? 'ok' : ''}">${noFlip ? '✓' : '✗'} ${t.chNoFlip}</span>` +
+      `<span class="star-chip ${underPar ? 'ok' : ''}">${underPar ? '✓' : '✗'} ${t.chPar(par)}</span>`;
+
+    document.getElementById('res-k1').textContent = t.time;
+    document.getElementById('res-v1').textContent = `${sec.toFixed(1)}s`;
+    document.getElementById('res-k2').textContent = t.flips;
+    document.getElementById('res-v2').textContent = String(flipsCount);
+    document.getElementById('res-k3').textContent = t.best;
+    document.getElementById('res-v3').textContent = `${store.bests[key].toFixed(1)}s`;
+
+    const nextBtn = document.getElementById('btn-next-stage');
+    nextBtn.textContent = (gameMode === 'campaign' && currentStage < TOTAL_STAGES - 1) ? t.nextBtn : t.allClearBtn;
+    overlayClear.classList.remove('hidden');
+    const voBox = document.getElementById('vo-lb-box');
+    if (voBox && window.NotOpenedLB && (gameMode === 'daily' || gameMode === 'endless')) {
+      voBox.style.display = 'block';
+      const isEnd = gameMode === 'endless';
+      const bKey = isEnd ? 'endless_dist' : `daily_${todayKey}`;
+      const order = isEnd ? 'desc' : 'asc';
+      const val = isEnd ? Math.floor(maxDist) : Number(stageTimer.toFixed(2));
+      const fmtV = (v) => isEnd ? `${Math.round(v)}m` : `${Number(v).toFixed(2)}s`;
+      const nickIn = document.getElementById('vo-lb-nick');
+      const formEl = document.getElementById('vo-lb-form');
+      const rankEl = document.getElementById('vo-lb-rank');
+      const listEl = document.getElementById('vo-lb-list');
+      if (nickIn) nickIn.value = window.NotOpenedLB.getSavedNick();
+      if (formEl) formEl.style.display = val > 0 ? 'flex' : 'none';
+      if (rankEl) rankEl.textContent = '';
+      const draw = (res) => {
+        if (!listEl) return;
+        const rows = (res && res.top) ? res.top.slice(0, 5) : [];
+        listEl.innerHTML = rows.length
+          ? rows.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,0.04);"><span>#${i+1} ${String(r.nick).replace(/[<>&]/g,'')}</span><span style="color:#ffbe2e;">${fmtV(r.score)}</span></div>`).join('')
+          : '<div style="opacity:0.6;padding:3px 4px;">첫 기록을 등록해 보세요!</div>';
+      };
+      window.NotOpenedLB.fetchTop({ game: 'voxel-offroad', board: bKey, order, limit: 5 }).then(draw);
+      const saveBtn = document.getElementById('vo-lb-save');
+      if (saveBtn) {
+        saveBtn.onclick = async () => {
+          const res = await window.NotOpenedLB.submitScore({ game: 'voxel-offroad', board: bKey, nick: nickIn ? nickIn.value : '', score: val, order, meta: getActiveVehicle().id });
+          if (formEl) formEl.style.display = 'none';
+          if (rankEl && res.ok) rankEl.textContent = `${res.mode === 'global' ? '🌍' : '🏆'} ${res.total}명 중 ${res.rank}위!`;
+          draw(res);
+        };
+      }
+    } else if (voBox) {
+      voBox.style.display = 'none';
+    }
+  }
+
+  function stepPhysics(dt) {
+    const v = getActiveVehicle();
+    const substeps = 4;
+    const h = dt / substeps;
+    const GRAVITY = isLowGravStage ? 15.0 : 25.0, MASS = 1.0, MAX_TRAVEL = 0.60;
+    const throttle = (controls.gas ? 1 : 0) - (controls.brake ? 1 : 0);
+
+    // Endless fuel drain
+    if (gameMode === 'endless') {
+      fuel -= (4.4 + (throttle !== 0 ? 1.5 : 0)) * dt;
+      if (fuel <= 0) { fuel = 0; triggerCrash('fuelOutMsg'); return; }
+      if (car.x > maxDist) maxDist = car.x;
+      while (endlessNextX < car.x + 95) spawnEndlessChunk();
+      recycleEndlessBehind(car.x - 40);
+    }
+
+    for (let step = 0; step < substeps; step++) {
+      let fxTotal = 0, fyTotal = -GRAVITY * MASS, torqueTotal = 0, grounded = 0;
+      const cosT = Math.cos(car.theta), sinT = Math.sin(car.theta);
+
+      const wheelOffsets = v.axles === 3
+        ? [{ id: 'rear', lx: -v.wheelBase * 0.5, ly: -v.chassisDrop }, { id: 'mid', lx: 0, ly: -v.chassisDrop }, { id: 'front', lx: v.wheelBase * 0.5, ly: -v.chassisDrop }]
+        : [{ id: 'rear', lx: -v.wheelBase * 0.5, ly: -v.chassisDrop }, { id: 'front', lx: v.wheelBase * 0.5, ly: -v.chassisDrop }];
+      const perWheelScale = v.axles === 3 ? 0.72 : 1.0;
+
+      for (let wIdx = 0; wIdx < wheelOffsets.length; wIdx++) {
+        const w = wheelOffsets[wIdx];
+        const rx = w.lx * cosT - w.ly * sinT, ry = w.lx * sinT + w.ly * cosT;
+        const wx = car.x + rx, wy = car.y + ry;
+        const gnd = sampleGround(wx);
+        let dropVisual = v.chassisDrop;
+
+        if (gnd) {
+          const pen = gnd.y - (wy - v.wheelR);
+          if (pen > 0 && pen < 2.2) {
+            grounded++;
+            dropVisual = Math.max(v.chassisDrop - MAX_TRAVEL, v.chassisDrop - pen);
+
+            const pvx = car.vx - car.omega * ry;
+            const pvy = car.vy + car.omega * rx - (gnd.vySurf || 0);
+            const vn = pvx * gnd.nx + pvy * gnd.ny;
+            const fNorm = Math.max(0, v.springK * perWheelScale * pen - v.damperC * perWheelScale * vn);
+            fxTotal += fNorm * gnd.nx; fyTotal += fNorm * gnd.ny;
+            torqueTotal += rx * (fNorm * gnd.ny) - ry * (fNorm * gnd.nx);
+
+            const isIce = gnd.kind === 'solid' && gnd.ref.style === 'ice';
+            const gripScale = isIce ? Math.min(0.8, 0.24 * v.iceBonus) : 1.0;
+            const tx = gnd.ny, ty = -gnd.nx, vt = pvx * tx + pvy * ty;
+            let fTan = throttle !== 0
+              ? Math.max(-32 * gripScale, Math.min(38 * gripScale, ((throttle > 0 ? v.maxSpd : v.revSpd) - vt) * v.accel * gripScale * perWheelScale))
+              : -vt * (isIce ? 0.05 : 0.45) * perWheelScale;
+            fxTotal += fTan * tx; fyTotal += fTan * ty;
+            torqueTotal += throttle * v.wheelie * ((w.id === 'rear' && throttle > 0) ? 1.45 : 1.0) * perWheelScale;
+
+            if (gnd.kind === 'plank') {
+              if (!gnd.ref.triggered) { gnd.ref.triggered = true; fx.playCreak(); }
+              gnd.ref.y -= 2.8 * h;
+            }
+            if (gnd.kind === 'seesaw') {
+              gnd.ref.omega -= ((wx - gnd.ref.cx) * Math.min(45, fNorm) * 0.048) * h;
+            }
+          }
+        }
+        if (w.id === 'rear') car.rearDrop = dropVisual;
+        else if (w.id === 'mid') car.midDrop = dropVisual;
+        else car.frontDrop = dropVisual;
+      }
+
+      if (grounded === 0 && throttle !== 0) torqueTotal += throttle * v.airPitch;
+      torqueTotal -= car.omega * (grounded > 0 ? 2.1 : 0.95);
+
+      const prevVx = car.vx;
+      car.vx += (fxTotal / MASS) * h;
+      car.vy += (fyTotal / MASS) * h;
+      car.vx *= (1 - 0.08 * h);
+      car.x += car.vx * h;
+      car.y += car.vy * h;
+      car.omega += (torqueTotal / v.inertia) * h;
+      car.theta += car.omega * h;
+
+      if (car.x < -7.5) { car.x = -7.5; if (car.vx < 0) car.vx = 0; }
+      car.wheelSpin -= (grounded > 0 ? car.vx : throttle * 12) * h / v.wheelR;
+
+      if (!car.wasGrounded && grounded > 0 && car.vy < -3.5) fx.playBounce(Math.min(1, Math.abs(car.vy) / 14));
+      car.wasGrounded = grounded > 0; car.groundedCount = grounded;
+
+      // Low Ceiling Tunnel collision (bonks roof downward!)
+      const ceilY = sampleCeiling(car.x);
+      if (ceilY !== null && car.y + 1.48 > ceilY) {
+        car.y = ceilY - 1.48;
+        if (car.vy > 0) car.vy = -car.vy * 0.45 - 1.2;
+        fx.playBounce(0.7);
+      }
+
+      // Cargo Crate sliding physics on truck bed!
+      if (cargo.active && !cargo.dropped) {
+        const accelX = (car.vx - prevVx) / Math.max(0.0001, h);
+        const slideForce = -Math.sin(car.theta) * 14.0 - accelX * 0.24 - cargo.localVx * 4.2;
+        cargo.localVx += slideForce * h;
+        cargo.localX += cargo.localVx * h;
+        if (Math.abs(cargo.localX + 0.35) > 1.35 || Math.abs(car.theta) > 1.15) {
+          cargo.dropped = true;
+          triggerCrash('cargoDropMsg');
+          return;
+        }
+      }
+
+      // Dynamic planks, seesaws, elevators, boosts, fuel cans
+      for (let i = 0; i < planks.length; i++) {
+        const p = planks[i];
+        if (p.triggered) {
+          p.timer += h;
+          if (p.timer > 0.09) { p.vy -= 22.0 * h; p.y += p.vy * h; p.rotZ += p.rotVel * h; p.mesh.position.y = p.y - 0.17; p.mesh.rotation.z = p.rotZ; }
+          else { p.y -= 1.6 * h; p.mesh.position.y = p.y - 0.17; p.mesh.rotation.z = p.rotVel * p.timer * 0.35; }
+        }
+      }
+      for (let i = 0; i < seesaws.length; i++) {
+        const ss = seesaws[i];
+        ss.omega *= Math.max(0, 1 - 2.4 * h); ss.angle += ss.omega * h;
+        if (ss.angle > ss.maxAngle) { ss.angle = ss.maxAngle; ss.omega = Math.min(0, ss.omega); }
+        if (ss.angle < -ss.maxAngle) { ss.angle = -ss.maxAngle; ss.omega = Math.max(0, ss.omega); }
+        ss.mesh.rotation.z = ss.angle;
+      }
+      for (let i = 0; i < elevators.length; i++) {
+        const el = elevators[i], prevY = el.y;
+        el.y = el.baseY + Math.sin(stageTimer * el.speed + el.phase) * el.amp;
+        el.vy = (el.y - prevY) / Math.max(0.0001, h);
+        el.mesh.position.y = el.y;
+      }
+      for (let i = 0; i < boostPads.length; i++) {
+        const bp = boostPads[i];
+        if (bp.cooldown > 0) bp.cooldown = Math.max(0, bp.cooldown - h);
+        if (bp.cooldown === 0 && car.groundedCount > 0 && car.x >= bp.x1 && car.x <= bp.x2) {
+          bp.cooldown = 0.7; car.vx += bp.tx * bp.power; car.vy += bp.ty * bp.power + 1.4;
+          fx.playBoost(); showToast(I18N[store.lang].boostMsg, '#22ff88');
+        }
+      }
+      for (let i = 0; i < fuelCans.length; i++) {
+        const fc = fuelCans[i];
+        if (!fc.collected) {
+          fc.mesh.rotation.y += h * 2.5;
+          if (Math.hypot(car.x - fc.x, car.y - fc.y) < 2.2) {
+            fc.collected = true; fc.mesh.visible = false;
+            fuel = Math.min(100, fuel + 45);
+            fx.playFuel(); showToast(I18N[store.lang].fuelGetMsg, '#22ff88');
+          }
+        }
+      }
+
+      // Roof / Flip & Water check
+      const roofPoints = [{ lx: 0.7, ly: 1.42 }, { lx: -0.9, ly: 1.42 }];
+      for (let r = 0; r < 2; r++) {
+        const rp = roofPoints[r];
+        const rwx = car.x + rp.lx * cosT - rp.ly * sinT, rwy = car.y + rp.lx * sinT + rp.ly * cosT;
+        const rg = sampleGround(rwx);
+        if (rg && rwy < rg.y + 0.08) { triggerCrash('flippedMsg'); return; }
+      }
+      if (car.y < -3.8) { triggerCrash('waterMsg'); return; }
+      if (gameMode !== 'endless' && car.x >= finishX) { triggerClear(); return; }
+    }
+
+    // Record Ghost keyframe every 0.06s
+    if (gameMode !== 'endless') {
+      ghostRecTimer += dt;
+      if (ghostRecTimer >= 0.06) {
+        ghostRecTimer = 0;
+        runGhostFrames.push([
+          Math.round(stageTimer * 100) / 100,
+          Math.round(car.x * 100) / 100,
+          Math.round(car.y * 100) / 100,
+          Math.round(car.theta * 100) / 100
+        ]);
+      }
+    }
+  }
+
+  function updateGhostPlayback() {
+    if (!activeGhostFrames || !store.ghostOn) { ghostGroup.visible = false; return; }
+    ghostGroup.visible = true;
+    const t = stageTimer;
+    const frames = activeGhostFrames;
+    let idx = 0;
+    while (idx < frames.length - 2 && frames[idx + 1][0] < t) idx++;
+    const f0 = frames[idx], f1 = frames[Math.min(frames.length - 1, idx + 1)];
+    const span = Math.max(0.001, f1[0] - f0[0]);
+    const a = Math.max(0, Math.min(1, (t - f0[0]) / span));
+    ghostGroup.position.set(f0[1] + (f1[1] - f0[1]) * a, f0[2] + (f1[2] - f0[2]) * a, -0.35);
+    ghostGroup.rotation.z = f0[3] + (f1[3] - f0[3]) * a;
+  }
+
+  function syncTruckVisuals() {
+    const v = getActiveVehicle();
+    truckGroup.position.set(car.x, car.y, 0); truckGroup.rotation.z = car.theta;
+    const cosT = Math.cos(car.theta), sinT = Math.sin(car.theta);
+
+    frontWheelGroup.position.set(car.x + (v.wheelBase * 0.5) * cosT - (-car.frontDrop) * sinT, car.y + (v.wheelBase * 0.5) * sinT + (-car.frontDrop) * cosT, 0);
+    frontWheelGroup.rotation.z = car.wheelSpin;
+    rearWheelGroup.position.set(car.x + (-v.wheelBase * 0.5) * cosT - (-car.rearDrop) * sinT, car.y + (-v.wheelBase * 0.5) * sinT + (-car.rearDrop) * cosT, 0);
+    rearWheelGroup.rotation.z = car.wheelSpin;
+    if (v.axles === 3) {
+      midWheelGroup.position.set(car.x - (-car.midDrop) * sinT, car.y + (-car.midDrop) * cosT, 0);
+      midWheelGroup.rotation.z = car.wheelSpin;
+    }
+
+    if (cargo.active) {
+      const ly = 1.62;
+      cargoMesh.position.set(car.x + cargo.localX * cosT - ly * sinT, car.y + cargo.localX * sinT + ly * cosT, 0);
+      cargoMesh.rotation.z = car.theta;
+    }
+  }
+
+  let lastTs = 0, animId = null;
+  function animate(ts) {
+    animId = requestAnimationFrame(animate);
+    const dt = lastTs ? Math.min(0.033, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+
+    if (gameState === 'playing') {
+      stageTimer += dt;
+      stepPhysics(dt);
+      syncTruckVisuals();
+      updateGhostPlayback();
+      updateHud();
+      const v = getActiveVehicle();
+      const pitchShift = v.id === 'rally' ? 1.25 : (v.id === 'heavy6' ? 0.78 : (v.id === 'buggy' ? 1.15 : 1.0));
+      fx.updateEngine(true, Math.abs(car.vx), (controls.gas || controls.brake) ? 1 : 0, car.groundedCount === 0, pitchShift, dt);
+    } else {
+      fx.updateEngine(false, 0, 0, false, 1.0, dt);
+    }
+
+    for (let i = debris.length - 1; i >= 0; i--) {
+      const d = debris[i];
+      d.life -= dt; d.vy -= 22 * dt;
+      d.mesh.position.x += d.vx * dt; d.mesh.position.y += d.vy * dt; d.mesh.position.z += d.vz * dt;
+      d.mesh.rotation.x += dt * 7; d.mesh.rotation.z += dt * 6;
+      if (d.life <= 0) { scene.remove(d.mesh); debris.splice(i, 1); }
+    }
+
+    const camTargetX = car.x + 4.8 + Math.max(-1.5, Math.min(3.5, car.vx * 0.22));
+    const camTargetY = Math.max(2.6, car.y + 4.2);
+    camera.position.x += (camTargetX - camera.position.x) * Math.min(1, dt * 6.5);
+    camera.position.y += (camTargetY - camera.position.y) * Math.min(1, dt * 5.0);
+    camera.position.z = 16.5;
+    camera.lookAt(camera.position.x - 1.6, Math.max(0.2, car.y + 0.6), 0);
+    waterMesh.position.x = camera.position.x;
+
+    // Recycle clouds ahead in endless
+    for (let i = 0; i < clouds.length; i++) {
+      if (clouds[i].position.x < camera.position.x - 75) clouds[i].position.x += 320;
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  // =========================================================
+  // 8. UI RENDERING & BINDINGS
+  // =========================================================
+  const overlayMenu = document.getElementById('overlay-menu');
+  const overlayClear = document.getElementById('overlay-clear');
+  const pedalDock = document.getElementById('pedal-dock');
+  const pedalBrake = document.getElementById('pedal-brake');
+  const pedalGas = document.getElementById('pedal-gas');
+  const garageGrid = document.getElementById('garage-grid');
+  const stageGrid = document.getElementById('stage-grid');
+  const campaignPicker = document.getElementById('campaign-picker');
+  const hudStage = document.getElementById('hud-stage');
+  const hudM1K = document.getElementById('hud-m1-k');
+  const hudM1V = document.getElementById('hud-m1-v');
+  const hudM2K = document.getElementById('hud-m2-k');
+  const hudM2V = document.getElementById('hud-m2-v');
+  const progressFill = document.getElementById('progress-fill');
+  const toastEl = document.getElementById('toast');
+  const btnMute = document.getElementById('btn-mute');
+  const btnGhost = document.getElementById('btn-ghost');
+
+  let toastTimer = null;
+  function showToast(msg, color = '#ffbe2e') {
+    toastEl.textContent = msg; toastEl.style.color = color; toastEl.style.borderColor = color;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1500);
+  }
+
+  function updateHud() {
+    const t = I18N[store.lang];
+    if (gameMode === 'endless') {
+      hudStage.textContent = t.modeEndless;
+      hudM1K.textContent = t.dist;
+      hudM1V.textContent = `${Math.floor(maxDist)}m`;
+      hudM2K.textContent = t.fuel;
+      hudM2V.textContent = `${Math.ceil(fuel)}%`;
+      hudM2V.className = 'pill-v' + (fuel < 25 ? ' danger' : '');
+      progressFill.classList.add('fuel');
+      progressFill.style.width = `${Math.max(0, Math.min(100, fuel)).toFixed(1)}%`;
+    } else {
+      hudStage.textContent = gameMode === 'daily' ? t.dailyTitle : STAGE_META[currentStage][store.lang][0];
+      hudM1K.textContent = t.time;
+      hudM1V.textContent = `${stageTimer.toFixed(1)}s`;
+      hudM2K.textContent = t.flips;
+      hudM2V.textContent = String(flipsCount);
+      hudM2V.className = 'pill-v';
+      progressFill.classList.remove('fuel');
+      progressFill.style.width = `${Math.max(0, Math.min(100, (car.x / Math.max(1, finishX)) * 100)).toFixed(1)}%`;
+    }
+    document.getElementById('hud-cargo-badge').textContent = (cargo.active && isLowGravStage) ? `${t.cargoBadge} · ${t.lowGBadge}` : (isLowGravStage ? t.lowGBadge : t.cargoBadge);
+  }
+
+  function renderGarage() {
+    const totalStars = getTotalStars();
+    const t = I18N[store.lang];
+    document.getElementById('total-stars-pill').textContent = `★ ${totalStars} / ${TOTAL_STAGES * 3}`;
+    garageGrid.innerHTML = '';
+    VEHICLES.forEach((v, idx) => {
+      const unlocked = totalStars >= v.unlockStars;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'veh-btn' + (store.vehicleIdx === idx ? ' selected' : '') + (unlocked ? '' : ' locked');
+      btn.innerHTML = `<span class="v-ico">${v.icon}</span><span class="v-name">${v.names[store.lang]}</span><span class="v-sub">${unlocked ? v.subs[store.lang] : '🔒 ' + v.unlockStars + '★'}</span>`;
+      btn.addEventListener('click', () => {
+        if (!unlocked) { showToast(t.unlockNeed(v.unlockStars), '#ffbe2e'); return; }
+        store.vehicleIdx = idx; saveStore(); renderGarage(); resetCarOnly();
+      });
+      garageGrid.appendChild(btn);
+    });
+  }
+
+  function renderModeAndStages() {
+    const t = I18N[store.lang];
+    document.querySelectorAll('.m-tab').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-mode') === gameMode);
+    });
+
+    if (gameMode === 'campaign') {
+      campaignPicker.style.display = 'block';
+      document.getElementById('ch-title').textContent = CHAPTER_NAMES[store.lang][activeChapter];
+      stageGrid.innerHTML = '';
+      const base = activeChapter * 5;
+      for (let i = 0; i < 5; i++) {
+        const sIdx = base + i, key = `s${sIdx}`;
+        const st = Number(store.stars[key]) || 0, best = store.bests[key];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'stage-btn' + (currentStage === sIdx ? ' selected' : '');
+        btn.innerHTML = `<span class="s-num">${sIdx + 1}</span><span class="s-stars">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</span><span class="s-time">${best !== undefined ? best.toFixed(1) + 's' : '--'}</span>`;
+        btn.addEventListener('click', () => { currentStage = sIdx; renderModeAndStages(); resetCarOnly(); updateHud(); });
+        stageGrid.appendChild(btn);
+      }
+      const meta = STAGE_META[currentStage];
+      const hasGhost = Boolean(store.ghosts[`s${currentStage}`]);
+      document.getElementById('sp-title').textContent = meta[store.lang][0];
+      document.getElementById('sp-sub').textContent = meta[store.lang][1] + (hasGhost ? ' · 👻' : '');
+      document.getElementById('sp-par').textContent = `★★★ ≤ ${meta.par}s`;
+    } else if (gameMode === 'endless') {
+      campaignPicker.style.display = 'none';
+      document.getElementById('sp-title').textContent = t.endlessTitle;
+      document.getElementById('sp-sub').textContent = t.endlessSub;
+      document.getElementById('sp-par').textContent = `${t.best}: ${store.endlessBest}m`;
+    } else {
+      campaignPicker.style.display = 'none';
+      const key = `daily_${todayKey}`, st = Number(store.stars[key]) || 0, best = store.bests[key];
+      document.getElementById('sp-title').textContent = `${t.dailyTitle} (${todayKey})`;
+      document.getElementById('sp-sub').textContent = t.dailySub;
+      document.getElementById('sp-par').textContent = `${'★'.repeat(st)}${'☆'.repeat(3 - st)} ${best !== undefined ? best.toFixed(1) + 's' : ''}`;
+    }
+  }
+
+  function applyLanguage() {
+    const t = I18N[store.lang];
+    document.documentElement.lang = store.lang === 'zh' ? 'zh-Hant' : store.lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const k = el.getAttribute('data-i18n');
+      if (typeof t[k] === 'string') el.textContent = t[k];
+    });
+    document.getElementById('hint-line').innerHTML = t.hintHtml;
+    document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === store.lang));
+    renderGarage();
+    renderModeAndStages();
+    updateHud();
+  }
+
+  // Controls
+  function bindPedal(el, key) {
+    const down = (e) => { e.preventDefault(); if (gameState !== 'playing') return; controls[key] = true; el.classList.add('pressed'); };
+    const up = (e) => { e.preventDefault(); controls[key] = false; el.classList.remove('pressed'); };
+    el.addEventListener('pointerdown', down); el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up); el.addEventListener('pointerleave', up);
+  }
+  bindPedal(pedalBrake, 'brake'); bindPedal(pedalGas, 'gas');
+
+  const activeTouches = new Map();
+  function syncCanvasTouches() {
+    let anyL = false, anyR = false;
+    activeTouches.forEach((s) => { if (s === 'brake') anyL = true; if (s === 'gas') anyR = true; });
+    controls.brake = anyL; controls.gas = anyR;
+    pedalBrake.classList.toggle('pressed', anyL); pedalGas.classList.toggle('pressed', anyR);
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    if (gameState !== 'playing') return;
+    activeTouches.set(e.pointerId, e.clientX < window.innerWidth * 0.5 ? 'brake' : 'gas');
+    syncCanvasTouches();
+  });
+  const endTouch = (e) => { if (!activeTouches.has(e.pointerId)) return; activeTouches.delete(e.pointerId); syncCanvasTouches(); };
+  canvas.addEventListener('pointerup', endTouch); canvas.addEventListener('pointercancel', endTouch);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'ArrowRight' || e.code === 'KeyD') { if (gameState === 'playing') { controls.gas = true; pedalGas.classList.add('pressed'); } }
+    else if (e.code === 'ArrowLeft' || e.code === 'KeyA') { if (gameState === 'playing') { controls.brake = true; pedalBrake.classList.add('pressed'); } }
+    else if (e.code === 'KeyR') { if (gameState === 'playing' || gameState === 'crashed') startRun(gameMode === 'endless'); }
+    else if (e.code === 'Space' || e.code === 'Enter') {
+      if (gameState === 'menu') { e.preventDefault(); startRun(true); }
+      else if (gameState === 'cleared') { e.preventDefault(); handleNextAfterClear(); }
+    } else if (e.code === 'KeyM') { toggleMute(); }
+  });
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'ArrowRight' || e.code === 'KeyD') { controls.gas = false; pedalGas.classList.remove('pressed'); }
+    else if (e.code === 'ArrowLeft' || e.code === 'KeyA') { controls.brake = false; pedalBrake.classList.remove('pressed'); }
+  });
+
+  function handleNextAfterClear() {
+    if (gameMode === 'endless') { startRun(true); return; }
+    if (gameMode === 'campaign' && currentStage < TOTAL_STAGES - 1) {
+      currentStage += 1;
+      activeChapter = Math.floor(currentStage / 5);
+      startRun(true);
+    } else {
+      gameMode = 'daily';
+      startRun(true);
+    }
+  }
+
+  function toggleMute() {
+    store.muted = !store.muted; fx.muted = store.muted;
+    if (!store.muted) fx.ensure();
+    else fx.updateEngine(false, 0, 0, false, 1.0, 0.016);
+    btnMute.textContent = store.muted ? '🔇' : '🔊'; saveStore();
+  }
+
+  function toggleGhost() {
+    store.ghostOn = !store.ghostOn;
+    btnGhost.classList.toggle('ghost-on', store.ghostOn);
+    saveStore();
+    showToast(store.ghostOn ? I18N[store.lang].ghostOn : I18N[store.lang].ghostOff, '#38bdf8');
+  }
+
+  function copyResult() {
+    const t = I18N[store.lang];
+    const veh = getActiveVehicle().names[store.lang];
+    let text;
+    if (gameMode === 'endless') {
+      text = t.shareEndless(Math.floor(maxDist), veh);
+    } else {
+      const key = currentStageKey();
+      const st = Number(store.stars[key]) || 1;
+      const name = gameMode === 'daily' ? `${t.dailyTitle} (${todayKey})` : STAGE_META[currentStage][store.lang][0];
+      text = t.shareStage(name, '★'.repeat(st) + '☆'.repeat(3 - st), stageTimer.toFixed(1), flipsCount, veh);
+    }
+    const shareUrl = location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/arcade/voxel-offroad-3d/';
+    text = text + '\n' + shareUrl;
+    const done = () => showToast(t.copied, '#2dd4bf');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    else fallbackCopy(text, done);
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); cb(); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('lang-bar').addEventListener('click', (e) => {
+    const b = e.target.closest('.lang-btn'); if (!b) return;
+    const lang = b.getAttribute('data-lang');
+    if (I18N[lang]) { store.lang = lang; try { localStorage.setItem('notopened_lang', lang); } catch (_) {} saveStore(); applyLanguage(); }
+  });
+
+  document.getElementById('mode-tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('.m-tab'); if (!b) return;
+    gameMode = b.getAttribute('data-mode');
+    renderModeAndStages(); resetCarOnly(); updateHud();
+  });
+
+  document.getElementById('ch-prev').addEventListener('click', () => {
+    activeChapter = (activeChapter + TOTAL_CHAPTERS - 1) % TOTAL_CHAPTERS;
+    currentStage = activeChapter * 5;
+    renderModeAndStages(); resetCarOnly(); updateHud();
+  });
+  document.getElementById('ch-next').addEventListener('click', () => {
+    activeChapter = (activeChapter + 1) % TOTAL_CHAPTERS;
+    currentStage = activeChapter * 5;
+    renderModeAndStages(); resetCarOnly(); updateHud();
+  });
+
+  document.getElementById('btn-play').addEventListener('click', () => startRun(true));
+  document.getElementById('btn-next-stage').addEventListener('click', handleNextAfterClear);
+  document.getElementById('btn-clear-retry').addEventListener('click', () => startRun(true));
+  document.getElementById('btn-share').addEventListener('click', copyResult);
+  btnMute.addEventListener('click', toggleMute);
+  btnGhost.addEventListener('click', toggleGhost);
+  document.getElementById('btn-quick-restart').addEventListener('click', () => {
+    if (gameState === 'playing' || gameState === 'crashed') startRun(gameMode === 'endless');
+  });
+  document.getElementById('btn-open-menu').addEventListener('click', () => {
+    gameState = 'menu'; pedalDock.classList.remove('active');
+    overlayClear.classList.add('hidden'); overlayMenu.classList.remove('hidden');
+    renderGarage(); renderModeAndStages();
+  });
+
+  function handleResize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / Math.max(1, h);
+    camera.updateProjectionMatrix();
+  }
+
+  window.addEventListener('resize', handleResize);
+  window.addEventListener('load', () => {
+    btnMute.textContent = store.muted ? '🔇' : '🔊';
+    btnGhost.classList.toggle('ghost-on', store.ghostOn);
+    handleResize();
+    applyLanguage();
+    resetCarOnly();
+    if (animId) cancelAnimationFrame(animId);
+    animId = requestAnimationFrame(animate);
+  });
+})();
+</script>
+</body>
+</html>

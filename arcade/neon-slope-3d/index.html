@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>NEON SLOPE 3D — Daily Downhill Runner</title>
+<meta name="description" content="3D 네온 다운힐 러너 · 데일리/무한 모드 · 에너지 쉴드 · 글로벌 순위" />
+<meta property="og:title" content="NEON SLOPE 3D — NotOpened" />
+<meta property="og:description" content="3D 네온 다운힐 러너 · 데일리/무한 모드 · 에너지 쉴드 · 글로벌 순위" />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://notopened.com/arcade/neon-slope-3d/" />
+<meta property="og:site_name" content="NotOpened" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://notopened.com/arcade/neon-slope-3d/" />
+<meta property="og:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="NEON SLOPE 3D — NotOpened" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="NEON SLOPE 3D — NotOpened" />
+<meta name="twitter:description" content="3D 네온 다운힐 러너 · 데일리/무한 모드 · 에너지 쉴드 · 글로벌 순위" />
+<meta name="twitter:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta name="theme-color" content="#050712" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script defer src="/assets/notopened-leaderboard.js" data-endpoint="https://notopened-leaderboard.notopened.workers.dev"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root {
+    --bg: #050712;
+    --panel: rgba(9, 14, 30, 0.84);
+    --border: rgba(56, 239, 255, 0.28);
+    --cyan: #2ef2ff;
+    --pink: #ff2e93;
+    --lime: #3dff9e;
+    --amber: #ffb830;
+    --red: #ff3b5c;
+    --text: #eef6ff;
+    --muted: #8ea4c8;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+    touch-action: none;
+  }
+
+  #game-wrap {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #gl-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+
+  /* Top HUD */
+  .hud-top {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top));
+    left: 12px;
+    right: 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .hud-metrics {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 6px 11px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .pill-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .pill-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--cyan);
+    text-shadow: 0 0 10px rgba(46, 242, 255, 0.45);
+  }
+
+  .pill-val.gem { color: var(--amber); text-shadow: 0 0 10px rgba(255, 184, 48, 0.45); }
+  .pill-val.spd { color: var(--lime); text-shadow: 0 0 10px rgba(61, 255, 158, 0.4); font-size: 15px; }
+
+  .mode-tag {
+    background: rgba(255, 46, 147, 0.16);
+    border: 1px solid rgba(255, 46, 147, 0.5);
+    color: #ff8bc4;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .mode-tag.daily {
+    background: rgba(46, 242, 255, 0.14);
+    border-color: rgba(46, 242, 255, 0.55);
+    color: var(--cyan);
+  }
+
+  .hud-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .icon-btn:hover { border-color: var(--cyan); background: rgba(46, 242, 255, 0.15); }
+  .icon-btn:active { transform: scale(0.93); }
+
+  /* Milestone / Boost Banner */
+  #banner-toast {
+    position: fixed;
+    top: 74px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: rgba(10, 18, 38, 0.9);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 25;
+    white-space: nowrap;
+    box-shadow: 0 0 18px rgba(46, 242, 255, 0.3);
+  }
+
+  #banner-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Touch Controls Dock (Mobile & Touch feedback) */
+  .touch-dock {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 18;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .touch-dock.active {
+    opacity: 1;
+  }
+
+  .steer-pad {
+    pointer-events: auto;
+    width: 84px;
+    height: 64px;
+    border-radius: 18px;
+    border: 1.5px solid rgba(46, 242, 255, 0.35);
+    background: rgba(8, 16, 36, 0.48);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: rgba(238, 246, 255, 0.85);
+    font-size: 24px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.1s ease, border-color 0.1s ease, transform 0.1s ease;
+    touch-action: none;
+  }
+
+  .steer-pad.pressed {
+    background: rgba(46, 242, 255, 0.28);
+    border-color: var(--cyan);
+    color: #ffffff;
+    transform: scale(0.95);
+    box-shadow: 0 0 20px rgba(46, 242, 255, 0.45);
+  }
+
+  .steer-hint-center {
+    font-size: 11px;
+    color: rgba(142, 164, 200, 0.72);
+    background: rgba(5, 8, 20, 0.52);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(142, 164, 200, 0.18);
+    white-space: nowrap;
+  }
+
+  /* Overlay Modals (Start / Pause / Game Over) */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: radial-gradient(circle at 50% 35%, rgba(15, 25, 58, 0.65), rgba(4, 6, 16, 0.86));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 30;
+    transition: opacity 0.2s ease;
+  }
+
+  .overlay.hidden {
+    display: none;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 410px;
+    background: rgba(10, 15, 32, 0.94);
+    border: 1px solid rgba(46, 242, 255, 0.35);
+    border-radius: 22px;
+    padding: 20px 20px 18px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 32px rgba(46, 242, 255, 0.12);
+    text-align: center;
+  }
+
+  .lang-bar {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 14px;
+    flex-wrap: nowrap;
+  }
+
+  .lang-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(142, 164, 200, 0.24);
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .lang-btn.active {
+    background: rgba(46, 242, 255, 0.18);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+
+  .title-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--pink);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .game-title {
+    margin: 0 0 6px;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #2ef2ff 0%, #8bf5ff 45%, #ff47a3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+
+  .subtitle {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .diff-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .diff-btn {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .diff-btn.active {
+    background: rgba(61, 255, 158, 0.16);
+    border-color: var(--lime);
+    color: var(--lime);
+    box-shadow: 0 0 12px rgba(61, 255, 158, 0.22);
+  }
+  .diff-btn.turbo.active {
+    background: rgba(255, 45, 120, 0.18);
+    border-color: var(--pink);
+    color: #ff8fb8;
+    box-shadow: 0 0 12px rgba(255, 45, 120, 0.25);
+  }
+  .pill-val.shield { color: var(--cyan); }
+  .pill-val.shield.off { color: var(--muted); opacity: 0.55; }
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .mode-btn {
+    padding: 10px 8px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(142, 164, 200, 0.24);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--muted);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+
+  .mode-btn strong {
+    display: block;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .mode-btn span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .mode-btn.active {
+    border-color: var(--cyan);
+    background: rgba(46, 242, 255, 0.13);
+    box-shadow: 0 0 16px rgba(46, 242, 255, 0.2);
+  }
+
+  .mode-btn.active strong { color: var(--cyan); }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .stat-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(142, 164, 200, 0.18);
+    border-radius: 12px;
+    padding: 9px 6px;
+  }
+
+  .stat-box .k {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .stat-box .v {
+    font-size: 17px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  .stat-box .v.cyan { color: var(--cyan); }
+  .stat-box .v.amber { color: var(--amber); }
+  .stat-box .v.lime { color: var(--lime); }
+
+  .new-best-pill {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--amber), var(--pink));
+    color: #090d1a;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(90deg, #17e3ff 0%, #3dff9e 100%);
+    color: #04101d;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(23, 227, 255, 0.35);
+    transition: transform 0.12s ease, filter 0.15s ease;
+  }
+
+  .btn-primary:hover { filter: brightness(1.07); }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 9px;
+  }
+
+  .btn-secondary {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(46, 242, 255, 0.35);
+    background: rgba(46, 242, 255, 0.1);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+
+  .btn-secondary:hover { background: rgba(46, 242, 255, 0.2); }
+  .btn-secondary:active { transform: scale(0.97); }
+
+  .controls-note {
+    margin-top: 13px;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .controls-note b {
+    color: var(--text);
+  }
+
+  @media (max-width: 420px) {
+    .pill { padding: 5px 8px; }
+    .pill-val { font-size: 16px; }
+    .game-title { font-size: 28px; }
+    .steer-pad { width: 76px; height: 58px; font-size: 22px; }
+    .steer-hint-center { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="gl-canvas"></canvas>
+
+  <!-- Top HUD -->
+  <div class="hud-top">
+    <div class="hud-metrics">
+      <div class="pill">
+        <span class="pill-label" data-i18n="dist">DIST</span>
+        <span class="pill-val" id="hud-dist">0m</span>
+      </div>
+      <div class="pill">
+        <span class="pill-label">💎</span>
+        <span class="pill-val gem" id="hud-gems">0</span>
+      </div>
+      <div class="pill">
+        <span class="pill-val spd" id="hud-speed">0 km/h</span>
+      </div>
+      <div class="pill" title="Shield">
+        <span class="pill-val shield" id="hud-shield">🛡️ 1</span>
+      </div>
+      <div class="mode-tag daily" id="hud-mode-tag">DAILY</div>
+    </div>
+
+    <div class="hud-actions">
+      <button class="icon-btn" id="btn-mute" aria-label="Toggle Sound" title="Sound">🔊</button>
+      <button class="icon-btn" id="btn-pause" aria-label="Pause" title="Pause">⏸</button>
+    </div>
+  </div>
+
+  <div id="banner-toast"></div>
+
+  <!-- Mobile Touch Dock -->
+  <div class="touch-dock" id="touch-dock">
+    <button class="steer-pad" id="pad-left" aria-label="Steer Left">◀</button>
+    <div class="steer-hint-center" id="steer-hint-center">◀ / ▶ · A / D · Drag</div>
+    <button class="steer-pad" id="pad-right" aria-label="Steer Right">▶</button>
+  </div>
+
+  <!-- Start Menu Overlay -->
+  <div class="overlay" id="overlay-start">
+    <div class="card">
+      <div class="lang-bar" id="lang-bar">
+        <button class="lang-btn active" data-lang="ko">KO</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="zh">繁體中文</button>
+      </div>
+
+      <div class="title-badge" data-i18n="badge">3D DAILY DOWNHILL RUNNER</div>
+      <h1 class="game-title">NEON SLOPE</h1>
+      <p class="subtitle" data-i18n="subtitle">끝없는 네온 경사면을 고속 질주하며 장애물을 피하세요.</p>
+
+      <div class="mode-switch">
+        <button class="mode-btn active" id="mode-daily-btn" type="button">
+          <strong data-i18n="dailyTitle">오늘의 코스</strong>
+          <span id="daily-date-label">2026-12-26</span>
+        </button>
+        <button class="mode-btn" id="mode-endless-btn" type="button">
+          <strong data-i18n="endlessTitle">무한 모드</strong>
+          <span data-i18n="endlessSub">매 판 랜덤 시드</span>
+        </button>
+      </div>
+
+      <div class="diff-switch">
+        <button class="diff-btn active" id="diff-normal-btn" type="button" data-i18n="diffNormal">🌿 보통 (쉴드·여유 속도)</button>
+        <button class="diff-btn turbo" id="diff-turbo-btn" type="button" data-i18n="diffTurbo">🔥 터보 (하드코어)</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="k" data-i18n="dailyBest">오늘 최고</div>
+          <div class="v cyan" id="stat-daily-best">0m</div>
+        </div>
+        <div class="stat-box">
+          <div class="k" data-i18n="endlessBest">무한 최고</div>
+          <div class="v lime" id="stat-endless-best">0m</div>
+        </div>
+        <div class="stat-box">
+          <div class="k" data-i18n="streak">연속 참여</div>
+          <div class="v amber" id="stat-streak">0일</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btn-start" type="button" data-i18n="playBtn">질주 시작</button>
+
+      <div class="controls-note" id="controls-note"></div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div class="overlay hidden" id="overlay-pause">
+    <div class="card">
+      <div class="title-badge">NEON SLOPE</div>
+      <h2 class="game-title" style="font-size:26px;" data-i18n="paused">일시정지</h2>
+      <p class="subtitle" id="pause-mode-info"></p>
+      <button class="btn-primary" id="btn-resume" type="button" data-i18n="resumeBtn">계속하기</button>
+      <div class="btn-row">
+        <button class="btn-secondary" id="btn-pause-restart" type="button" data-i18n="restartBtn">다시 시작</button>
+        <button class="btn-secondary" id="btn-pause-menu" type="button" data-i18n="menuBtn">메뉴로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div class="overlay hidden" id="overlay-gameover">
+    <div class="card">
+      <div class="title-badge" id="go-reason">CRASHED</div>
+      <h2 class="game-title" style="font-size:28px;" data-i18n="runOver">주행 종료</h2>
+      <div id="go-newbest-wrap" style="display:none;">
+        <span class="new-best-pill" data-i18n="newBest">★ NEW BEST!</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="k" data-i18n="dist">거리</div>
+          <div class="v cyan" id="go-dist">0m</div>
+        </div>
+        <div class="stat-box">
+          <div class="k" data-i18n="gems">젬</div>
+          <div class="v amber" id="go-gems">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="k" data-i18n="maxSpeed">최고속도</div>
+          <div class="v lime" id="go-speed">0 km/h</div>
+        </div>
+      </div>
+
+            <div id="ns-lb-box" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:9px;margin-bottom:12px;text-align:left;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#8aa0c4;margin-bottom:6px;">
+          <span>🌍 순위표 (TOP 5)</span><span id="ns-lb-rank" style="color:#3dff9e;"></span>
+        </div>
+        <div id="ns-lb-form" style="display:flex;gap:6px;margin-bottom:6px;">
+          <input id="ns-lb-nick" maxlength="10" placeholder="닉네임 (최대 10자)" style="flex:1;min-width:0;border-radius:8px;border:1px solid rgba(255,255,255,0.18);background:rgba(5,8,20,0.85);color:#fff;padding:6px 8px;font-size:12px;font-weight:700;" />
+          <button id="ns-lb-save" type="button" style="border:none;border-radius:8px;padding:6px 10px;background:linear-gradient(135deg,#00f0ff,#3dff9e);color:#04101c;font-size:12px;font-weight:900;cursor:pointer;">등록</button>
+        </div>
+        <div id="ns-lb-list" style="display:grid;gap:3px;font-size:11.5px;font-weight:700;"></div>
+      </div>
+
+      <button class="btn-primary" id="btn-retry" type="button" data-i18n="retryBtn">바로 다시 도전</button>
+      <div class="btn-row">
+        <button class="btn-secondary" id="btn-share" type="button" data-i18n="shareBtn">결과 복사</button>
+        <button class="btn-secondary" id="btn-go-menu" type="button" data-i18n="menuBtn">모드 변경</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NotOpened Global Kit (Bottom Dock + PNG Share Card + Daily Streak) -->
+<style id="no-kit-style">
+  :root { --no-kit-h: 50px; }
+  #no-kit-bar { position: fixed; left: 0; right: 0; bottom: 0; top: auto; transform: none; z-index: 45;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+  #no-kit-bar > * { pointer-events: auto; }
+  #no-kit-bar > *:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .touch-dock { bottom: calc(14px + var(--no-kit-h)); }
+  .overlay { padding-bottom: calc(16px + var(--no-kit-h)); }
+  .card { max-height: calc(100dvh - 28px - var(--no-kit-h)); overflow-y: auto; }
+</style>
+<div id="no-kit-bar">
+  <a href="../index.html" id="no-home-btn" title="NotOpened 3D Arcade" data-i18n="backArcade" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 11px;font:800 12px/32px Inter,sans-serif;">← 아케이드</a>
+  <button id="no-snap-btn" type="button" title="Save Share Card PNG" data-i18n="cardBtn" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">📸 카드</button>
+</div>
+<script>
+(() => {
+  const GID = "neon-slope";
+  const GICON = "⚡";
+  const GACCENT = "#2ef2ff";
+  const GTITLES = { "ko": "NEON SLOPE 3D", "en": "NEON SLOPE 3D", "ja": "NEON SLOPE 3D", "zh": "NEON SLOPE 3D" };
+  const LANGS = ["ko", "en", "ja", "zh"];
+
+  // 1. Daily Streak & Play Tracker (shared with /arcade/ hub)
+  (function trackDaily() {
+    try {
+      const d = new Date();
+      const today = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+      const y = new Date(d.getTime() - 86400000);
+      const yest = y.getFullYear() + "-" + String(y.getMonth()+1).padStart(2,"0") + "-" + String(y.getDate()).padStart(2,"0");
+      const st = JSON.parse(localStorage.getItem("notopened_daily_v1") || "{}") || {};
+      if (st.date !== today) {
+        st.streak = (st.date === yest) ? (st.streak || 0) + 1 : 1;
+        st.bestStreak = Math.max(st.bestStreak || 0, st.streak);
+        st.date = today;
+        st.played = [];
+      }
+      if (!Array.isArray(st.played)) st.played = [];
+      if (!st.played.includes(GID)) st.played.push(GID);
+      localStorage.setItem("notopened_daily_v1", JSON.stringify(st));
+    } catch (e) {}
+  })();
+
+  function curLang() {
+    try { const s = localStorage.getItem("notopened_lang"); if (LANGS.includes(s)) return s; } catch (e) {}
+    const d = (document.documentElement.lang || "").toLowerCase();
+    if (d.startsWith("ja")) return "ja";
+    if (d.startsWith("zh")) return "zh";
+    if (d.startsWith("en")) return "en";
+    return "ko";
+  }
+
+  // 2. PNG Share Card Generator
+  function getBestSummaryText() {
+    try {
+      const d = JSON.parse(localStorage.getItem("notopened_3d_neon_slope_v1") || "{}") || {};
+      const vals = Object.values(d.dailyBests || {}).map(v => Number(v) || 0);
+      const best = Math.max(Number(d.endlessBest) || 0, ...vals);
+      return Math.round(best) + "m RUN";
+    } catch (e) {}
+    return "NOTOPENED 3D";
+  }
+
+  function downloadShareCard() {
+    const srcCanvas = document.getElementById("gl-canvas") || document.querySelector("#canvas-wrap canvas") || document.querySelector("canvas");
+    const c = document.createElement("canvas");
+    c.width = 1200; c.height = 750;
+    const g = c.getContext("2d");
+    const bg = g.createLinearGradient(0, 0, 1200, 750);
+    bg.addColorStop(0, "#0f172a");
+    bg.addColorStop(1, "#1e293b");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 1200, 750);
+    if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
+      g.save();
+      g.beginPath();
+      const rx = 36, ry = 32, rw = 1128, rh = 540, rad = 28;
+      g.moveTo(rx + rad, ry); g.lineTo(rx + rw - rad, ry); g.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rad);
+      g.lineTo(rx + rw, ry + rh - rad); g.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rad, ry + rh);
+      g.lineTo(rx + rad, ry + rh); g.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rad);
+      g.lineTo(rx, ry + rad); g.quadraticCurveTo(rx, ry, rx + rad, ry); g.closePath();
+      g.clip();
+      const sAsp = srcCanvas.width / srcCanvas.height, dAsp = rw / rh;
+      let sx = 0, sy = 0, sw = srcCanvas.width, sh = srcCanvas.height;
+      if (sAsp > dAsp) { sw = sh * dAsp; sx = (srcCanvas.width - sw) / 2; }
+      else { sh = sw / dAsp; sy = (srcCanvas.height - sh) / 2; }
+      g.drawImage(srcCanvas, sx, sy, sw, sh, rx, ry, rw, rh);
+      g.restore();
+    }
+    const lang = curLang();
+    g.fillStyle = GACCENT;
+    g.fillRect(36, 598, 10, 114);
+    g.fillStyle = "#ffffff";
+    g.font = "900 40px Inter, sans-serif";
+    g.fillText(GICON + "  " + GTITLES[lang], 66, 646);
+    g.fillStyle = "#94a3b8";
+    g.font = "700 22px Inter, sans-serif";
+    const dt = new Date();
+    const dateStr = dt.getFullYear() + "." + String(dt.getMonth()+1).padStart(2,"0") + "." + String(dt.getDate()).padStart(2,"0");
+    g.fillText("notopened.com  ·  3D Web Arcade  ·  " + dateStr, 66, 694);
+    const stat = getBestSummaryText();
+    g.font = "900 32px Inter, sans-serif";
+    const tw = g.measureText(stat).width;
+    const bx = 1164 - tw - 56, by = 616, bw = tw + 56, bh = 74;
+    g.fillStyle = GACCENT;
+    g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 20) : g.fillRect(bx, by, bw, bh); g.fill();
+    g.fillStyle = "#ffffff";
+    g.fillText(stat, bx + 28, by + 48);
+    try {
+      const url = c.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.download = "notopened-3d-" + GID + "-" + dateStr.replace(/\./g, "") + ".png";
+      a.href = url;
+      document.body.appendChild(a); a.click(); a.remove();
+      const t = document.getElementById("toast") || document.getElementById("banner-toast");
+      if (t) {
+        const msgs = { ko: "📸 공유용 결과 카드 PNG를 저장했습니다!", en: "📸 Saved PNG Share Card!", ja: "📸 シェア用PNGカードを保存しました！", zh: "📸 已儲存分享用 PNG 卡片！" };
+        t.textContent = msgs[lang]; t.classList.add("show");
+        clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+    } catch (e) {}
+  }
+
+  document.getElementById("no-snap-btn").addEventListener("click", downloadShareCard);
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================
+  // 1. I18N (KO default, EN, JA, ZH-Hant)
+  // =========================================================
+  const I18N = {
+    ko: {
+      backArcade: '← 아케이드',
+      cardBtn: '📸 카드',
+      badge: '3D 데일리 다운힐 러너',
+      subtitle: '끝없는 네온 경사면을 고속 질주하며 붉은 장애물과 낭떠러지를 피하세요.',
+      dailyTitle: '오늘의 코스',
+      endlessTitle: '무한 모드',
+      endlessSub: '매 판 랜덤 시드',
+      diffNormal: '🌿 보통 (쉴드·여유 속도)',
+      diffTurbo: '🔥 터보 (하드코어)',
+      shieldBreak: '🛡️ 쉴드 방어! 계속 질주!',
+      shieldCharge: '🛡️ 쉴드 재충전!',
+      dailyBest: '오늘 최고',
+      endlessBest: '무한 최고',
+      streak: '데일리 기록',
+      streakUnit: '일',
+      playBtn: '질주 시작',
+      paused: '일시정지',
+      resumeBtn: '계속하기',
+      restartBtn: '다시 시작',
+      menuBtn: '메뉴로',
+      runOver: '주행 종료',
+      newBest: '★ 신기록 달성!',
+      dist: '거리',
+      gems: '젬',
+      maxSpeed: '최고속도',
+      retryBtn: '바로 다시 도전',
+      shareBtn: '결과 복사',
+      copied: '결과를 클립보드에 복사했어요!',
+      controlsHtml: '<b>모바일:</b> 화면 좌/우 길게 터치 또는 드래그<br><b>PC:</b> ← / → 또는 A / D · 스페이스 재시작',
+      hudDaily: '오늘의 코스',
+      hudEndless: '무한 모드',
+      reasonFall: '코스 이탈!',
+      reasonHit: '장애물 충돌!',
+      boostMsg: '⚡ 부스트 점프!',
+      milestoneMsg: (m) => `🔥 ${m}m 돌파!`,
+      shareDaily: (d, dist, gems, spd) => `⚡ NEON SLOPE · 오늘의 코스 (${d})\n🏁 ${dist}m · 💎 ${gems} · 🚀 ${spd} km/h`,
+      shareEndless: (dist, gems, spd) => `⚡ NEON SLOPE · 무한 모드\n🏁 ${dist}m · 💎 ${gems} · 🚀 ${spd} km/h`
+    },
+    en: {
+      backArcade: '← Arcade',
+      cardBtn: '📸 Card',
+      badge: '3D DAILY DOWNHILL RUNNER',
+      subtitle: 'Race down an endless neon slope, dodging red blocks and abyss gaps.',
+      dailyTitle: 'Daily Course',
+      endlessTitle: 'Endless Mode',
+      endlessSub: 'Fresh random seed',
+      diffNormal: '🌿 Normal (Shield · Smooth)',
+      diffTurbo: '🔥 Turbo (Hardcore)',
+      shieldBreak: '🛡️ SHIELD SAVED YOU!',
+      shieldCharge: '🛡️ SHIELD RECHARGED!',
+      dailyBest: 'Today Best',
+      endlessBest: 'Endless Best',
+      streak: 'Daily Days',
+      streakUnit: 'd',
+      playBtn: 'PLAY NOW',
+      paused: 'PAUSED',
+      resumeBtn: 'Resume',
+      restartBtn: 'Restart',
+      menuBtn: 'Menu',
+      runOver: 'RUN COMPLETE',
+      newBest: '★ NEW BEST!',
+      dist: 'DIST',
+      gems: 'GEMS',
+      maxSpeed: 'TOP SPEED',
+      retryBtn: 'Play Again',
+      shareBtn: 'Copy Result',
+      copied: 'Result copied to clipboard!',
+      controlsHtml: '<b>Mobile:</b> Hold Left/Right side or drag<br><b>PC:</b> ← / → or A / D · Space to restart',
+      hudDaily: 'DAILY',
+      hudEndless: 'ENDLESS',
+      reasonFall: 'FELL OFF TRACK!',
+      reasonHit: 'OBSTACLE HIT!',
+      boostMsg: '⚡ BOOST JUMP!',
+      milestoneMsg: (m) => `🔥 ${m}m REACHED!`,
+      shareDaily: (d, dist, gems, spd) => `⚡ NEON SLOPE · Daily (${d})\n🏁 ${dist}m · 💎 ${gems} · 🚀 ${spd} km/h`,
+      shareEndless: (dist, gems, spd) => `⚡ NEON SLOPE · Endless\n🏁 ${dist}m · 💎 ${gems} · 🚀 ${spd} km/h`
+    },
+    ja: {
+      backArcade: '← アーケード',
+      cardBtn: '📸 カード',
+      badge: '3D デイリーダウンヒルランナー',
+      subtitle: 'ネオンの斜面を高速で駆け抜け、赤い障害物と谷を避けよう。',
+      dailyTitle: '今日のコース',
+      endlessTitle: 'エンドレス',
+      endlessSub: '毎回ランダム生成',
+      diffNormal: '🌿 ノーマル (シールド付)',
+      diffTurbo: '🔥 ターボ (上級者向け)',
+      shieldBreak: '🛡️ シールド防御！',
+      shieldCharge: '🛡️ シールド回復！',
+      dailyBest: '今日の最高',
+      endlessBest: '無限最高',
+      streak: 'デイリー日数',
+      streakUnit: '日',
+      playBtn: 'スタート',
+      paused: '一時停止',
+      resumeBtn: '再開する',
+      restartBtn: 'やり直す',
+      menuBtn: 'メニュー',
+      runOver: 'ラン終了',
+      newBest: '★ 自己ベスト更新!',
+      dist: '距離',
+      gems: 'ジェム',
+      maxSpeed: '最高速度',
+      retryBtn: 'もう一度挑戦',
+      shareBtn: '結果をコピー',
+      copied: '結果をコピーしました！',
+      controlsHtml: '<b>スマホ:</b> 画面の左右を長押し / ドラッグ<br><b>PC:</b> ← / → または A / D · Spaceで再開',
+      hudDaily: 'デイリー',
+      hudEndless: 'エンドレス',
+      reasonFall: 'コースアウト！',
+      reasonHit: '障害物に衝突！',
+      boostMsg: '⚡ ブーストジャンプ！',
+      milestoneMsg: (m) => `🔥 ${m}m 突破！`,
+      shareDaily: (d, dist, gems, spd) => `⚡ NEON SLOPE · 今日のコース (${d})\n🏁 ${dist}m · 💎 ${gems} · 🚀 ${spd} km/h`,
+      shareEndless: (dist, gems, spd) => `⚡ NEON SLOPE · エンドレス\n🏁 ${dist}m · 💎 ${gems} · 🚀 ${spd} km/h`
+    },
+    zh: {
+      backArcade: '← 街機大廳',
+      cardBtn: '📸 卡片',
+      badge: '3D 每日下坡跑酷',
+      subtitle: '在無盡的霓虹斜坡高速奔馳，閃避紅色障礙物與斷崖。',
+      dailyTitle: '今日賽道',
+      endlessTitle: '無盡模式',
+      endlessSub: '每局隨機種子',
+      diffNormal: '🌿 普通 (護盾·順暢)',
+      diffTurbo: '🔥 渦輪 (硬核高速)',
+      shieldBreak: '🛡️ 護盾擋下撞擊！',
+      shieldCharge: '🛡️ 護盾已充能！',
+      dailyBest: '今日最佳',
+      endlessBest: '無盡最佳',
+      streak: '每日天數',
+      streakUnit: '天',
+      playBtn: '開始奔馳',
+      paused: '已暫停',
+      resumeBtn: '繼續遊戲',
+      restartBtn: '重新開始',
+      menuBtn: '返回選單',
+      runOver: '奔馳結束',
+      newBest: '★ 突破紀錄！',
+      dist: '距離',
+      gems: '寶石',
+      maxSpeed: '最高速度',
+      retryBtn: '立即重玩',
+      shareBtn: '複製成績',
+      copied: '已複製成績到剪貼簿！',
+      controlsHtml: '<b>手機:</b> 長按畫面左/右側或拖曳<br><b>電腦:</b> ← / → 或 A / D · 空白鍵重來',
+      hudDaily: '今日賽道',
+      hudEndless: '無盡模式',
+      reasonFall: '衝出賽道！',
+      reasonHit: '撞上障礙物！',
+      boostMsg: '⚡ 加速跳躍！',
+      milestoneMsg: (m) => `🔥 突破 ${m}m！`,
+      shareDaily: (d, dist, gems, spd) => `⚡ NEON SLOPE · 今日賽道 (${d})\n🏁 ${dist}m · 💎 ${gems} · 🚀 ${spd} km/h`,
+      shareEndless: (dist, gems, spd) => `⚡ NEON SLOPE · 無盡模式\n🏁 ${dist}m · 💎 ${gems} · 🚀 ${spd} km/h`
+    }
+  };
+
+  // =========================================================
+  // 2. PERSISTENCE & DATE SEED
+  // =========================================================
+  const STORAGE_KEY = 'notopened_3d_neon_slope_v1';
+
+  function getTodayKey() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function hashSeed(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function() {
+      a |= 0;
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function savedLang() {
+    try { const s = localStorage.getItem('notopened_lang'); if (I18N[s]) return s; } catch (_) {}
+    return 'ko';
+  }
+
+  function loadStore() {
+    const fallback = { lang: savedLang(), muted: false, endlessBest: 0, dailyBests: {}, dailyDays: [] };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return {
+        lang: I18N[parsed.lang] ? parsed.lang : savedLang(),
+        muted: Boolean(parsed.muted),
+        endlessBest: Number(parsed.endlessBest) || 0,
+        dailyBests: parsed.dailyBests && typeof parsed.dailyBests === 'object' ? parsed.dailyBests : {},
+        dailyDays: Array.isArray(parsed.dailyDays) ? parsed.dailyDays : []
+      };
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveStore(data) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (_) {}
+  }
+
+  const store = loadStore();
+  const todayKey = getTodayKey();
+
+  // =========================================================
+  // 3. SYNTHESIZED WEB AUDIO SFX
+  // =========================================================
+  class SoundEngine {
+    constructor() {
+      this.ctx = null;
+      this.muted = store.muted;
+    }
+
+    ensure() {
+      if (this.muted) return null;
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        this.ctx = new AudioCtx();
+      }
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    }
+
+    playGem() {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.exponentialRampToValueAtTime(1320, now + 0.11);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.16);
+    }
+
+    playBoost() {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [330, 495, 660].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.03);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.9, now + 0.24);
+        gain.gain.setValueAtTime(0.06, now + idx * 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.03);
+        osc.stop(now + 0.28);
+      });
+    }
+
+    playMilestone() {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + i * 0.055);
+        gain.gain.setValueAtTime(0.09, now + i * 0.055);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.055);
+        osc.stop(now + i * 0.055 + 0.22);
+      });
+    }
+
+    playCrash() {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      // Low sub drop
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(36, now + 0.35);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.4);
+
+      // Filtered noise burst
+      const bufferSize = Math.floor(ctx.sampleRate * 0.22);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(900, now);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.18, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      noise.connect(filter);
+      filter.connect(ng);
+      ng.connect(ctx.destination);
+      noise.start(now);
+    }
+  }
+
+  const sfx = new SoundEngine();
+
+  // =========================================================
+  // 4. DOM REFERENCES
+  // =========================================================
+  const canvas = document.getElementById('gl-canvas');
+  const hudDist = document.getElementById('hud-dist');
+  const hudGems = document.getElementById('hud-gems');
+  const hudSpeed = document.getElementById('hud-speed');
+  const hudShield = document.getElementById('hud-shield');
+  const diffNormalBtn = document.getElementById('diff-normal-btn');
+  const diffTurboBtn = document.getElementById('diff-turbo-btn');
+  const hudModeTag = document.getElementById('hud-mode-tag');
+  const btnMute = document.getElementById('btn-mute');
+  const btnPause = document.getElementById('btn-pause');
+  const bannerToast = document.getElementById('banner-toast');
+  const touchDock = document.getElementById('touch-dock');
+  const padLeft = document.getElementById('pad-left');
+  const padRight = document.getElementById('pad-right');
+
+  const overlayStart = document.getElementById('overlay-start');
+  const overlayPause = document.getElementById('overlay-pause');
+  const overlayGameOver = document.getElementById('overlay-gameover');
+
+  const modeDailyBtn = document.getElementById('mode-daily-btn');
+  const modeEndlessBtn = document.getElementById('mode-endless-btn');
+  const dailyDateLabel = document.getElementById('daily-date-label');
+  const statDailyBest = document.getElementById('stat-daily-best');
+  const statEndlessBest = document.getElementById('stat-endless-best');
+  const statStreak = document.getElementById('stat-streak');
+  const controlsNote = document.getElementById('controls-note');
+
+  const goReason = document.getElementById('go-reason');
+  const goNewBestWrap = document.getElementById('go-newbest-wrap');
+  const goDist = document.getElementById('go-dist');
+  const goGems = document.getElementById('go-gems');
+  const goSpeed = document.getElementById('go-speed');
+  const pauseModeInfo = document.getElementById('pause-mode-info');
+
+  let bannerTimer = null;
+  function showBanner(msg, color = '#2ef2ff') {
+    bannerToast.textContent = msg;
+    bannerToast.style.color = color;
+    bannerToast.style.borderColor = color;
+    bannerToast.classList.add('show');
+    if (bannerTimer) clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(() => bannerToast.classList.remove('show'), 1400);
+  }
+
+  // =========================================================
+  // 5. THREE.JS SCENE SETUP
+  // =========================================================
+  const SLOPE_TAN = 0.24; // Downhill slope: y drops by 0.24 per 1 unit forward (-z)
+  const SLOPE_ANGLE = Math.atan(SLOPE_TAN);
+  const BALL_RADIUS = 0.62;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x050712, 1);
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x060a18, 0.0082);
+
+  const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 260);
+
+  // Lighting
+  const ambientLight = new THREE.AmbientLight(0x88b8ff, 0.72);
+  scene.add(ambientLight);
+
+  const dirLight = new THREE.DirectionalLight(0x9beeff, 0.9);
+  dirLight.position.set(12, 24, 16);
+  scene.add(dirLight);
+
+  const ballLight = new THREE.PointLight(0x2ef2ff, 1.8, 18);
+  scene.add(ballLight);
+
+  // Starfield / Speed dust background
+  const starCount = 320;
+  const starGeo = new THREE.BufferGeometry();
+  const starPos = new Float32Array(starCount * 3);
+  for (let i = 0; i < starCount; i++) {
+    starPos[i * 3] = (Math.random() - 0.5) * 140;
+    starPos[i * 3 + 1] = (Math.random() - 0.5) * 90 + 10;
+    starPos[i * 3 + 2] = -Math.random() * 190;
+  }
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  const starMat = new THREE.PointsMaterial({ color: 0x5eeeff, size: 0.45, transparent: true, opacity: 0.7 });
+  const starField = new THREE.Points(starGeo, starMat);
+  scene.add(starField);
+
+  // Player Ball (outer neon wireframe + inner glowing core)
+  const ballGroup = new THREE.Group();
+  const ballCoreGeo = new THREE.IcosahedronGeometry(BALL_RADIUS * 0.94, 2);
+  const ballCoreMat = new THREE.MeshStandardMaterial({
+    color: 0x09243b,
+    emissive: 0x0ec7e8,
+    emissiveIntensity: 0.85,
+    roughness: 0.25,
+    metalness: 0.6
+  });
+  const ballCore = new THREE.Mesh(ballCoreGeo, ballCoreMat);
+  ballGroup.add(ballCore);
+
+  const ballWireGeo = new THREE.IcosahedronGeometry(BALL_RADIUS, 1);
+  const ballWireMat = new THREE.MeshBasicMaterial({ color: 0xa6fbff, wireframe: true });
+  const ballWire = new THREE.Mesh(ballWireGeo, ballWireMat);
+  ballGroup.add(ballWire);
+  const shieldRingMesh = new THREE.Mesh(
+    new THREE.TorusGeometry(BALL_RADIUS * 1.38, 0.06, 10, 28),
+    new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.72 })
+  );
+  shieldRingMesh.rotation.x = Math.PI / 2;
+  ballGroup.add(shieldRingMesh);
+  scene.add(ballGroup);
+
+  // Ball trail particles
+  const TRAIL_LEN = 22;
+  const trailMeshes = [];
+  const trailGeo = new THREE.SphereGeometry(BALL_RADIUS * 0.48, 8, 8);
+  for (let i = 0; i < TRAIL_LEN; i++) {
+    const mat = new THREE.MeshBasicMaterial({
+      color: i % 2 === 0 ? 0x2ef2ff : 0xff2e93,
+      transparent: true,
+      opacity: 0
+    });
+    const m = new THREE.Mesh(trailGeo, mat);
+    m.visible = false;
+    scene.add(m);
+    trailMeshes.push(m);
+  }
+  const trailHistory = [];
+
+  // Crash burst particles
+  const crashParticles = [];
+  const crashGeo = new THREE.BoxGeometry(0.28, 0.28, 0.28);
+
+  function spawnCrashBurst(pos) {
+    for (let i = 0; i < 26; i++) {
+      const mat = new THREE.MeshBasicMaterial({
+        color: i % 3 === 0 ? 0xff3b5c : (i % 3 === 1 ? 0x2ef2ff : 0xffb830),
+        transparent: true,
+        opacity: 1
+      });
+      const m = new THREE.Mesh(crashGeo, mat);
+      m.position.copy(pos);
+      scene.add(m);
+      crashParticles.push({
+        mesh: m,
+        vx: (Math.random() - 0.5) * 18,
+        vy: Math.random() * 14 + 3,
+        vz: (Math.random() - 0.5) * 18,
+        life: 0.9 + Math.random() * 0.4
+      });
+    }
+  }
+
+  function clearCrashParticles() {
+    while (crashParticles.length) {
+      const p = crashParticles.pop();
+      scene.remove(p.mesh);
+      p.mesh.material.dispose();
+    }
+  }
+
+  // Shared materials for world chunks
+  const trackMat = new THREE.MeshStandardMaterial({
+    color: 0x0b132b,
+    emissive: 0x06142c,
+    emissiveIntensity: 0.65,
+    roughness: 0.35,
+    metalness: 0.5
+  });
+  const trackEdgeMat = new THREE.LineBasicMaterial({ color: 0x2ef2ff });
+  const trackEdgePinkMat = new THREE.LineBasicMaterial({ color: 0xff2e93 });
+  const obstacleMat = new THREE.MeshStandardMaterial({
+    color: 0xff1f4b,
+    emissive: 0xff1744,
+    emissiveIntensity: 0.95,
+    roughness: 0.25
+  });
+  const obstacleEdgeMat = new THREE.LineBasicMaterial({ color: 0xffb3c1 });
+  const boostMat = new THREE.MeshBasicMaterial({ color: 0x3dff9e, transparent: true, opacity: 0.88 });
+  const gemMat = new THREE.MeshStandardMaterial({
+    color: 0xffd147,
+    emissive: 0xff9f1a,
+    emissiveIntensity: 0.95,
+    roughness: 0.2,
+    metalness: 0.6
+  });
+  const pillarMat = new THREE.MeshBasicMaterial({ color: 0x101c3d, wireframe: true });
+
+  const gemGeo = new THREE.OctahedronGeometry(0.46, 0);
+
+  // World container
+  const worldGroup = new THREE.Group();
+  scene.add(worldGroup);
+
+  // =========================================================
+  // 6. PROCEDURAL COURSE GENERATOR (SEEDED)
+  // =========================================================
+  function slopeYAt(z) {
+    // Forward motion is negative z, so z < 0 -> y < 0
+    return z * SLOPE_TAN;
+  }
+
+  let rng = mulberry32(1);
+  let segments = [];
+  let nextSegZ = 4; // starts slightly behind 0
+  let segIndex = 0;
+
+  function clearWorld() {
+    while (worldGroup.children.length > 0) {
+      const child = worldGroup.children[0];
+      worldGroup.remove(child);
+      child.traverse((obj) => {
+        if (obj.geometry && obj.geometry !== gemGeo) obj.geometry.dispose();
+      });
+    }
+    segments = [];
+    nextSegZ = 4;
+    segIndex = 0;
+  }
+
+  function createBoxWithEdges(w, h, d, mat, edgeMat) {
+    const g = new THREE.Group();
+    const geo = new THREE.BoxGeometry(w, h, d);
+    const mesh = new THREE.Mesh(geo, mat);
+    g.add(mesh);
+    const edges = new THREE.EdgesGeometry(geo);
+    const line = new THREE.LineSegments(edges, edgeMat);
+    g.add(line);
+    return g;
+  }
+
+  function buildNextSegment() {
+    const idx = segIndex++;
+    const isTurbo = diffMode === 'turbo';
+    const difficulty = Math.min(1, idx / (isTurbo ? 42 : 78));
+    const startZ = nextSegZ;
+    let length = 28 + rng() * 12;
+    let gapAfter = 0;
+    const lanes = []; // { xCenter, halfW }
+    const obstacles = [];
+    const boosts = [];
+    const gems = [];
+
+    // Smooth continuous lateral shift so segments never teleport sideways
+    const nextShift = (maxStep, maxAbs) => {
+      const target = Math.max(-maxAbs, Math.min(maxAbs, lastTrackCenter + (rng() - 0.5) * maxStep * 2));
+      lastTrackCenter = target;
+      return target;
+    };
+
+    // Safe warm-up runways (first 3 segments in Normal, 2 in Turbo)
+    if (idx < (isTurbo ? 2 : 3)) {
+      length = 30;
+      lastTrackCenter = 0;
+      lanes.push({ xCenter: 0, halfW: isTurbo ? 6.2 : 7.6 });
+      if (idx >= 1) {
+        for (let i = 0; i < 3; i++) {
+          gems.push({ x: (i - 1) * 2.2, z: startZ - 9 - i * 6, collected: false, mesh: null });
+        }
+      }
+      if (!isTurbo && idx === 2) {
+        // One gentle centered block to teach steering
+        obstacles.push({ x: 0, baseX: 0, z: startZ - 16, w: 2.0, h: 1.4, d: 1.6, moveAmp: 0, moveSpeed: 0, phase: 0, mesh: null });
+      }
+    } else {
+      const roll = rng();
+      if (roll < 0.22) {
+        // Split twin lanes
+        length = 28 + rng() * 10;
+        const laneW = isTurbo ? Math.max(2.3, 3.1 - difficulty * 0.55) : Math.max(3.3, 4.1 - difficulty * 0.55);
+        const offset = laneW + (isTurbo ? 1.15 : 0.75) + rng() * 0.45;
+        const center = nextShift(1.2, 1.8);
+        lanes.push({ xCenter: center - offset, halfW: laneW });
+        lanes.push({ xCenter: center + offset, halfW: laneW });
+        const gemSide = rng() < 0.5 ? center - offset : center + offset;
+        for (let i = 0; i < 3; i++) {
+          gems.push({ x: gemSide, z: startZ - 8 - i * 6.5, collected: false, mesh: null });
+        }
+        if (isTurbo || idx >= 6) {
+          const obsSide = gemSide === center - offset ? center + offset : center - offset;
+          obstacles.push({
+            x: obsSide, baseX: obsSide, z: startZ - length * 0.55,
+            w: laneW * 0.95, h: 1.5, d: 1.7, moveAmp: 0, moveSpeed: 0, phase: 0, mesh: null
+          });
+        }
+      } else if (roll < 0.40) {
+        // Sky bridge with high reward + forgiving boost jump
+        length = 26 + rng() * 10;
+        const shift = nextShift(1.6, 2.8);
+        const halfW = isTurbo ? Math.max(2.15, 3.0 - difficulty * 0.65) : Math.max(3.5, 4.6 - difficulty * 0.7);
+        lanes.push({ xCenter: shift, halfW });
+        for (let i = 0; i < 4; i++) {
+          gems.push({ x: shift, z: startZ - 6 - i * 4.8, collected: false, mesh: null });
+        }
+        if (isTurbo || idx >= 5) {
+          gapAfter = isTurbo ? (6.5 + difficulty * 3.5) : (4.4 + difficulty * 2.4);
+          boosts.push({
+            x: shift, z: startZ - length + 3.4,
+            w: halfW * 1.85, d: 4.8, triggered: false, mesh: null
+          });
+        }
+      } else if (roll < 0.72) {
+        // Obstacle Gauntlet
+        length = 34 + rng() * 12;
+        const halfW = isTurbo ? Math.max(4.4, 5.8 - difficulty * 0.9) : Math.max(5.8, 7.2 - difficulty * 0.9);
+        const shift = nextShift(1.5, 2.6);
+        lanes.push({ xCenter: shift, halfW });
+
+        const count = isTurbo
+          ? (2 + Math.floor(rng() * 3 + difficulty * 2))
+          : (1 + Math.floor(rng() * 2 + difficulty * 2));
+        for (let i = 0; i < count; i++) {
+          const oz = startZ - 8 - (i * (length - 14)) / Math.max(1, count);
+          const ow = isTurbo ? (1.6 + rng() * 1.6) : (1.5 + rng() * 1.2);
+          const oh = 1.5 + rng() * 0.9;
+          const ox = shift + (rng() - 0.5) * (halfW * 1.45 - ow);
+          const allowMove = isTurbo ? true : idx >= 7;
+          const isMoving = allowMove && (rng() < (isTurbo ? 0.35 + difficulty * 0.35 : 0.20 + difficulty * 0.30));
+          obstacles.push({
+            x: ox, baseX: shift, z: oz, w: ow, h: oh, d: 1.6,
+            moveAmp: isMoving ? Math.max(1.1, halfW - ow * 0.8) : 0,
+            moveSpeed: isMoving ? (isTurbo ? 1.6 + rng() * 1.8 + difficulty * 1.1 : 1.0 + rng() * 1.0 + difficulty * 0.7) : 0,
+            phase: rng() * Math.PI * 2, mesh: null
+          });
+        }
+        if (rng() < 0.85) {
+          const gx = shift + (rng() - 0.5) * (halfW * 1.1);
+          gems.push({ x: gx, z: startZ - length * 0.5, collected: false, mesh: null });
+        }
+      } else {
+        // Slalom + Optional Boost Jump
+        length = 30 + rng() * 10;
+        const shift = nextShift(1.6, 2.8);
+        const halfW = isTurbo ? Math.max(4.0, 5.2 - difficulty * 0.8) : Math.max(5.4, 6.6 - difficulty * 0.8);
+        lanes.push({ xCenter: shift, halfW });
+
+        const gates = isTurbo ? (2 + Math.floor(difficulty * 2)) : (1 + Math.floor(difficulty * 2));
+        for (let i = 0; i < gates; i++) {
+          const gz = startZ - 9 - i * ((length - 16) / Math.max(1, gates));
+          const side = i % 2 === 0 ? -1 : 1;
+          const ow = halfW * (isTurbo ? 0.95 : 0.72);
+          obstacles.push({
+            x: shift + side * (halfW - ow * 0.52),
+            baseX: shift + side * (halfW - ow * 0.52),
+            z: gz, w: ow, h: 1.6, d: 1.5, moveAmp: 0, moveSpeed: 0, phase: 0, mesh: null
+          });
+          gems.push({ x: shift - side * (halfW * 0.42), z: gz, collected: false, mesh: null });
+        }
+
+        if (rng() < (isTurbo ? 0.65 : 0.45) && (isTurbo || idx >= 5)) {
+          gapAfter = isTurbo ? (7.5 + difficulty * 4.0) : (4.8 + difficulty * 2.5);
+          boosts.push({
+            x: shift, z: startZ - length + 3.2,
+            w: halfW * 1.65, d: 4.8, triggered: false, mesh: null
+          });
+        }
+      }
+    }
+
+    const endZ = startZ - length;
+    const midZ = (startZ + endZ) * 0.5;
+    const segGroup = new THREE.Group();
+    const edgeColorMat = idx % 4 === 3 ? trackEdgePinkMat : trackEdgeMat;
+
+    // Build track lane meshes tilted along the downhill slope
+    const thickness = 0.8;
+    const slopeLen = length / Math.cos(SLOPE_ANGLE);
+    lanes.forEach((lane) => {
+      const box = createBoxWithEdges(lane.halfW * 2, thickness, slopeLen, trackMat, edgeColorMat);
+      box.position.set(lane.xCenter, slopeYAt(midZ) - thickness * 0.52, midZ);
+      box.rotation.x = -SLOPE_ANGLE;
+      segGroup.add(box);
+    });
+
+    // Decorative cyber side pillars for speed depth
+    if (idx % 2 === 0) {
+      const sideX = (lanes[0].xCenter || 0) + (idx % 4 === 0 ? 15 : -15);
+      const pGeo = new THREE.BoxGeometry(2.4, 24, 2.4);
+      const pillar = new THREE.Mesh(pGeo, pillarMat);
+      pillar.position.set(sideX, slopeYAt(midZ) - 4, midZ);
+      segGroup.add(pillar);
+    }
+
+    // Build obstacle meshes
+    obstacles.forEach((o) => {
+      const mesh = createBoxWithEdges(o.w, o.h, o.d, obstacleMat, obstacleEdgeMat);
+      mesh.position.set(o.x, slopeYAt(o.z) + o.h * 0.5, o.z);
+      mesh.rotation.x = -SLOPE_ANGLE;
+      segGroup.add(mesh);
+      o.mesh = mesh;
+    });
+
+    // Build boost pad meshes
+    boosts.forEach((b) => {
+      const padGeo = new THREE.BoxGeometry(b.w, 0.16, b.d);
+      const pad = new THREE.Mesh(padGeo, boostMat);
+      pad.position.set(b.x, slopeYAt(b.z) + 0.08, b.z);
+      pad.rotation.x = -SLOPE_ANGLE;
+      segGroup.add(pad);
+      b.mesh = pad;
+    });
+
+    // Build gem meshes
+    gems.forEach((g) => {
+      const mesh = new THREE.Mesh(gemGeo, gemMat);
+      mesh.position.set(g.x, slopeYAt(g.z) + 0.95, g.z);
+      segGroup.add(mesh);
+      g.mesh = mesh;
+    });
+
+    worldGroup.add(segGroup);
+    segments.push({ startZ, endZ, lanes, obstacles, boosts, gems, group: segGroup });
+
+    nextSegZ = endZ - gapAfter;
+  }
+
+  // =========================================================
+  // 7. GAME STATE & PHYSICS
+  // =========================================================
+  let gameState = 'menu'; // 'menu' | 'playing' | 'paused' | 'gameover'
+  let gameMode = 'daily'; // 'daily' | 'endless'
+  let diffMode = 'normal'; // 'normal' | 'turbo'
+  let lastTrackCenter = 0;
+
+  const player = {
+    x: 0,
+    z: 0,
+    vx: 0,
+    speed: 28,
+    maxSpeed: 28,
+    height: BALL_RADIUS, // height above slopeYAt(z)
+    vy: 0,
+    grounded: true,
+    gems: 0,
+    dist: 0,
+    boostTimer: 0,
+    nextMilestone: 250,
+    shake: 0,
+    elapsed: 0,
+    shields: 1,
+    invulnTimer: 0,
+    gemBank: 0
+  };
+
+  // Input state
+  const input = {
+    left: false,
+    right: false,
+    dragSteer: 0 // -1..1 when dragging
+  };
+
+  function resetRun() {
+    clearWorld();
+    clearCrashParticles();
+    trailHistory.length = 0;
+    trailMeshes.forEach((m) => { m.visible = false; });
+
+    const seed = gameMode === 'daily'
+      ? hashSeed('notopened-neon-slope-' + todayKey)
+      : ((Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
+    rng = mulberry32(seed);
+
+    for (let i = 0; i < 12; i++) buildNextSegment();
+
+    player.x = 0;
+    player.z = 0;
+    player.vx = 0;
+    lastTrackCenter = 0;
+    const initSpd = diffMode === 'turbo' ? 29 : 18;
+    player.speed = initSpd;
+    player.maxSpeed = initSpd;
+    player.shields = diffMode === 'turbo' ? 0 : 1;
+    player.invulnTimer = 0;
+    player.gemBank = 0;
+    shieldRingMesh.visible = player.shields > 0;
+    player.height = BALL_RADIUS;
+    player.vy = 0;
+    player.grounded = true;
+    player.gems = 0;
+    player.dist = 0;
+    player.boostTimer = 0;
+    player.nextMilestone = 250;
+    player.shake = 0;
+    player.elapsed = 0;
+
+    ballGroup.visible = true;
+    ballGroup.position.set(0, BALL_RADIUS, 0);
+    ballGroup.rotation.set(0, 0, 0);
+
+    input.left = false;
+    input.right = false;
+    input.dragSteer = 0;
+    padLeft.classList.remove('pressed');
+    padRight.classList.remove('pressed');
+
+    updateHud();
+  }
+
+  function startGame() {
+    sfx.ensure();
+    resetRun();
+    gameState = 'playing';
+    overlayStart.classList.add('hidden');
+    overlayPause.classList.add('hidden');
+    overlayGameOver.classList.add('hidden');
+    touchDock.classList.add('active');
+    updateModeBadge();
+  }
+
+  function pauseGame() {
+    if (gameState !== 'playing') return;
+    gameState = 'paused';
+    touchDock.classList.remove('active');
+    const t = I18N[store.lang];
+    pauseModeInfo.textContent = gameMode === 'daily'
+      ? `${t.dailyTitle} · ${todayKey} · ${player.dist}m`
+      : `${t.endlessTitle} · ${player.dist}m`;
+    overlayPause.classList.remove('hidden');
+  }
+
+  function resumeGame() {
+    if (gameState !== 'paused') return;
+    sfx.ensure();
+    gameState = 'playing';
+    overlayPause.classList.add('hidden');
+    touchDock.classList.add('active');
+  }
+
+  function showMenu() {
+    gameState = 'menu';
+    touchDock.classList.remove('active');
+    overlayPause.classList.add('hidden');
+    overlayGameOver.classList.add('hidden');
+    overlayStart.classList.remove('hidden');
+    refreshMenuStats();
+  }
+
+  function triggerGameOver(reasonKey) {
+    if (gameState !== 'playing') return;
+    gameState = 'gameover';
+    touchDock.classList.remove('active');
+    sfx.playCrash();
+    player.shake = 0.65;
+    ballGroup.visible = false;
+    spawnCrashBurst(ballGroup.position);
+
+    const dist = Math.floor(player.dist);
+    const topKmh = Math.round(player.maxSpeed * 3.1);
+    let isNewBest = false;
+
+    if (gameMode === 'daily') {
+      const prev = Number(store.dailyBests[todayKey]) || 0;
+      if (dist > prev) {
+        store.dailyBests[todayKey] = dist;
+        isNewBest = dist > 0;
+      }
+      if (!store.dailyDays.includes(todayKey)) {
+        store.dailyDays.push(todayKey);
+      }
+    } else {
+      if (dist > store.endlessBest) {
+        store.endlessBest = dist;
+        isNewBest = dist > 0;
+      }
+    }
+    saveStore(store);
+
+    const t = I18N[store.lang];
+    goReason.textContent = t[reasonKey] || reasonKey;
+    goDist.textContent = `${dist}m`;
+    goGems.textContent = String(player.gems);
+    goSpeed.textContent = `${topKmh} km/h`;
+    goNewBestWrap.style.display = isNewBest ? 'block' : 'none';
+
+    setTimeout(() => {
+      if (gameState === 'gameover') {
+        overlayGameOver.classList.remove('hidden');
+        if (window.NotOpenedLB) {
+          const bKey = gameMode === 'daily' ? `daily_${todayKey}_${diffMode}` : `endless_${diffMode}`;
+          const nickIn = document.getElementById('ns-lb-nick');
+          const formEl = document.getElementById('ns-lb-form');
+          const rankEl = document.getElementById('ns-lb-rank');
+          const listEl = document.getElementById('ns-lb-list');
+          if (nickIn) nickIn.value = window.NotOpenedLB.getSavedNick();
+          if (formEl) formEl.style.display = dist > 0 ? 'flex' : 'none';
+          if (rankEl) rankEl.textContent = '';
+          const draw = (res) => {
+            if (!listEl) return;
+            const rows = (res && res.top) ? res.top.slice(0, 5) : [];
+            listEl.innerHTML = rows.length
+              ? rows.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,0.04);"><span>#${i+1} ${String(r.nick).replace(/[<>&]/g,'')}</span><span style="color:#00f0ff;">${Math.round(r.score)}m</span></div>`).join('')
+              : '<div style="opacity:0.6;padding:3px 4px;">첫 기록을 등록해 보세요!</div>';
+          };
+          window.NotOpenedLB.fetchTop({ game: 'neon-slope', board: bKey, order: 'desc', limit: 5 }).then(draw);
+          const saveBtn = document.getElementById('ns-lb-save');
+          if (saveBtn) {
+            saveBtn.onclick = async () => {
+              const res = await window.NotOpenedLB.submitScore({ game: 'neon-slope', board: bKey, nick: nickIn ? nickIn.value : '', score: dist, order: 'desc', meta: `${topKmh}km/h` });
+              if (formEl) formEl.style.display = 'none';
+              if (rankEl && res.ok) rankEl.textContent = `${res.mode === 'global' ? '🌍' : '🏆'} ${res.total}명 중 ${res.rank}위!`;
+              draw(res);
+            };
+          }
+        }
+      }
+    }, 360);
+  }
+
+  function updateHud() {
+    hudDist.textContent = `${Math.floor(player.dist)}m`;
+    hudGems.textContent = String(player.gems);
+    hudSpeed.textContent = `${Math.round(player.speed * 3.1)} km/h`;
+    hudShield.textContent = `🛡️ ${player.shields}`;
+    hudShield.classList.toggle('off', player.shields <= 0);
+  }
+
+  function updateModeBadge() {
+    const t = I18N[store.lang];
+    if (gameMode === 'daily') {
+      hudModeTag.textContent = `${t.hudDaily} · ${todayKey.slice(5)}`;
+      hudModeTag.classList.add('daily');
+    } else {
+      hudModeTag.textContent = t.hudEndless;
+      hudModeTag.classList.remove('daily');
+    }
+  }
+
+  // =========================================================
+  // 8. UPDATE LOOP
+  // =========================================================
+  function isOnTrack(x, z) {
+    for (let i = 0; i < segments.length; i++) {
+      const s = segments[i];
+      if (z <= s.startZ + 0.35 && z >= s.endZ - 0.35) {
+        for (let j = 0; j < s.lanes.length; j++) {
+          const lane = s.lanes[j];
+          if (Math.abs(x - lane.xCenter) <= lane.halfW + BALL_RADIUS * (diffMode === 'turbo' ? 0.45 : 0.72)) {
+            return true;
+          }
+        }
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function stepPlaying(dt) {
+    player.elapsed += dt;
+
+    // Progressive base speed + boost surge
+    const isTurbo = diffMode === 'turbo';
+    const baseTarget = isTurbo
+      ? Math.min(64, 29 + player.dist * 0.022)
+      : Math.min(46, 18 + player.dist * 0.011);
+    if (player.boostTimer > 0) {
+      player.boostTimer = Math.max(0, player.boostTimer - dt);
+    }
+    if (player.invulnTimer > 0) {
+      player.invulnTimer = Math.max(0, player.invulnTimer - dt);
+    }
+    shieldRingMesh.visible = player.shields > 0 || player.invulnTimer > 0;
+    shieldRingMesh.rotation.z += dt * 3.5;
+
+    const targetSpeed = baseTarget + (player.boostTimer > 0 ? (isTurbo ? 15 : 10) : 0);
+    player.speed += (targetSpeed - player.speed) * Math.min(1, dt * 3.8);
+    if (player.speed > player.maxSpeed) player.maxSpeed = player.speed;
+
+    // Lateral steering (silky & controllable in Normal)
+    let steer = 0;
+    if (input.left) steer -= 1;
+    if (input.right) steer += 1;
+    if (steer === 0 && Math.abs(input.dragSteer) > 0.02) {
+      steer = input.dragSteer;
+    }
+
+    const maxLatSpeed = isTurbo
+      ? (16.5 + Math.min(7, player.dist * 0.005))
+      : (11.8 + Math.min(4.5, player.dist * 0.0025));
+    const targetVx = steer * maxLatSpeed;
+    const accel = player.grounded ? (isTurbo ? 15 : 13.5) : 9.5;
+    player.vx += (targetVx - player.vx) * Math.min(1, dt * accel);
+
+    player.x += player.vx * dt;
+    player.z -= player.speed * dt;
+    player.dist = Math.max(0, -player.z);
+
+    // Milestone toast every 250m
+    if (player.dist >= player.nextMilestone) {
+      const t = I18N[store.lang];
+      showBanner(t.milestoneMsg(player.nextMilestone), '#ffb830');
+      sfx.playMilestone();
+      player.nextMilestone += 250;
+    }
+
+    // Vertical physics relative to slope surface
+    const overTrack = isOnTrack(player.x, player.z);
+    const GRAVITY = 42;
+
+    if (player.grounded) {
+      if (!overTrack) {
+        player.grounded = false;
+        player.vy = -2.0;
+      } else {
+        player.height = BALL_RADIUS;
+        player.vy = 0;
+      }
+    } else {
+      player.vy -= GRAVITY * dt;
+      player.height += player.vy * dt;
+
+      if (overTrack && player.height <= BALL_RADIUS && player.height >= -1.1 && player.vy <= 0) {
+        player.height = BALL_RADIUS;
+        player.vy = 0;
+        player.grounded = true;
+      }
+    }
+
+    // Fall into abyss check
+    if (player.height < -9.5) {
+      triggerGameOver('reasonFall');
+      return;
+    }
+
+    // Update world obstacles, boosts, gems & check collisions
+    const ballY = slopeYAt(player.z) + player.height;
+    ballGroup.position.set(player.x, ballY, player.z);
+    ballGroup.rotation.x -= (player.speed * dt) / BALL_RADIUS;
+    ballGroup.rotation.z -= (player.vx * dt) / BALL_RADIUS;
+    ballLight.position.set(player.x, ballY + 1.5, player.z + 1.2);
+
+    for (let i = 0; i < segments.length; i++) {
+      const s = segments[i];
+
+      // Moving obstacles
+      for (let j = 0; j < s.obstacles.length; j++) {
+        const o = s.obstacles[j];
+        if (o.moveAmp > 0) {
+          o.x = o.baseX + Math.sin(player.elapsed * o.moveSpeed + o.phase) * o.moveAmp;
+          o.mesh.position.x = o.x;
+        }
+        // Collision check (forgiving hitbox + shield save)
+        if (o.smashed) continue;
+        const padR = diffMode === 'turbo' ? BALL_RADIUS * 0.72 : BALL_RADIUS * 0.50;
+        const dz = Math.abs(player.z - o.z);
+        const dx = Math.abs(player.x - o.x);
+        if (dz < o.d * 0.5 + padR && dx < o.w * 0.5 + padR) {
+          if (player.height - BALL_RADIUS < o.h - 0.14 && player.height + BALL_RADIUS > 0) {
+            if (player.invulnTimer > 0) {
+              o.smashed = true;
+              if (o.mesh) o.mesh.visible = false;
+              continue;
+            }
+            if (player.shields > 0) {
+              player.shields -= 1;
+              player.invulnTimer = 0.95;
+              player.shake = 0.35;
+              o.smashed = true;
+              if (o.mesh) o.mesh.visible = false;
+              sfx.playBoost();
+              showBanner(I18N[store.lang].shieldBreak, '#00f0ff');
+              updateHud();
+              continue;
+            }
+            triggerGameOver('reasonHit');
+            return;
+          }
+        }
+      }
+
+      // Boost pads
+      for (let j = 0; j < s.boosts.length; j++) {
+        const b = s.boosts[j];
+        if (!b.triggered && player.grounded) {
+          if (Math.abs(player.z - b.z) < b.d * 0.55 && Math.abs(player.x - b.x) < b.w * 0.55) {
+            b.triggered = true;
+            player.grounded = false;
+            player.vy = 16.5;
+            player.boostTimer = 1.45;
+            sfx.playBoost();
+            showBanner(I18N[store.lang].boostMsg, '#3dff9e');
+          }
+        }
+      }
+
+      // Gems
+      for (let j = 0; j < s.gems.length; j++) {
+        const g = s.gems[j];
+        if (g.collected) continue;
+        g.mesh.rotation.y += dt * 3.2;
+        const dx = player.x - g.x;
+        const dz = player.z - g.z;
+        const dh = player.height - 0.95;
+        if (dx * dx + dz * dz + dh * dh < 1.55) {
+          g.collected = true;
+          g.mesh.visible = false;
+          player.gems += 1;
+          sfx.playGem();
+          if (diffMode === 'normal' && player.shields < 1) {
+            player.gemBank += 1;
+            if (player.gemBank >= 10) {
+              player.gemBank = 0;
+              player.shields = 1;
+              showBanner(I18N[store.lang].shieldCharge, '#00f0ff');
+            }
+          }
+        }
+      }
+    }
+
+    // Recycle passed segments & spawn ahead
+    while (segments.length > 0 && segments[0].endZ > player.z + 26) {
+      const old = segments.shift();
+      worldGroup.remove(old.group);
+      old.group.traverse((obj) => {
+        if (obj.geometry && obj.geometry !== gemGeo) obj.geometry.dispose();
+      });
+    }
+    while (nextSegZ > player.z - 210) {
+      buildNextSegment();
+    }
+
+    // Update trail
+    trailHistory.unshift(ballGroup.position.clone());
+    if (trailHistory.length > TRAIL_LEN) trailHistory.pop();
+    for (let i = 0; i < trailMeshes.length; i++) {
+      const m = trailMeshes[i];
+      if (i < trailHistory.length) {
+        const frac = 1 - i / TRAIL_LEN;
+        m.visible = true;
+        m.position.copy(trailHistory[i]);
+        m.scale.setScalar(frac * 0.95);
+        m.material.opacity = frac * 0.42;
+      } else {
+        m.visible = false;
+      }
+    }
+
+    // Recycle starfield around player
+    const posArr = starField.geometry.attributes.position.array;
+    for (let i = 0; i < starCount; i++) {
+      if (posArr[i * 3 + 2] > player.z + 18) {
+        posArr[i * 3] = player.x + (Math.random() - 0.5) * 130;
+        posArr[i * 3 + 1] = ballY + (Math.random() - 0.5) * 70 + 10;
+        posArr[i * 3 + 2] = player.z - 150 - Math.random() * 60;
+      }
+    }
+    starField.geometry.attributes.position.needsUpdate = true;
+
+    updateHud();
+  }
+
+  function updateCamera(dt) {
+    const ballY = slopeYAt(player.z) + Math.max(-3, player.height);
+    const targetFov = 68 + Math.min(18, (player.speed - 29) * 0.42) + (player.boostTimer > 0 ? 7 : 0);
+    camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 6);
+    camera.updateProjectionMatrix();
+
+    let shakeX = 0;
+    let shakeY = 0;
+    if (player.shake > 0) {
+      player.shake = Math.max(0, player.shake - dt * 1.6);
+      shakeX = (Math.random() - 0.5) * player.shake * 1.4;
+      shakeY = (Math.random() - 0.5) * player.shake * 1.4;
+    }
+
+    const desiredX = player.x * 0.72 + shakeX;
+    const desiredY = ballY + 5.1 + shakeY;
+    const desiredZ = player.z + 10.6;
+
+    camera.position.x += (desiredX - camera.position.x) * Math.min(1, dt * 9);
+    camera.position.y += (desiredY - camera.position.y) * Math.min(1, dt * 9);
+    camera.position.z = desiredZ;
+
+    camera.lookAt(player.x * 0.85, ballY - 1.6, player.z - 14);
+    // Subtle banking roll into turns
+    camera.rotation.z = -player.vx * 0.0065;
+  }
+
+  let lastTime = 0;
+  let animId = null;
+
+  function animate(ts) {
+    animId = requestAnimationFrame(animate);
+    const dt = lastTime ? Math.min(0.05, (ts - lastTime) / 1000) : 0.016;
+    lastTime = ts;
+
+    if (gameState === 'playing') {
+      stepPlaying(dt);
+    } else if (gameState === 'menu') {
+      // Gentle scenic idle sway on menu
+      const t = ts * 0.0007;
+      camera.position.set(Math.sin(t) * 3.5, 6.2, 11.5);
+      camera.lookAt(0, -3.5, -22);
+      ballGroup.rotation.x -= dt * 2.2;
+    }
+
+    // Animate crash particles if active
+    for (let i = crashParticles.length - 1; i >= 0; i--) {
+      const p = crashParticles[i];
+      p.life -= dt;
+      p.vy -= 26 * dt;
+      p.mesh.position.x += p.vx * dt;
+      p.mesh.position.y += p.vy * dt;
+      p.mesh.position.z += p.vz * dt;
+      p.mesh.rotation.x += dt * 6;
+      p.mesh.rotation.y += dt * 5;
+      p.mesh.material.opacity = Math.max(0, p.life);
+      if (p.life <= 0) {
+        scene.remove(p.mesh);
+        p.mesh.material.dispose();
+        crashParticles.splice(i, 1);
+      }
+    }
+
+    if (gameState === 'playing' || gameState === 'gameover') {
+      updateCamera(dt);
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  // =========================================================
+  // 9. CONTROLS (KEYBOARD + MOBILE TOUCH / DRAG)
+  // =========================================================
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'ArrowLeft' || e.code === 'KeyA') {
+      input.left = true;
+      padLeft.classList.add('pressed');
+    } else if (e.code === 'ArrowRight' || e.code === 'KeyD') {
+      input.right = true;
+      padRight.classList.add('pressed');
+    } else if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyR') {
+      if (gameState === 'menu' || gameState === 'gameover') {
+        e.preventDefault();
+        startGame();
+      } else if (gameState === 'paused' && e.code !== 'KeyR') {
+        e.preventDefault();
+        resumeGame();
+      }
+    } else if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (gameState === 'playing') pauseGame();
+      else if (gameState === 'paused') resumeGame();
+    } else if (e.code === 'KeyM') {
+      toggleMute();
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'ArrowLeft' || e.code === 'KeyA') {
+      input.left = false;
+      padLeft.classList.remove('pressed');
+    } else if (e.code === 'ArrowRight' || e.code === 'KeyD') {
+      input.right = false;
+      padRight.classList.remove('pressed');
+    }
+  });
+
+  // On-screen steer pads (pointer events for touch + mouse)
+  function bindPad(el, dir) {
+    const down = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (gameState !== 'playing') return;
+      if (dir === 'left') input.left = true;
+      else input.right = true;
+      el.classList.add('pressed');
+    };
+    const up = (e) => {
+      e.preventDefault();
+      if (dir === 'left') input.left = false;
+      else input.right = false;
+      el.classList.remove('pressed');
+    };
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('pointerleave', up);
+  }
+  bindPad(padLeft, 'left');
+  bindPad(padRight, 'right');
+
+  // Full-canvas touch: hold left/right half OR drag horizontally
+  let activePointerId = null;
+  let pointerStartX = 0;
+  let isDragging = false;
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (gameState !== 'playing') return;
+    activePointerId = e.pointerId;
+    pointerStartX = e.clientX;
+    isDragging = false;
+    const isLeftHalf = e.clientX < window.innerWidth * 0.5;
+    input.left = isLeftHalf;
+    input.right = !isLeftHalf;
+    padLeft.classList.toggle('pressed', isLeftHalf);
+    padRight.classList.toggle('pressed', !isLeftHalf);
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (gameState !== 'playing' || e.pointerId !== activePointerId) return;
+    const dx = e.clientX - pointerStartX;
+    if (Math.abs(dx) > 14) {
+      isDragging = true;
+      input.left = false;
+      input.right = false;
+      input.dragSteer = Math.max(-1, Math.min(1, dx / 70));
+      padLeft.classList.toggle('pressed', input.dragSteer < -0.15);
+      padRight.classList.toggle('pressed', input.dragSteer > 0.15);
+    }
+  });
+
+  function clearCanvasPointer(e) {
+    if (e.pointerId !== activePointerId) return;
+    activePointerId = null;
+    isDragging = false;
+    input.left = false;
+    input.right = false;
+    input.dragSteer = 0;
+    padLeft.classList.remove('pressed');
+    padRight.classList.remove('pressed');
+  }
+  canvas.addEventListener('pointerup', clearCanvasPointer);
+  canvas.addEventListener('pointercancel', clearCanvasPointer);
+
+  // =========================================================
+  // 10. UI & LANGUAGE BINDINGS
+  // =========================================================
+  function applyLanguage() {
+    const t = I18N[store.lang];
+    document.documentElement.lang = store.lang === 'zh' ? 'zh-Hant' : store.lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (typeof t[key] === 'string') el.textContent = t[key];
+    });
+    controlsNote.innerHTML = t.controlsHtml;
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === store.lang);
+    });
+    updateModeBadge();
+    refreshMenuStats();
+  }
+
+  function refreshMenuStats() {
+    const t = I18N[store.lang];
+    dailyDateLabel.textContent = todayKey;
+    statDailyBest.textContent = `${Number(store.dailyBests[todayKey]) || 0}m`;
+    statEndlessBest.textContent = `${store.endlessBest}m`;
+    statStreak.textContent = `${store.dailyDays.length}${t.streakUnit}`;
+  }
+
+  function setMode(mode) {
+    gameMode = mode;
+    modeDailyBtn.classList.toggle('active', mode === 'daily');
+    modeEndlessBtn.classList.toggle('active', mode === 'endless');
+    updateModeBadge();
+  }
+
+  function toggleMute() {
+    store.muted = !store.muted;
+    sfx.muted = store.muted;
+    btnMute.textContent = store.muted ? '🔇' : '🔊';
+    saveStore(store);
+  }
+
+  function copyResult() {
+    const t = I18N[store.lang];
+    const dist = Math.floor(player.dist);
+    const topKmh = Math.round(player.maxSpeed * 3.1);
+    const shareUrl = location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com/arcade/neon-slope-3d/';
+    const text = (gameMode === 'daily'
+      ? t.shareDaily(todayKey, dist, player.gems, topKmh)
+      : t.shareEndless(dist, player.gems, topKmh)) + '\n' + shareUrl;
+
+    const onCopied = () => showBanner(t.copied, '#3dff9e');
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onCopied).catch(() => fallbackCopy(text, onCopied));
+    } else {
+      fallbackCopy(text, onCopied);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); cb(); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('lang-bar').addEventListener('click', (e) => {
+    const btn = e.target.closest('.lang-btn');
+    if (!btn) return;
+    const lang = btn.getAttribute('data-lang');
+    if (I18N[lang]) {
+      store.lang = lang;
+      try { localStorage.setItem('notopened_lang', lang); } catch (_) {}
+      saveStore(store);
+      applyLanguage();
+    }
+  });
+
+  function setDiff(d) {
+    diffMode = d;
+    diffNormalBtn.classList.toggle('active', d === 'normal');
+    diffTurboBtn.classList.toggle('active', d === 'turbo');
+    resetRun();
+  }
+  modeDailyBtn.addEventListener('click', () => setMode('daily'));
+  modeEndlessBtn.addEventListener('click', () => setMode('endless'));
+  diffNormalBtn.addEventListener('click', () => setDiff('normal'));
+  diffTurboBtn.addEventListener('click', () => setDiff('turbo'));
+  document.getElementById('btn-start').addEventListener('click', startGame);
+  document.getElementById('btn-resume').addEventListener('click', resumeGame);
+  document.getElementById('btn-pause-restart').addEventListener('click', startGame);
+  document.getElementById('btn-pause-menu').addEventListener('click', showMenu);
+  document.getElementById('btn-retry').addEventListener('click', startGame);
+  document.getElementById('btn-go-menu').addEventListener('click', showMenu);
+  document.getElementById('btn-share').addEventListener('click', copyResult);
+  btnMute.addEventListener('click', toggleMute);
+  btnPause.addEventListener('click', () => {
+    if (gameState === 'playing') pauseGame();
+    else if (gameState === 'paused') resumeGame();
+  });
+
+  // =========================================================
+  // 11. RESIZE & BOOT
+  // =========================================================
+  function handleResize() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / Math.max(1, h);
+    camera.updateProjectionMatrix();
+  }
+
+  window.addEventListener('resize', handleResize);
+  window.addEventListener('load', () => {
+    btnMute.textContent = store.muted ? '🔇' : '🔊';
+    handleResize();
+    applyLanguage();
+    setMode('daily');
+    resetRun();
+    if (animId) cancelAnimationFrame(animId);
+    animId = requestAnimationFrame(animate);
+  });
+})();
+</script>
+</body>
+</html>

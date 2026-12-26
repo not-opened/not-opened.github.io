@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>NotOpened 3D 타임어택 레이싱 Deluxe — PolyTrack 스타일 고스트 서킷</title>
-<meta name="description" content="5개 하늘 서킷, 드리프트 미니 부스트, AI/최고기록 고스트 카, 실시간 미니맵과 구간 델타를 갖춘 3D 타임어택 레이싱" />
+<meta name="description" content="5개 하늘 서킷, 드리프트 미니 부스트, AI/최고기록 고스트 카, 실시간 미니맵과 구간 델타를 갖춘 3D 타임어택 레이싱">
 <meta property="og:title" content="3D 타임어택 레이싱 Deluxe — NotOpened" />
 <meta property="og:description" content="5개 하늘 서킷, 드리프트 미니 부스트, AI/최고기록 고스트 카, 실시간 미니맵과 구간 델타를 갖춘 3D 타임어택 레이싱" />
 <meta property="og:type" content="website" />
@@ -22,6 +22,10 @@
 <meta name="twitter:image" content="https://notopened.com/assets/share-default.jpg" />
 <meta name="theme-color" content="#ef4444" />
 
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script defer src="/assets/notopened-leaderboard.js" data-endpoint="https://notopened-leaderboard.notopened.workers.dev"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
   :root {
@@ -90,6 +94,9 @@
   .meta-col { display: flex; flex-direction: column; gap: 3px; border-left: 1px solid rgba(130,150,170,0.25); padding-left: 11px; }
   .meta-row { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
   .lap-badge { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: var(--accent); color: #fff; }
+  .pos-badge { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
+  .pos-badge.first { background: linear-gradient(135deg, #10b981, #0ea5e9); }
+  .pad-btn.nitro-ready { background: linear-gradient(135deg, #f59e0b, #ff5e5b); color: #fff; border-color: #fde047; box-shadow: 0 0 16px rgba(245,158,11,0.55); }
   .meta-sub { font-size: 11px; color: var(--text-sub); font-weight: 700; font-variant-numeric: tabular-nums; }
 
   .top-btns { display: flex; gap: 6px; pointer-events: none; }
@@ -197,7 +204,55 @@
   .modal-title { margin: 0 0 4px; font-size: 22px; font-weight: 900; }
   .modal-sub { margin: 0 0 14px; font-size: 12.5px; color: var(--text-sub); font-weight: 600; }
 
-  .lap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
+  .lap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
+  .fin-badges { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .tier-pill {
+    display: inline-block; padding: 4px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 900; color: #fff;
+    background: linear-gradient(135deg, #6366f1, #0ea5e9);
+  }
+  .tier-pill.s { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+  .hof-box {
+    background: rgba(120,140,160,0.11);
+    border: 1px solid rgba(120,140,160,0.18);
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 12px;
+    text-align: left;
+  }
+  .hof-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 900; color: var(--text-sub);
+    margin-bottom: 7px;
+  }
+  .hof-rank-tag { color: #f59e0b; font-weight: 900; }
+  .hof-input-row {
+    display: flex; gap: 6px; margin-bottom: 8px;
+  }
+  .hof-input {
+    flex: 1; min-width: 0; border-radius: 9px;
+    border: 1px solid rgba(120,140,160,0.35);
+    background: rgba(255,255,255,0.85); color: #111827;
+    padding: 7px 9px; font-size: 12px; font-weight: 800; outline: none;
+  }
+  body.night .hof-input { background: rgba(15,23,42,0.85); color: #f8fafc; border-color: rgba(148,163,184,0.35); }
+  .hof-save-btn {
+    border: none; border-radius: 9px; padding: 7px 12px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap;
+  }
+  .hof-list { display: grid; gap: 4px; }
+  .hof-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 5px 8px; border-radius: 8px; font-size: 11.5px; font-weight: 800;
+    background: rgba(120,140,160,0.08);
+  }
+  .hof-row.mine {
+    background: rgba(245, 158, 11, 0.22);
+    border: 1px solid rgba(245, 158, 11, 0.65);
+  }
+  .hof-row .r-l { display: flex; align-items: center; gap: 6px; }
+  .hof-row .r-t { font-variant-numeric: tabular-nums; }
   .lap-box { background: rgba(120,140,160,0.13); border-radius: 12px; padding: 8px 6px; }
   .lap-box .l { font-size: 10px; font-weight: 700; color: var(--text-sub); }
   .lap-box .v { font-size: 14px; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
@@ -244,9 +299,6 @@
     background: linear-gradient(135deg, #10b981, #0ea5e9); box-shadow: 0 6px 16px rgba(16,185,129,0.26);
   }
 </style>
-<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
 
@@ -262,6 +314,7 @@
       <div class="meta-row">
         <span id="track-name">선셋 오벌 루프</span>
         <span class="lap-badge" id="lap-badge">LAP 1/3</span>
+        <span class="pos-badge" id="pos-badge">4TH / 4</span>
       </div>
       <div class="meta-sub">🥇 <span id="gold-target">00:34</span> · 최고 <span id="best-time">--:--.--</span></div>
     </div>
@@ -285,7 +338,7 @@
   <div class="boost-bar"><div id="boost-fill"></div></div>
 </div>
 
-<div id="hint-bar">WASD / 방향키 운전 · Shift/Space 드리프트 부스트 · R 즉시 리셋</div>
+<div id="hint-bar">자동 가속 · ←/→ 조향 · ↓(S) 급코너 드리프트(니트로 충전) · Space/↑ 초고속 니트로 · R 리셋</div>
 <div id="toast"></div>
 
 <div class="hud-bottom">
@@ -294,19 +347,32 @@
     <button class="pad-btn" id="btn-r">▶</button>
   </div>
   <div class="pad-group">
-    <button class="pad-btn drift" id="btn-drift">⚡ 드리프트</button>
-    <button class="pad-btn" id="btn-b">감속</button>
-    <button class="pad-btn" id="btn-g">가속 ▲</button>
+    <button class="pad-btn" id="btn-b">🛑 드리프트</button>
+    <button class="pad-btn drift" id="btn-drift">🔥 니트로</button>
   </div>
 </div>
 
 <!-- Finish Modal -->
 <div class="modal-backdrop" id="finish-modal">
   <div class="modal-card">
-    <div class="medal-pill" id="fin-medal">🥇 골드 메달!</div>
+    <div class="fin-badges">
+      <div class="medal-pill" id="fin-medal" style="margin-bottom:0;">🥇 골드 메달!</div>
+      <div class="tier-pill" id="fin-tier">🏆 S티어 · 상위 5%</div>
+    </div>
     <h2 class="modal-title" id="fin-title">00:32.45</h2>
     <p class="modal-sub" id="fin-sub"></p>
     <div class="lap-grid" id="fin-laps"></div>
+    <div class="hof-box" id="hof-box">
+      <div class="hof-head">
+        <span>🏆 이 서킷 TOP 5 명예의 전당</span>
+        <span class="hof-rank-tag" id="hof-rank-tag"></span>
+      </div>
+      <div class="hof-input-row" id="hof-input-row" style="display:none;">
+        <input type="text" class="hof-input" id="hof-nick-input" maxlength="8" placeholder="닉네임 입력 (예: EDDIE)" />
+        <button type="button" class="hof-save-btn" id="btn-hof-save">순위 새기기</button>
+      </div>
+      <div class="hof-list" id="hof-list"></div>
+    </div>
     <div class="btn-row">
       <button class="btn-primary" id="btn-again">↺ 고스트와 재도전</button>
       <button class="btn-secondary" id="btn-share">📋 기록 복사</button>
@@ -338,6 +404,10 @@
 <script>
 (() => {
   'use strict';
+
+  // NotOpened 4-language helper for dynamic strings (reads the saved dock language)
+  const curLang4 = () => { try { const s = localStorage.getItem('notopened_lang'); return (s === 'en' || s === 'ja' || s === 'zh') ? s : 'ko'; } catch (e) { return 'ko'; } };
+  const T4 = (ko, en, ja, zh) => ({ ko, en, ja, zh })[curLang4()];
 
   function getKstDailyInfo() {
     const kst = new Date(Date.now() + 9 * 3600 * 1000);
@@ -420,6 +490,8 @@
   const STORE = 'notopened_3d_racing_deluxe_v1';
   let save = { bestTimes: {}, bestSplits: {}, timeIdx: 0 };
   try { const r = localStorage.getItem(STORE); if (r) save = { ...save, ...JSON.parse(r) }; } catch (e) {}
+  if (!save.hof || typeof save.hof !== 'object') save.hof = {};
+  if (typeof save.nick !== 'string') save.nick = '';
   const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(save)); } catch (e) {} };
   const DAILY_STORE = 'notopened_3d_racing_daily_v1';
   let dailySave = { streak: 0, lastKey: null, bestTimes: {}, endlessCount: 0 };
@@ -468,12 +540,17 @@
       },
       updateEngine: (spd) => {
         if (muted || !ctx || !engOsc || !engGain) return;
-        const frac = Math.min(1, Math.abs(spd) / 68);
-        engOsc.frequency.setTargetAtTime(58 + frac * 115, ctx.currentTime, 0.08);
-        engGain.gain.setTargetAtTime(0.012 + frac * 0.024, ctx.currentTime, 0.1);
+        const frac = Math.min(1.35, Math.abs(spd) / 68);
+        engOsc.frequency.setTargetAtTime(58 + frac * 120, ctx.currentTime, 0.07);
+        engGain.gain.setTargetAtTime(0.012 + Math.min(1, frac) * 0.026, ctx.currentTime, 0.09);
+      },
+      stopEngine: () => {
+        if (engGain && ctx) engGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.06);
       },
       count: (go) => beep(go ? 880 : 440, go ? 0.28 : 0.14, 'triangle', 0.16),
       boost: () => beep(360, 0.24, 'sawtooth', 0.11, 980),
+      coin: () => beep(880, 0.09, 'sine', 0.08, 1320),
+      overtake: () => { beep(520, 0.09, 'triangle', 0.1, 780); setTimeout(() => beep(780, 0.14, 'triangle', 0.1, 1040), 75); },
       cp: () => beep(680, 0.12, 'triangle', 0.12, 920),
       lap: () => { beep(523, 0.15, 'triangle', 0.15); beep(784, 0.24, 'triangle', 0.15, null, 0.09); },
       finish: () => [523, 659, 784, 1046].forEach((n, i) => beep(n, 0.3, 'triangle', 0.14, null, i * 0.085))
@@ -601,6 +678,7 @@
   const ROAD_W = 13.4;
   let trackPts = [];
   let boostIndices = [];
+  let trackCoins = [];
   const checkpointIndices = [35, 70, 105];
 
   function evalTrackPoint(tr, t) {
@@ -735,6 +813,25 @@
     checkpointIndices.forEach(ci => makeArch(ci, tr.col, false));
 
     // Boost Pads (glowing cyan chevrons)
+    // Collectible Gold Nitro Coins placed along racing apexes
+    trackCoins = [];
+    const coinGeo = new THREE.CylinderGeometry(0.62, 0.62, 0.18, 14);
+    const coinMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.45, metalness: 0.5, roughness: 0.25 });
+    for (let ci = 8; ci < SAMPLES; ci += 6) {
+      if ([18, 52, 86, 120].includes(ci)) continue;
+      const cp = trackPts[ci], cpN = trackPts[(ci + 1) % SAMPLES];
+      const tang = new THREE.Vector3().subVectors(cpN, cp).normalize();
+      const side = new THREE.Vector3(-tang.z, 0, tang.x);
+      const laneOff = Math.sin(ci * 0.45) * 3.2;
+      const pos = cp.clone().addScaledVector(side, laneOff);
+      pos.y += 1.05;
+      const cm = new THREE.Mesh(coinGeo, coinMat);
+      cm.position.copy(pos);
+      cm.rotation.z = Math.PI / 2;
+      trackGroup.add(cm);
+      trackCoins.push({ mesh: cm, x: pos.x, y: pos.y, z: pos.z, taken: false, respawn: 0 });
+    }
+
     boostIndices = [18, 52, 86, 120];
     boostIndices.forEach(bi => {
       const p = trackPts[bi], next = trackPts[(bi + 1) % SAMPLES];
@@ -817,6 +914,16 @@
 
   const carMesh = makeRacer(0xff5e5b, false);
   const ghostMesh = makeRacer(0x4be3b8, true);
+  const RIVAL_SPECS = [
+    { name: 'BLUE', col: 0x38bdf8, lane: -3.2, pace: 0.99, startIdx: 2 },
+    { name: 'GOLD', col: 0xfacc15, lane:  3.2, pace: 0.92, startIdx: 4 },
+    { name: 'VIOLET', col: 0xa855f7, lane: 0.0, pace: 0.87, startIdx: 6 }
+  ];
+  const rivals = RIVAL_SPECS.map((sp) => {
+    const mesh = makeRacer(sp.col, false);
+    scene.add(mesh);
+    return { ...sp, mesh, progress: 0, x: 0, y: 0, z: 0, yaw: 0 };
+  });
   scene.add(carMesh, ghostMesh);
 
   /* ============================================================
@@ -824,7 +931,7 @@
   ============================================================ */
   const camPos = new THREE.Vector3();
   const camLook = new THREE.Vector3();
-  let car = { x: 0, y: 0, z: 0, yaw: 0, speed: 0, steer: 0, driftCharge: 0, boostTime: 0 };
+  let car = { x: 0, y: 0, z: 0, yaw: 0, speed: 0, steer: 0, driftCharge: 0, boostTime: 0, nitro: 0.5, steerHold: 0, bestI: 0, rank: 4, slipTimer: 0 };
   let lap = 1, nextCp = 0, raceTime = 0, lapStart = 0, lapTimes = [];
   let phase = 'countdown'; // 'countdown' | 'racing' | 'finished'
   let countdownVal = 3.0;
@@ -857,7 +964,22 @@
     buildTrack(tr);
 
     const p0 = trackPts[0], p1 = trackPts[1];
-    car = { x: p0.x, y: p0.y, z: p0.z, yaw: Math.atan2(p1.x - p0.x, p1.z - p0.z), speed: 0, steer: 0, driftCharge: 0, boostTime: 0 };
+    car = { x: p0.x, y: p0.y, z: p0.z, yaw: Math.atan2(p1.x - p0.x, p1.z - p0.z), speed: 0, steer: 0, driftCharge: 0, boostTime: 0, nitro: 0.55, steerHold: 0, bestI: 0, rank: 4, slipTimer: 0 };
+    rivals.forEach((rv) => {
+      rv.progress = rv.startIdx / SAMPLES;
+      const pR = evalTrackPoint(tr, rv.progress % 1);
+      const pR2 = evalTrackPoint(tr, (rv.progress + 0.008) % 1);
+      const tang = new THREE.Vector3().subVectors(pR2, pR).normalize();
+      const side = new THREE.Vector3(-tang.z, 0, tang.x);
+      rv.x = pR.x + side.x * rv.lane;
+      rv.y = pR.y;
+      rv.z = pR.z + side.z * rv.lane;
+      rv.yaw = Math.atan2(pR2.x - pR.x, pR2.z - pR.z);
+      rv.mesh.position.set(rv.x, rv.y, rv.z);
+      rv.mesh.rotation.set(0, rv.yaw, 0);
+    });
+    const posEl = document.getElementById('pos-badge');
+    if (posEl) { posEl.textContent = '4TH / 4'; posEl.classList.remove('first'); }
     const fx = Math.sin(car.yaw), fz = Math.cos(car.yaw);
     camPos.set(car.x - fx * 9.5, car.y + 4.4, car.z - fz * 9.5);
     camLook.set(car.x + fx * 15, car.y + 1.2, car.z + fz * 15);
@@ -869,6 +991,7 @@
 
     lap = 1; nextCp = 0; raceTime = 0; lapStart = 0; lapTimes = [];
     phase = 'countdown'; countdownVal = 2.6; lastCountInt = 4;
+    Sound.stopEngine();
     currentRunGhost = []; ghostTimer = 0;
 
     document.getElementById('track-name').textContent = tr.name;
@@ -962,10 +1085,11 @@
   ============================================================ */
   const keys = { l: false, r: false, g: false, b: false, drift: false };
   window.addEventListener('keydown', (e) => {
+    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
     const k = e.key.toLowerCase();
     if (k === 'a' || k === 'arrowleft') keys.l = true;
     else if (k === 'd' || k === 'arrowright') keys.r = true;
-    else if (k === 'w' || k === 'arrowup') keys.g = true;
+    else if (k === 'w' || k === 'arrowup') keys.drift = true;
     else if (k === 's' || k === 'arrowdown') keys.b = true;
     else if (k === 'shift' || e.code === 'Space') { e.preventDefault(); keys.drift = true; }
     else if (k === 'r') restartCurrentTrack();
@@ -974,7 +1098,7 @@
     const k = e.key.toLowerCase();
     if (k === 'a' || k === 'arrowleft') keys.l = false;
     else if (k === 'd' || k === 'arrowright') keys.r = false;
-    else if (k === 'w' || k === 'arrowup') keys.g = false;
+    else if (k === 'w' || k === 'arrowup') keys.drift = false;
     else if (k === 's' || k === 'arrowdown') keys.b = false;
     else if (k === 'shift' || e.code === 'Space') keys.drift = false;
   });
@@ -986,7 +1110,7 @@
     el.addEventListener('pointerdown', dn); el.addEventListener('pointerup', up);
     el.addEventListener('pointerleave', up); el.addEventListener('pointercancel', up);
   }
-  bindHold('btn-l', 'l'); bindHold('btn-r', 'r'); bindHold('btn-g', 'g'); bindHold('btn-b', 'b'); bindHold('btn-drift', 'drift');
+  bindHold('btn-l', 'l'); bindHold('btn-r', 'r'); bindHold('btn-b', 'b'); bindHold('btn-drift', 'drift');
 
   let toastT = null;
   function showToast(m) {
@@ -1076,66 +1200,182 @@
       raceTime += dt;
 
       const steerIn = (keys.l ? 1 : 0) - (keys.r ? 1 : 0);
-      car.steer += (steerIn - car.steer) * Math.min(1, dt * 11);
+      car.steer += (steerIn - car.steer) * Math.min(1, dt * 10);
 
-      // Drift charging & Mini-Turbo release
-      const isDrifting = keys.drift && Math.abs(steerIn) > 0.2 && car.speed > 18;
+      // Sharp Hairpin Brake-Drift (Down/S or Drift button) + Auto-Drift on long turns
+      if (Math.abs(steerIn) > 0.2 && car.speed > 24) {
+        car.steerHold += dt;
+      } else {
+        car.steerHold = 0;
+      }
+      const isBrakeDrift = keys.b && car.speed > 18;
+      const isDrifting = isBrakeDrift || (car.steerHold > 0.30 && car.speed > 24);
       if (isDrifting) {
-        car.driftCharge = Math.min(1, car.driftCharge + dt * 0.9);
-        if (Math.random() < 0.45) {
-          const spCol = car.driftCharge > 0.7 ? 0xff9f1c : 0x4be3b8;
+        car.driftCharge = Math.min(1, car.driftCharge + dt * (isBrakeDrift ? 1.45 : 0.95));
+        car.nitro = Math.min(1, car.nitro + dt * (isBrakeDrift ? 0.42 : 0.16));
+        if (Math.random() < (isBrakeDrift ? 0.8 : 0.5)) {
+          const spCol = car.driftCharge > 0.55 ? 0xff9f1c : 0x38bdf8;
           spawnSpark(new THREE.Vector3(car.x, car.y + 0.15, car.z), spCol);
         }
       } else {
-        if (car.driftCharge > 0.55) {
-          car.boostTime = 0.85;
+        if (car.driftCharge > 0.45) {
+          car.boostTime = Math.max(car.boostTime, 0.95);
           Sound.boost();
-          showToast('⚡ 드리프트 미니 터보!');
+          showToast('⚡ 드리프트 탈출 터보!');
         }
-        car.driftCharge = Math.max(0, car.driftCharge - dt * 2.5);
+        car.driftCharge = Math.max(0, car.driftCharge - dt * 3.0);
       }
 
+      // High-Impact Nitro Overdrive (Space / Shift / Up / W / Nitro button — huge +78% speed surge!)
+      if (keys.drift && car.nitro >= 0.15 && car.boostTime <= 0.15) {
+        car.boostTime = 1.35;
+        car.nitro = Math.max(0, car.nitro - 0.32);
+        Sound.boost();
+        showToast('🔥 니트로 오버드라이브! 360 km/h!');
+      }
+
+      // Auto-Gas Cruise (~205 km/h) vs Brake-Drift (~145 km/h tight carve) vs Nitro (~365 km/h!)
+      const slipBonus = car.slipTimer > 0 ? 12 : 0;
       if (car.boostTime > 0) {
         car.boostTime -= dt;
-        car.speed = Math.min(72, car.speed + 48 * dt);
-      } else if (keys.g) {
-        car.speed = Math.min(58, car.speed + 34 * dt);
+        car.speed = Math.min(96, car.speed + 95 * dt);
+        if (Math.random() < 0.75) spawnSpark(new THREE.Vector3(car.x, car.y + 0.2, car.z), 0xf97316);
       } else if (keys.b) {
-        car.speed = Math.max(-10, car.speed - 44 * dt);
+        const targetDriftSpd = 38;
+        car.speed += (targetDriftSpd - car.speed) * Math.min(1, dt * 5.2);
       } else {
-        car.speed *= Math.exp(-0.75 * dt);
+        const cruiseMax = 54 + slipBonus;
+        if (car.speed > cruiseMax) car.speed += (cruiseMax - car.speed) * Math.min(1, dt * 2.2);
+        else car.speed = Math.min(cruiseMax, car.speed + 36 * dt);
       }
 
-      const driftMult = isDrifting ? 1.48 : 1.0;
-      const turnRate = 2.15 * driftMult * Math.min(1, Math.abs(car.speed) / 12 + 0.15) * (car.speed >= 0 ? 1 : -1);
+      // Crisp cornering: Brake-Drift cuts turn radius sharply (+55%) so tight hairpins feel awesome!
+      const driftMult = isBrakeDrift ? 1.55 : (isDrifting ? 1.28 : 1.0);
+      const turnRate = 1.85 * driftMult * Math.min(1, Math.abs(car.speed) / 14 + 0.2);
       car.yaw += car.steer * turnRate * dt;
       car.x += Math.sin(car.yaw) * car.speed * dt;
       car.z += Math.cos(car.yaw) * car.speed * dt;
 
-      // Nearest track point
+      // Nearest track point & forward tangent
       let bestI = 0, bestD2 = 1e9;
       for (let i = 0; i < SAMPLES; i++) {
         const dx = car.x - trackPts[i].x, dz = car.z - trackPts[i].z;
         const d2 = dx * dx + dz * dz;
         if (d2 < bestD2) { bestD2 = d2; bestI = i; }
       }
+      car.bestI = bestI;
       const tp = trackPts[bestI];
-      const tpNext = trackPts[(bestI + 1) % SAMPLES];
+      const tpNext = trackPts[(bestI + 2) % SAMPLES];
+      const trackYaw = Math.atan2(tpNext.x - tp.x, tpNext.z - tp.z);
+      let yawDiff = trackYaw - car.yaw;
+      while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
+      while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
+
+      // Gentle lane-keeping assist when steering is released + hard anti-spin cap (±55°)
+      if (Math.abs(steerIn) < 0.1) {
+        car.yaw += yawDiff * Math.min(1, dt * 3.4);
+      }
+      if (Math.abs(yawDiff) > 0.96) {
+        car.yaw = trackYaw - Math.sign(yawDiff) * 0.96;
+      }
+
       car.y += (tp.y - car.y) * Math.min(1, dt * 15);
 
+      // Smart Wall-Glide: slides cleanly along rail & aligns nose forward (never gets stuck!)
       const distC = Math.sqrt(bestD2);
-      if (distC > ROAD_W / 2 - 0.65) {
-        const pull = (distC - (ROAD_W / 2 - 0.65)) / Math.max(0.01, distC);
-        car.x -= (car.x - tp.x) * pull * 0.88;
-        car.z -= (car.z - tp.z) * pull * 0.88;
-        car.speed *= Math.exp(-2.2 * dt);
+      const maxDist = ROAD_W / 2 - 0.75;
+      if (distC > maxDist) {
+        const pull = (distC - maxDist) / Math.max(0.01, distC);
+        car.x -= (car.x - tp.x) * pull * 0.92;
+        car.z -= (car.z - tp.z) * pull * 0.92;
+        car.yaw += yawDiff * Math.min(1, dt * 9.5);
+        car.speed *= Math.exp(-0.75 * dt);
+        if (Math.random() < 0.35) spawnSpark(new THREE.Vector3(car.x, car.y + 0.25, car.z), 0xfde047);
       }
 
-      // Boost pad hit
-      if (boostIndices.includes(bestI) && distC < 3.8 && car.boostTime < 0.35) {
-        car.boostTime = 0.65;
+      // Boost pad hit (wider & refills nitro)
+      if (boostIndices.includes(bestI) && distC < 5.2 && car.boostTime < 0.4) {
+        car.boostTime = 0.85;
+        car.nitro = Math.min(1, car.nitro + 0.18);
         Sound.boost();
       }
+
+      // Collectible Gold Nitro Coins
+      for (let ci = 0; ci < trackCoins.length; ci++) {
+        const c = trackCoins[ci];
+        if (c.taken) {
+          c.respawn -= dt;
+          if (c.respawn <= 0) { c.taken = false; c.mesh.visible = true; }
+          continue;
+        }
+        c.mesh.rotation.y += dt * 3.8;
+        const cdx = car.x - c.x, cdz = car.z - c.z;
+        if (cdx * cdx + cdz * cdz < 4.4) {
+          c.taken = true;
+          c.respawn = 9.0;
+          c.mesh.visible = false;
+          car.nitro = Math.min(1, car.nitro + 0.20);
+          Sound.coin();
+          spawnSpark(new THREE.Vector3(c.x, c.y, c.z), 0xfacc15);
+        }
+      }
+
+      // Update 3 Physical AI Rivals + Slipstream Drafting + Position Ranking
+      const trCur = activeTrack;
+      const playerProg = (lap - 1) + (bestI / SAMPLES);
+      let inSlip = false;
+      let aheadCount = 0;
+      rivals.forEach((rv, rIdx) => {
+        const baseLapRate = 1 / ((trCur.aiSec / 3) * rv.pace);
+        // Subtle rubber-banding keeps the pack exciting!
+        const gap = playerProg - rv.progress;
+        const rubber = gap > 0.18 ? 1.07 : (gap < -0.22 ? 0.93 : 1.0);
+        rv.progress += baseLapRate * rubber * dt;
+        const fracR = rv.progress % 1;
+        const pR = evalTrackPoint(trCur, fracR);
+        const pR2 = evalTrackPoint(trCur, (fracR + 0.008) % 1);
+        const tangR = new THREE.Vector3().subVectors(pR2, pR).normalize();
+        const sideR = new THREE.Vector3(-tangR.z, 0, tangR.x);
+        const sway = rv.lane + Math.sin(raceTime * 0.9 + rIdx * 2.1) * 1.1;
+        rv.x = pR.x + sideR.x * sway;
+        rv.y = pR.y;
+        rv.z = pR.z + sideR.z * sway;
+        rv.yaw = Math.atan2(pR2.x - pR.x, pR2.z - pR.z);
+        rv.mesh.position.set(rv.x, rv.y, rv.z);
+        rv.mesh.rotation.set(0, rv.yaw, 0);
+
+        if (rv.progress > playerProg) aheadCount++;
+
+        // Slipstream drafting check (behind rival within ~13m)
+        const ddx = rv.x - car.x, ddz = rv.z - car.z;
+        const d2r = ddx * ddx + ddz * ddz;
+        if (d2r < 169 && d2r > 9) {
+          const fwdDot = (ddx * Math.sin(car.yaw) + ddz * Math.cos(car.yaw)) / Math.sqrt(d2r);
+          if (fwdDot > 0.88) inSlip = true;
+        }
+      });
+      if (inSlip) {
+        car.slipTimer = 0.45;
+        car.nitro = Math.min(1, car.nitro + dt * 0.18);
+      } else if (car.slipTimer > 0) {
+        car.slipTimer = Math.max(0, car.slipTimer - dt);
+      }
+
+      const newRank = aheadCount + 1;
+      if (newRank < car.rank && raceTime > 1.2) {
+        Sound.overtake();
+        const ord = ['1ST', '2ND', '3RD', '4TH'][newRank - 1];
+        showToast(`🔥 추월! ${ord} PLACE!`);
+      }
+      car.rank = newRank;
+      const posEl = document.getElementById('pos-badge');
+      if (posEl) {
+        const ord = ['1ST', '2ND', '3RD', '4TH'][newRank - 1];
+        posEl.textContent = `${ord} / 4`;
+        posEl.classList.toggle('first', newRank === 1);
+      }
+      const driftBtnEl = document.getElementById('btn-drift');
+      if (driftBtnEl) driftBtnEl.classList.toggle('nitro-ready', car.nitro >= 0.15);
 
       // Checkpoints & Laps
       const tr = activeTrack;
@@ -1157,6 +1397,7 @@
           showToast(`🏁 LAP ${lap} / 3!`);
         } else {
           phase = 'finished';
+          Sound.stopEngine();
           Sound.finish();
           let bestForSub = raceTime;
           if (playMode === 'daily') {
@@ -1186,14 +1427,26 @@
           else if (raceTime <= tr.silver) { mp.className = 'medal-pill silver'; mp.textContent = '🥈 실버 메달!'; }
           else { mp.className = 'medal-pill bronze'; mp.textContent = '🥉 완주 달성!'; }
 
+          // Estimated Global Tier & Percentile based on Gold benchmark
+          const ratio = raceTime / Math.max(1, tr.gold);
+          let tierText = 'C티어 · 상위 60%', isTopTier = false;
+          if (ratio <= 0.92) { tierText = '👑 S+티어 · 상위 1%'; isTopTier = true; }
+          else if (ratio <= 1.0) { tierText = '🏆 S티어 · 상위 5%'; isTopTier = true; }
+          else if (ratio <= 1.1) { tierText = '⚡ A티어 · 상위 15%'; }
+          else if (ratio <= 1.24) { tierText = '🔥 B티어 · 상위 35%'; }
+          const tpEl = document.getElementById('fin-tier');
+          if (tpEl) { tpEl.textContent = tierText; tpEl.className = 'tier-pill' + (isTopTier ? ' s' : ''); }
+
+          const ordStr = ['1ST', '2ND', '3RD', '4TH'][Math.max(0, Math.min(3, car.rank - 1))];
           document.getElementById('fin-title').textContent = fmtTime(raceTime);
-          document.getElementById('fin-sub').textContent = `${tr.name} · 최고 ${fmtTime(bestForSub)}`;
+          document.getElementById('fin-sub').textContent = `${tr.name} · ${ordStr} 완주 · 최고 ${fmtTime(bestForSub)}`;
           const lg = document.getElementById('fin-laps'); lg.innerHTML = '';
           lapTimes.forEach((lt, i) => {
             const d = document.createElement('div'); d.className = 'lap-box';
             d.innerHTML = `<div class="l">LAP ${i + 1}</div><div class="v">${fmtTime(lt)}</div>`;
             lg.appendChild(d);
           });
+          openHofForFinish(tr.id, raceTime, ordStr);
           document.getElementById('finish-modal').classList.add('open');
         }
       }
@@ -1227,12 +1480,14 @@
       carMesh.position.set(car.x, car.y, car.z);
       carMesh.rotation.set(-pitch, car.yaw, -car.steer * (isDrifting ? 0.16 : 0.08));
       playerWheels.forEach((w, idx) => { w.rotation.x += car.speed * dt * 2.5; if (idx < 2) w.rotation.y = car.steer * 0.35; });
-      if (flameMesh) flameMesh.visible = car.boostTime > 0;
+      if (flameMesh) { flameMesh.visible = car.boostTime > 0; flameMesh.scale.set(car.boostTime > 0 ? 1.5 : 1, car.boostTime > 0 ? 1.5 : 1, car.boostTime > 0 ? 2.4 : 1); }
 
       document.getElementById('timer-val').textContent = fmtTime(raceTime);
       document.getElementById('spd-val').textContent = Math.round(Math.abs(car.speed) * 3.8);
-      document.getElementById('boost-fill').style.width = `${Math.round(Math.max(car.driftCharge, car.boostTime > 0 ? 1 : 0) * 100)}%`;
+      document.getElementById('boost-fill').style.width = `${Math.round((car.boostTime > 0 ? 1 : car.nitro) * 100)}%`;
       Sound.updateEngine(car.speed);
+    } else {
+      Sound.stopEngine();
     }
 
     // Sparks
@@ -1253,7 +1508,7 @@
     camera.position.copy(camPos);
     camera.lookAt(camLook);
 
-    const tgtFov = 58 + Math.min(16, Math.abs(car.speed) * 0.25 + (car.boostTime > 0 ? 8 : 0));
+    const tgtFov = 58 + Math.min(26, Math.abs(car.speed) * 0.24 + (car.boostTime > 0 ? 15 : 0));
     camera.fov += (tgtFov - camera.fov) * Math.min(1, dt * 6);
     camera.updateProjectionMatrix();
 
@@ -1261,11 +1516,95 @@
     renderer.render(scene, camera);
   }
 
+  let pendingHof = null;
+  function getHofKey(trackId) {
+    return playMode === 'daily' ? `daily_${DAILY_INFO.key}` : String(trackId);
+  }
+  function renderHofList(key, highlightId) {
+    const listEl = document.getElementById('hof-list');
+    const entries = Array.isArray(save.hof[key]) ? save.hof[key] : [];
+    listEl.innerHTML = '';
+    if (!entries.length) {
+      listEl.innerHTML = '<div class="hof-row"><span class="r-l" style="opacity:0.65;">아직 등록된 기록이 없습니다. 첫 1위를 새겨보세요!</span></div>';
+      return;
+    }
+    const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+    entries.slice(0, 5).forEach((e, idx) => {
+      const row = document.createElement('div');
+      row.className = 'hof-row' + (highlightId && e.id === highlightId ? ' mine' : '');
+      const safeName = String(e.nick || 'PLAYER').replace(/[<>&"]/g, '');
+      row.innerHTML = `<span class="r-l"><span>${medals[idx] || (idx + 1)}</span><span>${safeName}</span><span style="opacity:0.6;font-size:10px;">${e.pos || ''}</span></span><span class="r-t">${fmtTime(e.time)}</span>`;
+      listEl.appendChild(row);
+    });
+  }
+  function openHofForFinish(trackId, timeSec, posStr) {
+    const key = getHofKey(trackId);
+    const entries = Array.isArray(save.hof[key]) ? save.hof[key] : [];
+    const projectedRank = entries.filter((e) => e.time < timeSec).length + 1;
+    const qualifies = projectedRank <= 5;
+    pendingHof = qualifies ? { key, time: timeSec, pos: posStr } : null;
+    const tagEl = document.getElementById('hof-rank-tag');
+    const rowEl = document.getElementById('hof-input-row');
+    const inpEl = document.getElementById('hof-nick-input');
+    if (qualifies) {
+      tagEl.textContent = T4(`🎉 역대 ${projectedRank}위 기록!`, `🎉 All-time #${projectedRank} record!`, `🎉 歴代 ${projectedRank}位の記録！`, `🎉 歷代第 ${projectedRank} 名紀錄！`);
+      rowEl.style.display = 'flex';
+      inpEl.value = save.nick || '';
+    } else {
+      tagEl.textContent = T4(`현재 ${projectedRank}위 (TOP 5 외)`, `Current #${projectedRank} (outside Top 5)`, `現在 ${projectedRank}位（TOP 5外）`, `目前第 ${projectedRank} 名（TOP 5 外）`);
+      rowEl.style.display = 'none';
+    }
+    renderHofList(key, null);
+  }
+  function saveHofEntry() {
+    if (!pendingHof) return;
+    const inpEl = document.getElementById('hof-nick-input');
+    const nick = (inpEl.value || '').trim().slice(0, 8) || 'RACER';
+    save.nick = nick;
+    const { key, time, pos } = pendingHof;
+    const list = Array.isArray(save.hof[key]) ? [...save.hof[key]] : [];
+    const entryId = Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    list.push({ id: entryId, nick, time, pos });
+    list.sort((a, b) => a.time - b.time);
+    save.hof[key] = list.slice(0, 5);
+    persist();
+    const finalRank = save.hof[key].findIndex((e) => e.id === entryId) + 1;
+    pendingHof = null;
+    document.getElementById('hof-input-row').style.display = 'none';
+    document.getElementById('hof-rank-tag').textContent = T4(`✨ ${finalRank}위로 새김 완료!`, `✨ Saved at #${finalRank}!`, `✨ ${finalRank}位で刻みました！`, `✨ 已寫下第 ${finalRank} 名！`);
+    renderHofList(key, entryId);
+    Sound.overtake();
+    showToast(T4(`🏆 ${nick} — 이 서킷 역대 ${finalRank}위 등극!`, `🏆 ${nick} — All-time #${finalRank} on this circuit!`, `🏆 ${nick} — このサーキット歴代${finalRank}位に登場！`, `🏆 ${nick} — 登上此賽道歷代第 ${finalRank} 名！`));
+    if (window.NotOpenedLB) {
+      window.NotOpenedLB.submitScore({ game: '3d-racing', board: key, nick, score: Number(time.toFixed(3)), order: 'asc', meta: pos }).then((res) => {
+        if (res && res.ok && res.mode === 'global') {
+          document.getElementById('hof-rank-tag').textContent = T4(`🌍 전 세계 ${res.total}명 중 ${res.rank}위!`, `🌍 #${res.rank} of ${res.total} worldwide!`, `🌍 世界 ${res.total}人中 ${res.rank}位！`, `🌍 全球 ${res.total} 人中第 ${res.rank} 名！`);
+        }
+      });
+    }
+  }
+  document.getElementById('btn-hof-save').addEventListener('click', saveHofEntry);
+  document.getElementById('hof-nick-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); saveHofEntry(); }
+  });
+
   applyTime();
   startTrack(trackIdx);
   requestAnimationFrame(loop);
 })();
 </script>
+
+
+
+
+
+
+
+
+
+
+
+
 
 <!-- NotOpened Global Kit (4-Lang + PNG Share Card + Daily Streak) -->
 <style id="no-kit-style">
@@ -1336,6 +1675,20 @@
   let lang = savedLang();
 
     const DICT = [
+    ["🔥 니트로 오버드라이브! 360 km/h!", "🔥 Nitro Overdrive! 360 km/h!", "🔥 ニトロオーバードライブ！360 km/h!", "🔥 氮氣超載！360 km/h!"],
+    ["자동 가속 · ←/→ 조향 · ↓(S) 급코너 드리프트(니트로 충전) · Space/↑ 초고속 니트로 · R 리셋", "Auto Gas · ←/→ Steer · ↓(S) Hairpin Drift (charges Nitro) · Space/↑ Ultra Nitro · R Reset", "オート加速 · ←/→ 操舵 · ↓(S) 急コーナードリフト(ニトロ充填) · Space/↑ 超高速ニトロ · R リセット", "自動加速 · ←/→ 轉向 · ↓(S) 急彎甩尾(氮氣充能) · Space/↑ 超高速氮氣 · R 重來"],
+    ["🔥 니트로", "🔥 Nitro", "🔥 ニトロ", "🔥 氮氣"],
+    ["니트로", "Nitro", "ニトロ", "氮氣"],
+    ["🏆 이 서킷 TOP 5 명예의 전당", "🏆 Top 5 Hall of Fame — This Circuit", "🏆 このサーキット TOP 5 名人の殿堂", "🏆 此賽道 TOP 5 名人堂"],
+    ["닉네임 입력 (예: EDDIE)", "Nickname (e.g. EDDIE)", "ニックネーム (例: EDDIE)", "暱稱 (例: EDDIE)"],
+    ["순위 새기기", "Save Rank", "順位を刻む", "寫下名次"],
+    ["아직 등록된 기록이 없습니다. 첫 1위를 새겨보세요!", "No records yet — be the first to claim 1st!", "まだ記録がありません。最初の1位を刻んでみよう！", "尚無紀錄，寫下第一個第 1 名吧！"],
+    ["🏆 S티어 · 상위 5%", "🏆 S Tier · Top 5%", "🏆 Sティア · 上位5%", "🏆 S 級 · 前 5%"],
+    ["C티어 · 상위 60%", "C Tier · Top 60%", "Cティア · 上位60%", "C 級 · 前 60%"],
+    ["👑 S+티어 · 상위 1%", "👑 S+ Tier · Top 1%", "👑 S+ティア · 上位1%", "👑 S+ 級 · 前 1%"],
+    ["⚡ A티어 · 상위 15%", "⚡ A Tier · Top 15%", "⚡ Aティア · 上位15%", "⚡ A 級 · 前 15%"],
+    ["🔥 B티어 · 상위 35%", "🔥 B Tier · Top 35%", "🔥 Bティア · 上位35%", "🔥 B 級 · 前 35%"],
+    ["🔥 추월! ", "🔥 Overtake! ", "🔥 追い抜き！ ", "🔥 超車！ "],
     ["NotOpened 3D 타임어택 레이싱 Deluxe — PolyTrack 스타일 고스트 서킷", "NotOpened 3D Time Attack Racing Deluxe — Ghost Circuits", "NotOpened 3D タイムアタックレース Deluxe — ゴーストサーキット", "NotOpened 3D 計時賽車 Deluxe — 幽靈車天空賽道"],
     ["WASD / 방향키 운전 · Shift/Space 드리프트 부스트 · R 즉시 리셋", "WASD / Arrows to drive · Shift/Space drift boost · R instant restart", "WASD / 矢印キーで運転 · Shift/Space ドリフトブースト · R 即リセット", "WASD / 方向鍵駕駛 · Shift/Space 甩尾加速 · R 立即重來"],
     ["반투명 청록색 고스트 카를 추월해 골드 메달에 도전하세요!", "Overtake the translucent teal ghost car and chase the gold medal!", "半透明のティール色ゴーストカーを追い越してゴールドメダルを目指そう！", "超越半透明藍綠色幽靈車，挑戰金牌！"],
