@@ -1,11 +1,13 @@
-/* notopened 급여·근로 계산기 — 계산 핵심 로직 (2026-12-26 1차 MVP)
+/* notopened 급여·근로 계산기 — 계산 핵심 로직 (2026-12-26 1차 MVP · 2026-12-27 연봉 실수령액 확장)
    브라우저와 테스트(Node)에서 함께 쓰는 순수 함수 모음. DOM·네트워크 접근 없음.
    근거: 2027년 적용 최저임금 고시(고용노동부고시 제2026-60호), 근로기준법 제18조③·제55조·시행령 제30조,
-         근로자퇴직급여 보장법 제4조·제8조, 근로기준법 제2조(평균임금). */
+         근로자퇴직급여 보장법 제4조·제8조, 근로기준법 제2조(평균임금),
+         소득세법 시행령 [별표 2] 근로소득 간이세액표 <개정 2026. 2. 27.>, 소득세법 제55조·지방세법 제103조의13,
+         2027년 4대보험 요율(국민연금법 부칙, 국민건강보험법 시행령 제44조, 노인장기요양보험법 시행령 제4조, 고용산재보험료징수법 시행령 제12조). */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) { module.exports = factory(); }
-  else { root.PayCalc = factory(); }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  if (typeof module === 'object' && module.exports) { module.exports = factory(root); }
+  else { root.PayCalc = factory(root); }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
 
   var CONST = {
@@ -33,7 +35,14 @@
     },
     UNEMPLOYMENT_MIN_DAILY_2027: 68480,     // 최저임금×80%×8시간 (확정 산식)
     UNEMPLOYMENT_MAX_DAILY_CURRENT: 68100,  // 현행 시행령 제68조
-    UNEMPLOYMENT_MAX_DAILY_PROPOSED: 70568  // 개정안(하한의 103%) — 미확정
+    UNEMPLOYMENT_MAX_DAILY_PROPOSED: 70568, // 개정안(하한의 103%) — 미확정
+    // --- 연봉 실수령액(2026-12-27 추가) ---
+    WITHHOLDING_TABLE_AMEND: '2026-02-27',   // 소득세법 시행령 [별표 2] 근로소득 간이세액표 개정일(현행)
+    PENSION_BASE_MIN: 410000,                 // 국민연금 기준소득월액 하한 (2026-07 ~ 2027-06)
+    PENSION_BASE_MAX: 6590000,                // 국민연금 기준소득월액 상한 (2026-07 ~ 2027-06)
+    NON_TAXABLE_MEAL_DEFAULT: 200000,         // 비과세 식대 기본값(월 20만원)
+    DEPENDENTS_MIN: 1,                        // 공제대상가족 수 최소(본인)
+    DEPENDENTS_MAX: 10                        // 이 계산기 입력 상한
   };
 
   function toNumber(v) {
@@ -211,6 +220,126 @@
     };
   }
 
+  function floor10(n) { return Math.floor(n / 10) * 10; }
+
+  /* 2026년 근로소득 간이세액표 데이터(별표 2) — pay-tax-2026.js가 먼저 로드되어 있어야 한다 */
+  function getWithholdingTable() {
+    if (typeof module === 'object' && module.exports && typeof require === 'function') {
+      try { return require('./pay-tax-2026.js'); } catch (e) { /* browser fallback below */ }
+    }
+    return root && root.PayTaxTable2026 ? root.PayTaxTable2026 : null;
+  }
+
+  /* 월급여(비과세 제외)와 공제대상가족 수에 따른 간이세액표 금액(자녀 세액공제 전, 원)
+     - 770천원 미만: 0원
+     - 10,000천원 미만: 표의 해당 구간 [이상, 미만) 값
+     - 10,000천원 이상: 별표 2 표 하단 계산식 (10,000천원인 경우의 세액) + 가산액 */
+  function withholdingTableAmount(monthlyTaxable, dependents) {
+    var T = getWithholdingTable();
+    var pay = clampNonNeg(toNumber(monthlyTaxable));
+    if (!T || pay < 770000) return 0;
+    var fam = Math.max(1, Math.min(11, Math.floor(toNumber(dependents) || 1)));
+    var amounts;
+    if (pay >= 10000000) {
+      if (pay === 10000000) {
+        amounts = T.at10m;
+      } else {
+        var extra = 0;
+        for (var i = 0; i < T.over10m.length; i++) {
+          var b = T.over10m[i];
+          var upTo = (b[1] === null || b[1] === undefined) ? Infinity : b[1];
+          if (pay <= upTo) { extra = b[2] + (pay - b[0]) * b[3] * b[4]; break; }
+        }
+        amounts = T.at10m.map(function (t) { return floor10(t + extra); });
+      }
+    } else {
+      var thousand = Math.floor(pay / 1000);
+      var rows = T.rows, lo = 0, hi = rows.length - 1;
+      while (lo < hi) {
+        var mid = (lo + hi + 1) >> 1;
+        if (rows[mid][0] <= thousand) lo = mid; else hi = mid - 1;
+      }
+      amounts = rows[lo].slice(1);
+    }
+    if (fam <= 11) return amounts[fam - 1] || 0;
+    // 11명 초과(별표 2 제4호): 11명 세액 − (10명 세액 − 11명 세액) × 초과 가족 수
+    return Math.max(0, amounts[10] - (amounts[9] - amounts[10]) * (fam - 11));
+  }
+
+  /* 별표 2 제3호 8세 이상 20세 이하 자녀 세액공제(월) — 2026-03-01 이후 원천징수분 */
+  function childCredit2026(children) {
+    var n = Math.max(0, Math.floor(toNumber(children)));
+    if (n <= 0) return 0;
+    var T = getWithholdingTable();
+    var c = (T && T.childCredit) ? T.childCredit : { one: 20830, two: 45830, perExtra: 33330 };
+    if (n === 1) return c.one;
+    return c.two + (n - 2) * c.perExtra;
+  }
+
+  /* 월 소득세·지방소득세 (2026년 간이세액표 기준) */
+  function calcWithholdingTax(monthlyTaxable, dependents, children) {
+    var pay = clampNonNeg(toNumber(monthlyTaxable));
+    var fam = Math.max(1, Math.floor(toNumber(dependents) || 1));
+    var kids = Math.max(0, Math.floor(toNumber(children)));
+    if (kids > Math.max(0, fam - 1)) kids = Math.max(0, fam - 1);
+    var tableAmount = withholdingTableAmount(pay, fam);
+    var child = childCredit2026(kids);
+    var incomeTax = floor10(Math.max(0, tableAmount - child));
+    var localIncomeTax = floor10(incomeTax * 0.1);
+    return {
+      monthlyTaxable: roundWon(pay), dependents: fam, children: kids,
+      tableAmount: tableAmount, childCredit: child,
+      incomeTax: incomeTax, localIncomeTax: localIncomeTax, total: incomeTax + localIncomeTax,
+      tableAvailable: !!getWithholdingTable()
+    };
+  }
+
+  /* 연봉 실수령액 계산 — 2027년 4대보험 근로자 부담 + 2026년 근로소득 간이세액표(현행)
+     opts: { annualSalary, monthlyNonTaxable(기본 20만원), dependents(1~10, 기본 1), children(0~, 기본 0) }
+     - 비과세 소득(식대)은 4대보험·소득세 과세대상에서 뺀다(2027 최저임금·4대보험 가이드와 같은 기준).
+     - 국민연금은 기준소득월액 하한 41만·상한 659만(2026-07~2027-06)을 적용한다.
+     - 소득세는 월 과세급여(비과세 제외)로 간이세액표를 조회해 자녀 세액공제를 뺀 뒤 10원 미만 버림, 지방소득세는 소득세의 10%. */
+  function calcSalaryNetPay(opts) {
+    opts = opts || {};
+    var annual = clampNonNeg(toNumber(opts.annualSalary));
+    if (!annual && opts.monthlySalary !== undefined) annual = clampNonNeg(toNumber(opts.monthlySalary)) * 12;
+    var nonTaxable = (opts.monthlyNonTaxable === undefined || opts.monthlyNonTaxable === null || opts.monthlyNonTaxable === '')
+      ? CONST.NON_TAXABLE_MEAL_DEFAULT : clampNonNeg(toNumber(opts.monthlyNonTaxable));
+    var depRaw = Math.floor(toNumber(opts.dependents) || 1);
+    var dependents = Math.max(CONST.DEPENDENTS_MIN, Math.min(CONST.DEPENDENTS_MAX, depRaw));
+    var children = Math.max(0, Math.floor(toNumber(opts.children)));
+    if (children > dependents - 1) children = Math.max(0, dependents - 1);
+
+    var monthlyGross = roundWon(annual / 12);
+    var monthlyTaxable = clampNonNeg(monthlyGross - nonTaxable);
+    var R = CONST.RATES;
+    var pensionBase = 0, pension = 0;
+    if (monthlyTaxable > 0) {
+      pensionBase = Math.min(Math.max(monthlyTaxable, CONST.PENSION_BASE_MIN), CONST.PENSION_BASE_MAX);
+      pension = roundWon(pensionBase * R.pensionEmployee);
+    }
+    var health = roundWon(monthlyTaxable * R.healthEmployee);
+    var ltc = roundWon(monthlyTaxable * R.ltcOfIncome * 0.5);
+    var unemployment = roundWon(monthlyTaxable * R.unemploymentEmployee);
+    var insuranceTotal = pension + health + ltc + unemployment;
+    var wh = calcWithholdingTax(monthlyTaxable, dependents, children);
+    var totalDeduction = insuranceTotal + wh.incomeTax + wh.localIncomeTax;
+    var monthlyNet = monthlyGross - totalDeduction;
+    return {
+      annualSalary: roundWon(annual), monthlyGross: monthlyGross, monthlyNonTaxable: roundWon(nonTaxable),
+      monthlyTaxable: monthlyTaxable, dependents: dependents, children: children,
+      pensionBase: pensionBase, pensionCapped: monthlyTaxable > CONST.PENSION_BASE_MAX,
+      pensionFloored: monthlyTaxable > 0 && monthlyTaxable < CONST.PENSION_BASE_MIN,
+      pension: pension, health: health, ltc: ltc, unemployment: unemployment,
+      insuranceTotal: insuranceTotal,
+      withholdingTableAmount: wh.tableAmount, childCredit: wh.childCredit,
+      incomeTax: wh.incomeTax, localIncomeTax: wh.localIncomeTax,
+      totalDeduction: totalDeduction, monthlyNet: monthlyNet, annualNet: monthlyNet * 12,
+      deductionRate: monthlyGross > 0 ? totalDeduction / monthlyGross : 0,
+      tableAvailable: wh.tableAvailable
+    };
+  }
+
   return {
     CONST: CONST,
     toNumber: toNumber,
@@ -220,6 +349,11 @@
     calcWeeklyHoliday: calcWeeklyHoliday,
     calcSeverance: calcSeverance,
     calcEmployeeInsurance: calcEmployeeInsurance,
+    floor10: floor10,
+    withholdingTableAmount: withholdingTableAmount,
+    childCredit2026: childCredit2026,
+    calcWithholdingTax: calcWithholdingTax,
+    calcSalaryNetPay: calcSalaryNetPay,
     _parseDateUTC: parseDateUTC,
     _addMonthsUTC: addMonthsUTC,
     _formatDateUTC: formatDateUTC

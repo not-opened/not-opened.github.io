@@ -1,4 +1,4 @@
-/* notopened 급여·근로 계산기 — 화면 연결 스크립트 (2026-12-26 1차 MVP)
+/* notopened 급여·근로 계산기 — 화면 연결 스크립트 (2026-12-26 1차 MVP · 2026-12-27 연봉 실수령액 추가)
    모든 계산은 pay-core.js의 순수 함수로 브라우저 안에서만 실행. 서버 전송·저장 없음. */
 (function () {
   'use strict';
@@ -272,9 +272,106 @@
     window.__payRender = render;
   }
 
+  /* ===================== 4) 연봉 실수령액 계산기 ===================== */
+  function initSalary() {
+    var annualEl = $('sal-annual'), nonTaxEl = $('sal-nontax'), famEl = $('sal-family'), kidEl = $('sal-children');
+    if (!annualEl) return;
+
+    function render() {
+      var annual = num(annualEl, 0);
+      var nonTax = nonTaxEl ? num(nonTaxEl, 0) : C.CONST.NON_TAXABLE_MEAL_DEFAULT;
+      var fam = famEl ? (parseInt(famEl.value, 10) || 1) : 1;
+      var kids = kidEl ? (parseInt(kidEl.value, 10) || 0) : 0;
+      if (kids > fam - 1) { kids = Math.max(0, fam - 1); if (kidEl) kidEl.value = String(kids); }
+      var r = C.calcSalaryNetPay({ annualSalary: annual, monthlyNonTaxable: nonTax, dependents: fam, children: kids });
+      var ratePct = (r.deductionRate * 100).toFixed(1);
+
+      setText('sal-main', won(r.monthlyNet) + '원');
+      setText('sal-main-sub', '연봉 ' + won(r.annualSalary) + '원 · 월 급여 ' + won(r.monthlyGross) + '원 · 월 공제 ' + won(r.totalDeduction) + '원');
+
+      var badge = $('sal-badge');
+      if (badge) {
+        badge.className = 'badge ' + (r.deductionRate < 0.15 ? 'ok' : (r.deductionRate < 0.25 ? 'warn' : 'bad'));
+        badge.textContent = '월 공제율 ' + ratePct + '%';
+      }
+
+      setText('sal-out-monthly', wonUnit(r.monthlyGross));
+      setText('sal-out-monthly-sub', '연봉 ÷ 12');
+      setText('sal-out-nontax', wonUnit(r.monthlyNonTaxable));
+      setText('sal-out-nontax-sub', r.monthlyNonTaxable > 0 ? '비과세 식대(소득세·4대보험 제외)' : '비과세 없음');
+      setText('sal-out-taxable', wonUnit(r.monthlyTaxable));
+      setText('sal-out-taxable-sub', '월 급여 − 비과세');
+      setText('sal-out-pension', wonUnit(r.pension));
+      setText('sal-out-pension-sub', '5% · 기준소득월액 ' + wonUnit(r.pensionBase) + (r.pensionCapped ? ' (상한)' : (r.pensionFloored ? ' (하한)' : '')));
+      setText('sal-out-health', wonUnit(r.health));
+      setText('sal-out-health-sub', '3.595%');
+      setText('sal-out-ltc', wonUnit(r.ltc));
+      setText('sal-out-ltc-sub', '0.4997% (건강보험료의 13.90%)');
+      setText('sal-out-unemp', wonUnit(r.unemployment));
+      setText('sal-out-unemp-sub', '0.9% · 1.0% 인상안 미확정');
+      setText('sal-out-ins', wonUnit(r.insuranceTotal));
+      setText('sal-out-ins-sub', '국민연금 + 건강보험 + 장기요양 + 고용보험');
+      setText('sal-out-income', wonUnit(r.incomeTax));
+      setText('sal-out-income-sub', '간이세액표 ' + wonUnit(r.withholdingTableAmount) + (r.childCredit > 0 ? ' − 자녀 세액공제 ' + wonUnit(r.childCredit) : ''));
+      setText('sal-out-local', wonUnit(r.localIncomeTax));
+      setText('sal-out-local-sub', '소득세의 10%');
+      setText('sal-out-ded', wonUnit(r.totalDeduction));
+      setText('sal-out-ded-sub', '4대보험 + 소득세 + 지방소득세');
+      setText('sal-out-annual', wonUnit(r.annualNet));
+      setText('sal-out-annual-sub', '월 실수령액 × 12');
+
+      var msgs = [], cls = 'ok';
+      if (!(annual > 0)) {
+        cls = 'warn';
+        msgs = ['연봉을 0보다 크게 입력하면 실수령액이 계산됩니다.'];
+      } else if (!r.tableAvailable) {
+        cls = 'bad';
+        msgs = ['간이세액표 데이터를 불러오지 못해 소득세를 계산할 수 없습니다. 페이지를 새로고침해 주세요.'];
+      } else {
+        msgs.push('<strong>2027년 4대보험 요율(국민연금 5% · 건강보험 3.595% · 장기요양 0.4997% · 고용보험 0.9%)과 2026년 2월 27일 개정 근로소득 간이세액표(현행) 기준으로 계산했습니다.</strong> 소득세는 월 과세급여로 표를 조회해 자녀 세액공제(8~20세)를 뺀 값이며, 국세청 정확한 원천징수와 차이 날 수 있습니다.');
+        if (r.pensionCapped) {
+          if (cls === 'ok') cls = 'warn';
+          msgs.push('월 과세급여가 국민연금 기준소득월액 상한(659만원)을 넘어 연금보험료는 상한 기준으로 계산했습니다.');
+        }
+        if (r.pensionFloored) {
+          if (cls === 'ok') cls = 'warn';
+          msgs.push('월 과세급여가 국민연금 기준소득월액 하한(41만원)보다 낮아 연금보험료는 하한 기준으로 계산했습니다.');
+        }
+        if (r.monthlyTaxable >= 10000000) {
+          if (cls === 'ok') cls = 'warn';
+          msgs.push('월 과세급여 1,000만원 초과 구간은 간이세액표 표 하단의 계산식을 적용했습니다.');
+        }
+        if (r.childCredit > 0) {
+          msgs.push('8세 이상 20세 이하 자녀 ' + r.children + '명에 대한 자녀 세액공제 ' + wonUnit(r.childCredit) + '을(를) 소득세에서 뺐습니다.');
+        }
+      }
+      setMsg('sal-msg', cls, msgs.join('<br>'));
+    }
+
+    [annualEl, nonTaxEl].forEach(function (el) { if (el) { el.addEventListener('input', render); el.addEventListener('change', render); } });
+    [famEl, kidEl].forEach(function (el) { if (el) el.addEventListener('change', render); });
+    document.querySelectorAll('[data-sal-annual]').forEach(function (b) {
+      b.addEventListener('click', function () { annualEl.value = won(parseFloat(b.getAttribute('data-sal-annual'))); render(); });
+    });
+    document.querySelectorAll('[data-sal-nontax]').forEach(function (b) {
+      b.addEventListener('click', function () { if (nonTaxEl) nonTaxEl.value = won(parseFloat(b.getAttribute('data-sal-nontax'))); render(); });
+    });
+    var reset = $('sal-reset');
+    if (reset) reset.addEventListener('click', function () {
+      annualEl.value = won(50000000);
+      if (nonTaxEl) nonTaxEl.value = won(C.CONST.NON_TAXABLE_MEAL_DEFAULT);
+      if (famEl) famEl.value = '1';
+      if (kidEl) kidEl.value = '0';
+      render();
+    });
+    render();
+    window.__payRender = render;
+  }
+
   decorateNumberInputs();
   var page = document.body.getAttribute('data-page');
   if (page === 'hourly-wage') initHourly();
   else if (page === 'weekly-holiday-pay') initWeeklyHoliday();
   else if (page === 'severance-pay') initSeverance();
+  else if (page === 'salary') initSalary();
 })();

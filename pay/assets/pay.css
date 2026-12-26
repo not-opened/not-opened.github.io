@@ -152,7 +152,8 @@ table.cmp td.num { white-space: nowrap; }
 
 /* --- 카드 목록(허브) --- */
 .tool-grid { display: grid; gap: 12px; margin-top: 14px; }
-@media (min-width: 760px) { .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 760px) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .tool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .tool-card {
   display: flex; flex-direction: column; gap: 8px; padding: 18px; min-height: 100%;
   background: radial-gradient(ellipse at 100% 0%, #2a3a61, transparent 62%), var(--card);
