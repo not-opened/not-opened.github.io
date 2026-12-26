@@ -79,20 +79,26 @@
   }
   .panel-head {
     display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+    gap: 8px; flex-wrap: wrap;
   }
   .panel-title { font-size: 14px; font-weight: 900; margin: 0; display: flex; align-items: center; gap: 6px; }
+  .head-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .played-pill {
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 900; white-space: nowrap;
+    background: rgba(99, 102, 241, 0.12); color: var(--accent);
+  }
   .streak-pill {
-    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 900;
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 900; white-space: nowrap;
     background: linear-gradient(135deg, #f97316, #ef4444); color: #fff;
   }
   .trophy-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
   }
   .t-card {
-    background: rgba(99, 102, 241, 0.06); border-radius: 14px; padding: 11px 12px;
+    background: rgba(99, 102, 241, 0.06); border-radius: 14px; padding: 11px 12px; min-width: 0;
   }
-  .t-label { font-size: 10px; font-weight: 800; color: var(--sub); }
-  .t-val { font-size: 18px; font-weight: 900; margin-top: 3px; letter-spacing: -0.02em; }
+  .t-label { font-size: 10px; font-weight: 800; color: var(--sub); line-height: 1.3; min-height: 26px; word-break: keep-all; }
+  .t-val { font-size: 18px; font-weight: 900; margin-top: 3px; letter-spacing: -0.02em; white-space: nowrap; }
 
   /* Daily Missions */
   .mission-list { display: flex; flex-direction: column; gap: 8px; }
@@ -171,11 +177,12 @@
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   footer { margin-top: 40px; text-align: center; font-size: 12px; color: var(--sub); font-weight: 600; }
 
-  @media (max-width: 860px) {
+  @media (max-width: 1040px) {
     .top-panels { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
-    .trophy-grid { grid-template-columns: repeat(2, 1fr); }
+    .trophy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .t-val { font-size: 17px; }
   }
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
@@ -189,7 +196,7 @@
       <div class="logo">🎮</div>
       <div>
         <h1 id="ui-brand">NotOpened 3D 아케이드</h1>
-        <p class="tagline" id="ui-tagline">로그인 X · 설치 X · 4개 국어 · 브라우저 초고속 3D 웹게임 6종</p>
+        <p class="tagline" id="ui-tagline">로그인 X · 설치 X · 4개 국어 · 브라우저 초고속 3D 웹게임 8종</p>
       </div>
     </div>
     <div class="hdr-actions">
@@ -209,7 +216,10 @@
     <div class="panel">
       <div class="panel-head">
         <h2 class="panel-title">🏆 <span id="ui-trophy-title">내 트로피 대시보드</span></h2>
-        <span class="streak-pill" id="ui-streak">🔥 1일 연속 출석</span>
+        <div class="head-pills">
+          <span class="played-pill" id="ui-played">🎮 플레이한 게임 0 / 8</span>
+          <span class="streak-pill" id="ui-streak">🔥 1일 연속 출석</span>
+        </div>
       </div>
       <div class="trophy-grid" id="trophy-grid"></div>
     </div>
@@ -225,7 +235,7 @@
   </section>
 
   <div class="tabs" id="tabs">
-    <button class="tab active" data-cat="all" id="tab-all">전체 6종</button>
+    <button class="tab active" data-cat="all" id="tab-all">전체 8종</button>
     <button class="tab" data-cat="arcade" id="tab-arcade">⚡ 아케이드·레이싱</button>
     <button class="tab" data-cat="chill" id="tab-chill">🌿 힐링·퍼즐</button>
   </div>
@@ -255,7 +265,7 @@
       playNow: '바로 플레이', done: '✅ 완료', todo: '도전 중',
       savedCard: '📸 내 3D 아케이드 트로피 카드 PNG를 저장했습니다!',
       previewNote: name => `ZIP 압축 해제 후 index.html에서 [${name}]를 바로 실행할 수 있습니다!`,
-      stats: { played: '플레이한 게임', stars: '모뉴먼트 별점', suika: '수박 최고점', stack: '스태킹 최고층', zen: '드라이브 최장', race: '레이싱 서킷' },
+      stats: { played: '플레이한 게임', stars: '모뉴먼트 별점', suika: '수박 최고점', stack: '스태킹 최고층', zen: '드라이브 최장', race: '레이싱 서킷', golf: '미니골프 홀', neon: 'NEON SLOPE 3D 최고 거리', voxel: 'VOXEL OFFROAD 3D 별' },
       games: {
         golf: { t: '3D 파스텔 미니골프', d: '매일 새로 생성되는 데일리 5홀 무한 섬 + 포털·얼음·스피너가 담긴 30홀 월드 투어.', tags: ['데일리 5홀', '30홀 투어', '낮/밤 전환'] },
         zen: { t: '3D 힐링 드라이브', d: '해안·설산·네온 무한 도로, 등대·풍차·AI 차량과 로파이·빗소리·시티팝 3채널 라디오.', tags: ['3채널 라디오', '오토 드라이브', '3종 바이옴'] },
@@ -285,8 +295,8 @@
       tabAll: 'All 8 Games', tabArcade: '⚡ Arcade & Racing', tabChill: '🌿 Chill & Puzzle',
       playNow: 'Play Now', done: '✅ Done', todo: 'In Progress',
       savedCard: '📸 Saved your 3D Arcade Trophy Card PNG!',
-      previewNote: name => `Unzip the 6-pack and open index.html to launch [${name}] directly!`,
-      stats: { played: 'Games Played', stars: 'Monument Stars', suika: 'Suika Best', stack: 'Stack Best', zen: 'Longest Drive', race: 'Circuits Cleared' },
+      previewNote: name => `Unzip the 8-pack and open index.html to launch [${name}] directly!`,
+      stats: { played: 'Games Played', stars: 'Monument Stars', suika: 'Suika Best', stack: 'Stack Best', zen: 'Longest Drive', race: 'Circuits Cleared', golf: 'Mini Golf Holes', neon: 'Neon Slope 3D Best', voxel: 'Voxel Offroad 3D Stars' },
       games: {
         golf: { t: '3D Pastel Mini Golf', d: 'Daily 5-Flag procedural island plus a 30-hole World Tour with portals, ice, boosts & spinners.', tags: ['Daily 5-Hole', '30-Hole Tour', 'Day/Night'] },
         zen: { t: '3D Zen Drive', d: 'Endless coastal, alpine & neon roads with lighthouses, windmills, AI traffic & 3-channel radio.', tags: ['3-Ch Radio', 'Autopilot', '3 Biomes'] },
@@ -317,7 +327,7 @@
       playNow: '今すぐプレイ', done: '✅ 達成', todo: '挑戦中',
       savedCard: '📸 トロフィーカードPNGを保存しました！',
       previewNote: name => `ZIPを解凍して index.html から「${name}」を直接プレイできます！`,
-      stats: { played: 'プレイ済み', stars: 'モニュメント星', suika: 'スイカ最高点', stack: 'スタッキング最高', zen: '最長ドライブ', race: '完走サーキット' },
+      stats: { played: 'プレイ済み', stars: 'モニュメント星', suika: 'スイカ最高点', stack: 'スタッキング最高', zen: '最長ドライブ', race: '完走サーキット', golf: 'ミニゴルフ ホール', neon: 'NEON SLOPE 3D 最長', voxel: 'VOXEL OFFROAD 3D 星' },
       games: {
         golf: { t: '3D パステルミニゴルフ', d: '毎日変わるデイリー5ホール無限島＋ポータル・氷・ギミック満載の30ホールツアー。', tags: ['デイリー5H', '30Hツアー', '昼夜切替'] },
         zen: { t: '3D ヒーリングドライブ', d: '海・雪山・ネオンの無限ロード。灯台・風車・AI車と3チャンネルラジオで癒やし走行。', tags: ['3chラジオ', 'オート運転', '3バイオーム'] },
@@ -348,7 +358,7 @@
       playNow: '立即遊玩', done: '✅ 完成', todo: '挑戰中',
       savedCard: '📸 已儲存您的 3D 街機獎盃卡片 PNG！',
       previewNote: name => `解壓縮 ZIP 後開啟 index.html 即可直接遊玩「${name}」！`,
-      stats: { played: '已玩遊戲', stars: '紀念碑星數', suika: '西瓜最高分', stack: '堆疊最高層', zen: '最長駕駛', race: '完成賽道' },
+      stats: { played: '已玩遊戲', stars: '紀念碑星數', suika: '西瓜最高分', stack: '堆疊最高層', zen: '最長駕駛', race: '完成賽道', golf: '迷你高爾夫 洞數', neon: 'NEON SLOPE 3D 最遠', voxel: 'VOXEL OFFROAD 3D 星數' },
       games: {
         golf: { t: '3D 粉彩迷你高爾夫', d: '每日隨機 5 洞無限島嶼＋傳送門、冰面、加速帶等 30 洞世界巡迴賽。', tags: ['每日5洞', '30洞巡迴', '日夜切換'] },
         zen: { t: '3D 療癒公路駕駛', d: '無盡海岸・雪山・霓虹公路，搭配燈塔、風車、AI 車流與 3 頻道療癒電台。', tags: ['3頻道電台', '自動駕駛', '3大場景'] },
@@ -404,8 +414,14 @@
   const streak = Math.max(1, dailyData.streak || 1);
   const playedToday = Array.isArray(dailyData.played) ? dailyData.played.length : 0;
   const neonBest = Math.max(Number(neonData && neonData.endlessBest) || 0, ...Object.values((neonData && neonData.dailyBests) || {}).map(v => Number(v) || 0));
-  const voxelStars = Object.values((voxelData && voxelData.stars) || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+  // VOXEL OFFROAD: in-game total = sum of stage stars s0..s99 (100 stages × 3 = 300); daily_* keys excluded
+  let voxelStars = 0;
+  for (let vi = 0; vi < 100; vi++) voxelStars += Number(voxelData && voxelData.stars && voxelData.stars[`s${vi}`]) || 0;
+  voxelStars = Math.min(300, Math.round(voxelStars));
   const voxelBest = Number((voxelData && voxelData.endlessBest) || 0);
+  const voxelHasRecord = voxelBest > 0 || voxelStars > 0
+    || Object.keys((voxelData && voxelData.bests) || {}).length > 0
+    || Object.keys((voxelData && voxelData.stars) || {}).length > 0;
 
   let playedCount = 0;
   if (golfCleared > 0 || golfDailyCount > 0) playedCount++;
@@ -415,7 +431,7 @@
   if (suikaBest > 0) playedCount++;
   if (monStars > 0) playedCount++;
   if (neonBest > 0) playedCount++;
-  if (voxelBest > 0 || voxelStars > 0) playedCount++;
+  if (voxelHasRecord) playedCount++;
 
   // Deterministic Daily 3 Missions based on YYYY-MM-DD
   const MISSION_POOL = [
@@ -455,6 +471,7 @@
     document.getElementById('ui-trophy-title').textContent = L.trophyTitle;
     document.getElementById('ui-mission-title').textContent = L.missionTitle;
     document.getElementById('ui-streak').textContent = L.streak(streak);
+    document.getElementById('ui-played').textContent = `🎮 ${L.stats.played} ${playedCount} / 8`;
     document.getElementById('tab-all').textContent = L.tabAll;
     document.getElementById('tab-arcade').textContent = L.tabArcade;
     document.getElementById('tab-chill').textContent = L.tabChill;
@@ -463,12 +480,14 @@
 
     // Trophy grid
     const tItems = [
-      [L.stats.played, `${playedCount} / 8`],
       [L.stats.stars,  `★ ${monStars} / 36`],
       [L.stats.suika,  `${suikaBest.toLocaleString()}`],
       [L.stats.stack,  `${stackBest}F`],
       [L.stats.zen,    `${zenKm.toFixed(2)} km`],
-      [L.stats.race,   `${raceTracksDone} / 5`]
+      [L.stats.race,   `${raceTracksDone} / 5`],
+      [L.stats.golf,   `${golfCleared} / 30`],
+      [L.stats.neon,   `${Math.round(neonBest)}m`],
+      [L.stats.voxel,  `★ ${voxelStars} / 300`]
     ];
     document.getElementById('trophy-grid').innerHTML = tItems.map(([k, v]) =>
       `<div class="t-card"><div class="t-label">${k}</div><div class="t-val">${v}</div></div>`
@@ -520,25 +539,33 @@
     g.fillStyle = '#ffffff'; g.font = '900 46px Inter, sans-serif';
     g.fillText('🎮  ' + L.brand, 64, 108);
     g.fillStyle = '#a5b4fc'; g.font = '700 24px Inter, sans-serif';
-    g.fillText(L.streak(streak) + '   ·   notopened.com', 64, 154);
+    g.fillText(`${L.streak(streak)}   ·   🎮 ${L.stats.played} ${playedCount} / 8   ·   notopened.com`, 64, 154);
 
     const cells = [
-      ['🏆 ' + L.stats.played, `${playedCount} / 6`],
-      ['⭐ ' + L.stats.stars,  `★ ${monStars} / 36`],
+      ['🏛️ ' + L.stats.stars,  `★ ${monStars} / 36`],
       ['🍉 ' + L.stats.suika,  `${suikaBest.toLocaleString()}`],
       ['🧱 ' + L.stats.stack,  `${stackBest}F`],
       ['🌅 ' + L.stats.zen,    `${zenKm.toFixed(2)} km`],
-      ['🏎️ ' + L.stats.race,   `${raceTracksDone} / 5`]
+      ['🏎️ ' + L.stats.race,   `${raceTracksDone} / 5`],
+      ['⛳ ' + L.stats.golf,   `${golfCleared} / 30`],
+      ['⚡ ' + L.stats.neon,   `${Math.round(neonBest)}m`],
+      ['🚙 ' + L.stats.voxel,  `★ ${voxelStars} / 300`]
     ];
+    const fitFont = (text, maxW, size, weight) => {
+      let s = size;
+      g.font = `${weight} ${s}px Inter, sans-serif`;
+      while (s > 12 && g.measureText(text).width > maxW) { s -= 1; g.font = `${weight} ${s}px Inter, sans-serif`; }
+      return s;
+    };
     cells.forEach(([k, v], i) => {
-      const col = i % 3, row = Math.floor(i / 3);
-      const x = 64 + col * 366, y = 210 + row * 195;
+      const col = i % 4, row = Math.floor(i / 4);
+      const x = 64 + col * 272, y = 205 + row * 190, cw = 254, ch = 170;
       g.fillStyle = 'rgba(255,255,255,0.09)';
-      g.beginPath(); g.roundRect ? g.roundRect(x, y, 340, 165, 22) : g.fillRect(x, y, 340, 165); g.fill();
-      g.fillStyle = '#cbd5e1'; g.font = '700 22px Inter, sans-serif';
-      g.fillText(k, x + 26, y + 54);
-      g.fillStyle = '#ffffff'; g.font = '900 44px Inter, sans-serif';
-      g.fillText(v, x + 26, y + 124);
+      g.beginPath(); g.roundRect ? g.roundRect(x, y, cw, ch, 22) : g.fillRect(x, y, cw, ch); g.fill();
+      g.fillStyle = '#cbd5e1'; fitFont(k, cw - 44, 21, 700);
+      g.fillText(k, x + 22, y + 52);
+      g.fillStyle = '#ffffff'; fitFont(v, cw - 44, 42, 900);
+      g.fillText(v, x + 22, y + 126);
     });
 
     const a = document.createElement('a');
