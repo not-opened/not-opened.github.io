@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>퇴직금 계산기 — 재직일수·평균임금·1년 미만 안내 | notopened</title>
+<meta name="description" content="입사일·퇴사일과 최근 3개월 급여, 상여금, 연차수당을 넣으면 예상 퇴직금을 바로 계산. 재직일수, 1년 미만·주 15시간 안내, 1일 평균임금 × 30 × 재직일수/365." />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#0b1220" />
+<link rel="canonical" href="https://notopened.com/pay/severance-pay/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23facc15'/%3E%3Cpolygon points='13,10 13,22 23,16' fill='%230b1220'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:site_name" content="notopened" />
+<meta property="og:title" content="퇴직금 계산기 — 재직일수·평균임금·1년 미만 안내" />
+<meta property="og:description" content="입사일·퇴사일과 최근 3개월 급여, 상여금, 연차수당으로 예상 퇴직금을 계산. 재직일수·1년 미만·주 15시간 안내 포함." />
+<meta property="og:url" content="https://notopened.com/pay/severance-pay/" />
+<meta property="og:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="notopened 퇴직금 계산기" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="퇴직금 계산기 — 재직일수·평균임금·1년 미만 안내" />
+<meta name="twitter:description" content="입사일·퇴사일과 최근 3개월 급여, 상여금, 연차수당으로 예상 퇴직금을 계산. 재직일수·1년 미만·주 15시간 안내 포함." />
+<meta name="twitter:image" content="https://notopened.com/assets/share-default.jpg" />
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "퇴직금 계산기",
+    "url": "https://notopened.com/pay/severance-pay/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko",
+    "description": "입사일·퇴사일과 최근 3개월 급여·상여금·연차수당으로 예상 퇴직금을 계산하는 무료 모의계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "notopened", "item": "https://notopened.com/" },
+      { "@type": "ListItem", "position": 2, "name": "급여·근로 계산기", "item": "https://notopened.com/pay/" },
+      { "@type": "ListItem", "position": 3, "name": "퇴직금 계산기", "item": "https://notopened.com/pay/severance-pay/" }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "ko",
+    "mainEntity": [
+      { "@type": "Question", "name": "퇴직금을 받으려면 얼마나 일해야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "계속근로기간이 1년 이상이고 4주를 평균해 1주 소정근로시간이 15시간 이상이어야 퇴직급여제도를 설정할 의무가 생깁니다(근로자퇴직급여 보장법 제4조·제8조). 1년에 30일분 이상의 평균임금을 퇴직금으로 받습니다." } },
+      { "@type": "Question", "name": "1일 평균임금은 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "퇴직일 이전 3개월 동안 지급된 임금총액을 그 기간의 총일수로 나눈 금액입니다(근로기준법 제2조). 연간 상여금과 연차수당은 3개월분으로 환산해 더합니다. 이 계산기에서는 최근 3개월 급여 총액 + 연간 상여금 × 3/12 + 연차수당 × 3/12을 3개월 총일수로 나눕니다." } },
+      { "@type": "Question", "name": "재직일수는 어떻게 세나요?", "acceptedAnswer": { "@type": "Answer", "text": "입사일과 퇴사일(마지막 근무일)을 모두 포함해 셉니다. 예를 들어 2026년 1월 1일 입사해 2026년 12월 31일까지 근무하면 365일로 1년 이상에 해당합니다. 364일이면 1년 미만으로 퇴직금 지급 대상이 아닙니다." } },
+      { "@type": "Question", "name": "통상임금이 평균임금보다 높으면 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "근로기준법 제2조 제2항에 따라 산정된 평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 합니다. 이 계산기는 통상임금을 따로 입력받지 않으므로, 통상임금이 더 높다면 통상임금 기준으로 다시 확인하세요." } }
+    ]
+  }
+]
+</script>
+<link rel="stylesheet" href="/pay/assets/pay.css?v=1" />
+<link rel="stylesheet" href="/assets/trust-footer.css" />
+<script defer src="/pay/assets/pay-core.js?v=1"></script>
+<script defer src="/pay/assets/pay.js?v=1"></script>
+<script defer src="/assets/page-views.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body data-page="severance-pay">
+<div class="wrap">
+  <header>
+    <div class="topbar">
+      <a class="brand" href="/pay/" aria-label="급여·근로 계산기 허브">
+        <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#facc15"/><polygon points="13,9 13,23 24,16" fill="#0b1220"/></svg>
+        <span><span class="brand-name">notopened</span> <span class="brand-sub">급여·근로 계산기</span></span>
+      </a>
+      <a class="home-link" href="/">← NotOpened 홈</a>
+    </div>
+    <nav class="site-nav" aria-label="급여·근로 계산기 메뉴">
+      <a href="/pay/">허브</a>
+      <a href="/pay/hourly-wage/">시급·월급</a>
+      <a href="/pay/weekly-holiday-pay/">주휴수당</a>
+      <span class="is-current" aria-current="page">퇴직금</span>
+      <a href="/pay/2027-minimum-wage-guide/">2027 최저임금·4대보험</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">급여·근로 계산기 ③</p>
+      <h1>퇴직금 계산기</h1>
+      <p class="lede">입사일·퇴사일로 <strong>재직일수</strong>와 1년 미만 여부를 확인하고, 최근 3개월 급여·상여금·연차수당으로 <strong>예상 퇴직금</strong>을 계산합니다. 주 15시간 미만도 함께 안내합니다.</p>
+      <p class="updated">근로자퇴직급여 보장법 제4조·제8조 · 법정 세전 모의계산 · 확인일 2026-12-26</p>
+    </section>
+
+    <div class="calc-grid">
+      <section class="card" aria-labelledby="sv-input-title">
+        <h2 class="panel-title" id="sv-input-title"><span class="dot" aria-hidden="true"></span>근무·급여 넣기</h2>
+        <div class="input-grid">
+          <label class="field" for="sv-hire">
+            <span class="label"><span>입사일</span></span>
+            <span class="input-row"><input id="sv-hire" type="date" value="2022-01-01" min="1970-01-01" max="2100-12-31" /></span>
+          </label>
+          <label class="field" for="sv-retire">
+            <span class="label"><span>퇴사일</span><span class="hint">마지막 근무일</span></span>
+            <span class="input-row"><input id="sv-retire" type="date" value="2026-12-31" min="1970-01-01" max="2100-12-31" /></span>
+          </label>
+        </div>
+        <label class="field" for="sv-pay">
+          <span class="label"><span>최근 3개월 급여 총액</span><span class="hint">세전 · 기본급+수당</span></span>
+          <span class="input-row"><input id="sv-pay" type="text" inputmode="numeric" value="9,000,000" autocomplete="off" data-comma /><span class="suffix">원</span></span>
+        </label>
+        <label class="field" for="sv-bonus">
+          <span class="label"><span>최근 1년간 상여금 총액</span><span class="hint">선택 · 3/12 가산</span></span>
+          <span class="input-row"><input id="sv-bonus" type="text" inputmode="numeric" value="0" autocomplete="off" data-comma /><span class="suffix">원</span></span>
+        </label>
+        <label class="field" for="sv-leave">
+          <span class="label"><span>최근 1년간 연차수당 총액</span><span class="hint">선택 · 3/12 가산</span></span>
+          <span class="input-row"><input id="sv-leave" type="text" inputmode="numeric" value="0" autocomplete="off" data-comma /><span class="suffix">원</span></span>
+        </label>
+        <label class="field" for="sv-weekly">
+          <span class="label"><span>1주 소정근로시간</span><span class="hint">15시간 미만이면 대상 아님</span></span>
+          <span class="input-row"><input id="sv-weekly" type="number" inputmode="decimal" min="0" max="168" step="1" value="40" /><span class="suffix">시간</span></span>
+        </label>
+        <div class="cta-row">
+          <button type="button" class="btn" id="sv-sample">고용노동부 계산 예제 불러오기</button>
+          <button type="button" class="btn" id="sv-reset">기본값으로 되돌리기</button>
+        </div>
+      </section>
+
+      <section class="card result-panel" aria-labelledby="sv-result-title" aria-live="polite">
+        <h2 class="panel-title" id="sv-result-title"><span class="dot" aria-hidden="true"></span>계산 결과</h2>
+        <p class="result-big">
+          <span class="k" id="sv-main-label">예상 퇴직금 (세전 · 모의계산)</span>
+          <span class="v" id="sv-main">14,681,954원</span>
+          <span class="k" id="sv-main-sub">1일 평균임금 97,826원 × 30일 × 1,826/365</span>
+        </p>
+        <div class="badge-row"><span class="badge ok" id="sv-badge">✓ 퇴직금 지급 대상 (1년 이상 · 주 15시간 이상)</span></div>
+        <dl class="result-list">
+          <div><dt>재직일수</dt><dd id="sv-out-days">1,826일 (5년)</dd></div>
+          <div><dt>평균임금 산정기간</dt><dd id="sv-out-period">2026-10-01 ~ 2026-12-31 (92일)</dd></div>
+          <div><dt>상여금 가산 (3/12)</dt><dd id="sv-out-bonus">0원</dd></div>
+          <div><dt>연차수당 가산 (3/12)</dt><dd id="sv-out-leave">0원</dd></div>
+          <div><dt>3개월 임금총액</dt><dd id="sv-out-total">9,000,000원</dd></div>
+          <div><dt>1일 평균임금</dt><dd id="sv-out-avg">97,826원</dd></div>
+        </dl>
+        <p class="msg ok" id="sv-msg">근로자퇴직급여 보장법 제8조(계속근로 1년에 30일분 이상의 평균임금) 기준으로 계산했습니다.</p>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="sv-how-title">
+      <div class="card">
+        <h2 id="sv-how-title">퇴직금 계산 방법</h2>
+        <ul class="source-list">
+          <li><strong>대상</strong> — 계속근로기간 1년 이상, 4주를 평균해 1주 소정근로시간 15시간 이상(근로자퇴직급여 보장법 제4조 제1항). 1년 미만이거나 주 15시간 미만이면 제도 설정 의무가 없습니다.</li>
+          <li><strong>재직일수</strong> — 입사일부터 퇴사일(마지막 근무일)까지 두 날을 포함해 셉니다. 2026-01-01 ~ 2026-12-31이면 365일(1년 이상), 2026-12-30까지면 364일(1년 미만)입니다. 윤년이 끼면 하루가 더해집니다.</li>
+          <li><strong>1일 평균임금</strong> — 퇴직일 이전 3개월 동안 지급된 임금총액 ÷ 그 기간의 총일수(근로기준법 제2조 제1항 제6호). 산정기간은 퇴사일을 포함해 직전 3개월이며 월력에 따라 89~92일입니다(아래 표).</li>
+          <li><strong>상여금·연차수당</strong> — 최근 1년간 지급된 상여금과 연차수당은 각각 <strong>× 3/12</strong>로 3개월분을 더합니다.</li>
+          <li><strong>퇴직금</strong> — 1일 평균임금 × 30일 × (재직일수 ÷ 365). 계속근로기간 1년에 30일분 이상의 평균임금(제8조 제1항).</li>
+          <li><strong>통상임금</strong> — 산정된 평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 합니다(근로기준법 제2조 제2항). 이 계산기는 통상임금을 따로 반영하지 않습니다.</li>
+        </ul>
+        <p class="note">퇴직금 지급은 원칙적으로 퇴직일부터 14일 이내입니다(근로자퇴직급여 보장법 제9조). 다만 특별한 사정이 있으면 당사자 합의로 기일을 연장할 수 있습니다. 실제 퇴직금은 퇴직소득세, 회사의 취업규칙·단체협약, 미산입 기간(육아휴직 등)에 따라 달라질 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sv-table-title">
+      <div class="card">
+        <h2 id="sv-table-title">퇴사일별 평균임금 산정기간 예시</h2>
+        <p>퇴사일(마지막 근무일)을 포함해 직전 3개월을 역산한 기간과 총일수입니다. 이 계산기는 퇴사일을 넣으면 이 기간을 자동으로 계산합니다.</p>
+        <div class="tbl-wrap">
+          <table class="cmp">
+            <caption>가정: 그 3개월 동안 계속 재직·급여</caption>
+            <thead>
+              <tr><th scope="col">퇴사일 (마지막 근무일)</th><th scope="col">산정기간</th><th scope="col">총일수</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2026-12-31</th><td data-label="산정기간">2026-10-01 ~ 2026-12-31</td><td data-label="총일수" class="num">92일</td></tr>
+              <tr><th scope="row">2026-03-31</th><td data-label="산정기간">2026-01-01 ~ 2026-03-31</td><td data-label="총일수" class="num">90일</td></tr>
+              <tr><th scope="row">2024-03-31 (윤년)</th><td data-label="산정기간">2024-01-01 ~ 2024-03-31</td><td data-label="총일수" class="num">91일</td></tr>
+              <tr><th scope="row">2026-05-31</th><td data-label="산정기간">2026-03-01 ~ 2026-05-31</td><td data-label="총일수" class="num">92일</td></tr>
+              <tr><th scope="row">2026-02-28</th><td data-label="산정기간">2025-11-29 ~ 2026-02-28</td><td data-label="총일수" class="num">92일</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="/pay/hourly-wage/">시급·월급 계산하기 →</a>
+          <a class="btn" href="/pay/2027-minimum-wage-guide/">2027 최저임금·4대보험 가이드</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="sv-faq-title">
+      <h2 id="sv-faq-title" style="margin-bottom:8px">자주 묻는 질문</h2>
+      <details>
+        <summary>퇴직금을 받으려면 얼마나 일해야 하나요?</summary>
+        <p class="a">계속근로기간이 1년 이상이고 4주를 평균해 1주 소정근로시간이 15시간 이상이어야 퇴직급여제도를 설정할 의무가 생깁니다(근로자퇴직급여 보장법 제4조·제8조). 1년에 30일분 이상의 평균임금을 퇴직금으로 받습니다.</p>
+      </details>
+      <details>
+        <summary>1일 평균임금은 어떻게 계산하나요?</summary>
+        <p class="a">퇴직일 이전 3개월 동안 지급된 임금총액을 그 기간의 총일수로 나눈 금액입니다(근로기준법 제2조). 연간 상여금과 연차수당은 3개월분으로 환산해 더합니다. 이 계산기에서는 최근 3개월 급여 총액 + 연간 상여금 × 3/12 + 연차수당 × 3/12을 3개월 총일수로 나눕니다.</p>
+      </details>
+      <details>
+        <summary>재직일수는 어떻게 세나요?</summary>
+        <p class="a">입사일과 퇴사일(마지막 근무일)을 모두 포함해 셉니다. 예를 들어 2026년 1월 1일 입사해 2026년 12월 31일까지 근무하면 365일로 1년 이상에 해당합니다. 364일이면 1년 미만으로 퇴직금 지급 대상이 아닙니다.</p>
+      </details>
+      <details>
+        <summary>통상임금이 평균임금보다 높으면 어떻게 되나요?</summary>
+        <p class="a">근로기준법 제2조 제2항에 따라 산정된 평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 합니다. 이 계산기는 통상임금을 따로 입력받지 않으므로, 통상임금이 더 높다면 통상임금 기준으로 다시 확인하세요.</p>
+      </details>
+      <div class="disclaimer">
+        <strong>입력한 금액은 서버로 전송되지 않으며 브라우저 안에서만 계산됩니다.</strong><br>
+        이 계산기는 세무·노무 법률 자문이 아닌 모의계산 참고용이며, 법정 세전 기준입니다. 퇴직소득세는 반영하지 않았습니다.
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="trust-footer" aria-label="사이트 신뢰 안내">
+  <p class="pay-disclaimer"><strong>입력한 금액은 서버로 전송되지 않으며 브라우저 안에서만 계산됩니다.</strong><br>이 페이지는 세무·노무 법률 자문이 아닌 모의계산 참고용이며, 법정 세전 기준입니다.</p>
+  <nav aria-label="사이트 안내">
+    <a href="/about/">소개</a>
+    <a href="/privacy/">개인정보처리방침</a>
+    <a href="/terms/">이용약관</a>
+    <a href="/contact/">문의</a>
+  </nav>
+  <nav class="trust-footer-channels" aria-label="공식 채널">
+    <a href="https://www.youtube.com/@notopened" target="_blank" rel="noopener noreferrer">유튜브 @notopened</a>
+    <a href="https://blog.naver.com/penta309" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+  </nav>
+  <nav class="trust-footer-explore" aria-label="급여·근로 계산기">
+    <a href="/pay/">허브</a>
+    <a href="/pay/hourly-wage/">시급·월급</a>
+    <a href="/pay/weekly-holiday-pay/">주휴수당</a>
+    <a href="/pay/severance-pay/" aria-current="page">퇴직금</a>
+    <a href="/pay/2027-minimum-wage-guide/">2027 가이드</a>
+  </nav>
+</footer>
+</body>
+</html>
