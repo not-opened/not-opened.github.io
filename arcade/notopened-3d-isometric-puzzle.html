@@ -166,6 +166,20 @@
     .pill { padding: 8px 12px; }
     #hint-bar { font-size: 11px; bottom: 70px; }
   }
+
+  .lvl-badge.daily { background: linear-gradient(135deg, #10b981, #0ea5e9); }
+  .lvl-badge.endless { background: linear-gradient(135deg, #f59e0b, #ec4899); }
+  .mode-banner-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .mode-card-btn {
+    border: none; border-radius: 14px; padding: 11px 10px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-family: inherit; color: #fff; font-weight: 800; font-size: 13px;
+    transition: transform 0.14s ease, filter 0.14s ease;
+  }
+  .mode-card-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+  .mode-card-btn .m-sub { font-size: 11px; font-weight: 700; opacity: 0.92; }
+  .mode-card-btn.daily { background: linear-gradient(135deg, #10b981, #0ea5e9); box-shadow: 0 6px 16px rgba(16,185,129,0.28); }
+  .mode-card-btn.endless { background: linear-gradient(135deg, #f59e0b, #ec4899); box-shadow: 0 6px 16px rgba(245,158,11,0.28); }
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -189,6 +203,7 @@
     <div id="illusion-pill">✨ 원근 착시 연결됨!</div>
   </div>
   <div class="hud-right">
+    <button class="icon-btn" id="btn-daily" title="오늘의 데일리 모뉴먼트">📅 데일리</button>
     <button class="icon-btn" id="btn-stages">📋 스테이지</button>
     <button class="icon-btn" id="btn-theme" title="낮/노을/밤 전환">☀️</button>
     <button class="icon-btn" id="btn-sound" title="사운드 켜기/끄기">🔊</button>
@@ -223,6 +238,16 @@
   <div class="modal-card">
     <h2 class="modal-title" style="font-size:21px;">🏛️ 모뉴먼트 12 스테이지</h2>
     <p style="margin:0;font-size:12px;color:var(--text-sub);font-weight:600;">4개 챕터 · 입체 계단 & 원근 착시 브릿지</p>
+    <div class="mode-banner-row">
+      <button class="mode-card-btn daily" id="btn-modal-daily">
+        <span id="daily-btn-title">📅 오늘의 데일리</span>
+        <span class="m-sub" id="daily-btn-sub">매일 자정 새 퍼즐</span>
+      </button>
+      <button class="mode-card-btn endless" id="btn-modal-endless">
+        <span>🎲 무한 랜덤 퍼즐</span>
+        <span class="m-sub" id="endless-btn-sub">끝없는 새 스테이지</span>
+      </button>
+    </div>
     <div class="lvl-grid" id="lvl-grid"></div>
     <div class="btn-row"><button class="btn-secondary" id="btn-close-stages">닫기</button></div>
   </div>
@@ -404,6 +429,216 @@
   let progress = {};
   try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (e) {}
   function saveProgress() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {} }
+  const DAILY_KEY = 'notopened_3d_monument_daily_v1';
+  let dailyProg = { streak: 0, lastKey: null, cleared: {}, endlessCount: 0 };
+  try {
+    const r = localStorage.getItem(DAILY_KEY);
+    if (r) dailyProg = { ...dailyProg, ...JSON.parse(r) };
+  } catch (e) {}
+  function saveDailyProg() { try { localStorage.setItem(DAILY_KEY, JSON.stringify(dailyProg)); } catch (e) {} }
+
+  function getKstDailyInfo() {
+    const now = new Date(Date.now() + 9 * 3600 * 1000);
+    const y = now.getUTCFullYear(), m = now.getUTCMonth() + 1, d = now.getUTCDate();
+    const key = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const baseUtc = Date.UTC(2026, 0, 1);
+    const curUtc = Date.UTC(y, m - 1, d);
+    const dayNum = Math.max(1, Math.floor((curUtc - baseUtc) / 86400000) + 1);
+    const seed = y * 10000 + m * 100 + d;
+    return { key, dayNum, seed };
+  }
+  const DAILY_INFO = getKstDailyInfo();
+
+  function mulberry32(a) {
+    return function() {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const DAILY_NAMES = [
+    '여명의 회전 회랑', '바람의 착시 다리', '별빛 이중 차원문', '고요한 하늘 계단',
+    '황금 기어 성소', '비취빛 공중 누각', '자수정 시간의 문', '산호빛 파도 제단'
+  ];
+
+  function transformGeneratedLevel(lv, rot90, flipX) {
+    const tx = (x, z) => rotOffset(flipX ? -x : x, z, rot90);
+    const mapPt = p => { const [nx, nz] = tx(p[0], p[1]); return p.length > 2 ? [nx, nz, p[2]] : [nx, nz, 0]; };
+    return {
+      chap: lv.chap, name: lv.name, hint: lv.hint, par: lv.par,
+      start: mapPt(lv.start), goal: mapPt(lv.goal),
+      blocks: lv.blocks.map(mapPt),
+      stairs: (lv.stairs || []).map(s => { const [ax, az] = tx(s[0], s[1]); const [bx, bz] = tx(s[3], s[4]); return [ax, az, s[2], bx, bz, s[5]]; }),
+      rotators: (lv.rotators || []).map(r => { const [cx, cz] = tx(r.cx, r.cz); return { cx, cz, cy: r.cy || 0, rot: r.rot || 0, cells: r.cells.map(([ox, oz]) => tx(ox, oz)) }; }),
+      switches: (lv.switches || []).map(sw => { const [x, z] = tx(sw.x, sw.z); return { x, z, y: sw.y || 0, target: sw.target }; }),
+      hidden: (lv.hidden || []).map(h => ({ id: h.id, cells: h.cells.map(mapPt) })),
+      portals: (lv.portals || []).map(pt => ({ a: mapPt(pt.a), b: mapPt(pt.b), color: pt.color })),
+      illusions: (lv.illusions || []).map(ill => {
+        const a = mapPt(ill.a), b = mapPt(ill.b);
+        const dx = b[0] - a[0], dz = b[1] - a[1], dy = (b[2] || 0) - (a[2] || 0);
+        const sx = dy > 0 ? Math.sign(dx) : -Math.sign(dx);
+        const sz = dy > 0 ? Math.sign(dz) : -Math.sign(dz);
+        let yaw = 0;
+        if (sx > 0 && sz > 0) yaw = 0;
+        else if (sx < 0 && sz > 0) yaw = 1;
+        else if (sx < 0 && sz < 0) yaw = 2;
+        else yaw = 3;
+        return { a, b, yaw };
+      })
+    };
+  }
+
+  function solveLevelMovesBFS(lv) {
+    const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+    const rots = lv.rotators || [], hids = lv.hidden || [], sws = lv.switches || [], pts = lv.portals || [], ills = lv.illusions || [];
+    const getMap = (ra, um) => {
+      const m = new Map();
+      for (const [x, z, y = 0] of lv.blocks) m.set(tileKey(x, z, y), true);
+      hids.forEach((h, hi) => { if (um & (1 << hi)) for (const [x, z, y = 0] of h.cells) m.set(tileKey(x, z, y), true); });
+      rots.forEach((r, ri) => {
+        const cy = r.cy || 0;
+        for (const [ox, oz] of r.cells) { const [rx, rz] = rotOffset(ox, oz, ra[ri]); m.set(tileKey(r.cx + rx, r.cz + rz, cy), true); }
+      });
+      return m;
+    };
+    const isOnRot = (px, pz, py, ri, rv) => {
+      const r = rots[ri];
+      if ((r.cy || 0) !== py) return false;
+      return r.cells.some(([ox, oz]) => { const [rx, rz] = rotOffset(ox, oz, rv); return r.cx + rx === px && r.cz + rz === pz; });
+    };
+    const startRot = rots.map(r => r.rot || 0);
+    const skey = (px, pz, py, ra, um) => `${px},${pz},${py}|${ra.join('')}|${um}`;
+    const goalKey = tileKey(lv.goal[0], lv.goal[1], lv.goal[2] || 0);
+    const visited = new Set([skey(lv.start[0], lv.start[1], lv.start[2] || 0, startRot, 0)]);
+    const q = [{ x: lv.start[0], z: lv.start[1], y: lv.start[2] || 0, ra: startRot, um: 0, moves: 0 }];
+    while (q.length) {
+      const cur = q.shift();
+      if (tileKey(cur.x, cur.z, cur.y) === goalKey) return cur.moves;
+      if (cur.moves >= 16) continue;
+      for (let ri = 0; ri < rots.length; ri++) {
+        if (isOnRot(cur.x, cur.z, cur.y, ri, cur.ra[ri])) continue;
+        const nra = cur.ra.slice(); nra[ri] = (nra[ri] + 1) % 4;
+        const sk = skey(cur.x, cur.z, cur.y, nra, cur.um);
+        if (!visited.has(sk)) { visited.add(sk); q.push({ x: cur.x, z: cur.z, y: cur.y, ra: nra, um: cur.um, moves: cur.moves + 1 }); }
+      }
+      const map = getMap(cur.ra, cur.um);
+      const yaws = ills.length > 0 ? [0, 1, 2, 3] : [0];
+      for (const yaw of yaws) {
+        const actIll = ills.filter(il => il.yaw === yaw);
+        const rq = [[cur.x, cur.z, cur.y]], rseen = new Set([tileKey(cur.x, cur.z, cur.y)]);
+        while (rq.length) {
+          const [cx, cz, cy] = rq.shift(), nbrs = [];
+          for (const [dx, dz] of dirs) for (const dy of [0, 1, -1]) { const nk = tileKey(cx + dx, cz + dz, cy + dy); if (map.has(nk)) nbrs.push([cx + dx, cz + dz, cy + dy]); }
+          for (const il of actIll) {
+            const [ax, az, ay = 0] = il.a, [bx, bz, by = 0] = il.b;
+            if (cx === ax && cz === az && cy === ay && map.has(tileKey(bx, bz, by))) nbrs.push([bx, bz, by]);
+            if (cx === bx && cz === bz && cy === by && map.has(tileKey(ax, az, ay))) nbrs.push([ax, az, ay]);
+          }
+          for (const [nx, nz, ny] of nbrs) {
+            const nk = tileKey(nx, nz, ny);
+            if (!rseen.has(nk)) {
+              rseen.add(nk); rq.push([nx, nz, ny]);
+              let num = cur.um;
+              sws.forEach(sw => { if (sw.x === nx && sw.z === nz && (sw.y || 0) === ny) { const hi = hids.findIndex(h => h.id === sw.target); if (hi >= 0) num |= (1 << hi); } });
+              let fx = nx, fz = nz, fy = ny;
+              for (const pt of pts) {
+                if (pt.a[0] === fx && pt.a[1] === fz && (pt.a[2] || 0) === fy) { fx = pt.b[0]; fz = pt.b[1]; fy = pt.b[2] || 0; break; }
+                if (pt.b[0] === fx && pt.b[1] === fz && (pt.b[2] || 0) === fy) { fx = pt.a[0]; fz = pt.a[1]; fy = pt.a[2] || 0; break; }
+              }
+              const sk = skey(fx, fz, fy, cur.ra, num);
+              if (!visited.has(sk)) { visited.add(sk); q.push({ x: fx, z: fz, y: fy, ra: cur.ra, um: num, moves: cur.moves + 1 }); }
+            }
+          }
+        }
+      }
+    }
+    return 6;
+  }
+
+  function generateProceduralLevel(seed) {
+    const rng = mulberry32(seed);
+    const arch = Math.floor(rng() * 5);
+    const chap = Math.floor(rng() * 4);
+    const rot90 = Math.floor(rng() * 4);
+    const flipX = rng() < 0.5;
+    const name = DAILY_NAMES[Math.floor(rng() * DAILY_NAMES.length)];
+    const perp = () => (rng() < 0.5 ? 1 : 3);
+    let base;
+    if (arch === 0) {
+      base = {
+        chap, name, par: 6,
+        hint: '두 기어 다리와 스위치를 조합해 숨겨진 다리를 올리고 계단 위 제단으로 향하세요',
+        start: [-5, 2, 0], goal: [4, 1, 2],
+        blocks: [[-5,2,0],[-4,2,0],[0,2,0],[0,1,0],[0,-1,0],[0,-2,0],[4,-2,0],[4,-1,0],[4,0,1],[4,1,2]],
+        stairs: [[4,-1,0,4,0,1],[4,0,1,4,1,2]],
+        rotators: [
+          { cx: -2, cz: 2, cy: 0, rot: perp(), cells: [[0,0],[1,0],[-1,0]] },
+          { cx: 2, cz: -2, cy: 0, rot: perp(), cells: [[0,0],[1,0],[-1,0]] }
+        ],
+        switches: [{ x: 0, z: 1, y: 0, target: 'h1' }],
+        hidden: [{ id: 'h1', cells: [[0,0,0]] }]
+      };
+    } else if (arch === 1) {
+      base = {
+        chap, name, par: 6,
+        hint: '회전 다리로 스위치를 밟아 차원문을 열고, 높은 섬의 두 번째 다리를 돌려 제단에 오르세요',
+        start: [-5, 2, 0], goal: [4, 0, 2],
+        blocks: [[-5,2,0],[-4,2,0],[0,2,0],[1,2,0],[0,-2,1],[4,-2,1],[4,-1,2],[4,0,2]],
+        stairs: [[4,-2,1,4,-1,2]],
+        rotators: [
+          { cx: -2, cz: 2, cy: 0, rot: perp(), cells: [[0,0],[1,0],[-1,0]] },
+          { cx: 2, cz: -2, cy: 1, rot: perp(), cells: [[0,0],[1,0],[-1,0]] }
+        ],
+        switches: [{ x: 1, z: 2, y: 0, target: 'h1' }],
+        hidden: [{ id: 'h1', cells: [[0,1,0]] }],
+        portals: [{ a: [0, 1, 0], b: [0, -2, 1], color: 0x06b6d4 }]
+      };
+    } else if (arch === 2) {
+      base = {
+        chap, name, par: 5,
+        hint: '회전 다리를 연결한 뒤 시점(Q/E)을 돌려 원근 착시 다리로 공중 제단에 건너가세요',
+        start: [-5, 0, 0], goal: [3, 2, 2],
+        blocks: [[-5,0,0],[-4,0,0],[0,0,0],[2,2,2],[3,2,2]],
+        rotators: [{ cx: -2, cz: 0, cy: 0, rot: perp(), cells: [[0,0],[1,0],[-1,0]] }],
+        illusions: [{ a: [0, 0, 0], b: [2, 2, 2], yaw: 0 }]
+      };
+    } else if (arch === 3) {
+      base = {
+        chap, name, par: 7,
+        hint: '청록·황금 이중 차원문과 스위치를 거쳐 회전 다리를 정렬하세요',
+        start: [-5, 2, 0], goal: [3, 4, 2],
+        blocks: [[-5,2,0],[-4,2,0],[0,2,0],[-2,-2,1],[-1,-2,1],[3,-2,1],[3,2,1],[3,3,2],[3,4,2]],
+        stairs: [[3,2,1,3,3,2]],
+        rotators: [
+          { cx: -2, cz: 2, cy: 0, rot: perp(), cells: [[0,0],[1,0],[-1,0]] },
+          { cx: 3, cz: 0, cy: 1, rot: perp(), cells: [[0,0],[0,1],[0,-1]] }
+        ],
+        switches: [{ x: -1, z: -2, y: 1, target: 'h1' }],
+        hidden: [{ id: 'h1', cells: [[0,-2,1]] }],
+        portals: [
+          { a: [0, 2, 0], b: [-2, -2, 1], color: 0x06b6d4 },
+          { a: [0, -2, 1], b: [3, -2, 1], color: 0xfacc15 }
+        ]
+      };
+    } else {
+      base = {
+        chap, name, par: 6,
+        hint: '스위치로 발판을 올리고 시점(Q/E)을 돌려 원근 착시 다리로 황금 제단에 도달하세요',
+        start: [-5, -1, 0], goal: [3, 2, 2],
+        blocks: [[-5,-1,0],[-4,-1,0],[0,-1,0],[2,2,2],[3,2,2]],
+        rotators: [{ cx: -2, cz: -1, cy: 0, rot: perp(), cells: [[0,0],[1,0],[-1,0]] }],
+        switches: [{ x: 0, z: -1, y: 0, target: 'h1' }],
+        hidden: [{ id: 'h1', cells: [[0,0,0]] }],
+        illusions: [{ a: [0, 0, 0], b: [2, 2, 2], yaw: 0 }]
+      };
+    }
+    const lv = transformGeneratedLevel(base, rot90, flipX);
+    lv.par = Math.max(3, solveLevelMovesBFS(lv));
+    return lv;
+  }
+
 
   /* ============================================================
      2. WEB AUDIO HARMONIC KALIMBA & ILLUSION CHIME SYNTH
@@ -547,7 +782,7 @@
   ============================================================ */
   const TILE_SIZE = 1.0;
   const STEP_H = 0.72; // Vertical height per y-level
-  let curLvlIdx = 0;
+  let curLvlIdx = 0, playMode = 'campaign', activeLevel = LEVELS[0], endlessSeed = DAILY_INFO.seed + 1000, endlessRound = 1;
   let moves = 0;
   let playerPos = { x: 0, z: 0, y: 0 };
   let walkQueue = [];
@@ -588,7 +823,7 @@
 
   function getWalkableMap() {
     const map = new Map();
-    const lv = LEVELS[curLvlIdx];
+    const lv = activeLevel;
     lv.blocks.forEach(([x, z, y = 0]) => map.set(tileKey(x, z, y), { x, z, y }));
     hiddenStates.forEach(hs => {
       if (hs.unlocked) hs.cells.forEach(([x, z, y = 0]) => map.set(tileKey(x, z, y), { x, z, y }));
@@ -662,7 +897,7 @@
     hiddenStates = [];
     goalOrb = null;
 
-    const lv = LEVELS[curLvlIdx];
+    const lv = activeLevel;
     const ch = CHAPTERS[lv.chap];
     const stoneTop = new THREE.MeshStandardMaterial({ map: createTileTexture(ch.stone, ch.side), roughness: 0.52 });
     const stoneSide = new THREE.MeshStandardMaterial({ color: ch.side, roughness: 0.65 });
@@ -793,7 +1028,7 @@
   }
 
   function updateIllusionIndicator(playSound = false) {
-    const lv = LEVELS[curLvlIdx];
+    const lv = activeLevel;
     const yaw = normYaw(camYawIndex);
     const active = (lv.illusions || []).some(ill => ill.yaw === yaw);
     const pill = document.getElementById('illusion-pill');
@@ -810,8 +1045,8 @@
     }
   }
 
-  function loadLevel(idx) {
-    curLvlIdx = idx;
+  function applyLoadedLevel(lv, badgeText, badgeClass, chapText) {
+    activeLevel = lv;
     moves = 0;
     cleared = false;
     walkQueue = [];
@@ -819,8 +1054,6 @@
     camYawIndex = 0;
     targetCamAngle = Math.PI / 4;
 
-    const lv = LEVELS[idx];
-    const ch = CHAPTERS[lv.chap];
     playerPos = { x: lv.start[0], z: lv.start[1], y: lv.start[2] || 0 };
     hero.position.set(playerPos.x, playerPos.y * STEP_H + 0.02, playerPos.z);
 
@@ -828,12 +1061,36 @@
     applyTheme();
     updateIllusionIndicator(false);
 
-    document.getElementById('lvl-badge').textContent = `STAGE ${idx + 1}/${LEVELS.length}`;
-    document.getElementById('chap-tag').textContent = ch.name;
+    const badgeEl = document.getElementById('lvl-badge');
+    badgeEl.className = 'lvl-badge' + (badgeClass ? ' ' + badgeClass : '');
+    badgeEl.textContent = badgeText;
+    document.getElementById('chap-tag').textContent = chapText;
     document.getElementById('lvl-name').textContent = lv.name;
     document.getElementById('moves-val').textContent = '0';
     document.getElementById('hint-bar').textContent = lv.hint;
     document.getElementById('clear-modal').classList.remove('open');
+  }
+
+  function loadLevel(idx) {
+    playMode = 'campaign';
+    curLvlIdx = idx;
+    const lv = LEVELS[idx];
+    applyLoadedLevel(lv, `STAGE ${idx + 1}/${LEVELS.length}`, '', CHAPTERS[lv.chap].name);
+  }
+
+  function loadDailyLevel() {
+    playMode = 'daily';
+    const lv = generateProceduralLevel(DAILY_INFO.seed);
+    const st = dailyProg.streak || 0;
+    applyLoadedLevel(lv, `DAILY #${DAILY_INFO.dayNum}`, 'daily', `오늘의 모뉴먼트 · 🔥 ${st}일 연속`);
+  }
+
+  function loadEndlessLevel(seedOverride) {
+    playMode = 'endless';
+    if (typeof seedOverride === 'number') endlessSeed = seedOverride;
+    else { endlessSeed = Math.floor(Date.now() % 100000000) + endlessRound * 7919; }
+    const lv = generateProceduralLevel(endlessSeed);
+    applyLoadedLevel(lv, `무한 #${endlessRound}`, 'endless', CHAPTERS[lv.chap].name);
   }
 
   function isPlayerOnRotator(rs) {
@@ -872,7 +1129,7 @@
     const startKey = tileKey(playerPos.x, playerPos.z, playerPos.y);
     if (startKey === targetKey) return [];
 
-    const lv = LEVELS[curLvlIdx];
+    const lv = activeLevel;
     const yaw = normYaw(camYawIndex);
     const activeIllusions = (lv.illusions || []).filter(ill => ill.yaw === yaw);
 
@@ -924,7 +1181,7 @@
   }
 
   function checkTileEvents() {
-    const lv = LEVELS[curLvlIdx];
+    const lv = activeLevel;
 
     switchMeshes.forEach(item => {
       const sy = item.sw.y || 0;
@@ -961,16 +1218,36 @@
       cleared = true;
       SFX.clear();
       const stars = moves <= lv.par ? 3 : (moves <= lv.par + 3 ? 2 : 1);
-      if (!progress[curLvlIdx] || stars > progress[curLvlIdx]) {
-        progress[curLvlIdx] = stars;
-        saveProgress();
-      }
       document.getElementById('clear-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-      document.getElementById('clear-title').textContent = curLvlIdx === LEVELS.length - 1
-        ? '🏛️ 12스테이지 올클리어!'
-        : `STAGE ${curLvlIdx + 1} 클리어!`;
+      if (playMode === 'daily') {
+        const prevStar = dailyProg.cleared[DAILY_INFO.key] || 0;
+        if (stars > prevStar) dailyProg.cleared[DAILY_INFO.key] = stars;
+        if (dailyProg.lastKey !== DAILY_INFO.key) {
+          const yest = new Date(Date.now() + 9 * 3600 * 1000 - 86400000);
+          const yKey = `${yest.getUTCFullYear()}-${String(yest.getUTCMonth()+1).padStart(2,'0')}-${String(yest.getUTCDate()).padStart(2,'0')}`;
+          dailyProg.streak = (dailyProg.lastKey === yKey) ? (dailyProg.streak || 0) + 1 : 1;
+          dailyProg.lastKey = DAILY_INFO.key;
+        }
+        saveDailyProg();
+        document.getElementById('chap-tag').textContent = `오늘의 모뉴먼트 · 🔥 ${dailyProg.streak}일 연속`;
+        document.getElementById('clear-title').textContent = `📅 데일리 #${DAILY_INFO.dayNum} 클리어!`;
+        document.getElementById('btn-next').textContent = '🎲 무한 랜덤 도전 →';
+      } else if (playMode === 'endless') {
+        dailyProg.endlessCount = (dailyProg.endlessCount || 0) + 1;
+        saveDailyProg();
+        document.getElementById('clear-title').textContent = `🎲 랜덤 #${endlessRound} 클리어!`;
+        document.getElementById('btn-next').textContent = '🎲 다음 랜덤 퍼즐 →';
+      } else {
+        if (!progress[curLvlIdx] || stars > progress[curLvlIdx]) {
+          progress[curLvlIdx] = stars;
+          saveProgress();
+        }
+        document.getElementById('clear-title').textContent = curLvlIdx === LEVELS.length - 1
+          ? '🏛️ 12스테이지 올클리어!'
+          : `STAGE ${curLvlIdx + 1} 클리어!`;
+        document.getElementById('btn-next').textContent = curLvlIdx === LEVELS.length - 1 ? '📅 오늘의 데일리 도전 →' : '다음 스테이지 →';
+      }
       document.getElementById('clear-sub').textContent = `${lv.name} · 총 ${moves}회 행동 (목표 ${lv.par}회)`;
-      document.getElementById('btn-next').textContent = curLvlIdx === LEVELS.length - 1 ? '처음부터 다시' : '다음 스테이지 →';
       setTimeout(() => document.getElementById('clear-modal').classList.add('open'), 520);
     }
   }
@@ -1059,7 +1336,7 @@
 
   function applyTheme() {
     const t = THEMES[themeIdx];
-    const ch = CHAPTERS[LEVELS[curLvlIdx].chap];
+    const ch = CHAPTERS[activeLevel.chap];
     document.body.classList.toggle('night', t.dark);
     document.getElementById('btn-theme').textContent = t.icon;
     const skyCol = new THREE.Color(ch.sky).multiplyScalar(t.skyMul);
@@ -1071,13 +1348,19 @@
   }
 
   function openStageModal() {
+    const dStar = dailyProg.cleared[DAILY_INFO.key] || 0;
+    document.getElementById('daily-btn-title').textContent = `📅 오늘의 데일리 #${DAILY_INFO.dayNum}`;
+    document.getElementById('daily-btn-sub').textContent = dStar > 0
+      ? `완료 ${'★'.repeat(dStar)} · 🔥 ${dailyProg.streak || 1}일 연속`
+      : `매일 자정 새 퍼즐 · 🔥 ${dailyProg.streak || 0}일`;
+    document.getElementById('endless-btn-sub').textContent = `누적 ${dailyProg.endlessCount || 0}회 클리어`;
     const grid = document.getElementById('lvl-grid');
     grid.innerHTML = '';
     LEVELS.forEach((lv, i) => {
       const btn = document.createElement('button');
       const st = progress[i] || 0;
       const isIll = (lv.illusions && lv.illusions.length > 0);
-      btn.className = 'lvl-btn' + (i === curLvlIdx ? ' active' : '') + (st > 0 ? ' cleared' : '');
+      btn.className = 'lvl-btn' + (playMode === 'campaign' && i === curLvlIdx ? ' active' : '') + (st > 0 ? ' cleared' : '');
       btn.innerHTML = `<span>${i + 1}${isIll ? '✨' : ''}</span><span class="st">${st > 0 ? '★'.repeat(st) : '·'}</span>`;
       btn.title = lv.name;
       btn.addEventListener('click', () => {
@@ -1092,15 +1375,32 @@
   document.getElementById('btn-rot-bridge').addEventListener('click', () => rotateBridge(-1));
   document.getElementById('btn-cam-l').addEventListener('click', () => rotateCamera(-1));
   document.getElementById('btn-cam-r').addEventListener('click', () => rotateCamera(1));
-  document.getElementById('btn-reset').addEventListener('click', () => loadLevel(curLvlIdx));
+  document.getElementById('btn-daily').addEventListener('click', loadDailyLevel);
+  document.getElementById('btn-modal-daily').addEventListener('click', () => { document.getElementById('stage-modal').classList.remove('open'); loadDailyLevel(); });
+  document.getElementById('btn-modal-endless').addEventListener('click', () => { document.getElementById('stage-modal').classList.remove('open'); endlessRound++; loadEndlessLevel(); });
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    if (playMode === 'daily') loadDailyLevel();
+    else if (playMode === 'endless') loadEndlessLevel(endlessSeed);
+    else loadLevel(curLvlIdx);
+  });
   document.getElementById('btn-stages').addEventListener('click', openStageModal);
   document.getElementById('btn-close-stages').addEventListener('click', () => document.getElementById('stage-modal').classList.remove('open'));
   document.getElementById('btn-theme').addEventListener('click', () => { themeIdx = (themeIdx + 1) % THEMES.length; applyTheme(); });
   document.getElementById('btn-sound').addEventListener('click', e => { e.currentTarget.textContent = SFX.toggle() ? '🔇' : '🔊'; });
-  document.getElementById('btn-next').addEventListener('click', () => loadLevel((curLvlIdx + 1) % LEVELS.length));
+  document.getElementById('btn-next').addEventListener('click', () => {
+    if (playMode === 'daily') { endlessRound++; loadEndlessLevel(); }
+    else if (playMode === 'endless') { endlessRound++; loadEndlessLevel(); }
+    else if (curLvlIdx === LEVELS.length - 1) loadDailyLevel();
+    else loadLevel(curLvlIdx + 1);
+  });
   document.getElementById('btn-share').addEventListener('click', () => {
     const totalStars = Object.values(progress).reduce((a, b) => a + b, 0);
-    const txt = `🏛️ NotOpened 3D 모뉴먼트 퍼즐 Ultimate\nSTAGE ${curLvlIdx + 1}/${LEVELS.length} 클리어! (${moves}회 행동 · 누적 ★${totalStars}/${LEVELS.length * 3})\nhttps://notopened.com`;
+    const tag = playMode === 'daily'
+      ? `DAILY #${DAILY_INFO.dayNum} 클리어! (🔥 ${dailyProg.streak || 1}일 연속)`
+      : (playMode === 'endless'
+        ? `무한 랜덤 #${endlessRound} 클리어!`
+        : `STAGE ${curLvlIdx + 1}/${LEVELS.length} 클리어! (누적 ★${totalStars}/${LEVELS.length * 3})`);
+    const txt = `🏛️ NotOpened 3D 모뉴먼트 퍼즐 Ultimate\n${tag} · ${moves}회 행동\nhttps://notopened.com`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => showToast('📋 결과를 복사했습니다!')).catch(() => fallbackCopy(txt));
     } else fallbackCopy(txt);
@@ -1213,6 +1513,9 @@
   @media (max-width: 640px) {
     #hint-bar { bottom: calc(70px + var(--no-kit-h)); white-space: normal; text-overflow: clip; line-height: 1.4; border-radius: 16px; font-size: 10.5px; padding: 6px 12px; }
     .pill { padding: 8px 11px; }
+    .hud-top:has(.lvl-badge.daily) .hud-right, .hud-top:has(.lvl-badge.endless) .hud-right { width: min-content; }
+    .hud-top:has(.lvl-badge.daily) .chap-tag, .hud-top:has(.lvl-badge.endless) .chap-tag { white-space: normal; line-height: 1.3; }
+    .hud-top:has(.lvl-badge.daily) .icon-btn, .hud-top:has(.lvl-badge.endless) .icon-btn { white-space: nowrap; }
   }
 </style>
 <div id="no-kit-bar">
@@ -1256,10 +1559,14 @@
   }
   let lang = savedLang();
 
-  const DICT = [
+    const DICT = [
     ["기어 다리를 직접 탭하거나 R로 회전시켜 길을 잇고, 타일을 눌러 황금 제단으로 이동하세요", "Tap a gear bridge or press R to rotate it and connect the path, then tap a tile to move toward the golden altar", "歯車の橋をタップするかRで回して道をつなぎ、タイルを押して金色の祭壇へ移動しましょう", "點擊齒輪橋或按 R 旋轉以連接道路，再點擊磁磚前往黃金祭壇"],
+    ["회전 다리로 스위치를 밟아 차원문을 열고, 높은 섬의 두 번째 다리를 돌려 제단에 오르세요", "Cross the rotating bridge to press the switch and open the portal, then rotate the upper bridge to the altar", "回転橋でスイッチを踏んでポータルを開き、高い島の2つ目の橋を回して祭壇へ登りましょう", "走過旋轉橋踩下開關開啟傳送門，再轉動高處第二座橋抵達祭壇"],
     ["⟲/⟳ (Q/E)로 시점을 90° 돌려 끊어진 두 탑이 착시로 맞물리는 각도를 찾으세요!", "Turn the camera 90° with ⟲/⟳ (Q/E) to find the angle where the two broken towers align!", "⟲/⟳ (Q/E)で視点を90°回転させ、途切れた2つの塔が錯視でつながる角度を探しましょう！", "用 ⟲/⟳ (Q/E) 將視角旋轉 90°，找出讓兩座斷塔以錯覺相接的角度！"],
     ["회전 다리·스위치·차원문·마지막 원근 착시 계단까지 모두 조합해 하늘 제단에 오르세요!", "Combine rotating bridges, switches, portals and the final illusion stairs to reach the sky altar!", "回転橋・スイッチ・次元門・最後の錯視階段をすべて組み合わせて天空の祭壇に上りましょう！", "結合旋轉橋、開關、傳送門與最後的錯覺階梯，登上天空祭壇！"],
+    ["회전 다리를 연결한 뒤 시점(Q/E)을 돌려 원근 착시 다리로 공중 제단에 건너가세요", "Link the rotating bridge, then rotate view (Q/E) to cross the optical illusion bridge to the sky altar", "回転橋をつないだ後、視点(Q/E)を回して錯視ブリッジで空中祭壇へ渡りましょう", "接通旋轉橋後旋轉視角(Q/E)，走過視錯覺橋抵達空中祭壇"],
+    ["스위치로 발판을 올리고 시점(Q/E)을 돌려 원근 착시 다리로 황금 제단에 도달하세요", "Press the switch to raise the pad, then rotate view (Q/E) to cross the illusion bridge to the golden altar", "スイッチで足場を上げ、視点(Q/E)を回して錯視ブリッジで黄金の祭壇へ到達しましょう", "踩下開關升起踏板，旋轉視角(Q/E)走過視錯覺橋抵達黃金祭壇"],
+    ["두 기어 다리와 스위치를 조합해 숨겨진 다리를 올리고 계단 위 제단으로 향하세요", "Combine both gear bridges and the switch to raise the hidden bridge and reach the upper altar", "2つのギア橋とスイッチを組み合わせて隠し橋を上げ、階段の上の祭壇へ向かいましょう", "結合兩座齒輪橋與開關升起隱藏石橋，走上階梯抵達祭壇"],
     ["시점을 돌려 착시 다리로 스위치 탑에 오른 뒤, 떠오른 계단으로 제단에 가세요", "Turn the camera to cross the illusion bridge to the switch tower, then take the risen stairs to the altar", "視点を回して錯視の橋からスイッチの塔へ上り、浮かび上がった階段で祭壇へ向かいましょう", "旋轉視角，經由錯覺橋登上開關塔，再沿浮起的階梯前往祭壇"],
     ["기어 다리를 돌려 서쪽 스위치 탑에 오른 뒤, 동쪽 계단으로 제단을 향하세요", "Turn the gear bridge to climb the west switch tower, then head for the altar via the east stairs", "歯車の橋を回して西のスイッチ塔に上り、東の階段から祭壇を目指しましょう", "轉動齒輪橋登上西側開關塔，再從東側階梯前往祭壇"],
     ["다리를 돌려 푸른 차원문을 타고 스위치를 누른 뒤 황금 차원문으로 도약하세요", "Turn the bridge, ride the blue portal to hit the switch, then leap through the golden portal", "橋を回して青い次元門でスイッチを押し、金色の次元門へ飛び移りましょう", "轉動橋樑，乘藍色傳送門按下開關，再躍入黃金傳送門"],
@@ -1271,6 +1578,7 @@
     ["다리를 돌려 차원문까지 이동한 뒤 북쪽 높은 제단으로 건너가세요", "Turn the bridge to reach the portal, then cross over to the high northern altar", "橋を回して次元門まで移動し、北の高い祭壇へ渡りましょう", "轉動橋樑前往傳送門，再跨越到北側高處的祭壇"],
     ["먼저 청록색 스위치를 밟아 물속에 잠긴 계단 다리를 떠올리세요", "First step on the teal switch to raise the staircase bridge from underwater", "まず青緑のスイッチを踏んで、水に沈んだ階段の橋を浮かび上がらせましょう", "先踩下青綠色開關，讓沉在水中的階梯橋浮出水面"],
     ["중앙 다리로 서쪽 스위치를 밟아 숨겨진 차원문 발판을 깨우세요", "Take the central bridge to step on the west switch and wake the hidden portal pad", "中央の橋から西のスイッチを踏んで、隠された次元門の足場を目覚めさせましょう", "走中央橋樑踩下西側開關，喚醒隱藏的傳送門踏板"],
+    ["청록·황금 이중 차원문과 스위치를 거쳐 회전 다리를 정렬하세요", "Use the cyan and gold portals with the switch, then align the rotating bridges", "シアン・黄金の二重ポータルとスイッチを経て回転橋を揃えましょう", "善用青綠與黃金雙傳送門及開關，對齊旋轉橋抵達終點"],
     ["3D 모뉴먼트 퍼즐 Ultimate — NotOpened", "3D Monument Puzzle Ultimate — NotOpened", "3D モニュメントパズル Ultimate — NotOpened", "3D 紀念碑解謎 Ultimate — NotOpened"],
     ["⚠️ 다리 위에 서 있을 때는 회전할 수 없습니다!", "⚠️ You can't rotate while standing on the bridge!", "⚠️ 橋の上に立っている間は回転できません！", "⚠️ 站在橋上時無法旋轉！"],
     ["4개 챕터 · 입체 계단 & 원근 착시 브릿지", "4 chapters · 3D stairs & optical-illusion bridges", "4チャプター · 立体階段＆錯視ブリッジ", "4 章 · 立體階梯 & 錯覺橋樑"],
@@ -1311,6 +1619,8 @@
     ["블록 재질/팔레트 전환", "Switch Block Material/Palette", "ブロック素材/パレット切替", "切換方塊材質/配色"],
     ["박스 왼쪽 회전 (Q)", "Rotate Box Left (Q)", "ボックスを左回転 (Q)", "向左旋轉盒子 (Q)"],
     ["기록이 복사되었습니다!", "Record copied!", "記録をコピーしました！", "已複製紀錄！"],
+    ["오늘의 데일리 모뉴먼트", "Today's Daily Monument", "今日のデイリーモニュメント", "今日每日紀念碑"],
+    ["오늘의 데일리 도전 →", "Play Today's Daily →", "今日のデイリーに挑戦 →", "挑戰今日每日關卡 →"],
     ["잠긴 돌계단의 스위치", "Switch of the Sunken Stairs", "沈んだ石階段のスイッチ", "沉沒石階的開關"],
     ["✨ 원근 착시의 다리", "✨ Bridge of Optical Illusion", "✨ 錯視の橋", "✨ 錯覺之橋"],
     ["회전과 차원문의 조화", "Harmony of Bridges and Portals", "回転橋と次元門の調和", "旋轉橋與傳送門的和諧"],
@@ -1331,6 +1641,10 @@
     ["모드 & 테마 선택", "Select Mode & Theme", "モード・テーマ選択", "選擇模式與主題"],
     ["즉시 재시작 (R)", "Instant Restart (R)", "即リスタート (R)", "立即重開 (R)"],
     ["복사에 실패했습니다", "Copy failed", "コピーに失敗しました", "複製失敗"],
+    ["무한 랜덤 도전 →", "Try Endless Random →", "無限ランダムに挑戦 →", "挑戰無限隨機 →"],
+    ["다음 랜덤 퍼즐 →", "Next Random Puzzle →", "次のランダムパズル →", "下一個隨機謎題 →"],
+    ["끝없는 새 스테이지", "Infinite New Stages", "無限の新ステージ", "無盡新關卡"],
+    ["매일 자정 새 퍼즐", "New Puzzle at Midnight", "毎日0時に新パズル", "每日午夜新謎題"],
     ["비취빛 이중 회랑", "Jade Twin Corridor", "翡翠の二重回廊", "翡翠雙重迴廊"],
     ["하늘궁의 쌍차원문", "Twin Portals of the Sky Palace", "天空宮の双次元門", "天空宮的雙傳送門"],
     ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
@@ -1341,9 +1655,19 @@
     ["다시 시작 (R)", "Restart (R)", "リスタート (R)", "重新開始 (R)"],
     ["사운드 켜기/끄기", "Toggle Sound", "サウンド オン/オフ", "開啟/關閉聲音"],
     ["낮/노을/밤 전환", "Switch Day/Sunset/Night", "昼/夕/夜 切替", "切換日/黃昏/夜"],
+    ["여명의 회전 회랑", "Dawn Gear Cloister", "夜明けの回転回廊", "黎明旋轉迴廊"],
+    ["바람의 착시 다리", "Wind Illusion Bridge", "風の錯視ブリッジ", "微風視錯覺橋"],
+    ["별빛 이중 차원문", "Starlight Twin Portals", "星光の二重ポータル", "星光雙重傳送門"],
+    ["고요한 하늘 계단", "Quiet Sky Stairs", "静かな天空階段", "寧靜天空階梯"],
+    ["비취빛 공중 누각", "Jade Sky Pavilion", "翡翠の空中楼閣", "翡翠空中樓閣"],
+    ["자수정 시간의 문", "Amethyst Time Gate", "アメジストの時の門", "紫水晶時光之門"],
+    ["산호빛 파도 제단", "Coral Wave Altar", "珊瑚の波の祭壇", "珊瑚波浪祭壇"],
     ["회 행동 (목표", " moves (Par", "手（目標", "步（目標"],
     ["풍경 테마 전환", "Switch Scenery Theme", "風景テーマ切替", "切換風景主題"],
     ["스테이지 초기화", "Reset Stage", "ステージ初期化", "重設關卡"],
+    ["오늘의 모뉴먼트", "Today's Monument", "今日のモニュメント", "今日紀念碑"],
+    ["무한 랜덤 퍼즐", "Endless Random", "無限ランダムパズル", "無限隨機謎題"],
+    ["황금 기어 성소", "Golden Gear Sanctum", "黄金のギア聖所", "黃金齒輪聖所"],
     ["자수정 천문대", "Amethyst Observatory", "アメジスト天文台", "紫水晶天文台"],
     ["황금빛 하늘궁", "Golden Sky Palace", "黄金の天空宮", "黃金天空宮"],
     ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
@@ -1352,6 +1676,7 @@
     ["📋 결과 복사", "📋 Copy Result", "📋 結果をコピー", "📋 複製成績"],
     ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
     ["브론즈 메달!", "Bronze Medal!", "ブロンズメダル！", "銅牌！"],
+    ["오늘의 데일리", "Today's Daily", "今日のデイリー", "今日每日關卡"],
     ["산호빛 신전", "Coral Sanctuary", "珊瑚の神殿", "珊瑚神殿"],
     ["비취빛 정원", "Jade Garden", "翡翠の庭園", "翡翠花園"],
     ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
@@ -1374,6 +1699,8 @@
     ["결과 복사", "Copy Result", "結果をコピー", "複製成績"],
     ["기록 복사", "Copy Record", "記録をコピー", "複製紀錄"],
     ["연속 출석", "Streak", "連続プレイ", "連續遊玩"],
+    ["무한 랜덤", "Endless Random", "無限ランダム", "無限隨機"],
+    ["회 클리어", " Cleared", "回クリア", "次通關"],
     ["클리어!", "Cleared!", "クリア！", "通關！"],
     ["스테이지", "Stage", "ステージ", "關卡"],
     ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
@@ -1391,6 +1718,8 @@
     ["좌회전", "Turn Left", "左折", "左轉"],
     ["미도전", "Not Played", "未挑戦", "未挑戰"],
     ["완료!", "Complete!", "完了！", "完成！"],
+    ["데일리", "Daily", "デイリー", "每日"],
+    ["클리어", "Cleared", "クリア", "通關"],
     ["누적", "Total", "累計", "累計"],
     ["행동", "Moves", "手数", "步數"],
     ["감속", "Brake", "ブレーキ", "減速"],
@@ -1406,11 +1735,15 @@
     ["목표", "Goal", "目標", "目標"],
     ["복사", "Copy", "コピー", "複製"],
     ["야간", "Night", "夜", "夜晚"],
+    ["무한", "Endless", "無限", "無限"],
+    ["랜덤", "Random", "ランダム", "隨機"],
+    ["완료", "Done", "完了", "完成"],
+    ["연속", "Streak", "連続", "連勝"],
     ["회", "", "", ""],
     ["총", "Total", "計", "總計"],
     ["낮", "Day", "昼", "白天"],
     ["일", "d", "日", "天"],
-  ];
+  ];;
   const PRE = [
     [/총 (\d+)회 행동 \(목표 (\d+)회\)/g, "Total $1 moves (par $2)", "計 $1手 (目標 $2手)", "共 $1 步 (目標 $2 步)"]
   ];

@@ -226,6 +226,23 @@
     .hide-xs { display: none; }
     #hint-bar { display: none; }
   }
+
+  .mode-banner-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .mode-card-btn {
+    border: none; border-radius: 14px; padding: 10px 8px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-family: inherit; color: #fff; font-weight: 800; font-size: 12.5px;
+    transition: transform 0.14s ease, filter 0.14s ease;
+  }
+  .mode-card-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+  .mode-card-btn .m-sub { font-size: 10.5px; font-weight: 700; opacity: 0.92; }
+  .mode-card-btn.daily { background: linear-gradient(135deg, #10b981, #0ea5e9); box-shadow: 0 6px 16px rgba(16,185,129,0.28); }
+  .mode-card-btn.endless { background: linear-gradient(135deg, #f59e0b, #ec4899); box-shadow: 0 6px 16px rgba(245,158,11,0.28); }
+  .btn-next-mode {
+    width: 100%; margin-top: 8px; border: none; border-radius: 14px; padding: 11px;
+    font-size: 13px; font-weight: 800; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, #10b981, #0ea5e9); box-shadow: 0 6px 16px rgba(16,185,129,0.26);
+  }
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -251,6 +268,7 @@
   </div>
 
   <div class="top-btns">
+    <button class="icon-btn" id="btn-daily" title="오늘의 데일리 서킷">📅<span class="hide-xs"> 데일리</span></button>
     <button class="icon-btn" id="btn-tracks">🏁<span class="hide-xs"> 서킷</span></button>
     <button class="icon-btn" id="btn-reset" title="즉시 재시작 (R)">↺</button>
     <button class="icon-btn" id="btn-time" title="낮/노을/야간">☀️</button>
@@ -293,6 +311,7 @@
       <button class="btn-primary" id="btn-again">↺ 고스트와 재도전</button>
       <button class="btn-secondary" id="btn-share">📋 기록 복사</button>
     </div>
+    <button class="btn-next-mode" id="btn-next-circuit">🎲 새 랜덤 서킷 도전 →</button>
   </div>
 </div>
 
@@ -301,6 +320,16 @@
   <div class="modal-card">
     <h2 class="modal-title" style="font-size:19px;">🏁 5대 스카이 서킷</h2>
     <p class="modal-sub">반투명 청록색 고스트 카를 추월해 골드 메달에 도전하세요!</p>
+    <div class="mode-banner-row">
+      <button class="mode-card-btn daily" id="btn-modal-daily">
+        <span id="daily-btn-title">📅 오늘의 데일리</span>
+        <span class="m-sub" id="daily-btn-sub">매일 자정 새 서킷</span>
+      </button>
+      <button class="mode-card-btn endless" id="btn-modal-endless">
+        <span>🎲 무한 랜덤 서킷</span>
+        <span class="m-sub" id="endless-btn-sub">끝없는 새 트랙</span>
+      </button>
+    </div>
     <div class="track-list" id="track-list"></div>
     <div class="btn-row"><button class="btn-secondary" id="btn-close-tracks">닫기</button></div>
   </div>
@@ -310,11 +339,69 @@
 (() => {
   'use strict';
 
-  function getKstDay() {
+  function getKstDailyInfo() {
     const kst = new Date(Date.now() + 9 * 3600 * 1000);
-    return Math.max(1, Math.floor((Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate()) - Date.UTC(2026, 0, 1)) / 86400000) + 1);
+    const y = kst.getUTCFullYear(), m = kst.getUTCMonth() + 1, d = kst.getUTCDate();
+    const key = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const dayNum = Math.max(1, Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(2026, 0, 1)) / 86400000) + 1);
+    return { key, dayNum, seed: y * 10000 + m * 100 + d };
   }
-  const DAY_NUM = getKstDay();
+  const DAILY_INFO = getKstDailyInfo();
+  const DAY_NUM = DAILY_INFO.dayNum;
+
+  function mulberry32(a) {
+    return function() {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const DAILY_CIRCUIT_NAMES = [
+    '여명의 스카이 링', '파도빛 S-웨이브', '구름 위 헤어핀', '노을빛 고속 서킷',
+    '별빛 롤러 루프', '에메랄드 드리프트', '골든 크레스트 링', '네온 터보 아레나'
+  ];
+  const DAILY_COLORS = [0xff6b6b, 0x45aaf2, 0xa55eea, 0x2eb895, 0xf6b93b, 0xf97316, 0xec4899, 0x06b6d4];
+
+  function generateCircuit(seed, idKey, titlePrefix) {
+    const rng = mulberry32(seed);
+    const rx = 50 + Math.floor(rng() * 19);       // 50..68
+    const rz = 40 + Math.floor(rng() * 15);       // 40..54
+    const waveF = 2 + Math.floor(rng() * 4);      // 2..5
+    const waveA = 7 + Math.floor(rng() * 10);     // 7..16 (safe, zero self-intersection)
+    const waveB = Math.floor(rng() * 6);          // 0..5 secondary harmonic
+    const waveF2 = waveF === 2 ? 3 : 2;
+    const phase = rng() * Math.PI * 2;
+    const elev = Number((3.0 + rng() * 5.8).toFixed(1));
+    const col = DAILY_COLORS[Math.floor(rng() * DAILY_COLORS.length)];
+    const baseName = DAILY_CIRCUIT_NAMES[Math.floor(rng() * DAILY_CIRCUIT_NAMES.length)];
+
+    const tr = {
+      id: idKey,
+      name: `${titlePrefix} · ${baseName}`,
+      desc: '절차적 생성 스카이 서킷',
+      rx, rz, waveA, waveF, waveB, waveF2, phase, elev, col,
+      gold: 28, silver: 34, aiSec: 30.5
+    };
+    // Calibrate gold/silver/aiSec from exact 3-lap arc length
+    let lapLen = 0;
+    let prevX = null, prevY = null, prevZ = null;
+    for (let i = 0; i <= 140; i++) {
+      const a = (i / 140) * Math.PI * 2;
+      const radMod = 1 + (tr.waveA / 60) * Math.sin(a * tr.waveF + tr.phase) + (tr.waveB / 90) * Math.cos(a * tr.waveF2);
+      const x = Math.cos(a) * tr.rx * radMod;
+      const z = Math.sin(a) * tr.rz * radMod;
+      const y = 4.5 + Math.sin(a * 2 + 0.5) * tr.elev;
+      if (prevX !== null) lapLen += Math.hypot(x - prevX, y - prevY, z - prevZ);
+      prevX = x; prevY = y; prevZ = z;
+    }
+    const len3 = lapLen * 3;
+    tr.gold = Math.max(20, Math.round(len3 / 44));
+    tr.silver = Math.round(tr.gold * 1.2);
+    tr.aiSec = Number((tr.gold * 1.09).toFixed(1));
+    return tr;
+  }
 
   const TRACKS = [
     { id: 0, name: '선셋 오벌 루프', desc: '초고속 뱅크 커브와 4중 부스트 직선', rx: 56, rz: 38, waveA: 8, waveF: 2, elev: 4.0, col: 0xff6b6b, gold: 24, silver: 29, aiSec: 26.5 },
@@ -334,6 +421,13 @@
   let save = { bestTimes: {}, bestSplits: {}, timeIdx: 0 };
   try { const r = localStorage.getItem(STORE); if (r) save = { ...save, ...JSON.parse(r) }; } catch (e) {}
   const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(save)); } catch (e) {} };
+  const DAILY_STORE = 'notopened_3d_racing_daily_v1';
+  let dailySave = { streak: 0, lastKey: null, bestTimes: {}, endlessCount: 0 };
+  try { const dr = localStorage.getItem(DAILY_STORE); if (dr) dailySave = { ...dailySave, ...JSON.parse(dr) }; } catch (e) {}
+  const persistDaily = () => { try { localStorage.setItem(DAILY_STORE, JSON.stringify(dailySave)); } catch (e) {} };
+  let playMode = 'classic'; // 'classic' | 'daily' | 'endless'
+  let activeTrack = TRACKS[0];
+  let endlessRound = 0, endlessSeed = DAILY_INFO.seed + 5000;
 
   /* ============================================================
      1. WEB AUDIO ENGINE HUM + RACE SFX
@@ -511,7 +605,7 @@
 
   function evalTrackPoint(tr, t) {
     const a = t * Math.PI * 2;
-    const radMod = 1 + (tr.waveA / 60) * Math.sin(a * tr.waveF);
+    const radMod = 1 + (tr.waveA / 60) * Math.sin(a * tr.waveF + (tr.phase || 0)) + ((tr.waveB || 0) / 90) * Math.cos(a * (tr.waveF2 || 2));
     const x = Math.cos(a) * tr.rx * radMod;
     const z = Math.sin(a) * tr.rz * radMod;
     const y = 4.5 + Math.sin(a * 2 + 0.5) * tr.elev;
@@ -752,9 +846,14 @@
     sparks.push({ mesh: m, vx: (Math.random() - 0.5) * 4, vy: 1.5 + Math.random() * 2.5, vz: (Math.random() - 0.5) * 4, life: 0.32 });
   }
 
-  function startTrack(idx) {
-    trackIdx = idx;
-    const tr = TRACKS[trackIdx];
+  function getBestTimeForActive() {
+    if (playMode === 'daily') return dailySave.bestTimes[DAILY_INFO.key] || null;
+    if (playMode === 'endless') return null;
+    return save.bestTimes[activeTrack.id] || null;
+  }
+
+  function startTrackObj(tr) {
+    activeTrack = tr;
     buildTrack(tr);
 
     const p0 = trackPts[0], p1 = trackPts[1];
@@ -775,10 +874,37 @@
     document.getElementById('track-name').textContent = tr.name;
     document.getElementById('lap-badge').textContent = 'LAP 1/3';
     document.getElementById('gold-target').textContent = fmtTime(tr.gold).slice(0, 5);
-    document.getElementById('best-time').textContent = save.bestTimes[tr.id] ? fmtTime(save.bestTimes[tr.id]) : '--:--.--';
+    const bt = getBestTimeForActive();
+    document.getElementById('best-time').textContent = bt ? fmtTime(bt) : '--:--.--';
     document.getElementById('split-delta').textContent = '';
     document.getElementById('timer-val').textContent = '00:00.00';
     document.getElementById('finish-modal').classList.remove('open');
+  }
+
+  function startTrack(idx) {
+    playMode = 'classic';
+    trackIdx = idx;
+    startTrackObj(TRACKS[trackIdx]);
+  }
+
+  function startDailyTrack() {
+    playMode = 'daily';
+    const tr = generateCircuit(DAILY_INFO.seed, `daily_${DAILY_INFO.key}`, `데일리 #${DAILY_INFO.dayNum}`);
+    startTrackObj(tr);
+  }
+
+  function startEndlessTrack(seedOverride) {
+    playMode = 'endless';
+    if (typeof seedOverride === 'number') endlessSeed = seedOverride;
+    else { endlessRound++; endlessSeed = Math.floor(Date.now() % 100000000) + endlessRound * 7919; }
+    const tr = generateCircuit(endlessSeed, `endless_${endlessSeed}`, `무한 #${endlessRound}`);
+    startTrackObj(tr);
+  }
+
+  function restartCurrentTrack() {
+    if (playMode === 'daily') startDailyTrack();
+    else if (playMode === 'endless') startEndlessTrack(endlessSeed);
+    else startTrack(trackIdx);
   }
 
   function showCountdown(txt) {
@@ -842,7 +968,7 @@
     else if (k === 'w' || k === 'arrowup') keys.g = true;
     else if (k === 's' || k === 'arrowdown') keys.b = true;
     else if (k === 'shift' || e.code === 'Space') { e.preventDefault(); keys.drift = true; }
-    else if (k === 'r') startTrack(trackIdx);
+    else if (k === 'r') restartCurrentTrack();
   });
   window.addEventListener('keyup', (e) => {
     const k = e.key.toLowerCase();
@@ -879,24 +1005,34 @@
     oceanMat.color.setHex(t.wat);
     if (headSpot) headSpot.intensity = t.head;
     save.timeIdx = timeIdx; persist();
-    buildTrack(TRACKS[trackIdx]);
+    buildTrack(activeTrack);
   }
 
   document.getElementById('btn-time').onclick = () => { timeIdx = (timeIdx + 1) % TIMES.length; applyTime(); };
   document.getElementById('btn-sound').onclick = () => { document.getElementById('btn-sound').textContent = Sound.toggle() ? '🔇' : '🔊'; };
-  document.getElementById('btn-reset').onclick = () => startTrack(trackIdx);
-  document.getElementById('btn-again').onclick = () => startTrack(trackIdx);
+  document.getElementById('btn-reset').onclick = () => restartCurrentTrack();
+  document.getElementById('btn-again').onclick = () => restartCurrentTrack();
   document.getElementById('btn-share').onclick = () => {
-    const tr = TRACKS[trackIdx];
+    const tr = activeTrack;
     const m = raceTime <= tr.gold ? '🥇' : (raceTime <= tr.silver ? '🥈' : '🥉');
     const txt = `🏎️ NotOpened 3D 타임어택 — ${tr.name}\n⏱️ 3랩 기록: ${fmtTime(raceTime)} ${m}\nnotopened.com`;
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast('📋 기록이 복사되었습니다!'));
   };
+  document.getElementById('btn-daily').onclick = () => startDailyTrack();
+  document.getElementById('btn-modal-daily').onclick = () => { document.getElementById('track-modal').classList.remove('open'); startDailyTrack(); };
+  document.getElementById('btn-modal-endless').onclick = () => { document.getElementById('track-modal').classList.remove('open'); startEndlessTrack(); };
+  document.getElementById('btn-next-circuit').onclick = () => startEndlessTrack();
   document.getElementById('btn-tracks').onclick = () => {
+    const dbt = dailySave.bestTimes[DAILY_INFO.key];
+    document.getElementById('daily-btn-title').textContent = `📅 오늘의 데일리 #${DAILY_INFO.dayNum}`;
+    document.getElementById('daily-btn-sub').textContent = dbt
+      ? `최고 ${fmtTime(dbt)} · 🔥 ${dailySave.streak || 1}일 연속`
+      : `매일 자정 새 서킷 · 🔥 ${dailySave.streak || 0}일`;
+    document.getElementById('endless-btn-sub').textContent = `누적 ${dailySave.endlessCount || 0}회 완주`;
     const list = document.getElementById('track-list'); list.innerHTML = '';
     TRACKS.forEach((tr) => {
       const el = document.createElement('div');
-      el.className = 'track-item' + (tr.id === trackIdx ? ' cur' : '');
+      el.className = 'track-item' + (playMode === 'classic' && tr.id === trackIdx ? ' cur' : '');
       const bt = save.bestTimes[tr.id];
       const badge = bt ? (bt <= tr.gold ? '🥇' : (bt <= tr.silver ? '🥈' : '🥉')) : '';
       el.innerHTML = `<div><div style="font-size:13px;font-weight:800;">${tr.id + 1}. ${tr.name} ${badge}</div><div style="font-size:11px;color:var(--text-sub);">${tr.desc}</div></div><div style="font-size:12px;font-weight:800;color:var(--accent-2);">${bt ? fmtTime(bt) : `🥇${tr.gold}s`}</div>`;
@@ -1002,7 +1138,7 @@
       }
 
       // Checkpoints & Laps
-      const tr = TRACKS[trackIdx];
+      const tr = activeTrack;
       const targetCp = checkpointIndices[nextCp];
       if (targetCp !== undefined && Math.abs(bestI - targetCp) <= 4) {
         const cpKey = `${tr.id}_${lap}_${nextCp}`;
@@ -1022,10 +1158,28 @@
         } else {
           phase = 'finished';
           Sound.finish();
-          const prev = save.bestTimes[tr.id];
-          const isNew = !prev || raceTime < prev;
-          if (isNew) { save.bestTimes[tr.id] = raceTime; bestGhosts[tr.id] = [...currentRunGhost]; }
-          persist();
+          let bestForSub = raceTime;
+          if (playMode === 'daily') {
+            const prev = dailySave.bestTimes[DAILY_INFO.key];
+            if (!prev || raceTime < prev) { dailySave.bestTimes[DAILY_INFO.key] = raceTime; bestGhosts[tr.id] = [...currentRunGhost]; }
+            bestForSub = dailySave.bestTimes[DAILY_INFO.key];
+            if (dailySave.lastKey !== DAILY_INFO.key) {
+              const yest = new Date(Date.now() + 9 * 3600 * 1000 - 86400000);
+              const yKey = `${yest.getUTCFullYear()}-${String(yest.getUTCMonth()+1).padStart(2,'0')}-${String(yest.getUTCDate()).padStart(2,'0')}`;
+              dailySave.streak = (dailySave.lastKey === yKey) ? (dailySave.streak || 0) + 1 : 1;
+              dailySave.lastKey = DAILY_INFO.key;
+            }
+            persistDaily();
+          } else if (playMode === 'endless') {
+            dailySave.endlessCount = (dailySave.endlessCount || 0) + 1;
+            bestGhosts[tr.id] = [...currentRunGhost];
+            persistDaily();
+          } else {
+            const prev = save.bestTimes[tr.id];
+            if (!prev || raceTime < prev) { save.bestTimes[tr.id] = raceTime; bestGhosts[tr.id] = [...currentRunGhost]; }
+            bestForSub = save.bestTimes[tr.id];
+            persist();
+          }
 
           const mp = document.getElementById('fin-medal');
           if (raceTime <= tr.gold) { mp.className = 'medal-pill'; mp.textContent = '🥇 골드 메달!'; }
@@ -1033,7 +1187,7 @@
           else { mp.className = 'medal-pill bronze'; mp.textContent = '🥉 완주 달성!'; }
 
           document.getElementById('fin-title').textContent = fmtTime(raceTime);
-          document.getElementById('fin-sub').textContent = `${tr.name} · 최고 ${fmtTime(save.bestTimes[tr.id])}`;
+          document.getElementById('fin-sub').textContent = `${tr.name} · 최고 ${fmtTime(bestForSub)}`;
           const lg = document.getElementById('fin-laps'); lg.innerHTML = '';
           lapTimes.forEach((lt, i) => {
             const d = document.createElement('div'); d.className = 'lap-box';
@@ -1181,7 +1335,7 @@
   }
   let lang = savedLang();
 
-  const DICT = [
+    const DICT = [
     ["NotOpened 3D 타임어택 레이싱 Deluxe — PolyTrack 스타일 고스트 서킷", "NotOpened 3D Time Attack Racing Deluxe — Ghost Circuits", "NotOpened 3D タイムアタックレース Deluxe — ゴーストサーキット", "NotOpened 3D 計時賽車 Deluxe — 幽靈車天空賽道"],
     ["WASD / 방향키 운전 · Shift/Space 드리프트 부스트 · R 즉시 리셋", "WASD / Arrows to drive · Shift/Space drift boost · R instant restart", "WASD / 矢印キーで運転 · Shift/Space ドリフトブースト · R 即リセット", "WASD / 方向鍵駕駛 · Shift/Space 甩尾加速 · R 立即重來"],
     ["반투명 청록색 고스트 카를 추월해 골드 메달에 도전하세요!", "Overtake the translucent teal ghost car and chase the gold medal!", "半透明のティール色ゴーストカーを追い越してゴールドメダルを目指そう！", "超越半透明藍綠色幽靈車，挑戰金牌！"],
@@ -1204,11 +1358,13 @@
     ["⚡ 드리프트 미니 터보!", "⚡ Drift mini turbo!", "⚡ ドリフトミニターボ！", "⚡ 甩尾小渦輪！"],
     ["카메라 시점 전환 (V)", "Switch Camera View (V)", "カメラ視点切替 (V)", "切換鏡頭視角 (V)"],
     ["박스 오른쪽 회전 (E)", "Rotate Box Right (E)", "ボックスを右回転 (E)", "向右旋轉盒子 (E)"],
+    ["절차적 생성 스카이 서킷", "Procedural Sky Circuit", "自動生成スカイサーキット", "程序生成天空賽道"],
     ["⚙️ 다리 회전 (R)", "⚙️ Rotate Bridge (R)", "⚙️ 橋を回転 (R)", "⚙️ 旋轉橋樑 (R)"],
     ["카메라 회전 모드 전환", "Toggle Camera Orbit Mode", "カメラ回転モード切替", "切換鏡頭旋轉模式"],
     ["블록 재질/팔레트 전환", "Switch Block Material/Palette", "ブロック素材/パレット切替", "切換方塊材質/配色"],
     ["박스 왼쪽 회전 (Q)", "Rotate Box Left (Q)", "ボックスを左回転 (Q)", "向左旋轉盒子 (Q)"],
     ["기록이 복사되었습니다!", "Record copied!", "記録をコピーしました！", "已複製紀錄！"],
+    ["새 랜덤 서킷 도전 →", "Try New Random Circuit →", "新しいランダムサーキット →", "挑戰新隨機賽道 →"],
     ["🏁 5대 스카이 서킷", "🏁 5 Sky Circuits", "🏁 5つのスカイサーキット", "🏁 5 條天空賽道"],
     ["드리프트 미니 터보!", "Drift Mini-Turbo!", "ドリフトミニターボ！", "甩尾迷你渦輪！"],
     ["현재 라운드/홀 리셋", "Reset Current Round/Hole", "現在のラウンド/ホールをリセット", "重設目前回合/球洞"],
@@ -1222,6 +1378,8 @@
     ["모드 & 테마 선택", "Select Mode & Theme", "モード・テーマ選択", "選擇模式與主題"],
     ["즉시 재시작 (R)", "Instant Restart (R)", "即リスタート (R)", "立即重開 (R)"],
     ["복사에 실패했습니다", "Copy failed", "コピーに失敗しました", "複製失敗"],
+    ["오늘의 데일리 서킷", "Today's Daily Circuit", "今日のデイリーサーキット", "今日每日賽道"],
+    ["매일 자정 새 서킷", "New Circuit at Midnight", "毎日0時に新サーキット", "每日午夜新賽道"],
     ["스카이 롤러코스터", "Sky Rollercoaster", "スカイ・ジェットコースター", "天空雲霄飛車"],
     ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
     ["5대 스카이 서킷", "5 Sky Circuits", "5大スカイサーキット", "五大天空賽道"],
@@ -1230,6 +1388,12 @@
     ["다시 시작 (R)", "Restart (R)", "リスタート (R)", "重新開始 (R)"],
     ["사운드 켜기/끄기", "Toggle Sound", "サウンド オン/オフ", "開啟/關閉聲音"],
     ["낮/노을/밤 전환", "Switch Day/Sunset/Night", "昼/夕/夜 切替", "切換日/黃昏/夜"],
+    ["여명의 스카이 링", "Dawn Sky Ring", "夜明けのスカイリング", "黎明天空環道"],
+    ["파도빛 S-웨이브", "Tidal S-Wave", "波光のSウェーブ", "波光S型浪道"],
+    ["노을빛 고속 서킷", "Sunset Speed Circuit", "夕焼け高速サーキット", "黃昏高速賽道"],
+    ["에메랄드 드리프트", "Emerald Drift", "エメラルドドリフト", "翡翠甩尾賽道"],
+    ["골든 크레스트 링", "Golden Crest Ring", "ゴールデンクレストリング", "黃金峰頂環道"],
+    ["네온 터보 아레나", "Neon Turbo Arena", "ネオンターボアリーナ", "霓虹渦輪競技場"],
     ["선셋 오벌 루프", "Sunset Oval Loop", "サンセット・オーバルループ", "日落橢圓跑道"],
     ["파스텔 S-서킷", "Pastel S-Circuit", "パステル S サーキット", "粉彩 S 賽道"],
     ["🥇 골드 메달!", "🥇 Gold Medal!", "🥇 ゴールドメダル！", "🥇 金牌！"],
@@ -1238,6 +1402,10 @@
     ["고스트와 재도전", "Race Ghost Again", "ゴーストと再戦", "再戰幽靈車"],
     ["풍경 테마 전환", "Switch Scenery Theme", "風景テーマ切替", "切換風景主題"],
     ["스테이지 초기화", "Reset Stage", "ステージ初期化", "重設關卡"],
+    ["무한 랜덤 서킷", "Endless Random Circuit", "無限ランダムサーキット", "無限隨機賽道"],
+    ["끝없는 새 트랙", "Infinite New Tracks", "無限の新トラック", "無盡新賽道"],
+    ["구름 위 헤어핀", "Cloud Hairpin", "雲上のヘアピン", "雲端髮夾彎"],
+    ["별빛 롤러 루프", "Starlight Roller Loop", "星光ローラーループ", "星光雲霄環道"],
     ["낮/노을/야간", "Day / Sunset / Night", "昼 / 夕焼け / 夜", "日間 / 黃昏 / 夜間"],
     ["네온 그랑프리", "Neon Grand Prix", "ネオングランプリ", "霓虹大獎賽"],
     ["📸 카드 저장", "📸 Save Card", "📸 カード保存", "📸 儲存卡片"],
@@ -1246,6 +1414,7 @@
     ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
     ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
     ["브론즈 메달!", "Bronze Medal!", "ブロンズメダル！", "銅牌！"],
+    ["오늘의 데일리", "Today's Daily", "今日のデイリー", "今日每日賽道"],
     ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
     ["📋 스테이지", "📋 Stages", "📋 ステージ", "📋 關卡"],
     ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
@@ -1275,6 +1444,7 @@
     ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
     ["드리프트", "Drift", "ドリフト", "甩尾"],
     ["클리어!", "Cleared!", "クリア！", "過關！"],
+    ["회 완주", " Finished", "回完走", "次完賽"],
     ["흔들기", "Shake", "シェイク", "搖晃"],
     ["캠퍼밴", "Van", "バン", "露營車"],
     ["체이스", "Chase", "チェイス", "追尾"],
@@ -1285,6 +1455,7 @@
     ["좌회전", "Turn Left", "左折", "左轉"],
     ["미도전", "Not Played", "未挑戦", "未挑戰"],
     ["완료!", "Complete!", "完了！", "完成！"],
+    ["데일리", "Daily", "デイリー", "每日"],
     ["감속", "Brake", "ブレーキ", "減速"],
     ["닫기", "Close", "閉じる", "關閉"],
     ["진화", "EVO", "進化", "進化"],
@@ -1300,9 +1471,12 @@
     ["목표", "Goal", "目標", "目標"],
     ["복사", "Copy", "コピー", "複製"],
     ["야간", "Night", "夜", "夜晚"],
+    ["누적", "Total", "累計", "累計"],
+    ["연속", "Streak", "連続", "連勝"],
+    ["무한", "Endless", "無限", "無限"],
     ["낮", "Day", "昼", "白天"],
     ["일", "d", "日", "天"],
-  ];
+  ];;
   const PRE = [
 
   ];
