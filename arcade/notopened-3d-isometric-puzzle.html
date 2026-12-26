@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>3D 모뉴먼트 퍼즐 Ultimate — NotOpened</title>
+<meta name="description" content="회전 다리, 입체 계단, 원근 착시 브릿지, 스위치와 차원문으로 구성된 무료 3D 모뉴먼트 퍼즐 12스테이지 — NotOpened" />
+<meta property="og:title" content="3D 모뉴먼트 퍼즐 Ultimate — NotOpened" />
+<meta property="og:description" content="시점을 돌려 착시 다리를 잇고 4개 챕터 12스테이지 황금 제단에 오르는 3D 건축 퍼즐" />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://notopened.com/arcade/notopened-3d-isometric-puzzle.html" />
+<meta property="og:site_name" content="NotOpened" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://notopened.com/arcade/notopened-3d-isometric-puzzle.html" />
+<meta property="og:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="3D 모뉴먼트 퍼즐 Ultimate — NotOpened" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="3D 모뉴먼트 퍼즐 Ultimate — NotOpened" />
+<meta name="twitter:description" content="시점을 돌려 착시 다리를 잇고 4개 챕터 12스테이지 황금 제단에 오르는 3D 건축 퍼즐" />
+<meta name="twitter:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta name="theme-color" content="#7c3aed" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root {
+    --bg: #f4ebe4;
+    --surface: rgba(255, 255, 255, 0.88);
+    --surface-strong: rgba(255, 255, 255, 0.96);
+    --text: #1f2937;
+    --text-sub: #64748b;
+    --accent: #7c3aed;
+    --accent-2: #ec4899;
+    --border: rgba(31, 41, 55, 0.1);
+    --shadow: 0 12px 32px rgba(25, 20, 45, 0.14);
+  }
+  body.night {
+    --bg: #0f1426;
+    --surface: rgba(20, 26, 46, 0.88);
+    --surface-strong: rgba(20, 26, 46, 0.96);
+    --text: #f1f5f9;
+    --text-sub: #94a3b8;
+    --border: rgba(255, 255, 255, 0.12);
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg); color: var(--text); touch-action: none;
+  }
+  #canvas-wrap { position: fixed; inset: 0; z-index: 1; cursor: pointer; }
+
+  /* Top HUD */
+  .hud-top {
+    position: fixed; top: 14px; left: 14px; right: 14px; z-index: 10;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    pointer-events: none;
+  }
+  .hud-left, .hud-right { display: flex; align-items: center; gap: 8px; pointer-events: auto; flex-wrap: wrap; }
+  .pill {
+    background: var(--surface); backdrop-filter: blur(14px);
+    border: 1px solid var(--border); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 10px 16px;
+  }
+  .title-row { display: flex; align-items: center; gap: 8px; }
+  .lvl-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 900; letter-spacing: 0.03em;
+  }
+  .chap-tag { font-size: 11px; font-weight: 800; color: var(--text-sub); }
+  .sub-row { font-size: 13px; font-weight: 700; margin-top: 4px; color: var(--text); }
+  .sub-row span.dim { color: var(--text-sub); font-weight: 600; font-size: 12px; }
+
+  #illusion-pill {
+    background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff;
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 900;
+    box-shadow: 0 8px 22px rgba(245, 158, 11, 0.38);
+    opacity: 0; transform: scale(0.85); transition: opacity 0.25s, transform 0.25s;
+    pointer-events: none;
+  }
+  #illusion-pill.show { opacity: 1; transform: scale(1); }
+
+  .icon-btn {
+    height: 42px; min-width: 42px; padding: 0 13px; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--surface);
+    backdrop-filter: blur(14px); color: var(--text); font-weight: 800; font-size: 14px;
+    cursor: pointer; box-shadow: var(--shadow); text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    transition: transform 0.12s;
+  }
+  .icon-btn:active { transform: scale(0.93); }
+
+  /* Bottom Controls */
+  .hud-bottom {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10;
+    display: flex; align-items: center; gap: 9px; max-width: calc(100vw - 20px);
+  }
+  .rot-bridge-btn {
+    height: 48px; padding: 0 22px; border-radius: 16px; border: none;
+    background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff;
+    font-weight: 900; font-size: 14px; cursor: pointer;
+    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.36);
+    white-space: nowrap; transition: transform 0.12s, opacity 0.2s;
+  }
+  .rot-bridge-btn:active { transform: scale(0.95); }
+  .rot-bridge-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  #hint-bar {
+    position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); z-index: 9;
+    background: var(--surface); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 6px 15px; font-size: 12px; font-weight: 700; color: var(--text-sub);
+    pointer-events: none; max-width: calc(100vw - 24px); text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  #toast {
+    position: fixed; top: 82px; left: 50%; transform: translateX(-50%) translateY(-10px);
+    z-index: 25; background: rgba(20, 22, 36, 0.92); color: #fff;
+    padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    opacity: 0; pointer-events: none; transition: opacity 0.22s, transform 0.22s;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); white-space: nowrap;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 30;
+    background: rgba(12, 14, 28, 0.56); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 420px; background: var(--surface-strong);
+    border: 1px solid var(--border); border-radius: 26px; padding: 26px 24px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36); text-align: center;
+  }
+  .stars-big { font-size: 30px; letter-spacing: 6px; margin-bottom: 6px; }
+  .modal-title { font-size: 26px; font-weight: 900; margin: 4px 0 6px; letter-spacing: -0.02em; }
+  .btn-row { display: flex; gap: 10px; margin-top: 18px; }
+  .btn-primary, .btn-secondary {
+    flex: 1; height: 46px; border-radius: 14px; font-weight: 800; font-size: 14px; cursor: pointer; border: none;
+  }
+  .btn-primary { background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff; }
+  .btn-secondary { background: rgba(128, 128, 128, 0.14); color: var(--text); }
+
+  .lvl-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px;
+  }
+  .lvl-btn {
+    border: 1px solid var(--border); background: rgba(128, 128, 128, 0.08);
+    color: var(--text); border-radius: 14px; padding: 10px 6px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-weight: 800; font-size: 14px; transition: transform 0.12s;
+  }
+  .lvl-btn:active { transform: scale(0.94); }
+  .lvl-btn.active { border-color: var(--accent); background: rgba(124, 58, 237, 0.16); }
+  .lvl-btn.cleared { border-color: #22c55e; }
+  .lvl-btn .st { font-size: 11px; color: #f59e0b; letter-spacing: 1px; min-height: 14px; }
+
+  @media (max-width: 640px) {
+    .rot-bridge-btn { padding: 0 16px; font-size: 13px; }
+    .pill { padding: 8px 12px; }
+    #hint-bar { font-size: 11px; bottom: 70px; }
+  }
+</style>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div id="canvas-wrap"></div>
+
+<div class="hud-top">
+  <div class="hud-left">
+    <div class="pill">
+      <div class="title-row">
+        <span class="lvl-badge" id="lvl-badge">STAGE 1/12</span>
+        <span class="chap-tag" id="chap-tag">Ch.1 산호빛 신전</span>
+      </div>
+      <div class="sub-row">
+        <span id="lvl-name">첫 번째 회전 다리</span>
+        <span class="dim"> · 행동 <strong id="moves-val">0</strong>회</span>
+      </div>
+    </div>
+    <div id="illusion-pill">✨ 원근 착시 연결됨!</div>
+  </div>
+  <div class="hud-right">
+    <button class="icon-btn" id="btn-stages">📋 스테이지</button>
+    <button class="icon-btn" id="btn-theme" title="낮/노을/밤 전환">☀️</button>
+    <button class="icon-btn" id="btn-sound" title="사운드 켜기/끄기">🔊</button>
+  </div>
+</div>
+
+<div id="hint-bar">기어 다리를 직접 탭하거나 R로 회전시켜 길을 잇고, 타일을 눌러 황금 제단으로 이동하세요</div>
+<div id="toast"></div>
+
+<div class="hud-bottom">
+  <button class="icon-btn" id="btn-cam-l" title="시점 90° 왼쪽 회전 (Q)">⟲</button>
+  <button class="rot-bridge-btn" id="btn-rot-bridge">⚙️ 다리 회전 (R)</button>
+  <button class="icon-btn" id="btn-cam-r" title="시점 90° 오른쪽 회전 (E)">⟳</button>
+  <button class="icon-btn" id="btn-reset" title="스테이지 초기화">↺</button>
+</div>
+
+<!-- Clear Modal -->
+<div class="modal-backdrop" id="clear-modal">
+  <div class="modal-card">
+    <div class="stars-big" id="clear-stars">★★★</div>
+    <h2 class="modal-title" id="clear-title">제단에 도달했습니다!</h2>
+    <p id="clear-sub" style="margin:0;font-size:13px;color:var(--text-sub);font-weight:600;"></p>
+    <div class="btn-row">
+      <button class="btn-primary" id="btn-next">다음 스테이지 →</button>
+      <button class="btn-secondary" id="btn-share">📋 복사</button>
+    </div>
+  </div>
+</div>
+
+<!-- Stage Selector Modal -->
+<div class="modal-backdrop" id="stage-modal">
+  <div class="modal-card">
+    <h2 class="modal-title" style="font-size:21px;">🏛️ 모뉴먼트 12 스테이지</h2>
+    <p style="margin:0;font-size:12px;color:var(--text-sub);font-weight:600;">4개 챕터 · 입체 계단 & 원근 착시 브릿지</p>
+    <div class="lvl-grid" id="lvl-grid"></div>
+    <div class="btn-row"><button class="btn-secondary" id="btn-close-stages">닫기</button></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================
+     1. 4 ARCHITECTURAL CHAPTERS & 12 VERIFIED 3D + ILLUSION LEVELS
+     Each block is [x, z] (y=0) or [x, z, y].
+     Optical illusion bridges connect a=[x,z,y] <-> b=[x,z,y]
+     ONLY when camera yawIdx matches `yaw` (0..3), where orthographic
+     projection aligns the two distant heights pixel-perfectly!
+  ============================================================ */
+  const CHAPTERS = [
+    { name: 'Ch.1 산호빛 신전', sky: 0xf7e6dc, water: 0x6ec6ca, stone: 0xfef5ed, side: 0xe6a89c, bridge: 0x8b5cf6, accent: 0xf59e0b },
+    { name: 'Ch.2 비취빛 정원', sky: 0xdff2ec, water: 0x38a3a5, stone: 0xf3faf7, side: 0x80c7b4, bridge: 0x0ea5e9, accent: 0xf97316 },
+    { name: 'Ch.3 자수정 천문대', sky: 0xe5dff5, water: 0x5c6bc0, stone: 0xf5f2fc, side: 0xa78bfa, bridge: 0xec4899, accent: 0xfacc15 },
+    { name: 'Ch.4 황금빛 하늘궁', sky: 0xfbf2d8, water: 0x4ea8de, stone: 0xfffdf5, side: 0xe9c46a, bridge: 0x6366f1, accent: 0xef4444 }
+  ];
+
+  // Camera view ray offsets per yawIdx (true isometric elevation):
+  // yaw 0 (+X, +Y, +Z) -> (+k, +k, +k) aligns!
+  // yaw 1 (-X, +Y, +Z) -> (-k, +k, +k) aligns!
+  // yaw 2 (-X, +Y, -Z) -> (-k, +k, -k) aligns!
+  // yaw 3 (+X, +Y, -Z) -> (+k, +k, -k) aligns!
+  const LEVELS = [
+    {
+      chap: 0, name: '첫 번째 회전 다리', par: 3,
+      hint: '보라색 다리를 90° 회전시켜 두 섬을 이은 뒤 황금 제단을 탭하세요',
+      start: [-3, 0, 0], goal: [3, 0, 0],
+      blocks: [[-3,0,0],[-2,0,0],[2,0,0],[3,0,0]],
+      rotators: [{ cx: 0, cz: 0, cy: 0, rot: 1, cells: [[0,0],[1,0],[-1,0]] }]
+    },
+    {
+      chap: 0, name: '기억의 기역자 다리', par: 4,
+      hint: 'L자 다리를 돌려 남쪽 섬에서 동쪽 제단으로 이어지는 길을 만드세요',
+      start: [0, 3, 0], goal: [3, 0, 1],
+      blocks: [[0,3,0],[0,2,0],[2,0,0],[3,0,1]],
+      stairs: [[2,0,0,3,0,1]],
+      rotators: [{ cx: 0, cz: 0, cy: 0, rot: 0, cells: [[0,0],[1,0],[0,-1]] }]
+    },
+    {
+      chap: 0, name: '잠긴 돌계단의 스위치', par: 4,
+      hint: '먼저 청록색 스위치를 밟아 물속에 잠긴 계단 다리를 떠올리세요',
+      start: [-3, 0, 0], goal: [3, 0, 2],
+      blocks: [[-3,0,0],[-2,0,0],[-2,-1,0],[-2,-2,1],[-1,-2,1],[2,0,1],[3,0,2]],
+      switches: [{ x: -1, z: -2, y: 1, target: 0 }],
+      hiddenBlocks: [{ id: 0, cells: [[-1,0,0],[0,0,0],[1,0,1]] }],
+      rotators: []
+    },
+    {
+      chap: 1, name: '비취빛 이중 회랑', par: 5,
+      hint: '가운데 섬에 올라탄 뒤 두 번째 회전 다리를 돌려 높은 제단에 오르세요',
+      start: [-4, 0, 0], goal: [4, 0, 1],
+      blocks: [[-4,0,0],[0,0,0],[4,0,1]],
+      rotators: [
+        { cx: -2, cz: 0, cy: 0, rot: 1, cells: [[0,0],[-1,0],[1,0]] },
+        { cx: 2, cz: 0, cy: 0, rot: 1, cells: [[0,0],[-1,0],[1,0]] }
+      ]
+    },
+    {
+      chap: 1, name: '✨ 원근 착시의 다리', par: 3,
+      hint: '⟲/⟳ (Q/E)로 시점을 90° 돌려 끊어진 두 탑이 착시로 맞물리는 각도를 찾으세요!',
+      start: [-3, 1, 0], goal: [1, -3, 2],
+      // At yaw=1 (-X,+Y,+Z), (-1,1,0) aligns visually with (-1-2, 1+2, 0+2)...
+      // Let's align (-1, 0, 0) [x=-1, z=0, y=0] and (1, -2, 2) [x=1, z=-2, y=2]:
+      // delta = (+2, -2, +2) -> along yaw=3 (+X, +Y, -Z)!
+      blocks: [[-3,1,0],[-2,1,0],[-1,1,0],[-1,0,0], [1,-2,2],[1,-3,2]],
+      illusions: [{ a: [-1, 0, 0], b: [1, -2, 2], yaw: 3 }],
+      rotators: []
+    },
+    {
+      chap: 1, name: '회전과 차원문의 조화', par: 6,
+      hint: '다리를 돌려 차원문까지 이동한 뒤 북쪽 높은 제단으로 건너가세요',
+      start: [-3, 2, 0], goal: [3, -2, 2],
+      blocks: [[-3,2,0],[-2,2,0],[2,2,0],[-2,-2,1],[2,-2,1],[3,-2,2]],
+      portals: [{ a: [2, 2, 0], b: [-2, -2, 1], col: 0x06b6d4 }],
+      rotators: [
+        { cx: 0, cz: 2, cy: 0, rot: 1, cells: [[0,0],[-1,0],[1,0]] },
+        { cx: 0, cz: -2, cy: 1, rot: 1, cells: [[0,0],[-1,0],[1,0]] }
+      ]
+    },
+    {
+      chap: 2, name: '✨ 착시와 스위치의 천문대', par: 6,
+      hint: '시점을 돌려 착시 다리로 스위치 탑에 오른 뒤, 떠오른 계단으로 제단에 가세요',
+      start: [-3, 1, 0], goal: [3, 1, 2],
+      // (-1, 1, 0) -> (-3, -1, 2): delta x=-2, z=-2, y=+2 => yaw=2 (-X, +Y, -Z)!
+      blocks: [[-3,1,0],[-2,1,0],[-1,1,0], [-3,-1,2],[-2,-1,2], [2,1,1],[3,1,2]],
+      illusions: [{ a: [-1, 1, 0], b: [-3, -1, 2], yaw: 2 }],
+      switches: [{ x: -2, z: -1, y: 2, target: 0 }],
+      hiddenBlocks: [{ id: 0, cells: [[0,1,0],[1,1,1]] }],
+      rotators: []
+    },
+    {
+      chap: 2, name: '별빛의 계단과 십자 교차로', par: 6,
+      hint: '중앙 다리로 서쪽 스위치를 밟아 숨겨진 차원문 발판을 깨우세요',
+      start: [0, 3, 0], goal: [3, -3, 2],
+      blocks: [[0,3,0],[-2,0,0],[-3,0,1],[2,0,0],[1,-3,1],[2,-3,2],[3,-3,2]],
+      switches: [{ x: -3, z: 0, y: 1, target: 0 }],
+      hiddenBlocks: [{ id: 0, cells: [[2,-1,0]] }],
+      portals: [{ a: [2, -1, 0], b: [1, -3, 1], col: 0xa855f7 }],
+      rotators: [{ cx: 0, cz: 1, cy: 0, rot: 0, cells: [[0,0],[0,1],[0,-1],[-1,-1],[1,-1]] }]
+    },
+    {
+      chap: 2, name: '쌍둥이 기어의 고공 춤', par: 7,
+      hint: '기어 다리를 돌려 서쪽 스위치 탑에 오른 뒤, 동쪽 계단으로 제단을 향하세요',
+      start: [0, 3, 0], goal: [3, -2, 2],
+      blocks: [[0,3,0],[0,2,0],[-3,0,1],[-2,0,0],[0,-2,0],[3,-2,2]],
+      switches: [{ x: -3, z: 0, y: 1, target: 0 }],
+      hiddenBlocks: [{ id: 0, cells: [[1,-2,1],[2,-2,1]] }],
+      rotators: [{ cx: 0, cz: 0, cy: 0, rot: 1, cells: [[0,0],[0,1],[-1,0],[0,-1]] }]
+    },
+    {
+      chap: 3, name: '하늘궁의 쌍차원문', par: 6,
+      hint: '다리를 돌려 푸른 차원문을 타고 스위치를 누른 뒤 황금 차원문으로 도약하세요',
+      start: [-3, 3, 0], goal: [3, -3, 2],
+      blocks: [[-3,3,0],[-2,3,0],[2,3,0],[3,3,0],[-3,-1,1],[-2,-1,1],[-3,-2,1],[0,-3,1],[2,-3,2],[3,-3,2]],
+      switches: [{ x: -3, z: -1, y: 1, target: 0 }],
+      hiddenBlocks: [{ id: 0, cells: [[1,-3,1]] }],
+      portals: [
+        { a: [3, 3, 0], b: [-2, -1, 1], col: 0x06b6d4 },
+        { a: [-3, -2, 1], b: [0, -3, 1], col: 0xf59e0b }
+      ],
+      rotators: [{ cx: 0, cz: 3, cy: 0, rot: 1, cells: [[0,0],[-1,0],[1,0]] }]
+    },
+    {
+      chap: 3, name: '✨ 이중 착시의 하늘 계단', par: 5,
+      hint: '시점을 두 번 바꿔(⟲/⟳) 두 개의 원근 착시 다리를 차례로 건너세요!',
+      start: [-3, 2, 0], goal: [2, -2, 3],
+      // Illusion 1 (yaw=1: -X,+Y,+Z): (-1,2,0) -> (-3,4,2)? Keep inside view:
+      // Let's use Illusion 1 (yaw=3: +X,+Y,-Z): (-1, 2, 0) -> (0, 1, 1) [delta +1, -1, +1] -> wait distance 2 looks more dramatic!
+      // (-2, 2, 0) -> (0, 0, 2) [delta +2, -2, +2 => yaw=3]
+      // Illusion 2 (yaw=0: +X,+Y,+Z): (0, -1, 2) -> (1, 0, 3)? Better: (0, -2, 2) -> (1, -1, 3)? Let's use (0,-1,2) -> (2,-3,2)? No, delta for yaw=0 is (+k, +k, +k)!
+      // From (0, -1, 2) + (+1, +1, +1) -> (1, 0, 3) or from (0, -2, 1) -> (2, 0, 3)!
+      // Let's make it super clean & spacious:
+      // Tower A (y=0): [-3,2,0], [-2,2,0]
+      // Illusion 1 (yaw=3, delta +2,-2,+2): [-2,2,0] <-> [0,0,2]
+      // Tower B (y=2 -> y=1 step): [0,0,2], [0,-1,2], [0,-2,1]
+      // Illusion 2 (yaw=0, delta +2,+2,+2): [0,-2,1] <-> [2,0,3] -> [2,-1,3] -> [2,-2,3]
+      blocks: [[-3,2,0],[-2,2,0], [0,0,2],[0,-1,2],[0,-2,1], [2,0,3],[2,-1,3],[2,-2,3]],
+      illusions: [
+        { a: [-2, 2, 0], b: [0, 0, 2], yaw: 3 },
+        { a: [0, -2, 1], b: [2, 0, 3], yaw: 0 }
+      ],
+      rotators: []
+    },
+    {
+      chap: 3, name: '✨ 그랜드 모뉴먼트 피날레', par: 9,
+      hint: '회전 다리·스위치·차원문·마지막 원근 착시 계단까지 모두 조합해 하늘 제단에 오르세요!',
+      start: [-4, 3, 0], goal: [3, -1, 3],
+      // Path: [-4,3,0] -> rot1(-1,3,0) -> [0,3,0] -> rot2(1,3,0) -> [3,3,0](sw0)
+      // sw0 raises [0,2,0] -> portal A([0,2,0] -> [-2,-1,1]) -> [-3,-1,1](sw1) -> [-2,-2,1] -> portal B([-2,-2,1] -> [0,-3,1])
+      // sw1 raises [1,-3,1] -> Illusion(yaw=0, delta +2,+2,+2): [1,-3,1] <-> [3,-1,3] GOAL!
+      blocks: [[-4,3,0],[-3,3,0],[0,3,0],[3,3,0],[-3,-1,1],[-2,-1,1],[-2,-2,1],[0,-3,1],[3,-1,3]],
+      switches: [
+        { x: 3, z: 3, y: 0, target: 0 },
+        { x: -3, z: -1, y: 1, target: 1 }
+      ],
+      hiddenBlocks: [
+        { id: 0, cells: [[0,2,0]] },
+        { id: 1, cells: [[1,-3,1]] }
+      ],
+      portals: [
+        { a: [0, 2, 0], b: [-2, -1, 1], col: 0x06b6d4 },
+        { a: [-2, -2, 1], b: [0, -3, 1], col: 0xf59e0b }
+      ],
+      illusions: [{ a: [1, -3, 1], b: [3, -1, 3], yaw: 0 }],
+      rotators: [
+        { cx: -1, cz: 3, cy: 0, rot: 1, cells: [[0,0],[-1,0],[1,0]] },
+        { cx: 1, cz: 3, cy: 0, rot: 1, cells: [[0,0],[-1,0],[1,0]] }
+      ]
+    }
+  ];
+
+  const STORAGE_KEY = 'notopened_3d_monument_deluxe_v1';
+  let progress = {};
+  try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (e) {}
+  function saveProgress() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {} }
+
+  /* ============================================================
+     2. WEB AUDIO HARMONIC KALIMBA & ILLUSION CHIME SYNTH
+  ============================================================ */
+  const SFX = (() => {
+    let ctx = null, muted = false;
+    const PENTA = [392.00, 440.00, 493.88, 587.33, 659.25, 783.99, 880.00];
+    let stepIdx = 0;
+    function ensure() {
+      if (muted) return null;
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+    function chime(freq, dur = 0.28, vol = 0.12, delay = 0, type = 'sine') {
+      const c = ensure(); if (!c) return;
+      const t = c.currentTime + delay;
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+    return {
+      toggle: () => { muted = !muted; return muted; },
+      step: () => { chime(PENTA[stepIdx++ % PENTA.length], 0.16, 0.08); },
+      rotate: () => { chime(261.63, 0.16, 0.1, 0, 'triangle'); chime(392.00, 0.24, 0.11, 0.06, 'sine'); },
+      illusion: () => { chime(587.33, 0.34, 0.12); chime(880.00, 0.42, 0.12, 0.08); chime(1174.66, 0.48, 0.1, 0.16); },
+      sw: () => { chime(523.25, 0.26, 0.13); chime(659.25, 0.32, 0.13, 0.08); chime(783.99, 0.36, 0.12, 0.16); },
+      portal: () => { chime(440, 0.22, 0.11); chime(880, 0.34, 0.11, 0.07); },
+      denied: () => { chime(185, 0.12, 0.08, 0, 'triangle'); },
+      clear: () => [523.25, 659.25, 783.99, 987.77, 1174.66].forEach((f, i) => chime(f, 0.48, 0.14, i * 0.095))
+    };
+  })();
+
+  /* ============================================================
+     3. PROCEDURAL ARCHITECTURAL TILE TEXTURE
+  ============================================================ */
+  function createTileTexture(topHex, accentHex) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = '#' + topHex.toString(16).padStart(6, '0');
+    g.fillRect(0, 0, 256, 256);
+
+    g.strokeStyle = 'rgba(0, 0, 0, 0.09)'; g.lineWidth = 8;
+    g.strokeRect(10, 10, 236, 236);
+
+    g.strokeStyle = '#' + accentHex.toString(16).padStart(6, '0');
+    g.globalAlpha = 0.22; g.lineWidth = 4;
+    g.strokeRect(24, 24, 208, 208);
+
+    g.beginPath();
+    g.moveTo(128, 84); g.lineTo(172, 128); g.lineTo(128, 172); g.lineTo(84, 128);
+    g.closePath(); g.stroke();
+
+    const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+  }
+
+  /* ============================================================
+     4. TRUE ISOMETRIC ORTHOGRAPHIC SCENE
+     True isometric angle: elevation = atan(1/sqrt(2)) => y_cam = dist / sqrt(2)
+     so (+k, +k, +k) aligns pixel-perfectly at 45°!
+  ============================================================ */
+  const wrap = document.getElementById('canvas-wrap');
+  const scene = new THREE.Scene();
+  const FRUSTUM = 13.0;
+  const aspect = window.innerWidth / window.innerHeight;
+  const camera = new THREE.OrthographicCamera(
+    -FRUSTUM * aspect / 2, FRUSTUM * aspect / 2,
+    FRUSTUM / 2, -FRUSTUM / 2, 0.1, 140
+  );
+
+  const renderer = new THREE.WebGLRenderer({ preserveDrawingBuffer: true,  antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  wrap.appendChild(renderer.domElement);
+
+  const hemiLight = new THREE.HemisphereLight(0xfff7ed, 0x9b8bb4, 0.78);
+  scene.add(hemiLight);
+  const sunLight = new THREE.DirectionalLight(0xfff4e0, 0.85);
+  sunLight.position.set(14, 24, 10);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.set(1024, 1024);
+  sunLight.shadow.camera.left = -15; sunLight.shadow.camera.right = 15;
+  sunLight.shadow.camera.top = 15; sunLight.shadow.camera.bottom = -15;
+  scene.add(sunLight);
+
+  const waterMat = new THREE.MeshStandardMaterial({
+    color: 0x6ec6ca, roughness: 0.22, metalness: 0.18, transparent: true, opacity: 0.88
+  });
+  const waterMesh = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), waterMat);
+  waterMesh.rotation.x = -Math.PI / 2;
+  waterMesh.position.y = -2.85;
+  waterMesh.receiveShadow = true;
+  scene.add(waterMesh);
+
+  const motes = [];
+  const moteGeo = new THREE.SphereGeometry(0.06, 6, 6);
+  const moteMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.65 });
+  for (let i = 0; i < 28; i++) {
+    const m = new THREE.Mesh(moteGeo, moteMat);
+    m.position.set((Math.random() - 0.5) * 16, Math.random() * 5 - 1, (Math.random() - 0.5) * 16);
+    m.userData = { baseY: m.position.y, phase: Math.random() * Math.PI * 2 };
+    scene.add(m);
+    motes.push(m);
+  }
+
+  const levelGroup = new THREE.Group();
+  scene.add(levelGroup);
+
+  const hoverRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.32, 0.44, 28),
+    new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.85, side: THREE.DoubleSide })
+  );
+  hoverRing.rotation.x = -Math.PI / 2;
+  hoverRing.visible = false;
+  scene.add(hoverRing);
+
+  /* ============================================================
+     5. SCULPTED PILGRIM HERO
+  ============================================================ */
+  const hero = new THREE.Group();
+  const cloakMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35 });
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.3, metalness: 0.25 });
+  const heroBody = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.72, 16), cloakMat);
+  heroBody.position.y = 0.36; heroBody.castShadow = true; hero.add(heroBody);
+  const heroHead = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 14), new THREE.MeshStandardMaterial({ color: 0x262635, roughness: 0.4 }));
+  heroHead.position.y = 0.78; hero.add(heroHead);
+  const heroHat = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.48, 16), cloakMat);
+  heroHat.position.y = 1.06; heroHat.castShadow = true; hero.add(heroHat);
+  const heroHalo = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.025, 8, 24), trimMat);
+  heroHalo.rotation.x = Math.PI / 2; heroHalo.position.y = 1.38; hero.add(heroHalo);
+  scene.add(hero);
+
+  /* ============================================================
+     6. LEVEL STATE, 3D ELEVATION, STAIRS & ILLUSION ENGINE
+  ============================================================ */
+  const TILE_SIZE = 1.0;
+  const STEP_H = 0.72; // Vertical height per y-level
+  let curLvlIdx = 0;
+  let moves = 0;
+  let playerPos = { x: 0, z: 0, y: 0 };
+  let walkQueue = [];
+  let walkProgress = 0;
+  let walkFrom = null, walkTo = null;
+  let rotStates = [];
+  let hiddenStates = [];
+  let clickableMeshes = [];
+  let switchMeshes = [];
+  let portalRings = [];
+  let illusionBeacons = [];
+  let goalOrb = null;
+  let cleared = false;
+
+  let camYawIndex = 0;
+  let camAngle = Math.PI / 4;
+  let targetCamAngle = Math.PI / 4;
+
+  const THEMES = [
+    { id: 'day',    icon: '☀️', dark: false, skyMul: 1.0,  hemi: 0.80, sun: 0.88 },
+    { id: 'sunset', icon: '🌅', dark: false, skyMul: 0.88, hemi: 0.68, sun: 0.78 },
+    { id: 'night',  icon: '🌙', dark: true,  skyMul: 0.16, hemi: 0.45, sun: 0.55 }
+  ];
+  let themeIdx = 0;
+
+  function normYaw(idx) { return ((idx % 4) + 4) % 4; }
+
+  function rotOffset(ox, oz, rotSteps) {
+    const r = ((rotSteps % 4) + 4) % 4;
+    if (r === 0) return [ox, oz];
+    if (r === 1) return [-oz, ox];
+    if (r === 2) return [-ox, -oz];
+    return [oz, -ox];
+  }
+
+  function tileKey(x, z, y) { return `${x},${z},${y}`; }
+
+  function getWalkableMap() {
+    const map = new Map();
+    const lv = LEVELS[curLvlIdx];
+    lv.blocks.forEach(([x, z, y = 0]) => map.set(tileKey(x, z, y), { x, z, y }));
+    hiddenStates.forEach(hs => {
+      if (hs.unlocked) hs.cells.forEach(([x, z, y = 0]) => map.set(tileKey(x, z, y), { x, z, y }));
+    });
+    rotStates.forEach(rs => {
+      const cy = rs.def.cy || 0;
+      rs.def.cells.forEach(([ox, oz]) => {
+        const [rx, rz] = rotOffset(ox, oz, rs.rot);
+        const gx = rs.def.cx + rx, gz = rs.def.cz + rz;
+        map.set(tileKey(gx, gz, cy), { x: gx, z: gz, y: cy });
+      });
+    });
+    return map;
+  }
+
+  function addBlockMesh(parent, x, z, y, topMat, sideMat, height = 0.52, userData = {}, addPillar = false) {
+    const g = new THREE.Group();
+    const wy = y * STEP_H;
+    g.position.set(x * TILE_SIZE, wy, z * TILE_SIZE);
+
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(0.96, height, 0.96),
+      [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
+    );
+    mesh.position.y = -height / 2;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.userData = userData;
+    g.add(mesh);
+    clickableMeshes.push(mesh);
+
+    if (addPillar || y > 0) {
+      const pilH = wy + 3.0;
+      const pil = new THREE.Mesh(new THREE.BoxGeometry(0.62, pilH, 0.62), sideMat);
+      pil.position.y = -height - pilH / 2 + 0.1;
+      pil.receiveShadow = true;
+      g.add(pil);
+    }
+    parent.add(g);
+    return g;
+  }
+
+  function addStairSteps(parent, a, b, sideMat) {
+    // Draw 3 carved intermediate stone steps between adjacent height-differing tiles a and b
+    const lo = a[2] < b[2] ? a : b;
+    const hi = a[2] < b[2] ? b : a;
+    const dx = hi[0] - lo[0], dz = hi[1] - lo[1];
+    for (let s = 1; s <= 3; s++) {
+      const frac = s / 4;
+      const step = new THREE.Mesh(
+        new THREE.BoxGeometry(dx !== 0 ? 0.28 : 0.78, 0.22, dz !== 0 ? 0.28 : 0.78),
+        sideMat
+      );
+      step.position.set(
+        (lo[0] + dx * (0.28 + frac * 0.44)) * TILE_SIZE,
+        (lo[2] + frac) * STEP_H - 0.1,
+        (lo[1] + dz * (0.28 + frac * 0.44)) * TILE_SIZE
+      );
+      step.castShadow = true; step.receiveShadow = true;
+      parent.add(step);
+    }
+  }
+
+  function buildLevelScene() {
+    while (levelGroup.children.length) levelGroup.remove(levelGroup.children[0]);
+    clickableMeshes = [];
+    switchMeshes = [];
+    portalRings = [];
+    illusionBeacons = [];
+    rotStates = [];
+    hiddenStates = [];
+    goalOrb = null;
+
+    const lv = LEVELS[curLvlIdx];
+    const ch = CHAPTERS[lv.chap];
+    const stoneTop = new THREE.MeshStandardMaterial({ map: createTileTexture(ch.stone, ch.side), roughness: 0.52 });
+    const stoneSide = new THREE.MeshStandardMaterial({ color: ch.side, roughness: 0.65 });
+    const bridgeTop = new THREE.MeshStandardMaterial({ map: createTileTexture(0xf3ecff, ch.bridge), roughness: 0.4 });
+    const bridgeSide = new THREE.MeshStandardMaterial({ color: ch.bridge, roughness: 0.45 });
+    const hiddenTop = new THREE.MeshStandardMaterial({ map: createTileTexture(0xd1fae5, 0x10b981), roughness: 0.45 });
+    const hiddenSide = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.55 });
+
+    // Static blocks
+    lv.blocks.forEach(([x, z, y = 0], idx) => {
+      const isGoal = x === lv.goal[0] && z === lv.goal[1] && y === (lv.goal[2] || 0);
+      const isStart = x === lv.start[0] && z === lv.start[1] && y === (lv.start[2] || 0);
+      addBlockMesh(levelGroup, x, z, y, stoneTop, stoneSide, 0.52, { type: 'tile', gx: x, gz: z, gy: y }, isStart || isGoal || idx % 2 === 0);
+    });
+
+    // Auto-place visual carved stairs between any static adjacent tiles that differ by 1 level!
+    for (let i = 0; i < lv.blocks.length; i++) {
+      for (let j = i + 1; j < lv.blocks.length; j++) {
+        const a = [lv.blocks[i][0], lv.blocks[i][1], lv.blocks[i][2] || 0];
+        const b = [lv.blocks[j][0], lv.blocks[j][1], lv.blocks[j][2] || 0];
+        if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) === 1 && Math.abs(a[2] - b[2]) === 1) {
+          addStairSteps(levelGroup, a, b, stoneSide);
+        }
+      }
+    }
+
+    // Sacred Goal Altar
+    const [gx, gz, gy = 0] = lv.goal;
+    const altar = new THREE.Group();
+    altar.position.set(gx, gy * STEP_H, gz);
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.45, roughness: 0.25, metalness: 0.4 });
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.44, 0.1, 24), goldMat);
+    pad.position.y = 0.05; altar.add(pad);
+    const aL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.5, 0.14), stoneSide); aL.position.set(-0.38, 0.75, 0); altar.add(aL);
+    const aR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.5, 0.14), stoneSide); aR.position.set(0.38, 0.75, 0); altar.add(aR);
+    const aTop = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.16, 0.18), stoneSide); aTop.position.set(0, 1.52, 0); altar.add(aTop);
+    goalOrb = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), goldMat);
+    goalOrb.position.y = 0.92; altar.add(goalOrb);
+    levelGroup.add(altar);
+
+    // Optical Illusion Golden Rune Markers on illusion bridge endpoints
+    (lv.illusions || []).forEach(ill => {
+      [ill.a, ill.b].forEach(([ix, iz, iy = 0]) => {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.24, 0.34, 6),
+          new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(ix, iy * STEP_H + 0.03, iz);
+        levelGroup.add(ring);
+        illusionBeacons.push({ mesh: ring, yaw: ill.yaw });
+      });
+    });
+
+    // Pressure switches
+    (lv.switches || []).forEach(sw => {
+      const sy = sw.y || 0;
+      const swMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.55, roughness: 0.3 });
+      const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.12, 20), swMat);
+      plate.position.set(sw.x, sy * STEP_H + 0.06, sw.z);
+      plate.userData = { type: 'tile', gx: sw.x, gz: sw.z, gy: sy };
+      levelGroup.add(plate);
+      clickableMeshes.push(plate);
+      switchMeshes.push({ mesh: plate, sw, triggered: false });
+    });
+
+    // Hidden rising blocks
+    (lv.hiddenBlocks || []).forEach(hb => {
+      const g = new THREE.Group();
+      g.position.y = -3.4;
+      hb.cells.forEach(([x, z, y = 0]) => {
+        addBlockMesh(g, x, z, y, hiddenTop, hiddenSide, 0.52, { type: 'tile', gx: x, gz: z, gy: y }, false);
+      });
+      levelGroup.add(g);
+      hiddenStates.push({ id: hb.id, unlocked: false, cells: hb.cells, group: g, curY: -3.4, targetY: -3.4 });
+    });
+
+    // Portals
+    (lv.portals || []).forEach(pt => {
+      [pt.a, pt.b].forEach(([px, pz, py = 0]) => {
+        const pGroup = new THREE.Group();
+        pGroup.position.set(px, py * STEP_H + 0.05, pz);
+        const pMat = new THREE.MeshStandardMaterial({ color: pt.col, emissive: pt.col, emissiveIntensity: 0.85, roughness: 0.2 });
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.055, 10, 28), pMat);
+        ring.rotation.x = Math.PI / 2;
+        pGroup.add(ring);
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.03, 8, 24), pMat);
+        halo.position.y = 0.45;
+        pGroup.add(halo);
+        levelGroup.add(pGroup);
+        portalRings.push(halo);
+      });
+    });
+
+    // Rotatable bridges with brass gear wheel
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.3, metalness: 0.55 });
+    (lv.rotators || []).forEach((rDef, rIdx) => {
+      const cy = rDef.cy || 0;
+      const g = new THREE.Group();
+      g.position.set(rDef.cx * TILE_SIZE, cy * STEP_H, rDef.cz * TILE_SIZE);
+      const ang = rDef.rot * (Math.PI / 2);
+      g.rotation.y = ang;
+
+      rDef.cells.forEach(([ox, oz]) => {
+        addBlockMesh(g, ox, oz, 0, bridgeTop, bridgeSide, 0.52, { type: 'rotator', rIdx, gy: cy }, false);
+      });
+
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 3.0 + cy * STEP_H, 14), brassMat);
+      shaft.position.y = -1.75 - cy * STEP_H * 0.5; g.add(shaft);
+      const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.07, 10, 28), brassMat);
+      wheel.rotation.x = Math.PI / 2; wheel.position.y = -0.68;
+      wheel.userData = { type: 'rotator', rIdx, gy: cy };
+      g.add(wheel); clickableMeshes.push(wheel);
+      for (let k = 0; k < 4; k++) {
+        const a = (k / 4) * Math.PI * 2;
+        const peg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.32, 8), brassMat);
+        peg.position.set(Math.cos(a) * 0.72, -0.68, Math.sin(a) * 0.72);
+        peg.rotation.z = Math.PI / 2; peg.rotation.y = -a;
+        peg.userData = { type: 'rotator', rIdx, gy: cy };
+        g.add(peg); clickableMeshes.push(peg);
+      }
+
+      levelGroup.add(g);
+      rotStates.push({ def: rDef, rot: rDef.rot, curAngle: ang, targetAngle: ang, group: g });
+    });
+
+    document.getElementById('btn-rot-bridge').disabled = rotStates.length === 0;
+  }
+
+  function updateIllusionIndicator(playSound = false) {
+    const lv = LEVELS[curLvlIdx];
+    const yaw = normYaw(camYawIndex);
+    const active = (lv.illusions || []).some(ill => ill.yaw === yaw);
+    const pill = document.getElementById('illusion-pill');
+    pill.classList.toggle('show', active);
+    illusionBeacons.forEach(b => {
+      const lit = b.yaw === yaw;
+      b.mesh.material.color.setHex(lit ? 0xfef08a : 0xf59e0b);
+      b.mesh.material.opacity = lit ? 0.95 : 0.38;
+      b.mesh.scale.setScalar(lit ? 1.2 : 0.92);
+    });
+    if (active && playSound) {
+      SFX.illusion();
+      showToast('✨ 원근 착시로 숨겨진 길이 이어졌습니다!');
+    }
+  }
+
+  function loadLevel(idx) {
+    curLvlIdx = idx;
+    moves = 0;
+    cleared = false;
+    walkQueue = [];
+    walkFrom = walkTo = null;
+    camYawIndex = 0;
+    targetCamAngle = Math.PI / 4;
+
+    const lv = LEVELS[idx];
+    const ch = CHAPTERS[lv.chap];
+    playerPos = { x: lv.start[0], z: lv.start[1], y: lv.start[2] || 0 };
+    hero.position.set(playerPos.x, playerPos.y * STEP_H + 0.02, playerPos.z);
+
+    buildLevelScene();
+    applyTheme();
+    updateIllusionIndicator(false);
+
+    document.getElementById('lvl-badge').textContent = `STAGE ${idx + 1}/${LEVELS.length}`;
+    document.getElementById('chap-tag').textContent = ch.name;
+    document.getElementById('lvl-name').textContent = lv.name;
+    document.getElementById('moves-val').textContent = '0';
+    document.getElementById('hint-bar').textContent = lv.hint;
+    document.getElementById('clear-modal').classList.remove('open');
+  }
+
+  function isPlayerOnRotator(rs) {
+    const cy = rs.def.cy || 0;
+    return rs.def.cells.some(([ox, oz]) => {
+      const [rx, rz] = rotOffset(ox, oz, rs.rot);
+      return rs.def.cx + rx === playerPos.x && rs.def.cz + rz === playerPos.z && cy === playerPos.y;
+    });
+  }
+
+  function rotateBridge(bIdx = -1) {
+    if (cleared || walkQueue.length > 0 || walkTo || rotStates.length === 0) return;
+    const targets = bIdx >= 0 ? [rotStates[bIdx]] : rotStates;
+    let rotatedAny = false;
+    targets.forEach(rs => {
+      if (isPlayerOnRotator(rs)) {
+        showToast('⚠️ 다리 위에 서 있을 때는 회전할 수 없습니다!');
+        SFX.denied();
+        return;
+      }
+      rs.rot = (rs.rot + 1) % 4;
+      rs.targetAngle += Math.PI / 2;
+      rotatedAny = true;
+    });
+    if (rotatedAny) {
+      moves++;
+      document.getElementById('moves-val').textContent = String(moves);
+      SFX.rotate();
+    }
+  }
+
+  function findPath(tx, tz, ty) {
+    const map = getWalkableMap();
+    const targetKey = tileKey(tx, tz, ty);
+    if (!map.has(targetKey)) return null;
+    const startKey = tileKey(playerPos.x, playerPos.z, playerPos.y);
+    if (startKey === targetKey) return [];
+
+    const lv = LEVELS[curLvlIdx];
+    const yaw = normYaw(camYawIndex);
+    const activeIllusions = (lv.illusions || []).filter(ill => ill.yaw === yaw);
+
+    const q = [[playerPos.x, playerPos.z, playerPos.y]];
+    const prev = new Map();
+    prev.set(startKey, null);
+    const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+
+    while (q.length) {
+      const [cx, cz, cy] = q.shift();
+      const neighbors = [];
+
+      // 1. Standard adjacent tiles (same level OR +/- 1 stair step)
+      for (const [dx, dz] of dirs) {
+        const nx = cx + dx, nz = cz + dz;
+        for (const dy of [0, 1, -1]) {
+          const ny = cy + dy;
+          if (map.has(tileKey(nx, nz, ny))) neighbors.push([nx, nz, ny]);
+        }
+      }
+
+      // 2. Active Optical Illusion bridges at current camera angle!
+      activeIllusions.forEach(ill => {
+        const [ax, az, ay = 0] = ill.a;
+        const [bx, bz, by = 0] = ill.b;
+        if (cx === ax && cz === az && cy === ay && map.has(tileKey(bx, bz, by))) neighbors.push([bx, bz, by]);
+        if (cx === bx && cz === bz && cy === by && map.has(tileKey(ax, az, ay))) neighbors.push([ax, az, ay]);
+      });
+
+      for (const [nx, nz, ny] of neighbors) {
+        const nk = tileKey(nx, nz, ny);
+        if (!prev.has(nk)) {
+          prev.set(nk, [cx, cz, cy]);
+          if (nk === targetKey) {
+            const path = [];
+            let cur = [tx, tz, ty];
+            while (cur) {
+              path.unshift({ x: cur[0], z: cur[1], y: cur[2] });
+              cur = prev.get(tileKey(cur[0], cur[1], cur[2]));
+            }
+            path.shift();
+            return path;
+          }
+          q.push([nx, nz, ny]);
+        }
+      }
+    }
+    return null;
+  }
+
+  function checkTileEvents() {
+    const lv = LEVELS[curLvlIdx];
+
+    switchMeshes.forEach(item => {
+      const sy = item.sw.y || 0;
+      if (!item.triggered && item.sw.x === playerPos.x && item.sw.z === playerPos.z && sy === playerPos.y) {
+        item.triggered = true;
+        item.mesh.position.y = sy * STEP_H + 0.015;
+        item.mesh.material.color.setHex(0xfbbf24);
+        item.mesh.material.emissive.setHex(0xf59e0b);
+        const hs = hiddenStates.find(h => h.id === item.sw.target);
+        if (hs && !hs.unlocked) {
+          hs.unlocked = true;
+          hs.targetY = 0;
+          SFX.sw();
+          showToast('✨ 비밀 돌다리가 수면 위로 떠올랐습니다!');
+        }
+      }
+    });
+
+    const portals = lv.portals || [];
+    for (const pt of portals) {
+      let dest = null;
+      if (pt.a[0] === playerPos.x && pt.a[1] === playerPos.z && (pt.a[2] || 0) === playerPos.y) dest = pt.b;
+      else if (pt.b[0] === playerPos.x && pt.b[1] === playerPos.z && (pt.b[2] || 0) === playerPos.y) dest = pt.a;
+      if (dest && walkQueue.length === 0) {
+        playerPos = { x: dest[0], z: dest[1], y: dest[2] || 0 };
+        hero.position.set(playerPos.x, playerPos.y * STEP_H + 0.02, playerPos.z);
+        SFX.portal();
+        showToast('🌀 차원문으로 순간이동!');
+        break;
+      }
+    }
+
+    if (playerPos.x === lv.goal[0] && playerPos.z === lv.goal[1] && playerPos.y === (lv.goal[2] || 0)) {
+      cleared = true;
+      SFX.clear();
+      const stars = moves <= lv.par ? 3 : (moves <= lv.par + 3 ? 2 : 1);
+      if (!progress[curLvlIdx] || stars > progress[curLvlIdx]) {
+        progress[curLvlIdx] = stars;
+        saveProgress();
+      }
+      document.getElementById('clear-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+      document.getElementById('clear-title').textContent = curLvlIdx === LEVELS.length - 1
+        ? '🏛️ 12스테이지 올클리어!'
+        : `STAGE ${curLvlIdx + 1} 클리어!`;
+      document.getElementById('clear-sub').textContent = `${lv.name} · 총 ${moves}회 행동 (목표 ${lv.par}회)`;
+      document.getElementById('btn-next').textContent = curLvlIdx === LEVELS.length - 1 ? '처음부터 다시' : '다음 스테이지 →';
+      setTimeout(() => document.getElementById('clear-modal').classList.add('open'), 520);
+    }
+  }
+
+  /* ============================================================
+     7. RAYCASTING, CAMERA ROTATION & CONTROLS
+  ============================================================ */
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+
+  function getHitObject(clientX, clientY) {
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(clickableMeshes, false);
+    return hits.length ? hits[0].object : null;
+  }
+
+  function resolveTileCoord(obj) {
+    if (!obj || !obj.userData) return null;
+    if (obj.userData.type === 'tile') return { gx: obj.userData.gx, gz: obj.userData.gz, gy: obj.userData.gy || 0 };
+    if (obj.userData.type === 'rotator') {
+      const wp = new THREE.Vector3();
+      obj.getWorldPosition(wp);
+      return { gx: Math.round(wp.x / TILE_SIZE), gz: Math.round(wp.z / TILE_SIZE), gy: obj.userData.gy || 0, rIdx: obj.userData.rIdx };
+    }
+    return null;
+  }
+
+  function rotateCamera(delta) {
+    camYawIndex += delta;
+    targetCamAngle = Math.PI / 4 + camYawIndex * (Math.PI / 2);
+    updateIllusionIndicator(true);
+  }
+
+  renderer.domElement.addEventListener('pointermove', e => {
+    if (document.querySelector('.modal-backdrop.open') || cleared) { hoverRing.visible = false; return; }
+    const obj = getHitObject(e.clientX, e.clientY);
+    const info = resolveTileCoord(obj);
+    if (info) {
+      hoverRing.visible = true;
+      hoverRing.position.set(info.gx, info.gy * STEP_H + 0.04, info.gz);
+      const reachable = findPath(info.gx, info.gz, info.gy) !== null;
+      hoverRing.material.color.setHex(reachable ? 0xf59e0b : (info.rIdx !== undefined ? 0xa855f7 : 0x94a3b8));
+    } else {
+      hoverRing.visible = false;
+    }
+  });
+
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (e.button !== 0 || document.querySelector('.modal-backdrop.open') || cleared) return;
+    if (walkQueue.length > 0 || walkTo) return;
+    const obj = getHitObject(e.clientX, e.clientY);
+    if (!obj) return;
+    const info = resolveTileCoord(obj);
+    if (!info) return;
+
+    const path = findPath(info.gx, info.gz, info.gy);
+    if (path && path.length > 0) {
+      moves++;
+      document.getElementById('moves-val').textContent = String(moves);
+      walkQueue = path;
+    } else if (info.rIdx !== undefined) {
+      rotateBridge(info.rIdx);
+    } else if (info.gx !== playerPos.x || info.gz !== playerPos.z || info.gy !== playerPos.y) {
+      SFX.denied();
+      showToast('길이 끊겨 있습니다 — 다리를 회전하거나 시점(Q/E)을 돌려보세요');
+    }
+  });
+
+  window.addEventListener('keydown', e => {
+    if (document.querySelector('.modal-backdrop.open')) return;
+    if (e.code === 'KeyR' || e.code === 'Space') { e.preventDefault(); rotateBridge(-1); }
+    if (e.code === 'KeyQ' || e.code === 'ArrowLeft') rotateCamera(-1);
+    if (e.code === 'KeyE' || e.code === 'ArrowRight') rotateCamera(1);
+  });
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tid);
+    t._tid = setTimeout(() => t.classList.remove('show'), 2100);
+  }
+
+  function applyTheme() {
+    const t = THEMES[themeIdx];
+    const ch = CHAPTERS[LEVELS[curLvlIdx].chap];
+    document.body.classList.toggle('night', t.dark);
+    document.getElementById('btn-theme').textContent = t.icon;
+    const skyCol = new THREE.Color(ch.sky).multiplyScalar(t.skyMul);
+    if (t.dark) skyCol.add(new THREE.Color(0x0b1024));
+    scene.background = skyCol;
+    waterMat.color.setHex(t.dark ? 0x1e2948 : ch.water);
+    hemiLight.intensity = t.hemi;
+    sunLight.intensity = t.sun;
+  }
+
+  function openStageModal() {
+    const grid = document.getElementById('lvl-grid');
+    grid.innerHTML = '';
+    LEVELS.forEach((lv, i) => {
+      const btn = document.createElement('button');
+      const st = progress[i] || 0;
+      const isIll = (lv.illusions && lv.illusions.length > 0);
+      btn.className = 'lvl-btn' + (i === curLvlIdx ? ' active' : '') + (st > 0 ? ' cleared' : '');
+      btn.innerHTML = `<span>${i + 1}${isIll ? '✨' : ''}</span><span class="st">${st > 0 ? '★'.repeat(st) : '·'}</span>`;
+      btn.title = lv.name;
+      btn.addEventListener('click', () => {
+        document.getElementById('stage-modal').classList.remove('open');
+        loadLevel(i);
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('stage-modal').classList.add('open');
+  }
+
+  document.getElementById('btn-rot-bridge').addEventListener('click', () => rotateBridge(-1));
+  document.getElementById('btn-cam-l').addEventListener('click', () => rotateCamera(-1));
+  document.getElementById('btn-cam-r').addEventListener('click', () => rotateCamera(1));
+  document.getElementById('btn-reset').addEventListener('click', () => loadLevel(curLvlIdx));
+  document.getElementById('btn-stages').addEventListener('click', openStageModal);
+  document.getElementById('btn-close-stages').addEventListener('click', () => document.getElementById('stage-modal').classList.remove('open'));
+  document.getElementById('btn-theme').addEventListener('click', () => { themeIdx = (themeIdx + 1) % THEMES.length; applyTheme(); });
+  document.getElementById('btn-sound').addEventListener('click', e => { e.currentTarget.textContent = SFX.toggle() ? '🔇' : '🔊'; });
+  document.getElementById('btn-next').addEventListener('click', () => loadLevel((curLvlIdx + 1) % LEVELS.length));
+  document.getElementById('btn-share').addEventListener('click', () => {
+    const totalStars = Object.values(progress).reduce((a, b) => a + b, 0);
+    const txt = `🏛️ NotOpened 3D 모뉴먼트 퍼즐 Ultimate\nSTAGE ${curLvlIdx + 1}/${LEVELS.length} 클리어! (${moves}회 행동 · 누적 ★${totalStars}/${LEVELS.length * 3})\nhttps://notopened.com`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast('📋 결과를 복사했습니다!')).catch(() => fallbackCopy(txt));
+    } else fallbackCopy(txt);
+  });
+  function fallbackCopy(txt) {
+    const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); showToast('📋 결과를 복사했습니다!'); } catch (e) {}
+    ta.remove();
+  }
+
+  /* ============================================================
+     8. MAIN ANIMATION LOOP
+  ============================================================ */
+  let lastNow = performance.now();
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.05, (now - lastNow) / 1000);
+    lastNow = now;
+
+    // True isometric orthographic orbit (y_cam = dist * 0.7071 so (+1,+1,+1) aligns!)
+    camAngle += (targetCamAngle - camAngle) * Math.min(1, dt * 8);
+    const dist = 17.0;
+    camera.position.set(Math.cos(camAngle) * dist, dist * 0.7071 * (STEP_H / TILE_SIZE) * 1.414, Math.sin(camAngle) * dist);
+    // Exact alignment ratio: x/z = cos/sin(45)=0.7071 => dx=1, dz=1 => dist_horiz=1.414, dy=STEP_H => camY = dist * STEP_H / 1.414?
+    // Actually along (1,1,1) in grid units: world vector is (1, STEP_H, 1). So camPos should be proportional to (cos, STEP_H/0.7071? No: cos(45)=0.7071, sin(45)=0.7071 => camX=d*0.7071, camZ=d*0.7071 => ratio camY/camX = STEP_H/1 => camY = d * 0.7071 * STEP_H!)
+    camera.position.set(Math.cos(camAngle) * dist, dist * 0.7071 * STEP_H, Math.sin(camAngle) * dist);
+    camera.lookAt(0, 0.35, 0);
+
+    rotStates.forEach(rs => {
+      rs.curAngle += (rs.targetAngle - rs.curAngle) * Math.min(1, dt * 11);
+      rs.group.rotation.y = rs.curAngle;
+    });
+
+    hiddenStates.forEach(hs => {
+      hs.curY += (hs.targetY - hs.curY) * Math.min(1, dt * 6);
+      hs.group.position.y = hs.curY;
+    });
+
+    if (!walkTo && walkQueue.length > 0) {
+      walkFrom = { x: playerPos.x, z: playerPos.z, y: playerPos.y };
+      walkTo = walkQueue.shift();
+      walkProgress = 0;
+      SFX.step();
+    }
+    if (walkTo) {
+      walkProgress += dt * 4.6;
+      const t = Math.min(1, walkProgress);
+      const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const x = walkFrom.x + (walkTo.x - walkFrom.x) * ease;
+      const z = walkFrom.z + (walkTo.z - walkFrom.z) * ease;
+      const y = (walkFrom.y + (walkTo.y - walkFrom.y) * ease) * STEP_H;
+      const hop = Math.sin(t * Math.PI) * 0.24;
+      hero.position.set(x, y + 0.02 + hop, z);
+      hero.rotation.y = Math.atan2(walkTo.x - walkFrom.x, walkTo.z - walkFrom.z);
+      if (walkProgress >= 1) {
+        playerPos = { x: walkTo.x, z: walkTo.z, y: walkTo.y };
+        hero.position.set(playerPos.x, playerPos.y * STEP_H + 0.02, playerPos.z);
+        walkTo = null;
+        checkTileEvents();
+      }
+    } else if (cleared) {
+      hero.position.y = playerPos.y * STEP_H + 0.25 + Math.sin(now * 0.005) * 0.14;
+      hero.rotation.y += dt * 2.2;
+    }
+
+    if (goalOrb) {
+      goalOrb.rotation.y += dt * 1.4;
+      goalOrb.position.y = 0.92 + Math.sin(now * 0.004) * 0.1;
+    }
+    heroHalo.rotation.z = now * 0.002;
+    portalRings.forEach(r => { r.rotation.y += dt * 2.2; r.position.y = 0.48 + Math.sin(now * 0.005) * 0.08; });
+    motes.forEach(m => { m.position.y = m.userData.baseY + Math.sin(now * 0.0018 + m.userData.phase) * 0.35; });
+
+    renderer.render(scene, camera);
+  }
+
+  window.addEventListener('resize', () => {
+    const asp = window.innerWidth / window.innerHeight;
+    const f = window.innerWidth < 680 ? 15.2 : FRUSTUM;
+    camera.left = -f * asp / 2; camera.right = f * asp / 2;
+    camera.top = f / 2; camera.bottom = -f / 2;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  window.onload = () => {
+    const asp = window.innerWidth / window.innerHeight;
+    const f = window.innerWidth < 680 ? 15.2 : FRUSTUM;
+    camera.left = -f * asp / 2; camera.right = f * asp / 2;
+    camera.top = f / 2; camera.bottom = -f / 2;
+    camera.updateProjectionMatrix();
+    loadLevel(0);
+    requestAnimationFrame(loop);
+  };
+})();
+</script>
+
+
+<!-- NotOpened Global Kit (4-Lang + PNG Share Card + Daily Streak) -->
+<div id="no-kit-bar" style="position:fixed;bottom:16px;left:14px;z-index:45;display:flex;align-items:center;gap:6px;">
+  <a href="./index.html" id="no-home-btn" title="NotOpened 3D Arcade" style="height:34px;padding:0 11px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 12px/34px Inter,sans-serif;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.16);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;">← 아케이드</a>
+  <button id="no-lang-btn" type="button" title="Language / 언어" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">🌐 KO</button>
+  <button id="no-snap-btn" type="button" title="Save Share Card PNG" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">📸 카드</button>
+</div>
+<script>
+(() => {
+  const GID = "monument";
+  const GICON = "🏛️";
+  const GACCENT = "#7c3aed";
+  const GTITLES = {'ko': '3D 모뉴먼트 퍼즐', 'en': '3D Monument Puzzle', 'ja': '3D モニュメントパズル', 'zh': '3D 紀念碑解謎'};
+  const LANGS = ["ko", "en", "ja", "zh"];
+  const LLAB = { ko: "🌐 KO", en: "🌐 EN", ja: "🌐 JA", zh: "🌐 繁體" };
+
+  // 1. Daily Streak & Play Tracker
+  (function trackDaily() {
+    try {
+      const d = new Date();
+      const today = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+      const y = new Date(d.getTime() - 86400000);
+      const yest = y.getFullYear() + "-" + String(y.getMonth()+1).padStart(2,"0") + "-" + String(y.getDate()).padStart(2,"0");
+      const st = JSON.parse(localStorage.getItem("notopened_daily_v1") || "{}") || {};
+      if (st.date !== today) {
+        st.streak = (st.date === yest) ? (st.streak || 0) + 1 : 1;
+        st.bestStreak = Math.max(st.bestStreak || 0, st.streak);
+        st.date = today;
+        st.played = [];
+      }
+      if (!Array.isArray(st.played)) st.played = [];
+      if (!st.played.includes(GID)) st.played.push(GID);
+      localStorage.setItem("notopened_daily_v1", JSON.stringify(st));
+    } catch (e) {}
+  })();
+
+  // 2. 4-Language Live Dictionary Translator
+  function detectLang() {
+    try {
+      const saved = localStorage.getItem("notopened_lang");
+      if (LANGS.includes(saved)) return saved;
+    } catch (e) {}
+    const nav = (navigator.language || "ko").toLowerCase();
+    if (nav.startsWith("ko")) return "ko";
+    if (nav.startsWith("ja")) return "ja";
+    if (nav.startsWith("zh")) return "zh";
+    return "en";
+  }
+  let lang = detectLang();
+
+  const DICT = [
+    ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
+    ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
+    ["📸 카드 저장", "📸 Save Card", "📸 カード保存", "📸 儲存卡片"],
+    ["과일 떨어뜨리기 (Space)", "Drop Fruit (Space)", "フルーツを落とす (Space)", "投下水果 (Space)"],
+    ["⚙️ 다리 회전 (R)", "⚙️ Rotate Bridge (R)", "⚙️ 橋を回転 (R)", "⚙️ 旋轉橋樑 (R)"],
+    ["📋 스테이지", "📋 Stages", "📋 ステージ", "📋 關卡"],
+    ["🏁 서킷", "🏁 Circuits", "🏁 サーキット", "🏁 賽道"],
+    ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
+    ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
+    ["감속", "Brake", "ブレーキ", "減速"],
+    ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
+    ["↺ 다시 도전", "↺ Play Again", "↺ もう一度", "↺ 再次挑戰"],
+    ["↺ 고스트와 재도전", "↺ Race Ghost Again", "↺ ゴーストと再戦", "↺ 再戰幽靈車"],
+    ["📋 결과 복사", "📋 Copy Result", "📋 結果をコピー", "📋 複製成績"],
+    ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
+    ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
+    ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
+    ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
+    ["닫기", "Close", "閉じる", "關閉"],
+    ["진화", "EVO", "進化", "進化"],
+    ["흔들기", "Shake", "シェイク", "搖晃"],
+    ["최고", "Best", "ベスト", "最高"],
+    ["행동", "Moves", "手数", "步數"],
+    ["넘침 주의!", "Overflow Warning!", "あふれ注意！", "注意溢出！"],
+    ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
+    ["해안", "Coast", "海岸", "海岸"],
+    ["설산", "Snow", "雪山", "雪山"],
+    ["네온", "Neon", "ネオン", "霓虹"],
+    ["노을", "Sunset", "夕暮れ", "日落"],
+    ["쿠페", "Coupe", "クーペ", "跑車"],
+    ["캠퍼밴", "Van", "バン", "露營車"],
+    ["체이스", "Chase", "チェイス", "追尾"],
+    ["로파이", "Lo-Fi", "ローファイ", "Lo-Fi"],
+    ["빗소리", "Rain", "雨音", "雨聲"],
+    ["시티팝", "CityPop", "シティポップ", "城市流行"],
+    ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
+    ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
+    ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
+    ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
+    ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"]
+  ];
+
+  const origTextMap = new WeakMap();
+  function translateString(koText, targetLang) {
+    if (targetLang === "ko") return koText;
+    const idx = LANGS.indexOf(targetLang);
+    if (idx < 1) return koText;
+    let out = koText;
+    for (const row of DICT) {
+      if (out.includes(row[0])) out = out.split(row[0]).join(row[idx]);
+    }
+    return out;
+  }
+
+  function applyLangToDOM() {
+    document.getElementById("no-lang-btn").textContent = LLAB[lang];
+    document.title = GTITLES[lang] + " — NotOpened";
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.parentElement || node.parentElement.tagName === "SCRIPT" || node.parentElement.tagName === "STYLE") continue;
+      if (node.parentElement.id === "no-lang-btn") continue;
+      const raw = node.nodeValue;
+      if (!raw || !raw.trim()) continue;
+      if (!origTextMap.has(node)) {
+        if (/[\uAC00-\uD7A3]/.test(raw)) origTextMap.set(node, raw);
+      }
+      if (origTextMap.has(node)) {
+        const koOrig = origTextMap.get(node);
+        const next = translateString(koOrig, lang);
+        if (node.nodeValue !== next) node.nodeValue = next;
+      }
+    }
+  }
+
+  // 3. Viral PNG Share Card Generator
+  function getBestSummaryText() {
+    try {
+      if (GID === "suika") return (parseInt(localStorage.getItem("notopened_3d_suika_deluxe_v1")||"0",10)||0).toLocaleString() + " PTS";
+      if (GID === "stack") { const d = JSON.parse(localStorage.getItem("notopened_3d_stack_deluxe_v1")||"{}"); return (d.best||0) + "F TOWER"; }
+      if (GID === "racing") { const d = JSON.parse(localStorage.getItem("notopened_3d_racing_deluxe_v1")||"{}"); return Object.keys(d.best||{}).length + "/5 CIRCUITS"; }
+      if (GID === "monument") { const d = JSON.parse(localStorage.getItem("notopened_3d_monument_deluxe_v1")||"{}"); const s = Object.values(d).reduce((a,b)=>a+(Number(b)||0),0); return "★ " + s + " / 36"; }
+      if (GID === "zen") return (parseFloat(localStorage.getItem("notopened_3d_zen_drive_v1")||"0")||0).toFixed(2) + " KM";
+      if (GID === "golf") { const d = JSON.parse(localStorage.getItem("notopened_3d_minigolf_v2")||"{}"); return Object.keys(d.tourBest||{}).length + "/30 HOLES"; }
+    } catch (e) {}
+    return "NOTOPENED 3D";
+  }
+
+  function downloadShareCard() {
+    const srcCanvas = document.querySelector("#canvas-wrap canvas") || document.querySelector("canvas");
+    const c = document.createElement("canvas");
+    c.width = 1200; c.height = 750;
+    const g = c.getContext("2d");
+
+    // Card background
+    const bg = g.createLinearGradient(0, 0, 1200, 750);
+    bg.addColorStop(0, "#0f172a");
+    bg.addColorStop(1, "#1e293b");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 1200, 750);
+
+    // 3D snapshot frame
+    if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
+      g.save();
+      g.beginPath();
+      const rx = 36, ry = 32, rw = 1128, rh = 540, rad = 28;
+      g.moveTo(rx + rad, ry); g.lineTo(rx + rw - rad, ry); g.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rad);
+      g.lineTo(rx + rw, ry + rh - rad); g.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rad, ry + rh);
+      g.lineTo(rx + rad, ry + rh); g.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rad);
+      g.lineTo(rx, ry + rad); g.quadraticCurveTo(rx, ry, rx + rad, ry); g.closePath();
+      g.clip();
+      const sAsp = srcCanvas.width / srcCanvas.height, dAsp = rw / rh;
+      let sx = 0, sy = 0, sw = srcCanvas.width, sh = srcCanvas.height;
+      if (sAsp > dAsp) { sw = sh * dAsp; sx = (srcCanvas.width - sw) / 2; }
+      else { sh = sw / dAsp; sy = (srcCanvas.height - sh) / 2; }
+      g.drawImage(srcCanvas, sx, sy, sw, sh, rx, ry, rw, rh);
+      g.restore();
+    }
+
+    // Bottom editorial info strip
+    g.fillStyle = GACCENT;
+    g.fillRect(36, 598, 10, 114);
+
+    g.fillStyle = "#ffffff";
+    g.font = "900 40px Inter, sans-serif";
+    g.fillText(GICON + "  " + GTITLES[lang], 66, 646);
+
+    g.fillStyle = "#94a3b8";
+    g.font = "700 22px Inter, sans-serif";
+    const dt = new Date();
+    const dateStr = dt.getFullYear() + "." + String(dt.getMonth()+1).padStart(2,"0") + "." + String(dt.getDate()).padStart(2,"0");
+    g.fillText("notopened.com  ·  3D Web Arcade  ·  " + dateStr, 66, 694);
+
+    // Right badge (Live Best/Score)
+    const stat = getBestSummaryText();
+    g.font = "900 32px Inter, sans-serif";
+    const tw = g.measureText(stat).width;
+    const bx = 1164 - tw - 56, by = 616, bw = tw + 56, bh = 74;
+    g.fillStyle = GACCENT;
+    g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 20) : g.fillRect(bx, by, bw, bh); g.fill();
+    g.fillStyle = "#ffffff";
+    g.fillText(stat, bx + 28, by + 48);
+
+    try {
+      const url = c.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.download = "notopened-3d-" + GID + "-" + dateStr.replace(/\./g, "") + ".png";
+      a.href = url;
+      document.body.appendChild(a); a.click(); a.remove();
+      const t = document.getElementById("toast");
+      if (t) {
+        const msgs = { ko: "📸 공유용 결과 카드 PNG를 저장했습니다!", en: "📸 Saved PNG Share Card!", ja: "📸 シェア用PNGカードを保存しました！", zh: "📸 已儲存分享用 PNG 卡片！" };
+        t.textContent = msgs[lang]; t.classList.add("show");
+        clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+    } catch (e) {}
+  }
+
+  // Also inject a PNG Save button into any result modal's .btn-row next to share button
+  function attachModalSnapBtn() {
+    const shareBtn = document.querySelector('[id="btn-share"]');
+    if (shareBtn && shareBtn.parentElement && !document.getElementById("no-modal-snap")) {
+      const b = document.createElement("button");
+      b.id = "no-modal-snap";
+      b.type = "button";
+      b.className = shareBtn.className || "btn-secondary";
+      b.textContent = translateString("📸 카드 저장", lang);
+      b.addEventListener("click", downloadShareCard);
+      shareBtn.parentElement.appendChild(b);
+    }
+  }
+
+  document.getElementById("no-lang-btn").addEventListener("click", () => {
+    lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
+    try { localStorage.setItem("notopened_lang", lang); } catch (e) {}
+    applyLangToDOM();
+  });
+  document.getElementById("no-snap-btn").addEventListener("click", downloadShareCard);
+
+  window.addEventListener("load", () => {
+    attachModalSnapBtn();
+    applyLangToDOM();
+  });
+  setTimeout(() => { attachModalSnapBtn(); applyLangToDOM(); }, 600);
+})();
+</script>
+
+</body>
+</html>

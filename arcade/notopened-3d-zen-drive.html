@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NotOpened 3D 힐링 드라이브 — 무한 파스텔 로드트립</title>
+<meta name="description" content="끝없는 해안·설산·네온 도로와 등대·풍차·아치·AI 차량, 3채널 로파이·빗소리·시티팝 라디오를 즐기는 3D 드라이브" />
+<meta property="og:title" content="3D 힐링 드라이브 Ultimate — NotOpened" />
+<meta property="og:description" content="끝없는 해안·설산·네온 도로와 등대·풍차·아치·AI 차량, 3채널 로파이·빗소리·시티팝 라디오를 즐기는 3D 드라이브" />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://notopened.com/arcade/notopened-3d-zen-drive.html" />
+<meta property="og:site_name" content="NotOpened" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://notopened.com/arcade/notopened-3d-zen-drive.html" />
+<meta property="og:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="3D 힐링 드라이브 Ultimate — NotOpened" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="3D 힐링 드라이브 Ultimate — NotOpened" />
+<meta name="twitter:description" content="끝없는 해안·설산·네온 도로와 등대·풍차·아치·AI 차량, 3채널 로파이·빗소리·시티팝 라디오를 즐기는 3D 드라이브" />
+<meta name="twitter:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta name="theme-color" content="#f97316" />
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root {
+    --glass-bg: rgba(255, 252, 248, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.72);
+    --glass-shadow: 0 8px 28px rgba(32, 48, 64, 0.14);
+    --text-main: #1f2e3a;
+    --text-sub: #566b7a;
+    --accent: #2eb895;
+    --accent-warm: #ff846b;
+    --sky-top: #9bd4f5;
+    --sky-mid: #d6eef8;
+    --sky-bot: #fce7d6;
+  }
+
+  body.sunset {
+    --glass-bg: rgba(48, 28, 46, 0.68);
+    --glass-border: rgba(255, 198, 165, 0.34);
+    --glass-shadow: 0 10px 30px rgba(30, 14, 30, 0.35);
+    --text-main: #fff4ec;
+    --text-sub: #f3c4b2;
+    --accent: #ff9f68;
+    --sky-top: #3e2d68;
+    --sky-mid: #b85d79;
+    --sky-bot: #ffb87a;
+  }
+
+  body.night {
+    --glass-bg: rgba(16, 21, 44, 0.74);
+    --glass-border: rgba(140, 170, 255, 0.25);
+    --glass-shadow: 0 10px 32px rgba(4, 8, 24, 0.48);
+    --text-main: #eef3ff;
+    --text-sub: #9fb0d6;
+    --accent: #4be3b8;
+    --sky-top: #090e24;
+    --sky-mid: #161f47;
+    --sky-bot: #282452;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+    color: var(--text-main);
+    transition: background 0.8s ease, color 0.3s ease;
+  }
+
+  #canvas-wrap {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Top HUD */
+  .hud-top {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 20;
+    transition: opacity 0.3s ease;
+  }
+
+  body.zen-hide .hud-top .hud-hideable,
+  body.zen-hide .hud-bottom,
+  body.zen-hide #hint-bar {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hud-card {
+    pointer-events: auto;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 16px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .speed-block {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  #speed-val {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
+  .speed-unit {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  .trip-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-left: 1px solid rgba(130, 150, 170, 0.25);
+    padding-left: 11px;
+  }
+  .trip-title {
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .auto-pill {
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    display: none;
+  }
+  .auto-pill.on { display: inline-block; }
+
+  .trip-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-sub);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+
+  .icon-btn {
+    pointer-events: auto;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-main);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    height: 36px;
+    min-width: 36px;
+    padding: 0 10px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.14s ease, background 0.2s ease;
+  }
+  .icon-btn:hover { transform: translateY(-1px); }
+  .icon-btn:active { transform: scale(0.95); }
+  .icon-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  /* Hint & Toast */
+  #hint-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 72px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-sub);
+    white-space: nowrap;
+    z-index: 18;
+    transition: opacity 0.5s ease;
+  }
+  #hint-bar.hidden { opacity: 0; }
+
+  #toast {
+    position: fixed;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(24, 34, 48, 0.88);
+    color: #fff;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    z-index: 60;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    white-space: nowrap;
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Bottom Controls */
+  .hud-bottom {
+    position: fixed;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: none;
+    z-index: 20;
+    transition: opacity 0.3s ease;
+  }
+
+  .drive-cluster {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    pointer-events: none;
+  }
+
+  .pad-btn {
+    pointer-events: auto;
+    width: 48px;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-main);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-size: 16px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .pad-btn.wide {
+    width: auto;
+    padding: 0 14px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
+  .pad-btn.pressed, .pad-btn:active {
+    transform: scale(0.94);
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+  }
+  .pad-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  @media (max-width: 560px) {
+    .hud-top { top: 8px; left: 8px; right: 8px; }
+    .hud-card { padding: 6px 10px; gap: 9px; border-radius: 14px; }
+    #speed-val { font-size: 22px; }
+    .icon-btn { height: 34px; min-width: 34px; padding: 0 8px; font-size: 12px; }
+    .hide-xs { display: none; }
+    .hud-bottom { bottom: 10px; left: 10px; right: 10px; }
+    .pad-btn { width: 44px; height: 42px; }
+    #hint-bar { font-size: 10.5px; bottom: 62px; }
+  }
+</style>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+
+<div id="canvas-wrap"></div>
+
+<!-- Top HUD -->
+<div class="hud-top">
+  <div class="hud-card hud-hideable">
+    <div class="speed-block">
+      <span id="speed-val">0</span>
+      <span class="speed-unit">km/h</span>
+    </div>
+    <div class="trip-col">
+      <div class="trip-title">
+        <span id="biome-label">🌊 파스텔 해안</span>
+        <span class="auto-pill on" id="auto-pill">AUTO</span>
+      </div>
+      <div class="trip-sub"><span id="dist-val">0.00</span> km 주행</div>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <button class="icon-btn hud-hideable" id="btn-biome" title="풍경 테마 전환">🌊<span class="hide-xs"> 해안</span></button>
+    <button class="icon-btn hud-hideable" id="btn-time" title="낮 / 노을 / 야간 전환">🌅<span class="hide-xs"> 노을</span></button>
+    <button class="icon-btn hud-hideable" id="btn-car" title="차량 변경">🚗<span class="hide-xs"> 쿠페</span></button>
+    <button class="icon-btn hud-hideable" id="btn-cam" title="카메라 시점 전환 (V)">🎥<span class="hide-xs"> 체이스</span></button>
+    <button class="icon-btn hud-hideable" id="btn-audio" title="로파이 힐링 사운드 켜기/끄기">🔇</button>
+    <button class="icon-btn" id="btn-zen" title="화면 깔끔하게 보기 (H)">👁️</button>
+  </div>
+</div>
+
+<div id="hint-bar">WASD / 방향키로 운전 · C 오토 드라이브 · V 시점 전환 · 🔇 버튼으로 로파이 신스 ON</div>
+<div id="toast"></div>
+
+<!-- Bottom Drive Controls -->
+<div class="hud-bottom">
+  <div class="drive-cluster">
+    <button class="pad-btn" id="btn-left" aria-label="좌회전">◀</button>
+    <button class="pad-btn" id="btn-right" aria-label="우회전">▶</button>
+  </div>
+
+  <div class="drive-cluster">
+    <button class="pad-btn wide active" id="btn-auto" title="오토 드라이브 (C)">✨ 오토</button>
+  </div>
+
+  <div class="drive-cluster">
+    <button class="pad-btn wide" id="btn-brake">감속</button>
+    <button class="pad-btn wide" id="btn-gas">가속 ▲</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================
+     1. PROCEDURAL LO-FI AMBIENT SYNTH + SOFT ENGINE HUM
+  ============================================================ */
+  const ZenAudio = (() => {
+    let ctx = null;
+    let enabled = false;
+    let chordTimer = null;
+    let engineOsc = null;
+    let engineGain = null;
+    let stepIdx = 0;
+
+    // Warm Maj9 / Min9 lo-fi chord progression (Hz)
+    const CHORDS = [
+      [261.63, 329.63, 392.00, 493.88, 587.33], // Cmaj9
+      [220.00, 261.63, 329.63, 392.00, 493.88], // Am9
+      [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+      [196.00, 246.94, 293.66, 349.23, 440.00]  // G9sus
+    ];
+
+    let channel = 0; // 0: OFF, 1: Lo-Fi, 2: Rainy Piano, 3: City Pop
+    let rainNode = null, rainGain = null;
+    const CH_META = [
+      { icon: '🔇', label: 'OFF', toast: '🔇 라디오 OFF' },
+      { icon: '🎵', label: '로파이', toast: '🎵 CH.1 로파이 칠 신스' },
+      { icon: '🌧️', label: '빗소리', toast: '🌧️ CH.2 빗소리 & 피아노' },
+      { icon: '🌆', label: '시티팝', toast: '🌆 CH.3 시티팝 신스웨이브' }
+    ];
+
+    function ensureRain() {
+      if (rainNode || !ctx) return;
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.35;
+      rainNode = ctx.createBufferSource();
+      rainNode.buffer = buf; rainNode.loop = true;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = 0.7;
+      rainGain = ctx.createGain(); rainGain.gain.value = 0.0001;
+      rainNode.connect(bp); bp.connect(rainGain); rainGain.connect(ctx.destination);
+      rainNode.start();
+    }
+
+    function playChord() {
+      if (!enabled || !ctx) return;
+      const now = ctx.currentTime;
+      const notes = CHORDS[stepIdx % CHORDS.length];
+      stepIdx++;
+
+      if (channel === 3) {
+        // Upbeat City Pop Synthwave arpeggio
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const filt = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = i === 0 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(freq * (i === 0 ? 0.5 : 1), now + i * 0.16);
+          filt.type = 'lowpass'; filt.frequency.setValueAtTime(1600, now + i * 0.16);
+          g.gain.setValueAtTime(0.0001, now + i * 0.16);
+          g.gain.linearRampToValueAtTime(i === 0 ? 0.035 : 0.022, now + i * 0.16 + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 0.75);
+          osc.connect(filt); filt.connect(g); g.connect(ctx.destination);
+          osc.start(now + i * 0.16); osc.stop(now + i * 0.16 + 0.8);
+        });
+        return;
+      }
+
+      // Lo-Fi (ch 1) or Rainy Piano (ch 2)
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const filt = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        osc.type = channel === 2 ? 'sine' : (i === 0 ? 'sine' : 'triangle');
+        const mult = channel === 2 ? (i === 0 ? 0.5 : 2) : (i === 0 ? 0.5 : 1);
+        osc.frequency.setValueAtTime(freq * mult, now);
+
+        filt.type = 'lowpass';
+        filt.frequency.setValueAtTime(channel === 2 ? 1200 : 950, now);
+        filt.frequency.exponentialRampToValueAtTime(380, now + 3.6);
+
+        const delay = i * (channel === 2 ? 0.24 : 0.09);
+        g.gain.setValueAtTime(0.0001, now + delay);
+        g.gain.linearRampToValueAtTime(i === 0 ? 0.04 : 0.02, now + delay + 0.22);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + delay + 3.6);
+
+        osc.connect(filt); filt.connect(g); g.connect(ctx.destination);
+        osc.start(now + delay); osc.stop(now + delay + 3.8);
+      });
+    }
+
+    function applyChannel() {
+      clearInterval(chordTimer);
+      if (channel === 0) {
+        enabled = false;
+        if (engineGain && ctx) engineGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.15);
+        if (rainGain && ctx) rainGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.2);
+        return CH_META[0];
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return CH_META[0];
+      if (!ctx) ctx = new AC();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+      if (!engineOsc) {
+        engineOsc = ctx.createOscillator();
+        const filt = ctx.createBiquadFilter();
+        engineGain = ctx.createGain();
+        engineOsc.type = 'triangle'; engineOsc.frequency.value = 58;
+        filt.type = 'lowpass'; filt.frequency.value = 180;
+        engineGain.gain.value = 0.015;
+        engineOsc.connect(filt); filt.connect(engineGain); engineGain.connect(ctx.destination);
+        engineOsc.start();
+      }
+      ensureRain();
+      if (rainGain) rainGain.gain.setTargetAtTime(channel === 2 ? 0.055 : 0.0001, ctx.currentTime, 0.35);
+
+      enabled = true;
+      playChord();
+      chordTimer = setInterval(playChord, channel === 3 ? 1900 : 3800);
+      return CH_META[channel];
+    }
+
+    return {
+      cycle: () => { channel = (channel + 1) % 4; return applyChannel(); },
+      getChannel: () => channel,
+      updateSpeed: (kmh) => {
+        if (!enabled || !ctx || !engineOsc || !engineGain) return;
+        const frac = Math.min(1, Math.abs(kmh) / 130);
+        engineOsc.frequency.setTargetAtTime(52 + frac * 62, ctx.currentTime, 0.12);
+        engineGain.gain.setTargetAtTime(0.01 + frac * 0.028, ctx.currentTime, 0.15);
+      }
+    };
+  })();
+
+  /* ============================================================
+     2. BIOME & TIME-OF-DAY PRESETS
+  ============================================================ */
+  const BIOMES = [
+    {
+      id: 'coast', name: '파스텔 해안', short: '해안', icon: '🌊',
+      terrainDay: 0x73c99e, terrainSunset: 0x6ba186, terrainNight: 0x1e4c4f,
+      road: 0x4b5563, roadNight: 0x262d3d, shoulder: 0xf7e3c6, dash: 0xfff3c4,
+      waterDay: 0x4cc7d8, waterSunset: 0x628fb0, waterNight: 0x154b68,
+      hasWater: true, propStyle: 'coast'
+    },
+    {
+      id: 'snow', name: '알프스 설원', short: '설원', icon: '❄️',
+      terrainDay: 0xe6f1f8, terrainSunset: 0xe8d0d8, terrainNight: 0x61739c,
+      road: 0x566170, roadNight: 0x2c3447, shoulder: 0xffffff, dash: 0xbce6ff,
+      waterDay: 0x7bd3e8, waterSunset: 0x7c97c0, waterNight: 0x22466e,
+      hasWater: true, propStyle: 'snow'
+    },
+    {
+      id: 'neon', name: '네온 하이웨이', short: '네온', icon: '🌆',
+      terrainDay: 0x5f748f, terrainSunset: 0x4c4066, terrainNight: 0x1a1e38,
+      road: 0x2d3345, roadNight: 0x181c2e, shoulder: 0x56f0d0, dash: 0xff85a1,
+      waterDay: 0x3b6e9c, waterSunset: 0x493d75, waterNight: 0x121b42,
+      hasWater: true, propStyle: 'neon'
+    }
+  ];
+
+  const TIMES = [
+    {
+      id: 'day', label: '낮', icon: '☀️', bodyClass: '',
+      fog: 0xd2ecf9, hemiSky: 0xfff8ee, hemiGnd: 0x7fb8a8, hemiInt: 0.85,
+      dirCol: 0xfff4df, dirInt: 0.88, sunY: 56, sunCol: 0xfff5d6, starOp: 0, headLight: 0
+    },
+    {
+      id: 'sunset', label: '노을', icon: '🌅', bodyClass: 'sunset',
+      fog: 0xe08d86, hemiSky: 0xffbe94, hemiGnd: 0x5c3e5e, hemiInt: 0.78,
+      dirCol: 0xff9a62, dirInt: 0.95, sunY: 16, sunCol: 0xffc67a, starOp: 0.25, headLight: 0.55
+    },
+    {
+      id: 'night', label: '야간', icon: '🌙', bodyClass: 'night',
+      fog: 0x141b3c, hemiSky: 0x5d76c9, hemiGnd: 0x161d36, hemiInt: 0.55,
+      dirCol: 0x89aaff, dirInt: 0.45, sunY: 44, sunCol: 0xeef3ff, starOp: 0.92, headLight: 1.55
+    }
+  ];
+
+  let biomeIdx = 0;
+  let timeIdx = 1; // Start in gorgeous Golden Sunset!
+  let carStyle = 'coupe'; // 'coupe' | 'van'
+  let camModeIdx = 0; // 0: Chase, 1: Hood, 2: Cinematic
+  const CAM_LABELS = ['체이스', '1인칭', '시네마'];
+
+  /* ============================================================
+     3. INFINITE PARAMETRIC ROAD MATH
+  ============================================================ */
+  function roadCenterX(z) {
+    return Math.sin(z * 0.0115) * 26 + Math.sin(z * 0.0048 + 1.3) * 34 + Math.cos(z * 0.023) * 6;
+  }
+  function roadSlopeX(z) {
+    const eps = 0.25;
+    return (roadCenterX(z + eps) - roadCenterX(z - eps)) / (2 * eps);
+  }
+  function roadElevationY(z) {
+    return 4.2 + Math.sin(z * 0.014) * 3.1 + Math.cos(z * 0.0062 + 0.8) * 2.4;
+  }
+
+  /* ============================================================
+     4. THREE.JS SCENE, SKY DISC, STARS & SNOW
+  ============================================================ */
+  const wrap = document.getElementById('canvas-wrap');
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0xe08d86, 0.0068);
+
+  const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.2, 420);
+
+  const renderer = new THREE.WebGLRenderer({ preserveDrawingBuffer: true,  antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  wrap.appendChild(renderer.domElement);
+
+  const hemiLight = new THREE.HemisphereLight(0xffbe94, 0x5c3e5e, 0.78);
+  scene.add(hemiLight);
+
+  const dirLight = new THREE.DirectionalLight(0xff9a62, 0.95);
+  dirLight.position.set(30, 35, -20);
+  dirLight.castShadow = true;
+  dirLight.shadow.mapSize.width = 1024;
+  dirLight.shadow.mapSize.height = 1024;
+  dirLight.shadow.camera.near = 2;
+  dirLight.shadow.camera.far = 140;
+  const sc = 36;
+  dirLight.shadow.camera.left = -sc;
+  dirLight.shadow.camera.right = sc;
+  dirLight.shadow.camera.top = sc;
+  dirLight.shadow.camera.bottom = -sc;
+  scene.add(dirLight);
+  scene.add(dirLight.target);
+
+  // Sun / Moon disc floating on distant horizon
+  const sunMat = new THREE.MeshBasicMaterial({ color: 0xffc67a, fog: false });
+  const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(14, 24, 18), sunMat);
+  scene.add(sunDisc);
+
+  // Starfield following camera
+  const starGeo = new THREE.BufferGeometry();
+  const starArr = new Float32Array(220 * 3);
+  for (let i = 0; i < 220; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const r = 130 + Math.random() * 140;
+    starArr[i * 3] = Math.cos(a) * r;
+    starArr[i * 3 + 1] = 28 + Math.random() * 95;
+    starArr[i * 3 + 2] = Math.sin(a) * r;
+  }
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starArr, 3));
+  const starMat = new THREE.PointsMaterial({ color: 0xfff5d6, size: 1.1, transparent: true, opacity: 0.25, fog: false });
+  const stars = new THREE.Points(starGeo, starMat);
+  scene.add(stars);
+
+  // Snowfall particles (active in Snow biome)
+  const snowCount = 260;
+  const snowGeo = new THREE.BufferGeometry();
+  const snowArr = new Float32Array(snowCount * 3);
+  for (let i = 0; i < snowCount; i++) {
+    snowArr[i * 3] = (Math.random() - 0.5) * 90;
+    snowArr[i * 3 + 1] = Math.random() * 32;
+    snowArr[i * 3 + 2] = (Math.random() - 0.5) * 110;
+  }
+  snowGeo.setAttribute('position', new THREE.BufferAttribute(snowArr, 3));
+  const snowMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.38, transparent: true, opacity: 0.8 });
+  const snowPoints = new THREE.Points(snowGeo, snowMat);
+  snowPoints.visible = false;
+  scene.add(snowPoints);
+
+  // Ocean / Lake Water Plane following car Z
+  const waterMat = new THREE.MeshStandardMaterial({
+    color: 0x628fb0, roughness: 0.16, metalness: 0.18, transparent: true, opacity: 0.9
+  });
+  const waterMesh = new THREE.Mesh(new THREE.PlaneGeometry(760, 760), waterMat);
+  waterMesh.rotation.x = -Math.PI / 2;
+  waterMesh.position.y = 0.2;
+  scene.add(waterMesh);
+
+  /* ============================================================
+     5. CHUNKED ENDLESS ROAD & LANDSCAPE STREAMING
+  ============================================================ */
+  const CHUNK_LEN = 12;
+  const NUM_CHUNKS = 30; // 360m visible horizon
+  const ROAD_HALF_W = 5.4;
+
+  const chunksGroup = new THREE.Group();
+  scene.add(chunksGroup);
+
+  const roadMat = new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.82 });
+  const shoulderMat = new THREE.MeshStandardMaterial({ color: 0xf7e3c6, roughness: 0.72 });
+  const dashMat = new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xfff3c4, emissiveIntensity: 0.25, roughness: 0.5 });
+  const terrainMat = new THREE.MeshStandardMaterial({ color: 0x6ba186, roughness: 0.92, flatShading: true });
+  const lampBulbMat = new THREE.MeshBasicMaterial({ color: 0xffe4a0 });
+
+  const chunks = [];
+
+  function hashChunk(idx) {
+    let x = Math.imul(idx ^ 0x9e3779b9, 0x85ebca6b);
+    x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
+    return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+  }
+
+  function buildChunkGeometry(cIdx) {
+    const z0 = -cIdx * CHUNK_LEN;
+    const z1 = -(cIdx + 1) * CHUNK_LEN;
+    const x0 = roadCenterX(z0), y0 = roadElevationY(z0);
+    const x1 = roadCenterX(z1), y1 = roadElevationY(z1);
+
+    // Road ribbon quad (2 triangles)
+    const rPos = new Float32Array([
+      x0 - ROAD_HALF_W, y0 + 0.04, z0,
+      x0 + ROAD_HALF_W, y0 + 0.04, z0,
+      x1 - ROAD_HALF_W, y1 + 0.04, z1,
+      x1 + ROAD_HALF_W, y1 + 0.04, z1
+    ]);
+    const rGeo = new THREE.BufferGeometry();
+    rGeo.setAttribute('position', new THREE.BufferAttribute(rPos, 3));
+    rGeo.setIndex([0, 1, 2, 1, 3, 2]);
+    rGeo.computeVertexNormals();
+
+    // Shoulder strips (left & right curb lines)
+    const sPos = new Float32Array([
+      x0 - ROAD_HALF_W - 0.55, y0 + 0.06, z0,  x0 - ROAD_HALF_W, y0 + 0.06, z0,
+      x1 - ROAD_HALF_W - 0.55, y1 + 0.06, z1,  x1 - ROAD_HALF_W, y1 + 0.06, z1,
+      x0 + ROAD_HALF_W, y0 + 0.06, z0,         x0 + ROAD_HALF_W + 0.55, y0 + 0.06, z0,
+      x1 + ROAD_HALF_W, y1 + 0.06, z1,         x1 + ROAD_HALF_W + 0.55, y1 + 0.06, z1
+    ]);
+    const sGeo = new THREE.BufferGeometry();
+    sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+    sGeo.setIndex([0, 1, 2, 1, 3, 2, 4, 5, 6, 5, 7, 6]);
+    sGeo.computeVertexNormals();
+
+    // Terrain cross-section strip (coastal cliff on left, rolling hills on right)
+    const offsets = [-120, -58, -22, -ROAD_HALF_W - 0.6, ROAD_HALF_W + 0.6, 18, 48, 120];
+    const tVerts = [];
+    const tIdx = [];
+
+    const hillH = (z, off) => {
+      if (Math.abs(off) <= ROAD_HALF_W + 1.2) return roadElevationY(z) - 0.08;
+      // Left side drops gently toward ocean in coast biome
+      if (off < -16) {
+        const drop = (off < -40) ? -3.2 : -1.2;
+        return drop + Math.sin(z * 0.03 + off * 0.05) * 1.4;
+      }
+      // Right side rises into scenic pastel hills/mountains
+      const dist = Math.max(0, off - ROAD_HALF_W);
+      const ridge = Math.pow(dist / 36, 1.35) * 14 + Math.sin(z * 0.028 + dist * 0.08) * 5.2 + Math.cos(z * 0.015) * 3.0;
+      return roadElevationY(z) - 0.5 + ridge;
+    };
+
+    for (let i = 0; i < offsets.length; i++) {
+      const off = offsets[i];
+      tVerts.push(x0 + off, hillH(z0, off), z0);
+      tVerts.push(x1 + off, hillH(z1, off), z1);
+    }
+    for (let i = 0; i < offsets.length - 1; i++) {
+      const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+      tIdx.push(a, c, b, c, d, b);
+    }
+    const tGeo = new THREE.BufferGeometry();
+    tGeo.setAttribute('position', new THREE.Float32BufferAttribute(tVerts, 3));
+    tGeo.setIndex(tIdx);
+    tGeo.computeVertexNormals();
+
+    return { rGeo, sGeo, tGeo, x0, y0, z0, x1, y1, z1, hillH };
+  }
+
+  function populateChunkProps(propGroup, cIdx, data) {
+    while (propGroup.children.length > 0) propGroup.remove(propGroup.children[0]);
+    const biome = BIOMES[biomeIdx];
+    const r1 = hashChunk(cIdx * 31 + 7);
+    const r2 = hashChunk(cIdx * 57 + 19);
+    const zm = (data.z0 + data.z1) * 0.5;
+    const xm = (data.x0 + data.x1) * 0.5;
+    const ym = (data.y0 + data.y1) * 0.5;
+
+    // Roadside glowing lamps every 3 chunks
+    if (cIdx % 3 === 0) {
+      const side = (cIdx % 6 === 0) ? -1 : 1;
+      const lx = xm + side * (ROAD_HALF_W + 1.25);
+      const pole = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.08, 0.12, 4.4, 7),
+        new THREE.MeshStandardMaterial({ color: 0x3b4859, roughness: 0.5 })
+      );
+      pole.position.set(lx, ym + 2.2, zm);
+      propGroup.add(pole);
+
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), lampBulbMat);
+      bulb.position.set(lx - side * 0.35, ym + 4.3, zm);
+      propGroup.add(bulb);
+    }
+
+    // Landmark 1: Overhead Scenic Arch / Tunnel Gate every 10 chunks
+    if (cIdx > 1 && cIdx % 10 === 4) {
+      const archG = new THREE.Group();
+      const archCol = biome.propStyle === 'neon' ? 0x1e2444 : (biome.propStyle === 'snow' ? 0xd8e6f2 : 0xe9d8c4);
+      const aMat = new THREE.MeshStandardMaterial({ color: archCol, roughness: 0.7 });
+      const pL = new THREE.Mesh(new THREE.BoxGeometry(1.4, 8.2, 2.2), aMat); pL.position.set(-ROAD_HALF_W - 1.0, 4.1, 0); archG.add(pL);
+      const pR = new THREE.Mesh(new THREE.BoxGeometry(1.4, 8.2, 2.2), aMat); pR.position.set(ROAD_HALF_W + 1.0, 4.1, 0); archG.add(pR);
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(ROAD_HALF_W * 2 + 3.4, 1.5, 2.4), aMat); beam.position.set(0, 8.1, 0); archG.add(beam);
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(ROAD_HALF_W * 2 + 3.5, 0.25, 2.5), new THREE.MeshBasicMaterial({ color: biome.propStyle === 'neon' ? 0x56f0d0 : 0xffbe76 }));
+      trim.position.set(0, 7.35, 0); archG.add(trim);
+      archG.position.set(xm, ym - 0.2, zm);
+      archG.rotation.y = Math.atan2(-roadSlopeX(zm), 1);
+      propGroup.add(archG);
+    }
+
+    // Landmark 2: Coastal Lighthouse / Spinning Windmill on hillside
+    if (cIdx > 0 && cIdx % 8 === 2) {
+      const lx = xm + (ROAD_HALF_W + 14);
+      const ly = data.hillH(zm, ROAD_HALF_W + 14);
+      const lh = new THREE.Group();
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.7, 9.5, 12), new THREE.MeshStandardMaterial({ color: 0xfff8f0, roughness: 0.6 }));
+      base.position.y = 4.75; lh.add(base);
+      const stripe = new THREE.Mesh(new THREE.CylinderGeometry(1.32, 1.48, 2.6, 12), new THREE.MeshStandardMaterial({ color: biome.propStyle === 'neon' ? 0xff4da6 : 0xef4444, roughness: 0.5 }));
+      stripe.position.y = 5.0; lh.add(stripe);
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(1.15, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffe066 }));
+      dome.position.y = 9.9; lh.add(dome);
+      lh.position.set(lx, Math.max(1.2, ly - 0.5), zm);
+      propGroup.add(lh);
+    } else if (cIdx > 0 && cIdx % 6 === 3 && biome.propStyle !== 'neon') {
+      const wx = xm + (ROAD_HALF_W + 12);
+      const wy = data.hillH(zm, ROAD_HALF_W + 12);
+      const wm = new THREE.Group();
+      const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.85, 7.5, 8), new THREE.MeshStandardMaterial({ color: 0xf4ede4, roughness: 0.7 }));
+      tower.position.y = 3.75; wm.add(tower);
+      const blades = new THREE.Group(); blades.position.set(0, 7.2, 0.6); blades.userData.spin = true;
+      const bMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.6 });
+      for (let b = 0; b < 4; b++) {
+        const bl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 3.2, 0.08), bMat);
+        bl.position.y = 1.6;
+        const holder = new THREE.Group(); holder.rotation.z = b * (Math.PI / 2); holder.add(bl);
+        blades.add(holder);
+      }
+      wm.add(blades);
+      wm.position.set(wx, Math.max(1.0, wy - 0.4), zm);
+      propGroup.add(wm);
+    }
+
+    // Biome-specific roadside scenery (right hillside & left shoulder)
+    const count = biome.propStyle === 'neon' ? 2 : 3;
+    for (let k = 0; k < count; k++) {
+      const side = (k === 0 && r1 > 0.45) ? -1 : 1;
+      const off = side * (ROAD_HALF_W + 3.2 + hashChunk(cIdx * 91 + k * 17) * 26);
+      const pz = data.z0 - hashChunk(cIdx * 41 + k * 29) * CHUNK_LEN;
+      const px = roadCenterX(pz) + off;
+      const py = data.hillH(pz, off);
+      if (py < 0.8) continue;
+
+      if (biome.propStyle === 'coast') {
+        const s = 0.85 + r2 * 0.65;
+        const g = new THREE.Group();
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * s, 0.28 * s, 2.2 * s, 6), new THREE.MeshStandardMaterial({ color: 0xb98b68, roughness: 0.9 }));
+        trunk.position.y = 1.1 * s; g.add(trunk);
+        const top = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(1.45 * s, 0),
+          new THREE.MeshStandardMaterial({ color: k % 2 === 0 ? 0x5bc295 : 0x7bd3a8, roughness: 0.85, flatShading: true })
+        );
+        top.position.y = 2.7 * s; g.add(top);
+        g.position.set(px, py - 0.1, pz);
+        propGroup.add(g);
+      } else if (biome.propStyle === 'snow') {
+        const s = 0.9 + r2 * 0.7;
+        const g = new THREE.Group();
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * s, 0.24 * s, 1.5 * s, 6), new THREE.MeshStandardMaterial({ color: 0x7d5d47, roughness: 0.9 }));
+        trunk.position.y = 0.75 * s; g.add(trunk);
+        const c1 = new THREE.Mesh(new THREE.ConeGeometry(1.4 * s, 3.2 * s, 7), new THREE.MeshStandardMaterial({ color: 0x3b6e66, roughness: 0.85, flatShading: true }));
+        c1.position.y = 2.6 * s; g.add(c1);
+        const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.9 * s, 1.8 * s, 7), new THREE.MeshStandardMaterial({ color: 0xeef6fc, roughness: 0.85, flatShading: true }));
+        c2.position.y = 4.1 * s; g.add(c2);
+        g.position.set(px, py - 0.1, pz);
+        propGroup.add(g);
+      } else {
+        // Neon geometric skyline monoliths / arches
+        const h = 4 + hashChunk(cIdx * 23 + k * 7) * 14;
+        const w = 2.2 + r1 * 2.4;
+        const tower = new THREE.Mesh(
+          new THREE.BoxGeometry(w, h, w),
+          new THREE.MeshStandardMaterial({ color: 0x242a46, roughness: 0.4, metalness: 0.2 })
+        );
+        tower.position.set(px, py + h / 2 - 0.5, pz);
+        propGroup.add(tower);
+
+        const strip = new THREE.Mesh(
+          new THREE.BoxGeometry(w + 0.08, 0.28, w + 0.08),
+          new THREE.MeshBasicMaterial({ color: k % 2 === 0 ? 0x56f0d0 : 0xff7aa2 })
+        );
+        strip.position.set(px, py + h - 1.2, pz);
+        propGroup.add(strip);
+      }
+    }
+  }
+
+  function createChunk(cIdx) {
+    const grp = new THREE.Group();
+    const data = buildChunkGeometry(cIdx);
+
+    const roadMesh = new THREE.Mesh(data.rGeo, roadMat);
+    roadMesh.receiveShadow = true;
+    grp.add(roadMesh);
+
+    const shoulderMesh = new THREE.Mesh(data.sGeo, shoulderMat);
+    grp.add(shoulderMesh);
+
+    const terrainMesh = new THREE.Mesh(data.tGeo, terrainMat);
+    terrainMesh.receiveShadow = true;
+    grp.add(terrainMesh);
+
+    // Dashed centerline bar
+    const xm = (data.x0 + data.x1) * 0.5;
+    const ym = (data.y0 + data.y1) * 0.5;
+    const zm = (data.z0 + data.z1) * 0.5;
+    const dash = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.04, CHUNK_LEN * 0.45), dashMat);
+    dash.position.set(xm, ym + 0.07, zm);
+    dash.rotation.y = Math.atan2(data.x0 - data.x1, data.z0 - data.z1);
+    grp.add(dash);
+
+    const propGroup = new THREE.Group();
+    populateChunkProps(propGroup, cIdx, data);
+    grp.add(propGroup);
+
+    chunksGroup.add(grp);
+    return { cIdx, grp, roadMesh, shoulderMesh, terrainMesh, dash, propGroup };
+  }
+
+  function recycleChunk(ch, newIdx) {
+    ch.cIdx = newIdx;
+    ch.roadMesh.geometry.dispose();
+    ch.shoulderMesh.geometry.dispose();
+    ch.terrainMesh.geometry.dispose();
+
+    const data = buildChunkGeometry(newIdx);
+    ch.roadMesh.geometry = data.rGeo;
+    ch.shoulderMesh.geometry = data.sGeo;
+    ch.terrainMesh.geometry = data.tGeo;
+
+    const xm = (data.x0 + data.x1) * 0.5;
+    const ym = (data.y0 + data.y1) * 0.5;
+    const zm = (data.z0 + data.z1) * 0.5;
+    ch.dash.position.set(xm, ym + 0.07, zm);
+    ch.dash.rotation.y = Math.atan2(data.x0 - data.x1, data.z0 - data.z1);
+
+    populateChunkProps(ch.propGroup, newIdx, data);
+  }
+
+  let furthestChunk = -2;
+  for (let i = -2; i < NUM_CHUNKS - 2; i++) {
+    chunks.push(createChunk(i));
+    furthestChunk = i;
+  }
+
+  /* ============================================================
+     6. PROCEDURAL 3D VEHICLES (Pastel Coupe & Retro Camper Van)
+  ============================================================ */
+  const carRoot = new THREE.Group();
+  const carBodyGroup = new THREE.Group();
+  carRoot.add(carBodyGroup);
+  scene.add(carRoot);
+
+  let wheelMeshes = [];
+  let headLightSpots = [];
+  let tailMat = null;
+
+  function buildVehicle(style) {
+    while (carBodyGroup.children.length > 0) carBodyGroup.remove(carBodyGroup.children[0]);
+    wheelMeshes = [];
+    headLightSpots = [];
+
+    const isVan = style === 'van';
+    const bodyCol = isVan ? 0x6fd1b8 : 0xff8577;
+    const topCol = isVan ? 0xfff8ee : 0xfff4eb;
+    const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.34, metalness: 0.1 });
+    const cabinMat = new THREE.MeshStandardMaterial({ color: topCol, roughness: 0.36 });
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0x2c3c4f, roughness: 0.14, metalness: 0.35 });
+    const tireMat = new THREE.MeshStandardMaterial({ color: 0x222831, roughness: 0.85 });
+    const rimMat = new THREE.MeshStandardMaterial({ color: 0xeef3f8, roughness: 0.3 });
+    const headMat = new THREE.MeshBasicMaterial({ color: 0xfff7d1 });
+    tailMat = new THREE.MeshStandardMaterial({ color: 0xff4b5c, emissive: 0xff2e44, emissiveIntensity: 0.75 });
+
+    if (!isVan) {
+      // Sleek Pastel Sports Coupe
+      const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.92, 0.56, 4.1), bodyMat);
+      chassis.position.set(0, 0.56, 0);
+      chassis.castShadow = true;
+      carBodyGroup.add(chassis);
+
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.52, 2.0), cabinMat);
+      cabin.position.set(0, 1.06, 0.18);
+      cabin.castShadow = true;
+      carBodyGroup.add(cabin);
+
+      const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.42, 2.12), glassMat);
+      windshield.position.set(0, 1.04, 0.18);
+      carBodyGroup.add(windshield);
+    } else {
+      // Cute Retro Pastel Camper Van + Roof Surfboard
+      const lower = new THREE.Mesh(new THREE.BoxGeometry(2.02, 0.72, 4.35), bodyMat);
+      lower.position.set(0, 0.64, 0);
+      lower.castShadow = true;
+      carBodyGroup.add(lower);
+
+      const upper = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.78, 4.1), cabinMat);
+      upper.position.set(0, 1.36, 0.06);
+      upper.castShadow = true;
+      carBodyGroup.add(upper);
+
+      const win = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.46, 3.65), glassMat);
+      win.position.set(0, 1.38, 0.02);
+      carBodyGroup.add(win);
+
+      const board = new THREE.Mesh(
+        new THREE.BoxGeometry(0.68, 0.09, 2.4),
+        new THREE.MeshStandardMaterial({ color: 0xffb86b, roughness: 0.4 })
+      );
+      board.position.set(0.28, 1.84, 0.15);
+      carBodyGroup.add(board);
+    }
+
+    // Headlights & Taillights
+    [-0.65, 0.65].forEach((lx) => {
+      const hl = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.2, 0.1), headMat);
+      hl.position.set(lx, 0.62, isVan ? -2.18 : -2.06);
+      carBodyGroup.add(hl);
+
+      const tl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.18, 0.1), tailMat);
+      tl.position.set(lx, 0.64, isVan ? 2.18 : 2.06);
+      carBodyGroup.add(tl);
+    });
+
+    // Headlight beam (illuminates road at sunset & night)
+    const beam = new THREE.SpotLight(0xfff1c4, TIMES[timeIdx].headLight, 46, Math.PI / 5, 0.55, 1.2);
+    beam.position.set(0, 1.0, -1.8);
+    const beamTarget = new THREE.Object3D();
+    beamTarget.position.set(0, 0.1, -20);
+    carBodyGroup.add(beam);
+    carBodyGroup.add(beamTarget);
+    beam.target = beamTarget;
+    headLightSpots.push(beam);
+
+    // 4 Wheels
+    const wheelCoords = [
+      [-0.96, 0.34, -1.32], [0.96, 0.34, -1.32],
+      [-0.96, 0.34, 1.32], [0.96, 0.34, 1.32]
+    ];
+    wheelCoords.forEach(([wx, wy, wz]) => {
+      const wg = new THREE.Group();
+      const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.28, 16), tireMat);
+      tire.rotation.z = Math.PI / 2;
+      wg.add(tire);
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.3, 12), rimMat);
+      rim.rotation.z = Math.PI / 2;
+      wg.add(rim);
+      wg.position.set(wx, wy, wz);
+      carBodyGroup.add(wg);
+      wheelMeshes.push(wg);
+    });
+  }
+
+  buildVehicle(carStyle);
+
+  /* ============================================================
+     7. APPLY BIOME & TIME VISUALS
+  ============================================================ */
+  function applyEnvironment() {
+    const b = BIOMES[biomeIdx];
+    const t = TIMES[timeIdx];
+
+    document.body.className = (document.body.classList.contains('zen-hide') ? 'zen-hide ' : '') + t.bodyClass;
+    scene.fog.color.setHex(t.fog);
+    hemiLight.color.setHex(t.hemiSky);
+    hemiLight.groundColor.setHex(t.hemiGnd);
+    hemiLight.intensity = t.hemiInt;
+    dirLight.color.setHex(t.dirCol);
+    dirLight.intensity = t.dirInt;
+    sunMat.color.setHex(t.sunCol);
+    starMat.opacity = t.starOp;
+
+    const terrCol = t.id === 'day' ? b.terrainDay : (t.id === 'sunset' ? b.terrainSunset : b.terrainNight);
+    const watCol = t.id === 'day' ? b.waterDay : (t.id === 'sunset' ? b.waterSunset : b.waterNight);
+    terrainMat.color.setHex(terrCol);
+    waterMat.color.setHex(watCol);
+    roadMat.color.setHex(t.id === 'night' ? b.roadNight : b.road);
+    shoulderMat.color.setHex(b.shoulder);
+    dashMat.color.setHex(b.dash);
+    dashMat.emissive.setHex(b.dash);
+    dashMat.emissiveIntensity = t.id === 'night' ? 0.85 : 0.22;
+    snowPoints.visible = b.id === 'snow';
+
+    headLightSpots.forEach(s => { s.intensity = t.headLight; });
+
+    document.getElementById('biome-label').textContent = `${b.icon} ${b.name}`;
+    document.getElementById('btn-biome').innerHTML = `${b.icon}<span class="hide-xs"> ${b.short}</span>`;
+    document.getElementById('btn-time').innerHTML = `${t.icon}<span class="hide-xs"> ${t.label}</span>`;
+  }
+
+  function refreshAllChunkProps() {
+    for (const ch of chunks) {
+      const data = buildChunkGeometry(ch.cIdx);
+      data.rGeo.dispose(); data.sGeo.dispose(); data.tGeo.dispose();
+      populateChunkProps(ch.propGroup, ch.cIdx, data);
+    }
+  }
+
+  applyEnvironment();
+
+  /* ============================================================
+     8. DRIVING PHYSICS, AUTOPILOT & CONTROLS
+  ============================================================ */
+  const keys = { left: false, right: false, gas: false, brake: false };
+  let autoPilot = true;
+
+  const car = {
+    x: roadCenterX(0) + 1.8,
+    y: roadElevationY(0),
+    z: 0,
+    yaw: 0, // 0 faces -Z
+    speed: 18, // m/s (~65 km/h start in autopilot)
+    steerAngle: 0,
+    distMeters: 0
+  };
+
+  function setAutoPilot(val, silent = false) {
+    autoPilot = val;
+    document.getElementById('btn-auto').classList.toggle('active', autoPilot);
+    document.getElementById('auto-pill').classList.toggle('on', autoPilot);
+    if (!silent) showToast(autoPilot ? '✨ 오토 드라이브 ON — 편안하게 풍경을 감상하세요' : '🎮 수동 운전 모드 (WASD / 방향키)');
+  }
+
+  window.addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase();
+    if (k === 'arrowleft' || k === 'a') { keys.left = true; if (autoPilot) setAutoPilot(false, true); }
+    else if (k === 'arrowright' || k === 'd') { keys.right = true; if (autoPilot) setAutoPilot(false, true); }
+    else if (k === 'arrowup' || k === 'w') { keys.gas = true; if (autoPilot) setAutoPilot(false, true); }
+    else if (k === 'arrowdown' || k === 's' || k === ' ') { keys.brake = true; if (autoPilot) setAutoPilot(false, true); }
+    else if (k === 'c') { setAutoPilot(!autoPilot); }
+    else if (k === 'v') { cycleCamera(); }
+    else if (k === 'h') { toggleZenHide(); }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    const k = e.key.toLowerCase();
+    if (k === 'arrowleft' || k === 'a') keys.left = false;
+    else if (k === 'arrowright' || k === 'd') keys.right = false;
+    else if (k === 'arrowup' || k === 'w') keys.gas = false;
+    else if (k === 'arrowdown' || k === 's' || k === ' ') keys.brake = false;
+  });
+
+  function bindHoldButton(id, keyName) {
+    const el = document.getElementById(id);
+    const down = (e) => {
+      e.preventDefault();
+      keys[keyName] = true;
+      el.classList.add('pressed');
+      if (autoPilot) setAutoPilot(false, true);
+    };
+    const up = () => {
+      keys[keyName] = false;
+      el.classList.remove('pressed');
+    };
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointerleave', up);
+    el.addEventListener('pointercancel', up);
+  }
+  bindHoldButton('btn-left', 'left');
+  bindHoldButton('btn-right', 'right');
+  bindHoldButton('btn-gas', 'gas');
+  bindHoldButton('btn-brake', 'brake');
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function cycleCamera() {
+    camModeIdx = (camModeIdx + 1) % CAM_LABELS.length;
+    document.getElementById('btn-cam').innerHTML = `🎥<span class="hide-xs"> ${CAM_LABELS[camModeIdx]}</span>`;
+    showToast(`🎥 ${CAM_LABELS[camModeIdx]} 시점`);
+  }
+
+  function toggleZenHide() {
+    document.body.classList.toggle('zen-hide');
+  }
+
+  document.getElementById('btn-biome').onclick = () => {
+    biomeIdx = (biomeIdx + 1) % BIOMES.length;
+    applyEnvironment();
+    refreshAllChunkProps();
+    showToast(`${BIOMES[biomeIdx].icon} ${BIOMES[biomeIdx].name} 로드`);
+  };
+
+  document.getElementById('btn-time').onclick = () => {
+    timeIdx = (timeIdx + 1) % TIMES.length;
+    applyEnvironment();
+    showToast(`${TIMES[timeIdx].icon} ${TIMES[timeIdx].label} 모드`);
+  };
+
+  document.getElementById('btn-car').onclick = () => {
+    carStyle = carStyle === 'coupe' ? 'van' : 'coupe';
+    buildVehicle(carStyle);
+    document.getElementById('btn-car').innerHTML = carStyle === 'coupe'
+      ? '🚗<span class="hide-xs"> 쿠페</span>'
+      : '🚐<span class="hide-xs"> 캠퍼밴</span>';
+    showToast(carStyle === 'coupe' ? '🚗 파스텔 스포츠 쿠페' : '🚐 레트로 캠퍼밴');
+  };
+
+  document.getElementById('btn-cam').onclick = cycleCamera;
+
+  document.getElementById('btn-audio').onclick = () => {
+    const ch = ZenAudio.cycle();
+    document.getElementById('btn-audio').innerHTML = ch.icon + (ch.label !== 'OFF' ? `<span class="hide-xs"> ${ch.label}</span>` : '');
+    document.getElementById('btn-audio').classList.toggle('active', ZenAudio.getChannel() > 0);
+    showToast(ch.toast);
+  };
+
+  // Oncoming Gentle AI Traffic Cars (opposite left lane)
+  const aiCars = [];
+  const AI_COLORS = [0x60a5fa, 0xfbbf24, 0x34d399, 0xf472b6];
+  for (let i = 0; i < 3; i++) {
+    const g = new THREE.Group();
+    const col = AI_COLORS[i % AI_COLORS.length];
+    const bMat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.35, metalness: 0.15 });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.65, 3.8), bMat); body.position.y = 0.55; g.add(body);
+    const cab = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.55, 1.9), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.2 })); cab.position.set(0, 1.12, -0.1); g.add(cab);
+    const hlMat = new THREE.MeshBasicMaterial({ color: 0xfff3b0 });
+    [-0.58, 0.58].forEach(lx => {
+      const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.18, 0.08), hlMat);
+      hl.position.set(lx, 0.56, 1.92); g.add(hl);
+    });
+    scene.add(g);
+    aiCars.push({ mesh: g, z: -55 - i * 85, speed: 14 + i * 2.5 });
+  }
+
+  // Distance persistence for NotOpened Trophy Hub
+  const ZEN_KEY = 'notopened_3d_zen_drive_v1';
+  let savedBestKm = 0;
+  try { savedBestKm = parseFloat(localStorage.getItem(ZEN_KEY) || '0') || 0; } catch (e) {}
+  let lastSaveTick = 0;
+
+  document.getElementById('btn-zen').onclick = toggleZenHide;
+  document.getElementById('btn-auto').onclick = () => setAutoPilot(!autoPilot);
+
+  // Fade hint bar after 7 seconds
+  setTimeout(() => document.getElementById('hint-bar').classList.add('hidden'), 7000);
+
+  /* ============================================================
+     9. MAIN LOOP & DYNAMIC CAMERA
+  ============================================================ */
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const camPosSmooth = new THREE.Vector3(car.x, car.y + 4, car.z + 9);
+  const camLookSmooth = new THREE.Vector3(car.x, car.y + 1, car.z - 12);
+  let lastTime = performance.now();
+  let elapsed = 0;
+
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    elapsed += dt;
+
+    // 1. Steering & Speed
+    let steerInput = 0;
+    if (autoPilot) {
+      // Look ahead along scenic right lane
+      const lookZ = car.z - 14;
+      const targetX = roadCenterX(lookZ) + 2.0;
+      const desiredYaw = Math.atan2(-(targetX - car.x), -(lookZ - car.z));
+      let diff = desiredYaw - car.yaw;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      steerInput = Math.max(-1, Math.min(1, diff * 2.4));
+
+      const cruiseSpeed = 22; // ~79 km/h
+      car.speed += (cruiseSpeed - car.speed) * Math.min(1, dt * 1.8);
+    } else {
+      if (keys.left) steerInput += 1;
+      if (keys.right) steerInput -= 1;
+
+      if (keys.gas) car.speed = Math.min(38, car.speed + 16 * dt);
+      else if (keys.brake) car.speed = Math.max(-6, car.speed - 22 * dt);
+      else car.speed *= Math.exp(-0.42 * dt);
+    }
+
+    car.steerAngle += (steerInput - car.steerAngle) * Math.min(1, dt * 8);
+    const turnRate = 1.45 * Math.min(1, Math.abs(car.speed) / 8 + 0.15) * (car.speed >= 0 ? 1 : -1);
+    car.yaw += car.steerAngle * turnRate * dt;
+
+    // Advance car
+    const vx = -Math.sin(car.yaw) * car.speed;
+    const vz = -Math.cos(car.yaw) * car.speed;
+    car.x += vx * dt;
+    car.z += vz * dt;
+    car.distMeters += Math.abs(car.speed) * dt;
+
+    // Soft off-road boundary cushion (pure zen: never crashes or falls into void)
+    const rcX = roadCenterX(car.z);
+    const offX = car.x - rcX;
+    if (Math.abs(offX) > ROAD_HALF_W + 2.6) {
+      const sign = Math.sign(offX);
+      car.x = rcX + sign * (ROAD_HALF_W + 2.6);
+      // Gently nudge yaw back toward road
+      const roadHeading = Math.atan2(-roadSlopeX(car.z), 1);
+      car.yaw += (roadHeading - car.yaw) * Math.min(1, dt * 4);
+      car.speed *= Math.exp(-1.5 * dt);
+    }
+
+    // Align pitch with road elevation
+    const yFront = roadElevationY(car.z - 2.0);
+    const yBack = roadElevationY(car.z + 2.0);
+    car.y = roadElevationY(car.z);
+    const pitch = Math.atan2(yFront - yBack, 4.0);
+
+    carRoot.position.set(car.x, car.y, car.z);
+    carRoot.rotation.set(pitch, car.yaw, -car.steerAngle * 0.065);
+
+    // Spin wheels & brake light glow
+    wheelMeshes.forEach((w, idx) => {
+      w.rotation.x -= car.speed * dt * 2.4;
+      if (idx < 2) w.rotation.y = car.steerAngle * 0.32;
+    });
+    if (tailMat) tailMat.emissiveIntensity = keys.brake ? 1.8 : 0.72;
+
+    // 2. Stream Endless Road Chunks Ahead
+    const currentChunk = Math.floor(-car.z / CHUNK_LEN);
+    for (const ch of chunks) {
+      if (ch.cIdx < currentChunk - 3) {
+        furthestChunk++;
+        recycleChunk(ch, furthestChunk);
+      }
+    }
+
+    // 3. Follow Ocean, Sun, Stars, Light, Snow
+    waterMesh.position.set(car.x, 0.2, car.z - 80);
+    stars.position.set(car.x, 0, car.z);
+    sunDisc.position.set(car.x - 45, TIMES[timeIdx].sunY, car.z - 260);
+
+    dirLight.position.set(car.x + 28, car.y + 38, car.z - 18);
+    dirLight.target.position.set(car.x, car.y, car.z - 14);
+
+    const isRain = ZenAudio.getChannel() === 2;
+    snowPoints.visible = BIOMES[biomeIdx].snow || isRain;
+    if (snowPoints.visible) {
+      const pos = snowGeo.attributes.position.array;
+      const fallSpd = isRain ? 18.0 : 5.2;
+      for (let i = 0; i < snowCount; i++) {
+        pos[i * 3 + 1] -= fallSpd * dt;
+        if (!isRain) pos[i * 3] += Math.sin(elapsed + i) * 0.6 * dt;
+        if (pos[i * 3 + 1] < 0) pos[i * 3 + 1] = 30;
+      }
+      snowGeo.attributes.position.needsUpdate = true;
+      snowPoints.position.set(car.x, car.y, car.z - 24);
+    }
+
+    // Update oncoming AI traffic cars in opposite lane
+    for (const ai of aiCars) {
+      ai.z += ai.speed * dt; // oncoming toward +Z
+      if (ai.z > car.z + 22) ai.z = car.z - 190 - Math.random() * 90;
+      const ax = roadCenterX(ai.z) - 2.15;
+      const ay = roadElevationY(ai.z);
+      ai.mesh.position.set(ax, ay, ai.z);
+      ai.mesh.rotation.y = Math.atan2(-roadSlopeX(ai.z), 1);
+    }
+
+    // Spin windmill blades
+    for (const ch of chunks) {
+      ch.propGroup.traverse(obj => { if (obj.userData && obj.userData.spin) obj.rotation.z += dt * 1.4; });
+    }
+
+    // 4. Camera Modes
+    const fwdX = -Math.sin(car.yaw);
+    const fwdZ = -Math.cos(car.yaw);
+    const desiredCam = new THREE.Vector3();
+    const desiredLook = new THREE.Vector3();
+
+    if (camModeIdx === 0) {
+      // Smooth Chase Cam
+      desiredCam.set(car.x - fwdX * 8.6, car.y + 3.5, car.z - fwdZ * 8.6);
+      desiredLook.set(car.x + fwdX * 14, car.y + 1.4, car.z + fwdZ * 14);
+    } else if (camModeIdx === 1) {
+      // Scenic Hood / 1st Person
+      desiredCam.set(car.x + fwdX * 0.4, car.y + (carStyle === 'van' ? 1.85 : 1.48), car.z + fwdZ * 0.4);
+      desiredLook.set(car.x + fwdX * 22, car.y + 1.3, car.z + fwdZ * 22);
+    } else {
+      // Sweeping Cinematic Drone Angle
+      const sway = Math.sin(elapsed * 0.28) * 6.5;
+      desiredCam.set(car.x + sway + 7.2, car.y + 5.2, car.z + 7.5);
+      desiredLook.set(car.x + fwdX * 8, car.y + 1.1, car.z + fwdZ * 8);
+    }
+
+    const camLerp = camModeIdx === 1 ? 0.35 : Math.min(1, dt * 6.5);
+    camPosSmooth.lerp(desiredCam, camLerp);
+    camLookSmooth.lerp(desiredLook, Math.min(1, dt * 8));
+    camera.position.copy(camPosSmooth);
+    camera.lookAt(camLookSmooth);
+
+    // Subtle speed FOV breathing
+    const targetFov = 56 + Math.min(12, Math.abs(car.speed) * 0.28);
+    camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 4);
+    camera.updateProjectionMatrix();
+
+    // 5. Update HUD & Audio
+    const kmh = Math.round(Math.abs(car.speed) * 3.6);
+    document.getElementById('speed-val').textContent = kmh;
+    const kmNow = car.distMeters / 1000;
+    document.getElementById('dist-val').textContent = kmNow.toFixed(2);
+    if (now - lastSaveTick > 2500) {
+      lastSaveTick = now;
+      if (kmNow > savedBestKm) {
+        savedBestKm = kmNow;
+        try { localStorage.setItem(ZEN_KEY, savedBestKm.toFixed(2)); } catch (e) {}
+      }
+    }
+    ZenAudio.updateSpeed(kmh);
+
+    renderer.render(scene, camera);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+
+
+<!-- NotOpened Global Kit (4-Lang + PNG Share Card + Daily Streak) -->
+<div id="no-kit-bar" style="position:fixed;bottom:16px;left:14px;z-index:45;display:flex;align-items:center;gap:6px;">
+  <a href="./index.html" id="no-home-btn" title="NotOpened 3D Arcade" style="height:34px;padding:0 11px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 12px/34px Inter,sans-serif;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.16);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;">← 아케이드</a>
+  <button id="no-lang-btn" type="button" title="Language / 언어" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">🌐 KO</button>
+  <button id="no-snap-btn" type="button" title="Save Share Card PNG" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">📸 카드</button>
+</div>
+<script>
+(() => {
+  const GID = "zen";
+  const GICON = "🌅";
+  const GACCENT = "#f97316";
+  const GTITLES = {'ko': '3D 힐링 드라이브', 'en': '3D Zen Drive', 'ja': '3D ヒーリングドライブ', 'zh': '3D 療癒公路駕駛'};
+  const LANGS = ["ko", "en", "ja", "zh"];
+  const LLAB = { ko: "🌐 KO", en: "🌐 EN", ja: "🌐 JA", zh: "🌐 繁體" };
+
+  // 1. Daily Streak & Play Tracker
+  (function trackDaily() {
+    try {
+      const d = new Date();
+      const today = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+      const y = new Date(d.getTime() - 86400000);
+      const yest = y.getFullYear() + "-" + String(y.getMonth()+1).padStart(2,"0") + "-" + String(y.getDate()).padStart(2,"0");
+      const st = JSON.parse(localStorage.getItem("notopened_daily_v1") || "{}") || {};
+      if (st.date !== today) {
+        st.streak = (st.date === yest) ? (st.streak || 0) + 1 : 1;
+        st.bestStreak = Math.max(st.bestStreak || 0, st.streak);
+        st.date = today;
+        st.played = [];
+      }
+      if (!Array.isArray(st.played)) st.played = [];
+      if (!st.played.includes(GID)) st.played.push(GID);
+      localStorage.setItem("notopened_daily_v1", JSON.stringify(st));
+    } catch (e) {}
+  })();
+
+  // 2. 4-Language Live Dictionary Translator
+  function detectLang() {
+    try {
+      const saved = localStorage.getItem("notopened_lang");
+      if (LANGS.includes(saved)) return saved;
+    } catch (e) {}
+    const nav = (navigator.language || "ko").toLowerCase();
+    if (nav.startsWith("ko")) return "ko";
+    if (nav.startsWith("ja")) return "ja";
+    if (nav.startsWith("zh")) return "zh";
+    return "en";
+  }
+  let lang = detectLang();
+
+  const DICT = [
+    ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
+    ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
+    ["📸 카드 저장", "📸 Save Card", "📸 カード保存", "📸 儲存卡片"],
+    ["과일 떨어뜨리기 (Space)", "Drop Fruit (Space)", "フルーツを落とす (Space)", "投下水果 (Space)"],
+    ["⚙️ 다리 회전 (R)", "⚙️ Rotate Bridge (R)", "⚙️ 橋を回転 (R)", "⚙️ 旋轉橋樑 (R)"],
+    ["📋 스테이지", "📋 Stages", "📋 ステージ", "📋 關卡"],
+    ["🏁 서킷", "🏁 Circuits", "🏁 サーキット", "🏁 賽道"],
+    ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
+    ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
+    ["감속", "Brake", "ブレーキ", "減速"],
+    ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
+    ["↺ 다시 도전", "↺ Play Again", "↺ もう一度", "↺ 再次挑戰"],
+    ["↺ 고스트와 재도전", "↺ Race Ghost Again", "↺ ゴーストと再戦", "↺ 再戰幽靈車"],
+    ["📋 결과 복사", "📋 Copy Result", "📋 結果をコピー", "📋 複製成績"],
+    ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
+    ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
+    ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
+    ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
+    ["닫기", "Close", "閉じる", "關閉"],
+    ["진화", "EVO", "進化", "進化"],
+    ["흔들기", "Shake", "シェイク", "搖晃"],
+    ["최고", "Best", "ベスト", "最高"],
+    ["행동", "Moves", "手数", "步數"],
+    ["넘침 주의!", "Overflow Warning!", "あふれ注意！", "注意溢出！"],
+    ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
+    ["해안", "Coast", "海岸", "海岸"],
+    ["설산", "Snow", "雪山", "雪山"],
+    ["네온", "Neon", "ネオン", "霓虹"],
+    ["노을", "Sunset", "夕暮れ", "日落"],
+    ["쿠페", "Coupe", "クーペ", "跑車"],
+    ["캠퍼밴", "Van", "バン", "露營車"],
+    ["체이스", "Chase", "チェイス", "追尾"],
+    ["로파이", "Lo-Fi", "ローファイ", "Lo-Fi"],
+    ["빗소리", "Rain", "雨音", "雨聲"],
+    ["시티팝", "CityPop", "シティポップ", "城市流行"],
+    ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
+    ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
+    ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
+    ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
+    ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"]
+  ];
+
+  const origTextMap = new WeakMap();
+  function translateString(koText, targetLang) {
+    if (targetLang === "ko") return koText;
+    const idx = LANGS.indexOf(targetLang);
+    if (idx < 1) return koText;
+    let out = koText;
+    for (const row of DICT) {
+      if (out.includes(row[0])) out = out.split(row[0]).join(row[idx]);
+    }
+    return out;
+  }
+
+  function applyLangToDOM() {
+    document.getElementById("no-lang-btn").textContent = LLAB[lang];
+    document.title = GTITLES[lang] + " — NotOpened";
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.parentElement || node.parentElement.tagName === "SCRIPT" || node.parentElement.tagName === "STYLE") continue;
+      if (node.parentElement.id === "no-lang-btn") continue;
+      const raw = node.nodeValue;
+      if (!raw || !raw.trim()) continue;
+      if (!origTextMap.has(node)) {
+        if (/[\uAC00-\uD7A3]/.test(raw)) origTextMap.set(node, raw);
+      }
+      if (origTextMap.has(node)) {
+        const koOrig = origTextMap.get(node);
+        const next = translateString(koOrig, lang);
+        if (node.nodeValue !== next) node.nodeValue = next;
+      }
+    }
+  }
+
+  // 3. Viral PNG Share Card Generator
+  function getBestSummaryText() {
+    try {
+      if (GID === "suika") return (parseInt(localStorage.getItem("notopened_3d_suika_deluxe_v1")||"0",10)||0).toLocaleString() + " PTS";
+      if (GID === "stack") { const d = JSON.parse(localStorage.getItem("notopened_3d_stack_deluxe_v1")||"{}"); return (d.best||0) + "F TOWER"; }
+      if (GID === "racing") { const d = JSON.parse(localStorage.getItem("notopened_3d_racing_deluxe_v1")||"{}"); return Object.keys(d.best||{}).length + "/5 CIRCUITS"; }
+      if (GID === "monument") { const d = JSON.parse(localStorage.getItem("notopened_3d_monument_deluxe_v1")||"{}"); const s = Object.values(d).reduce((a,b)=>a+(Number(b)||0),0); return "★ " + s + " / 36"; }
+      if (GID === "zen") return (parseFloat(localStorage.getItem("notopened_3d_zen_drive_v1")||"0")||0).toFixed(2) + " KM";
+      if (GID === "golf") { const d = JSON.parse(localStorage.getItem("notopened_3d_minigolf_v2")||"{}"); return Object.keys(d.tourBest||{}).length + "/30 HOLES"; }
+    } catch (e) {}
+    return "NOTOPENED 3D";
+  }
+
+  function downloadShareCard() {
+    const srcCanvas = document.querySelector("#canvas-wrap canvas") || document.querySelector("canvas");
+    const c = document.createElement("canvas");
+    c.width = 1200; c.height = 750;
+    const g = c.getContext("2d");
+
+    // Card background
+    const bg = g.createLinearGradient(0, 0, 1200, 750);
+    bg.addColorStop(0, "#0f172a");
+    bg.addColorStop(1, "#1e293b");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 1200, 750);
+
+    // 3D snapshot frame
+    if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
+      g.save();
+      g.beginPath();
+      const rx = 36, ry = 32, rw = 1128, rh = 540, rad = 28;
+      g.moveTo(rx + rad, ry); g.lineTo(rx + rw - rad, ry); g.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rad);
+      g.lineTo(rx + rw, ry + rh - rad); g.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rad, ry + rh);
+      g.lineTo(rx + rad, ry + rh); g.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rad);
+      g.lineTo(rx, ry + rad); g.quadraticCurveTo(rx, ry, rx + rad, ry); g.closePath();
+      g.clip();
+      const sAsp = srcCanvas.width / srcCanvas.height, dAsp = rw / rh;
+      let sx = 0, sy = 0, sw = srcCanvas.width, sh = srcCanvas.height;
+      if (sAsp > dAsp) { sw = sh * dAsp; sx = (srcCanvas.width - sw) / 2; }
+      else { sh = sw / dAsp; sy = (srcCanvas.height - sh) / 2; }
+      g.drawImage(srcCanvas, sx, sy, sw, sh, rx, ry, rw, rh);
+      g.restore();
+    }
+
+    // Bottom editorial info strip
+    g.fillStyle = GACCENT;
+    g.fillRect(36, 598, 10, 114);
+
+    g.fillStyle = "#ffffff";
+    g.font = "900 40px Inter, sans-serif";
+    g.fillText(GICON + "  " + GTITLES[lang], 66, 646);
+
+    g.fillStyle = "#94a3b8";
+    g.font = "700 22px Inter, sans-serif";
+    const dt = new Date();
+    const dateStr = dt.getFullYear() + "." + String(dt.getMonth()+1).padStart(2,"0") + "." + String(dt.getDate()).padStart(2,"0");
+    g.fillText("notopened.com  ·  3D Web Arcade  ·  " + dateStr, 66, 694);
+
+    // Right badge (Live Best/Score)
+    const stat = getBestSummaryText();
+    g.font = "900 32px Inter, sans-serif";
+    const tw = g.measureText(stat).width;
+    const bx = 1164 - tw - 56, by = 616, bw = tw + 56, bh = 74;
+    g.fillStyle = GACCENT;
+    g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 20) : g.fillRect(bx, by, bw, bh); g.fill();
+    g.fillStyle = "#ffffff";
+    g.fillText(stat, bx + 28, by + 48);
+
+    try {
+      const url = c.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.download = "notopened-3d-" + GID + "-" + dateStr.replace(/\./g, "") + ".png";
+      a.href = url;
+      document.body.appendChild(a); a.click(); a.remove();
+      const t = document.getElementById("toast");
+      if (t) {
+        const msgs = { ko: "📸 공유용 결과 카드 PNG를 저장했습니다!", en: "📸 Saved PNG Share Card!", ja: "📸 シェア用PNGカードを保存しました！", zh: "📸 已儲存分享用 PNG 卡片！" };
+        t.textContent = msgs[lang]; t.classList.add("show");
+        clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+    } catch (e) {}
+  }
+
+  // Also inject a PNG Save button into any result modal's .btn-row next to share button
+  function attachModalSnapBtn() {
+    const shareBtn = document.querySelector('[id="btn-share"]');
+    if (shareBtn && shareBtn.parentElement && !document.getElementById("no-modal-snap")) {
+      const b = document.createElement("button");
+      b.id = "no-modal-snap";
+      b.type = "button";
+      b.className = shareBtn.className || "btn-secondary";
+      b.textContent = translateString("📸 카드 저장", lang);
+      b.addEventListener("click", downloadShareCard);
+      shareBtn.parentElement.appendChild(b);
+    }
+  }
+
+  document.getElementById("no-lang-btn").addEventListener("click", () => {
+    lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
+    try { localStorage.setItem("notopened_lang", lang); } catch (e) {}
+    applyLangToDOM();
+  });
+  document.getElementById("no-snap-btn").addEventListener("click", downloadShareCard);
+
+  window.addEventListener("load", () => {
+    attachModalSnapBtn();
+    applyLangToDOM();
+  });
+  setTimeout(() => { attachModalSnapBtn(); applyLangToDOM(); }, 600);
+})();
+</script>
+
+</body>
+</html>

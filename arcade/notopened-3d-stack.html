@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NotOpened 3D 스태킹 Deluxe — 구름 너머 우주까지</title>
+<meta name="description" content="파스텔 초원에서 우주까지 5단계 고도 배경, 5연속 블록 확장, 피버 모드, 데일리·20층 타임러시를 즐기는 3D 타워 스태킹" />
+<meta property="og:title" content="3D 스태킹 Deluxe — NotOpened" />
+<meta property="og:description" content="파스텔 초원에서 우주까지 5단계 고도 배경, 5연속 블록 확장, 피버 모드, 데일리·20층 타임러시를 즐기는 3D 타워 스태킹" />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://notopened.com/arcade/notopened-3d-stack.html" />
+<meta property="og:site_name" content="NotOpened" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://notopened.com/arcade/notopened-3d-stack.html" />
+<meta property="og:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="3D 스태킹 Deluxe — NotOpened" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="3D 스태킹 Deluxe — NotOpened" />
+<meta name="twitter:description" content="파스텔 초원에서 우주까지 5단계 고도 배경, 5연속 블록 확장, 피버 모드, 데일리·20층 타임러시를 즐기는 3D 타워 스태킹" />
+<meta name="twitter:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta name="theme-color" content="#ec4899" />
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root {
+    --glass-bg: rgba(255, 252, 248, 0.80);
+    --glass-border: rgba(255, 255, 255, 0.76);
+    --glass-shadow: 0 8px 28px rgba(32, 48, 64, 0.14);
+    --text-main: #1f2e3a;
+    --text-sub: #566b7a;
+    --accent: #2eb895;
+    --gold: #f59e0b;
+    --coral: #ff6b6b;
+  }
+
+  body.dark-ui {
+    --glass-bg: rgba(18, 22, 46, 0.78);
+    --glass-border: rgba(154, 178, 255, 0.25);
+    --glass-shadow: 0 10px 32px rgba(4, 8, 24, 0.48);
+    --text-main: #eef3ff;
+    --text-sub: #a5b4dc;
+    --accent: #4be3b8;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: linear-gradient(180deg, #b8dff7 0%, #fce6d8 100%);
+    color: var(--text-main);
+    transition: color 0.4s ease;
+  }
+
+  #sky-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    transition: background 1.2s ease;
+  }
+
+  #canvas-wrap {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    touch-action: none;
+    cursor: pointer;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  /* Top HUD */
+  .hud-top {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .hud-card {
+    pointer-events: auto;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 16px;
+    padding: 8px 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-col { display: flex; flex-direction: column; gap: 2px; }
+  .brand-row { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; }
+  .mode-badge {
+    font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    background: var(--accent); color: #fff; cursor: pointer;
+  }
+  .mode-badge.rush { background: var(--coral); }
+  .mode-badge.endless { background: #7c6ae6; }
+
+  .meta-row {
+    font-size: 11px; color: var(--text-sub); font-weight: 700;
+    display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums;
+  }
+
+  .top-btns { display: flex; gap: 6px; pointer-events: none; }
+  .icon-btn {
+    pointer-events: auto;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-main);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    height: 36px; min-width: 36px; padding: 0 10px;
+    border-radius: 12px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    transition: transform 0.14s ease;
+  }
+  .icon-btn:hover { transform: translateY(-1px); }
+  .icon-btn:active { transform: scale(0.95); }
+
+  /* Center Score & Altitude Hero */
+  .score-hero {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+    z-index: 15;
+  }
+  #zone-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--text-sub);
+    margin-bottom: 4px;
+    backdrop-filter: blur(8px);
+  }
+  #score-big {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    text-shadow: 0 8px 28px rgba(20, 34, 54, 0.18);
+    font-variant-numeric: tabular-nums;
+    transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #score-big.bump { transform: scale(1.14); }
+
+  #sub-counter {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-sub);
+    font-variant-numeric: tabular-nums;
+  }
+
+  #combo-pop {
+    margin-top: 6px;
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 900;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.36);
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  #combo-pop.show { opacity: 1; transform: translateY(0) scale(1); }
+  #combo-pop.fever { background: linear-gradient(135deg, #ff5f6d, #ffc371); }
+
+  /* Altitude Progress Bar (Right edge) */
+  .alt-meter {
+    position: fixed;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 170px;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    padding: 2px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    pointer-events: none;
+    z-index: 15;
+  }
+  #alt-fill {
+    width: 100%;
+    height: 4%;
+    border-radius: 999px;
+    background: linear-gradient(0deg, #2eb895 0%, #f6b93b 55%, #a55eea 100%);
+    transition: height 0.25s ease;
+  }
+
+  /* Bottom Hint & Quick Bar */
+  #tap-hint {
+    position: fixed;
+    bottom: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-sub);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 15;
+    transition: opacity 0.35s ease;
+  }
+  #tap-hint.hidden { opacity: 0; }
+
+  .hud-bottom {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 20;
+  }
+
+  #toast {
+    position: fixed;
+    top: 78px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(24, 34, 48, 0.9);
+    color: #fff;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 12.5px;
+    font-weight: 700;
+    z-index: 60;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 20, 36, 0.36);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.26s ease;
+  }
+  .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+  .modal-card {
+    width: 100%;
+    max-width: 390px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 22px 58px rgba(10, 18, 38, 0.32);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 22px 20px 18px;
+    text-align: center;
+  }
+  .badge-hero {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #2eb895, #47c9af);
+    margin-bottom: 8px;
+  }
+  .badge-hero.gold { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+  .badge-hero.silver { background: linear-gradient(135deg, #64748b, #94a3b8); }
+  .badge-hero.coral { background: linear-gradient(135deg, #ff6b6b, #ff9671); }
+
+  .modal-title { margin: 0 0 4px; font-size: 22px; font-weight: 900; letter-spacing: -0.03em; }
+  .modal-sub { margin: 0 0 14px; font-size: 12.5px; color: var(--text-sub); font-weight: 600; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .stat-box { background: rgba(120, 140, 160, 0.13); border-radius: 13px; padding: 9px 6px; }
+  .stat-box .l { font-size: 10px; font-weight: 700; color: var(--text-sub); }
+  .stat-box .v { font-size: 17px; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  .ach-strip {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-bottom: 14px;
+  }
+  .ach-chip {
+    font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: rgba(46, 184, 149, 0.16); color: var(--accent);
+  }
+
+  .mode-list { display: grid; gap: 7px; margin: 10px 0 14px; text-align: left; }
+  .mode-opt {
+    padding: 11px 13px; border-radius: 14px; background: rgba(120, 140, 160, 0.13);
+    border: 2px solid transparent; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .mode-opt.cur { border-color: var(--accent); background: rgba(46, 184, 149, 0.12); }
+  .mode-opt h4 { margin: 0 0 2px; font-size: 13.5px; font-weight: 800; }
+  .mode-opt p { margin: 0; font-size: 11px; color: var(--text-sub); font-weight: 600; }
+
+  .palette-row { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; }
+  .pal-btn {
+    border: 2px solid transparent; border-radius: 12px; padding: 6px 10px;
+    background: rgba(120, 140, 160, 0.14); color: var(--text-main);
+    font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+  .pal-btn.cur { border-color: var(--accent); }
+
+  .btn-row { display: flex; gap: 8px; }
+  .btn-primary, .btn-secondary {
+    flex: 1; border: none; border-radius: 14px; padding: 12px; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  }
+  .btn-primary { background: linear-gradient(135deg, #2eb895, #259e88); color: #fff; box-shadow: 0 6px 18px rgba(46,184,149,0.34); }
+  .btn-secondary { background: rgba(120, 140, 160, 0.16); color: var(--text-main); }
+
+  @media (max-width: 520px) {
+    .hud-top { top: 8px; left: 8px; right: 8px; }
+    .hud-card { padding: 6px 10px; }
+    #score-big { font-size: 52px; }
+    .hide-xs { display: none; }
+    .alt-meter { right: 8px; height: 130px; }
+  }
+</style>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+
+<div id="sky-bg"></div>
+<div id="canvas-wrap"></div>
+
+<!-- Top HUD -->
+<div class="hud-top">
+  <div class="hud-card">
+    <div class="brand-col">
+      <div class="brand-row">
+        <span>🧱 3D 스태킹</span>
+        <span class="mode-badge" id="mode-badge">데일리 #1</span>
+      </div>
+      <div class="meta-row">
+        <span>최고 <strong id="best-val">0</strong>층</span>
+        <span>·</span>
+        <span id="streak-val">🔥 0일</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-btns">
+    <button class="icon-btn" id="btn-menu" title="모드 &amp; 테마 선택">🎮<span class="hide-xs"> 모드·테마</span></button>
+    <button class="icon-btn" id="btn-sound" title="효과음 켜기/끄기">🔊</button>
+  </div>
+</div>
+
+<!-- Center Score Hero -->
+<div class="score-hero">
+  <div id="zone-pill">🌿 파스텔 초원 · 0m</div>
+  <div id="score-big">0</div>
+  <div id="sub-counter">점수 0</div>
+  <div id="combo-pop">✨ PERFECT</div>
+</div>
+
+<!-- Altitude Gauge -->
+<div class="alt-meter" title="우주 고도 게이지 (40층)">
+  <div id="alt-fill"></div>
+</div>
+
+<div id="tap-hint">화면을 탭하거나 스페이스바를 눌러 정확한 타이밍에 쌓으세요</div>
+<div id="toast"></div>
+
+<!-- Bottom Quick Controls -->
+<div class="hud-bottom">
+  <button class="icon-btn" id="btn-pal-quick" title="블록 재질/팔레트 전환">🎨<span class="hide-xs"> 파스텔</span></button>
+  <button class="icon-btn" id="btn-reset" title="다시 시작 (R)">↺<span class="hide-xs"> 리셋</span></button>
+</div>
+
+<!-- Game Over / Tower Showcase Modal -->
+<div class="modal-backdrop" id="over-modal">
+  <div class="modal-card">
+    <div class="badge-hero" id="ov-badge">타워 완성!</div>
+    <h2 class="modal-title" id="ov-title">24층 타워</h2>
+    <p class="modal-sub" id="ov-sub">구름 바다까지 도달했어요</p>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="l" id="ov-l1">높이</div><div class="v" id="ov-v1">0층</div></div>
+      <div class="stat-box"><div class="l" id="ov-l2">최대 콤보</div><div class="v" id="ov-v2">0</div></div>
+      <div class="stat-box"><div class="l" id="ov-l3">총점</div><div class="v" id="ov-v3">0</div></div>
+    </div>
+    <div class="ach-strip" id="ov-achs"></div>
+    <div class="btn-row">
+      <button class="btn-primary" id="btn-retry">↺ 다시 쌓기</button>
+      <button class="btn-secondary" id="btn-share">📋 결과 복사</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mode & Theme Modal -->
+<div class="modal-backdrop" id="menu-modal">
+  <div class="modal-card">
+    <h2 class="modal-title" style="font-size:19px;">🧱 모드 &amp; 블록 테마</h2>
+    <p class="modal-sub">높이 올라갈수록 초원 → 구름 → 노을 → 오로라 → 우주로 변합니다</p>
+
+    <div class="mode-list">
+      <div class="mode-opt cur" id="opt-daily">
+        <div>
+          <h4>☀️ 오늘의 데일리 챌린지</h4>
+          <p id="opt-daily-desc">매일 새로운 색상·속도 시드 · 🥉15 / 🥈25 / 🥇40층 메달</p>
+        </div>
+        <strong style="font-size:12px;color:var(--accent);" id="opt-daily-best">-</strong>
+      </div>
+      <div class="mode-opt" id="opt-rush">
+        <div>
+          <h4>⚡ 20층 타임 러시</h4>
+          <p>20층까지 가장 빠르게 쌓는 밀리초 기록 경쟁</p>
+        </div>
+        <strong style="font-size:12px;color:var(--coral);" id="opt-rush-best">-</strong>
+      </div>
+      <div class="mode-opt" id="opt-endless">
+        <div>
+          <h4>♾️ 무한 스카이 클라임</h4>
+          <p>우주 궤도 너머 끝없는 고도 신기록 도전</p>
+        </div>
+        <strong style="font-size:12px;color:#7c6ae6;" id="opt-endless-best">-</strong>
+      </div>
+    </div>
+
+    <div class="palette-row" id="palette-row"></div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" id="btn-close-menu">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================
+     1. KST DAILY SEED, STORAGE & PALETTE THEMES
+  ============================================================ */
+  function getKstInfo() {
+    const kst = new Date(Date.now() + 9 * 3600 * 1000);
+    const y = kst.getUTCFullYear();
+    const m = String(kst.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(kst.getUTCDate()).padStart(2, '0');
+    const key = `${y}-${m}-${d}`;
+    const dayNum = Math.max(1, Math.floor((Date.UTC(y, kst.getUTCMonth(), kst.getUTCDate()) - Date.UTC(2026, 0, 1)) / 86400000) + 1);
+    return { key, dayNum };
+  }
+  const KST = getKstInfo();
+
+  const STORE_KEY = 'notopened_3d_stack_deluxe_v1';
+  let save = {
+    endlessBest: 0,
+    rushBestSec: null,
+    dailyBest: {},
+    streak: 0,
+    lastDailyKey: null,
+    paletteIdx: 0,
+    achievements: {}
+  };
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) save = { ...save, ...JSON.parse(raw) };
+  } catch (e) {}
+  const persist = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(save)); } catch (e) {} };
+
+  const PALETTES = [
+    { name: '파스텔', icon: '🎨', sat: 66, light: 72, step: 11, style: 'ceramic' },
+    { name: '마블', icon: '🏛️', sat: 28, light: 80, step: 8, style: 'marble' },
+    { name: '네온', icon: '⚡', sat: 82, light: 60, step: 15, style: 'neon' },
+    { name: '골드', icon: '👑', sat: 62, light: 64, step: 6, style: 'gold' }
+  ];
+
+  // 5 Atmospheric Altitude Zones
+  const ZONES = [
+    { minF: 0,  label: '🌿 파스텔 초원', skyTop: '#a9daf5', skyBot: '#fce6d6', fog: 0xd9eef8, dark: false, starOp: 0.0,  hemiI: 0.86, dirC: 0xfff4df },
+    { minF: 10, label: '☁️ 구름 바다',   skyTop: '#7cbce8', skyBot: '#e8f4fc', fog: 0xcbe5f6, dark: false, starOp: 0.0,  hemiI: 0.90, dirC: 0xffffff },
+    { minF: 20, label: '🌅 골든 선셋',   skyTop: '#4c3875', skyBot: '#ffb37b', fog: 0xd88885, dark: true,  starOp: 0.25, hemiI: 0.78, dirC: 0xffa66b },
+    { minF: 30, label: '🌌 트와일라잇',  skyTop: '#191f4a', skyBot: '#4c346e', fog: 0x262350, dark: true,  starOp: 0.72, hemiI: 0.68, dirC: 0xa4b8ff },
+    { minF: 40, label: '🪐 우주 궤도',   skyTop: '#070a1c', skyBot: '#181c42', fog: 0x0b1029, dark: true,  starOp: 1.0,  hemiI: 0.62, dirC: 0xc2d8ff }
+  ];
+
+  function getZoneForFloor(f) {
+    let z = ZONES[0];
+    for (const cand of ZONES) { if (f >= cand.minF) z = cand; }
+    return z;
+  }
+
+  /* ============================================================
+     2. WEB AUDIO PENTATONIC HARMONY SYNTH
+  ============================================================ */
+  const Sound = (() => {
+    let ctx = null, muted = false;
+    const SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.5, 1174.66, 1318.5];
+    function ensure() {
+      if (muted) return null;
+      if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    }
+    function tone(freq, dur, type = 'triangle', vol = 0.14, delay = 0, freqEnd = null) {
+      const c = ensure(); if (!c) return;
+      const t = c.currentTime + delay;
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, t);
+      if (freqEnd) o.frequency.exponentialRampToValueAtTime(freqEnd, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+    return {
+      toggle: () => { muted = !muted; return muted; },
+      place: (floor) => {
+        const f = SCALE[floor % SCALE.length];
+        tone(f, 0.18, 'triangle', 0.14);
+        tone(f * 0.5, 0.12, 'sine', 0.08);
+      },
+      slice: () => tone(620, 0.06, 'sawtooth', 0.05, 0, 260),
+      perfect: (combo) => {
+        const f = SCALE[Math.min(SCALE.length - 1, combo + 1)];
+        tone(f, 0.3, 'sine', 0.18);
+        tone(f * 1.5, 0.28, 'triangle', 0.11, 0.03);
+        if (combo >= 5) tone(f * 2, 0.34, 'sine', 0.09, 0.06);
+      },
+      miss: () => {
+        tone(190, 0.28, 'triangle', 0.15, 0, 95);
+        tone(140, 0.35, 'sine', 0.12, 0.08, 70);
+      },
+      fanfare: () => [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => tone(n, 0.35, 'triangle', 0.13, i * 0.085))
+    };
+  })();
+
+  /* ============================================================
+     3. PROCEDURAL BLOCK TEXTURES (Zero External Assets)
+  ============================================================ */
+  function createBlockTexture(style) {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const g = c.getContext('2d');
+    g.fillStyle = '#ffffff';
+    g.fillRect(0, 0, 128, 128);
+
+    // Subtle beveled inner highlight border
+    g.strokeStyle = 'rgba(255,255,255,0.55)';
+    g.lineWidth = 6;
+    g.strokeRect(5, 5, 118, 118);
+
+    if (style === 'marble') {
+      g.strokeStyle = 'rgba(180,190,210,0.22)';
+      g.lineWidth = 2;
+      for (let i = 0; i < 6; i++) {
+        g.beginPath();
+        g.moveTo(0, i * 24);
+        g.bezierCurveTo(40, i * 24 + 14, 88, i * 24 - 12, 128, i * 24 + 8);
+        g.stroke();
+      }
+    } else if (style === 'neon') {
+      g.strokeStyle = 'rgba(255,255,255,0.85)';
+      g.lineWidth = 4;
+      g.strokeRect(8, 8, 112, 112);
+    } else if (style === 'gold') {
+      const gr = g.createLinearGradient(0, 0, 128, 128);
+      gr.addColorStop(0, 'rgba(255,255,255,0.28)');
+      gr.addColorStop(0.5, 'rgba(255,230,150,0.05)');
+      gr.addColorStop(1, 'rgba(180,120,40,0.18)');
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 128, 128);
+    } else {
+      // Soft ceramic pastel sheen
+      const gr = g.createLinearGradient(0, 0, 128, 128);
+      gr.addColorStop(0, 'rgba(255,255,255,0.22)');
+      gr.addColorStop(1, 'rgba(0,0,0,0.06)');
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 128, 128);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    return tex;
+  }
+
+  const TEXTURES = {};
+  PALETTES.forEach(p => { TEXTURES[p.style] = createBlockTexture(p.style); });
+
+  /* ============================================================
+     4. THREE.JS SCENE, FLOATING ISLAND, CLOUDS, STARS & PLANET
+  ============================================================ */
+  const wrap = document.getElementById('canvas-wrap');
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0xd9eef8, 0.012);
+
+  const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.2, 220);
+
+  const renderer = new THREE.WebGLRenderer({ preserveDrawingBuffer: true,  antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  wrap.appendChild(renderer.domElement);
+
+  const hemiLight = new THREE.HemisphereLight(0xfff9f0, 0x8bb8c8, 0.86);
+  scene.add(hemiLight);
+
+  const dirLight = new THREE.DirectionalLight(0xfff4df, 0.88);
+  dirLight.position.set(14, 26, 12);
+  dirLight.castShadow = true;
+  dirLight.shadow.mapSize.width = 1024;
+  dirLight.shadow.mapSize.height = 1024;
+  dirLight.shadow.camera.near = 2;
+  dirLight.shadow.camera.far = 90;
+  const sd = 14;
+  dirLight.shadow.camera.left = -sd; dirLight.shadow.camera.right = sd;
+  dirLight.shadow.camera.top = sd; dirLight.shadow.camera.bottom = -sd;
+  scene.add(dirLight);
+  scene.add(dirLight.target);
+
+  // Floating Base Diorama Island (at y = -0.3)
+  const islandGroup = new THREE.Group();
+  const meadow = new THREE.Mesh(
+    new THREE.CylinderGeometry(5.6, 4.9, 0.7, 8),
+    new THREE.MeshStandardMaterial({ color: 0x73cca4, roughness: 0.85, flatShading: true })
+  );
+  meadow.position.y = -0.65;
+  meadow.receiveShadow = true;
+  islandGroup.add(meadow);
+
+  const cliff = new THREE.Mesh(
+    new THREE.ConeGeometry(4.9, 4.6, 8),
+    new THREE.MeshStandardMaterial({ color: 0xe3bc94, roughness: 0.92, flatShading: true })
+  );
+  cliff.rotation.x = Math.PI;
+  cliff.position.y = -3.3;
+  islandGroup.add(cliff);
+
+  // Cute mini trees around the courtyard pedestal
+  const treeAngles = [0.4, 1.3, 2.5, 3.8, 5.1];
+  treeAngles.forEach((a, i) => {
+    const r = 4.0 + (i % 2) * 0.45;
+    const g = new THREE.Group();
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 0.75, 6), new THREE.MeshStandardMaterial({ color: 0xb08262 }));
+    tr.position.y = 0.37; g.add(tr);
+    const fl = new THREE.Mesh(
+      i % 2 === 0 ? new THREE.DodecahedronGeometry(0.55, 0) : new THREE.ConeGeometry(0.5, 1.15, 7),
+      new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0x5bc295 : 0x76d4a8, flatShading: true })
+    );
+    fl.position.y = i % 2 === 0 ? 1.05 : 1.1; fl.castShadow = true; g.add(fl);
+    g.position.set(Math.cos(a) * r, -0.3, Math.sin(a) * r);
+    islandGroup.add(g);
+  });
+  scene.add(islandGroup);
+
+  // Layered 3D Drifting Clouds across altitudes (y = 5 .. 26)
+  const cloudsGroup = new THREE.Group();
+  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, transparent: true, opacity: 0.82 });
+  for (let i = 0; i < 16; i++) {
+    const cg = new THREE.Group();
+    const ang = (i / 16) * Math.PI * 2 + (i % 3) * 0.4;
+    const rad = 20 + (i % 4) * 4.5;
+    const y = 8.0 + i * 1.55;
+    for (let j = 0; j < 3; j++) {
+      const p = new THREE.Mesh(new THREE.SphereGeometry(1.1 + (j === 1 ? 0.45 : 0), 10, 8), cloudMat);
+      p.position.set((j - 1) * 1.05, j === 1 ? 0.25 : 0, (j % 2) * 0.3);
+      p.scale.y = 0.62;
+      cg.add(p);
+    }
+    cg.position.set(Math.cos(ang) * rad, y, Math.sin(ang) * rad);
+    cg.userData = { ang, rad, spd: 0.03 + (i % 3) * 0.012 };
+    cloudsGroup.add(cg);
+  }
+  scene.add(cloudsGroup);
+
+  // Starfield & Ringed Space Planet (high altitude)
+  const starGeo = new THREE.BufferGeometry();
+  const starPos = new Float32Array(260 * 3);
+  for (let i = 0; i < 260; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const r = 18 + Math.random() * 44;
+    starPos[i * 3] = Math.cos(a) * r;
+    starPos[i * 3 + 1] = 10 + Math.random() * 55;
+    starPos[i * 3 + 2] = Math.sin(a) * r;
+  }
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  const starMat = new THREE.PointsMaterial({ color: 0xfff6d6, size: 0.36, transparent: true, opacity: 0, fog: false });
+  const stars = new THREE.Points(starGeo, starMat);
+  scene.add(stars);
+
+  const planetGroup = new THREE.Group();
+  const planet = new THREE.Mesh(
+    new THREE.SphereGeometry(2.6, 20, 16),
+    new THREE.MeshStandardMaterial({ color: 0xffa69e, roughness: 0.6 })
+  );
+  planetGroup.add(planet);
+  const pRing = new THREE.Mesh(
+    new THREE.TorusGeometry(4.0, 0.22, 8, 36),
+    new THREE.MeshStandardMaterial({ color: 0xffe082, roughness: 0.4 })
+  );
+  pRing.rotation.x = Math.PI / 2.6;
+  pRing.rotation.y = 0.4;
+  planetGroup.add(pRing);
+  planetGroup.position.set(-14, 34, -14);
+  scene.add(planetGroup);
+
+  // Dynamic gameplay groups
+  const stackGroup = new THREE.Group();
+  const debrisGroup = new THREE.Group();
+  const fxGroup = new THREE.Group();
+  scene.add(stackGroup, debrisGroup, fxGroup);
+
+  // Subtle alignment guide shadow directly under the moving block
+  const guideMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshBasicMaterial({ color: 0x162432, transparent: true, opacity: 0.16, depthWrite: false })
+  );
+  guideMesh.rotation.x = -Math.PI / 2;
+  guideMesh.visible = false;
+  scene.add(guideMesh);
+
+  /* ============================================================
+     5. GAME STATE, PHYSICS & DELUXE EFFECTS
+  ============================================================ */
+  const BLOCK_H = 0.62;
+  const BASE_SIZE = 3.8;
+  const SWING_LIMIT = 5.1;
+
+  let gameMode = 'daily'; // 'daily' | 'rush' | 'endless'
+  let paletteIdx = save.paletteIdx || 0;
+
+  let tower = [];
+  let moving = null;
+  let debris = [];
+  let rings = [];
+  let sparkles = [];
+
+  let floorCount = 0;
+  let totalPoints = 0;
+  let combo = 0;
+  let maxCombo = 0;
+  let rushTime = 0;
+  let state = 'playing'; // 'playing' | 'over'
+  let hueBase = (KST.dayNum * 41) % 360;
+
+  let camTargetY = 2.2;
+  let camY = 2.2;
+  let camShake = 0;
+  let overOrbitAngle = Math.PI / 4;
+  let currentZoneIdx = -1;
+
+  function getBlockColor(idx) {
+    const pal = PALETTES[paletteIdx];
+    const h = (hueBase + idx * pal.step) % 360;
+    return new THREE.Color(`hsl(${h}, ${pal.sat}%, ${pal.light}%)`);
+  }
+
+  function makeBlockMesh(w, d, y, idx, x, z) {
+    const pal = PALETTES[paletteIdx];
+    const col = getBlockColor(idx);
+    const mat = new THREE.MeshStandardMaterial({
+      color: col,
+      map: TEXTURES[pal.style],
+      roughness: pal.style === 'gold' ? 0.28 : 0.44,
+      metalness: pal.style === 'gold' ? 0.35 : (pal.style === 'neon' ? 0.15 : 0.04),
+      emissive: pal.style === 'neon' ? col : new THREE.Color(0x000000),
+      emissiveIntensity: pal.style === 'neon' ? 0.25 : 0
+    });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, BLOCK_H, d), mat);
+    m.position.set(x, y, z);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    return m;
+  }
+
+  function spawnPerfectFx(x, y, z, w, d, isFever) {
+    const ringCol = isFever ? 0xffd166 : 0xffffff;
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(Math.max(w, d) * 0.56, Math.max(w, d) * 0.68, 36),
+      new THREE.MeshBasicMaterial({ color: ringCol, transparent: true, opacity: 0.92, side: THREE.DoubleSide })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(x, y - BLOCK_H * 0.45, z);
+    fxGroup.add(ring);
+    rings.push({ mesh: ring, life: 0.55, maxLife: 0.55 });
+
+    const spGeo = new THREE.OctahedronGeometry(0.11, 0);
+    const count = isFever ? 18 : 10;
+    for (let i = 0; i < count; i++) {
+      const m = new THREE.Mesh(spGeo, new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xffe066 : 0xffffff }));
+      m.position.set(x + (Math.random() - 0.5) * w, y, z + (Math.random() - 0.5) * d);
+      const ang = Math.random() * Math.PI * 2;
+      fxGroup.add(m);
+      sparkles.push({
+        mesh: m,
+        vx: Math.cos(ang) * (1.8 + Math.random() * 2.5),
+        vy: 2.5 + Math.random() * 4.2,
+        vz: Math.sin(ang) * (1.8 + Math.random() * 2.5),
+        life: 0.72, maxLife: 0.72
+      });
+    }
+  }
+
+  function applyAtmosphere(f) {
+    const z = getZoneForFloor(f);
+    const zIdx = ZONES.indexOf(z);
+    if (zIdx !== currentZoneIdx) {
+      currentZoneIdx = zIdx;
+      document.getElementById('sky-bg').style.background = `linear-gradient(180deg, ${z.skyTop} 0%, ${z.skyBot} 100%)`;
+      document.body.classList.toggle('dark-ui', z.dark);
+      scene.fog.color.setHex(z.fog);
+      hemiLight.intensity = z.hemiI;
+      dirLight.color.setHex(z.dirC);
+      starMat.opacity = z.starOp;
+      if (f > 0) showToast(`✨ ${z.label} 진입!`);
+    }
+    document.getElementById('zone-pill').textContent = `${z.label} · ${Math.round(f * 3)}m`;
+    const pct = Math.min(100, Math.max(4, (f / 40) * 100));
+    document.getElementById('alt-fill').style.height = `${pct}%`;
+  }
+
+  function spawnMovingBlock() {
+    const prev = tower[tower.length - 1];
+    const axis = tower.length % 2 === 1 ? 'x' : 'z';
+    const y = prev.y + BLOCK_H;
+    const startDir = (tower.length % 4 < 2) ? 1 : -1;
+    const startPos = -startDir * SWING_LIMIT;
+    const x = axis === 'x' ? startPos : prev.x;
+    const z = axis === 'z' ? startPos : prev.z;
+    const mesh = makeBlockMesh(prev.w, prev.d, y, tower.length, x, z);
+    stackGroup.add(mesh);
+
+    const baseSpd = gameMode === 'daily' ? (5.2 + (KST.dayNum % 4) * 0.25) : (gameMode === 'rush' ? 6.0 : 4.9);
+    const speed = Math.min(12.6, baseSpd + floorCount * 0.14);
+    moving = { mesh, x, y, z, w: prev.w, d: prev.d, axis, dir: startDir, speed };
+
+    guideMesh.scale.set(prev.w, prev.d, 1);
+    guideMesh.visible = true;
+  }
+
+  function fmtSec(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    const ms = Math.floor((sec % 1) * 100);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(ms).padStart(2, '0')}`;
+  }
+
+  function resetGame() {
+    while (stackGroup.children.length) stackGroup.remove(stackGroup.children[0]);
+    while (debrisGroup.children.length) debrisGroup.remove(debrisGroup.children[0]);
+    while (fxGroup.children.length) fxGroup.remove(fxGroup.children[0]);
+    tower = []; debris = []; rings = []; sparkles = [];
+    floorCount = 0; totalPoints = 0; combo = 0; maxCombo = 0; rushTime = 0;
+    currentZoneIdx = -1;
+    hueBase = gameMode === 'daily' ? ((KST.dayNum * 41) % 360) : (paletteIdx === 3 ? 38 : Math.floor(Math.random() * 360));
+
+    const ped = makeBlockMesh(BASE_SIZE, BASE_SIZE, 0, 0, 0, 0);
+    stackGroup.add(ped);
+    tower.push({ x: 0, y: 0, z: 0, w: BASE_SIZE, d: BASE_SIZE, mesh: ped, settle: 0 });
+
+    camTargetY = 2.0;
+    camY = 2.0;
+    overOrbitAngle = Math.PI / 4;
+    state = 'playing';
+
+    document.getElementById('score-big').textContent = '0';
+    document.getElementById('sub-counter').textContent = gameMode === 'rush' ? '목표 20층 · 00:00.00' : '점수 0';
+    document.getElementById('over-modal').classList.remove('open');
+    document.getElementById('tap-hint').classList.remove('hidden');
+
+    applyAtmosphere(0);
+    updateHud();
+    spawnMovingBlock();
+  }
+
+  function dropBlock() {
+    if (state !== 'playing' || !moving) return;
+    document.getElementById('tap-hint').classList.add('hidden');
+
+    const prev = tower[tower.length - 1];
+    const axis = moving.axis;
+    const delta = axis === 'x' ? (moving.x - prev.x) : (moving.z - prev.z);
+    const size = axis === 'x' ? moving.w : moving.d;
+    const overlap = size - Math.abs(delta);
+
+    if (overlap <= 0.1) {
+      // Missed completely
+      Sound.miss();
+      guideMesh.visible = false;
+      stackGroup.remove(moving.mesh);
+      debrisGroup.add(moving.mesh);
+      debris.push({
+        mesh: moving.mesh,
+        vx: axis === 'x' ? Math.sign(delta || 1) * 2.0 : 0,
+        vy: 0.4,
+        vz: axis === 'z' ? Math.sign(delta || 1) * 2.0 : 0,
+        rx: (Math.random() - 0.5) * 4, rz: (Math.random() - 0.5) * 4
+      });
+      moving = null;
+      finishGame(false);
+      return;
+    }
+
+    const PERFECT_TOL = 0.2;
+    let newW = moving.w, newD = moving.d, newX = moving.x, newZ = moving.z;
+
+    if (Math.abs(delta) <= PERFECT_TOL) {
+      combo++;
+      maxCombo = Math.max(maxCombo, combo);
+      newX = prev.x; newZ = prev.z;
+      let expanded = false;
+      if (combo >= 5 && (newW < BASE_SIZE || newD < BASE_SIZE)) {
+        newW = Math.min(BASE_SIZE, newW + 0.24);
+        newD = Math.min(BASE_SIZE, newD + 0.24);
+        expanded = true;
+      }
+      stackGroup.remove(moving.mesh);
+      const snapped = makeBlockMesh(newW, newD, moving.y, tower.length, newX, newZ);
+      stackGroup.add(snapped);
+      tower.push({ x: newX, y: moving.y, z: newZ, w: newW, d: newD, mesh: snapped, settle: 1.0 });
+
+      const isFever = combo >= 7;
+      totalPoints += (isFever ? 40 : 20) + combo * 5;
+      spawnPerfectFx(newX, moving.y, newZ, newW, newD, isFever);
+      Sound.perfect(combo);
+      camShake = 0.12;
+      showComboPop(
+        isFever ? `🔥 FEVER x${combo} (2배 점수!)`
+          : (expanded ? `✨ PERFECT x${combo} (+블록 확장!)` : `✨ PERFECT x${combo}`),
+        isFever
+      );
+    } else {
+      combo = 0;
+      const cutSize = Math.abs(delta);
+      if (axis === 'x') { newW = overlap; newX = prev.x + delta / 2; }
+      else { newD = overlap; newZ = prev.z + delta / 2; }
+
+      stackGroup.remove(moving.mesh);
+      const placed = makeBlockMesh(newW, newD, moving.y, tower.length, newX, newZ);
+      stackGroup.add(placed);
+      tower.push({ x: newX, y: moving.y, z: newZ, w: newW, d: newD, mesh: placed, settle: 0.7 });
+
+      // Sliced overhang debris
+      const sign = Math.sign(delta);
+      const debW = axis === 'x' ? cutSize : moving.w;
+      const debD = axis === 'z' ? cutSize : moving.d;
+      const debX = axis === 'x' ? (newX + sign * (newW / 2 + cutSize / 2)) : newX;
+      const debZ = axis === 'z' ? (newZ + sign * (newD / 2 + cutSize / 2)) : newZ;
+      const debMesh = makeBlockMesh(debW, debD, moving.y, tower.length - 1, debX, debZ);
+      debrisGroup.add(debMesh);
+      debris.push({
+        mesh: debMesh,
+        vx: axis === 'x' ? sign * 2.4 : 0,
+        vy: 0.7,
+        vz: axis === 'z' ? sign * 2.4 : 0,
+        rx: axis === 'z' ? sign * 4.2 : 0,
+        rz: axis === 'x' ? -sign * 4.2 : 0
+      });
+      totalPoints += 10;
+      Sound.place(floorCount);
+      Sound.slice();
+      camShake = 0.06;
+    }
+
+    floorCount++;
+    const sb = document.getElementById('score-big');
+    sb.textContent = floorCount;
+    sb.classList.remove('bump');
+    void sb.offsetWidth;
+    sb.classList.add('bump');
+    setTimeout(() => sb.classList.remove('bump'), 140);
+
+    if (gameMode !== 'rush') {
+      document.getElementById('sub-counter').textContent = `점수 ${totalPoints.toLocaleString()}`;
+    }
+
+    applyAtmosphere(floorCount);
+    camTargetY = Math.max(2.0, moving.y + 1.8);
+
+    // Check 20-Floor Rush Clear!
+    if (gameMode === 'rush' && floorCount >= 20) {
+      guideMesh.visible = false;
+      moving = null;
+      Sound.fanfare();
+      finishGame(true);
+      return;
+    }
+
+    spawnMovingBlock();
+  }
+
+  let comboT = null;
+  function showComboPop(text, isFever = false) {
+    const el = document.getElementById('combo-pop');
+    el.textContent = text;
+    el.className = 'show' + (isFever ? ' fever' : '');
+    clearTimeout(comboT);
+    comboT = setTimeout(() => { el.className = ''; }, 1050);
+  }
+
+  function finishGame(isRushWin) {
+    state = 'over';
+    const unlocked = [];
+    const unlock = (id, label) => {
+      if (!save.achievements[id]) { save.achievements[id] = true; unlocked.push(label); }
+    };
+    if (floorCount >= 10) unlock('cloud', '☁️ 구름 돌파');
+    if (floorCount >= 20) unlock('sunset', '🌅 선셋 도달');
+    if (floorCount >= 30) unlock('twilight', '🌌 오로라 입성');
+    if (floorCount >= 40) unlock('space', '🪐 우주 궤도');
+    if (maxCombo >= 7) unlock('fever', '🔥 피버 마스터');
+
+    if (gameMode === 'daily') {
+      const prev = save.dailyBest[KST.key] || 0;
+      if (floorCount > prev) save.dailyBest[KST.key] = floorCount;
+      if (save.lastDailyKey !== KST.key && floorCount >= 5) {
+        save.streak = (save.streak || 0) + 1;
+        save.lastDailyKey = KST.key;
+      }
+    } else if (gameMode === 'rush' && isRushWin) {
+      if (!save.rushBestSec || rushTime < save.rushBestSec) save.rushBestSec = rushTime;
+    } else if (gameMode === 'endless') {
+      if (floorCount > save.endlessBest) save.endlessBest = floorCount;
+    }
+    persist();
+    updateHud();
+
+    const badge = document.getElementById('ov-badge');
+    const title = document.getElementById('ov-title');
+    const sub = document.getElementById('ov-sub');
+
+    if (gameMode === 'rush') {
+      badge.className = 'badge-hero ' + (isRushWin ? 'gold' : 'coral');
+      badge.textContent = isRushWin ? '⚡ 20층 러시 완주!' : '아쉬워요!';
+      title.textContent = isRushWin ? fmtSec(rushTime) : `${floorCount} / 20층`;
+      sub.textContent = save.rushBestSec ? `최고 20층 기록 ${fmtSec(save.rushBestSec)}` : '20층까지 멈추지 말고 쌓아보세요';
+      document.getElementById('ov-l1').textContent = '도달';
+      document.getElementById('ov-v1').textContent = `${floorCount}층`;
+      document.getElementById('ov-l2').textContent = '최대 콤보';
+      document.getElementById('ov-v2').textContent = `${maxCombo}연속`;
+      document.getElementById('ov-l3').textContent = '시간';
+      document.getElementById('ov-v3').textContent = fmtSec(rushTime);
+    } else {
+      const medal = floorCount >= 40 ? { t: '🥇 골드 타워!', c: 'gold' }
+        : (floorCount >= 25 ? { t: '🥈 실버 타워!', c: 'silver' }
+          : (floorCount >= 15 ? { t: '🥉 브론즈 타워!', c: 'coral' } : { t: '🧱 타워 완성!', c: '' }));
+      badge.className = 'badge-hero ' + medal.c;
+      badge.textContent = medal.t;
+      title.textContent = `${floorCount}층 (${floorCount * 3}m)`;
+      sub.textContent = `${getZoneForFloor(floorCount).label} 도달 · 배경에서 전체 타워가 회전합니다`;
+      document.getElementById('ov-l1').textContent = '높이';
+      document.getElementById('ov-v1').textContent = `${floorCount}층`;
+      document.getElementById('ov-l2').textContent = '최대 콤보';
+      document.getElementById('ov-v2').textContent = `${maxCombo}연속`;
+      document.getElementById('ov-l3').textContent = '총점';
+      document.getElementById('ov-v3').textContent = totalPoints.toLocaleString();
+    }
+
+    const achEl = document.getElementById('ov-achs');
+    achEl.innerHTML = '';
+    unlocked.forEach((lbl) => {
+      const sp = document.createElement('span');
+      sp.className = 'ach-chip';
+      sp.textContent = `NEW ${lbl}`;
+      achEl.appendChild(sp);
+    });
+
+    setTimeout(() => document.getElementById('over-modal').classList.add('open'), 650);
+  }
+
+  /* ============================================================
+     6. HUD, MENU MODAL & CONTROLS
+  ============================================================ */
+  function updateHud() {
+    const b = document.getElementById('mode-badge');
+    if (gameMode === 'daily') {
+      b.className = 'mode-badge';
+      b.textContent = `데일리 #${KST.dayNum}`;
+      document.getElementById('best-val').textContent = save.dailyBest[KST.key] || 0;
+    } else if (gameMode === 'rush') {
+      b.className = 'mode-badge rush';
+      b.textContent = '20층 러시';
+      document.getElementById('best-val').textContent = save.rushBestSec ? fmtSec(save.rushBestSec) : '-';
+    } else {
+      b.className = 'mode-badge endless';
+      b.textContent = '무한 클라임';
+      document.getElementById('best-val').textContent = save.endlessBest || 0;
+    }
+    document.getElementById('streak-val').textContent = `🔥 ${save.streak || 0}일`;
+    const pal = PALETTES[paletteIdx];
+    document.getElementById('btn-pal-quick').innerHTML = `${pal.icon}<span class="hide-xs"> ${pal.name}</span>`;
+  }
+
+  function openMenu() {
+    document.getElementById('opt-daily').classList.toggle('cur', gameMode === 'daily');
+    document.getElementById('opt-rush').classList.toggle('cur', gameMode === 'rush');
+    document.getElementById('opt-endless').classList.toggle('cur', gameMode === 'endless');
+    document.getElementById('opt-daily-best').textContent = save.dailyBest[KST.key] ? `${save.dailyBest[KST.key]}층` : '미도전';
+    document.getElementById('opt-rush-best').textContent = save.rushBestSec ? fmtSec(save.rushBestSec) : '미도전';
+    document.getElementById('opt-endless-best').textContent = save.endlessBest ? `${save.endlessBest}층` : '미도전';
+
+    const pr = document.getElementById('palette-row');
+    pr.innerHTML = '';
+    PALETTES.forEach((p, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'pal-btn' + (idx === paletteIdx ? ' cur' : '');
+      btn.textContent = `${p.icon} ${p.name}`;
+      btn.onclick = () => {
+        paletteIdx = idx;
+        save.paletteIdx = idx;
+        persist();
+        document.getElementById('menu-modal').classList.remove('open');
+        resetGame();
+        showToast(`${p.icon} ${p.name} 블록 테마 적용`);
+      };
+      pr.appendChild(btn);
+    });
+    document.getElementById('menu-modal').classList.add('open');
+  }
+
+  let toastT = null;
+  function showToast(m) {
+    const el = document.getElementById('toast');
+    el.textContent = m; el.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  wrap.addEventListener('pointerdown', (e) => {
+    if (document.querySelector('.modal-backdrop.open')) return;
+    e.preventDefault();
+    dropBlock();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' || e.code === 'Enter') {
+      e.preventDefault();
+      if (state === 'over') resetGame();
+      else dropBlock();
+    } else if (e.key.toLowerCase() === 'r') {
+      resetGame();
+    }
+  });
+
+  document.getElementById('mode-badge').onclick = openMenu;
+  document.getElementById('btn-menu').onclick = openMenu;
+  document.getElementById('btn-close-menu').onclick = () => document.getElementById('menu-modal').classList.remove('open');
+  document.getElementById('opt-daily').onclick = () => { gameMode = 'daily'; document.getElementById('menu-modal').classList.remove('open'); resetGame(); };
+  document.getElementById('opt-rush').onclick = () => { gameMode = 'rush'; document.getElementById('menu-modal').classList.remove('open'); resetGame(); };
+  document.getElementById('opt-endless').onclick = () => { gameMode = 'endless'; document.getElementById('menu-modal').classList.remove('open'); resetGame(); };
+
+  document.getElementById('btn-pal-quick').onclick = () => {
+    paletteIdx = (paletteIdx + 1) % PALETTES.length;
+    save.paletteIdx = paletteIdx;
+    persist();
+    resetGame();
+    showToast(`${PALETTES[paletteIdx].icon} ${PALETTES[paletteIdx].name} 테마`);
+  };
+  document.getElementById('btn-reset').onclick = resetGame;
+  document.getElementById('btn-retry').onclick = resetGame;
+  document.getElementById('btn-sound').onclick = () => {
+    document.getElementById('btn-sound').textContent = Sound.toggle() ? '🔇' : '🔊';
+  };
+  document.getElementById('btn-share').onclick = () => {
+    const z = getZoneForFloor(floorCount);
+    const modeStr = gameMode === 'daily' ? `데일리 #${KST.dayNum}` : (gameMode === 'rush' ? '20층 타임러시' : '무한 클라임');
+    const txt = `🧱 NotOpened 3D 스태킹 (${modeStr})\n${z.label} · ${floorCount}층 (${floorCount * 3}m) · 최대 콤보 ${maxCombo} ✨\nnotopened.com`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast('📋 타워 기록이 복사되었습니다!')).catch(() => fallbackCopy(txt));
+    } else fallbackCopy(txt);
+  };
+  function fallbackCopy(t) {
+    const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 타워 기록이 복사되었습니다!'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  /* ============================================================
+     7. MAIN ANIMATION LOOP
+  ============================================================ */
+  let last = performance.now();
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+
+    if (state === 'playing' && moving) {
+      if (gameMode === 'rush' && floorCount > 0) {
+        rushTime += dt;
+        document.getElementById('sub-counter').textContent = `목표 20층 · ${fmtSec(rushTime)}`;
+      }
+      if (moving.axis === 'x') {
+        moving.x += moving.dir * moving.speed * dt;
+        if (moving.x > SWING_LIMIT) { moving.x = SWING_LIMIT; moving.dir = -1; }
+        if (moving.x < -SWING_LIMIT) { moving.x = -SWING_LIMIT; moving.dir = 1; }
+        moving.mesh.position.x = moving.x;
+      } else {
+        moving.z += moving.dir * moving.speed * dt;
+        if (moving.z > SWING_LIMIT) { moving.z = SWING_LIMIT; moving.dir = -1; }
+        if (moving.z < -SWING_LIMIT) { moving.z = -SWING_LIMIT; moving.dir = 1; }
+        moving.mesh.position.z = moving.z;
+      }
+      const prev = tower[tower.length - 1];
+      guideMesh.position.set(moving.x, prev.y + BLOCK_H * 0.505, moving.z);
+    }
+
+    // Subtle squash-and-stretch settle on newly placed blocks
+    for (let i = Math.max(0, tower.length - 3); i < tower.length; i++) {
+      const b = tower[i];
+      if (b.settle > 0) {
+        b.settle = Math.max(0, b.settle - dt * 5.5);
+        const s = 1 + Math.sin(b.settle * Math.PI) * 0.06;
+        b.mesh.scale.set(s, 1 - Math.sin(b.settle * Math.PI) * 0.1, s);
+      }
+    }
+
+    // Falling sliced debris
+    for (let i = debris.length - 1; i >= 0; i--) {
+      const d = debris[i];
+      d.vy -= 19 * dt;
+      d.mesh.position.x += d.vx * dt;
+      d.mesh.position.y += d.vy * dt;
+      d.mesh.position.z += d.vz * dt;
+      d.mesh.rotation.x += d.rx * dt;
+      d.mesh.rotation.z += d.rz * dt;
+      if (d.mesh.position.y < camY - 22) {
+        debrisGroup.remove(d.mesh);
+        debris.splice(i, 1);
+      }
+    }
+
+    // Perfect rings & sparkles
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const r = rings[i];
+      r.life -= dt;
+      if (r.life <= 0) { fxGroup.remove(r.mesh); rings.splice(i, 1); continue; }
+      const p = 1 - r.life / r.maxLife;
+      r.mesh.scale.setScalar(1 + p * 0.65);
+      r.mesh.material.opacity = (1 - p) * 0.9;
+    }
+    for (let i = sparkles.length - 1; i >= 0; i--) {
+      const s = sparkles[i];
+      s.life -= dt;
+      if (s.life <= 0) { fxGroup.remove(s.mesh); sparkles.splice(i, 1); continue; }
+      s.vy -= 10 * dt;
+      s.mesh.position.x += s.vx * dt;
+      s.mesh.position.y += s.vy * dt;
+      s.mesh.position.z += s.vz * dt;
+      s.mesh.rotation.y += 6 * dt;
+      s.mesh.scale.setScalar(Math.max(0.01, s.life / s.maxLife));
+    }
+
+    // Ambient clouds & planet rotation
+    for (const cg of cloudsGroup.children) {
+      cg.userData.ang += cg.userData.spd * dt;
+      cg.position.x = Math.cos(cg.userData.ang) * cg.userData.rad;
+      cg.position.z = Math.sin(cg.userData.ang) * cg.userData.rad;
+    }
+    planetGroup.rotation.y += 0.12 * dt;
+
+    // Camera tracking (Smooth climb during play, majestic full-tower orbit on Game Over!)
+    camShake = Math.max(0, camShake - dt * 1.4);
+    const sx = (Math.random() - 0.5) * camShake;
+    const sy = (Math.random() - 0.5) * camShake;
+
+    if (state === 'over') {
+      overOrbitAngle += dt * 0.42;
+      const topY = tower.length * BLOCK_H;
+      const midY = topY * 0.48;
+      const dist = Math.max(15, 13 + topY * 0.85);
+      camera.position.lerp(new THREE.Vector3(Math.cos(overOrbitAngle) * dist, midY + dist * 0.45, Math.sin(overOrbitAngle) * dist), Math.min(1, dt * 3));
+      camera.lookAt(0, midY, 0);
+    } else {
+      camY += (camTargetY - camY) * Math.min(1, dt * 6);
+      const aspBoost = window.innerWidth < window.innerHeight ? 1.28 : 1.0;
+      const dist = 12.2 * aspBoost;
+      camera.position.set(dist + sx, camY + 6.8 + sy, dist);
+      camera.lookAt(0, camY - 0.5, 0);
+    }
+
+    dirLight.position.set(14, camY + 24, 12);
+    dirLight.target.position.set(0, camY, 0);
+
+    renderer.render(scene, camera);
+  }
+
+  resetGame();
+  requestAnimationFrame(animate);
+})();
+</script>
+
+
+<!-- NotOpened Global Kit (4-Lang + PNG Share Card + Daily Streak) -->
+<div id="no-kit-bar" style="position:fixed;bottom:16px;left:14px;z-index:45;display:flex;align-items:center;gap:6px;">
+  <a href="./index.html" id="no-home-btn" title="NotOpened 3D Arcade" style="height:34px;padding:0 11px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 12px/34px Inter,sans-serif;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.16);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;">← 아케이드</a>
+  <button id="no-lang-btn" type="button" title="Language / 언어" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">🌐 KO</button>
+  <button id="no-snap-btn" type="button" title="Save Share Card PNG" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">📸 카드</button>
+</div>
+<script>
+(() => {
+  const GID = "stack";
+  const GICON = "🧱";
+  const GACCENT = "#ec4899";
+  const GTITLES = {'ko': '3D 스태킹 Deluxe', 'en': '3D Stack Deluxe', 'ja': '3D スタッキング Deluxe', 'zh': '3D 堆疊塔 Deluxe'};
+  const LANGS = ["ko", "en", "ja", "zh"];
+  const LLAB = { ko: "🌐 KO", en: "🌐 EN", ja: "🌐 JA", zh: "🌐 繁體" };
+
+  // 1. Daily Streak & Play Tracker
+  (function trackDaily() {
+    try {
+      const d = new Date();
+      const today = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+      const y = new Date(d.getTime() - 86400000);
+      const yest = y.getFullYear() + "-" + String(y.getMonth()+1).padStart(2,"0") + "-" + String(y.getDate()).padStart(2,"0");
+      const st = JSON.parse(localStorage.getItem("notopened_daily_v1") || "{}") || {};
+      if (st.date !== today) {
+        st.streak = (st.date === yest) ? (st.streak || 0) + 1 : 1;
+        st.bestStreak = Math.max(st.bestStreak || 0, st.streak);
+        st.date = today;
+        st.played = [];
+      }
+      if (!Array.isArray(st.played)) st.played = [];
+      if (!st.played.includes(GID)) st.played.push(GID);
+      localStorage.setItem("notopened_daily_v1", JSON.stringify(st));
+    } catch (e) {}
+  })();
+
+  // 2. 4-Language Live Dictionary Translator
+  function detectLang() {
+    try {
+      const saved = localStorage.getItem("notopened_lang");
+      if (LANGS.includes(saved)) return saved;
+    } catch (e) {}
+    const nav = (navigator.language || "ko").toLowerCase();
+    if (nav.startsWith("ko")) return "ko";
+    if (nav.startsWith("ja")) return "ja";
+    if (nav.startsWith("zh")) return "zh";
+    return "en";
+  }
+  let lang = detectLang();
+
+  const DICT = [
+    ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
+    ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
+    ["📸 카드 저장", "📸 Save Card", "📸 カード保存", "📸 儲存卡片"],
+    ["과일 떨어뜨리기 (Space)", "Drop Fruit (Space)", "フルーツを落とす (Space)", "投下水果 (Space)"],
+    ["⚙️ 다리 회전 (R)", "⚙️ Rotate Bridge (R)", "⚙️ 橋を回転 (R)", "⚙️ 旋轉橋樑 (R)"],
+    ["📋 스테이지", "📋 Stages", "📋 ステージ", "📋 關卡"],
+    ["🏁 서킷", "🏁 Circuits", "🏁 サーキット", "🏁 賽道"],
+    ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
+    ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
+    ["감속", "Brake", "ブレーキ", "減速"],
+    ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
+    ["↺ 다시 도전", "↺ Play Again", "↺ もう一度", "↺ 再次挑戰"],
+    ["↺ 고스트와 재도전", "↺ Race Ghost Again", "↺ ゴーストと再戦", "↺ 再戰幽靈車"],
+    ["📋 결과 복사", "📋 Copy Result", "📋 結果をコピー", "📋 複製成績"],
+    ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
+    ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
+    ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
+    ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
+    ["닫기", "Close", "閉じる", "關閉"],
+    ["진화", "EVO", "進化", "進化"],
+    ["흔들기", "Shake", "シェイク", "搖晃"],
+    ["최고", "Best", "ベスト", "最高"],
+    ["행동", "Moves", "手数", "步數"],
+    ["넘침 주의!", "Overflow Warning!", "あふれ注意！", "注意溢出！"],
+    ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
+    ["해안", "Coast", "海岸", "海岸"],
+    ["설산", "Snow", "雪山", "雪山"],
+    ["네온", "Neon", "ネオン", "霓虹"],
+    ["노을", "Sunset", "夕暮れ", "日落"],
+    ["쿠페", "Coupe", "クーペ", "跑車"],
+    ["캠퍼밴", "Van", "バン", "露營車"],
+    ["체이스", "Chase", "チェイス", "追尾"],
+    ["로파이", "Lo-Fi", "ローファイ", "Lo-Fi"],
+    ["빗소리", "Rain", "雨音", "雨聲"],
+    ["시티팝", "CityPop", "シティポップ", "城市流行"],
+    ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
+    ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
+    ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
+    ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
+    ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"]
+  ];
+
+  const origTextMap = new WeakMap();
+  function translateString(koText, targetLang) {
+    if (targetLang === "ko") return koText;
+    const idx = LANGS.indexOf(targetLang);
+    if (idx < 1) return koText;
+    let out = koText;
+    for (const row of DICT) {
+      if (out.includes(row[0])) out = out.split(row[0]).join(row[idx]);
+    }
+    return out;
+  }
+
+  function applyLangToDOM() {
+    document.getElementById("no-lang-btn").textContent = LLAB[lang];
+    document.title = GTITLES[lang] + " — NotOpened";
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.parentElement || node.parentElement.tagName === "SCRIPT" || node.parentElement.tagName === "STYLE") continue;
+      if (node.parentElement.id === "no-lang-btn") continue;
+      const raw = node.nodeValue;
+      if (!raw || !raw.trim()) continue;
+      if (!origTextMap.has(node)) {
+        if (/[\uAC00-\uD7A3]/.test(raw)) origTextMap.set(node, raw);
+      }
+      if (origTextMap.has(node)) {
+        const koOrig = origTextMap.get(node);
+        const next = translateString(koOrig, lang);
+        if (node.nodeValue !== next) node.nodeValue = next;
+      }
+    }
+  }
+
+  // 3. Viral PNG Share Card Generator
+  function getBestSummaryText() {
+    try {
+      if (GID === "suika") return (parseInt(localStorage.getItem("notopened_3d_suika_deluxe_v1")||"0",10)||0).toLocaleString() + " PTS";
+      if (GID === "stack") { const d = JSON.parse(localStorage.getItem("notopened_3d_stack_deluxe_v1")||"{}"); return (d.best||0) + "F TOWER"; }
+      if (GID === "racing") { const d = JSON.parse(localStorage.getItem("notopened_3d_racing_deluxe_v1")||"{}"); return Object.keys(d.best||{}).length + "/5 CIRCUITS"; }
+      if (GID === "monument") { const d = JSON.parse(localStorage.getItem("notopened_3d_monument_deluxe_v1")||"{}"); const s = Object.values(d).reduce((a,b)=>a+(Number(b)||0),0); return "★ " + s + " / 36"; }
+      if (GID === "zen") return (parseFloat(localStorage.getItem("notopened_3d_zen_drive_v1")||"0")||0).toFixed(2) + " KM";
+      if (GID === "golf") { const d = JSON.parse(localStorage.getItem("notopened_3d_minigolf_v2")||"{}"); return Object.keys(d.tourBest||{}).length + "/30 HOLES"; }
+    } catch (e) {}
+    return "NOTOPENED 3D";
+  }
+
+  function downloadShareCard() {
+    const srcCanvas = document.querySelector("#canvas-wrap canvas") || document.querySelector("canvas");
+    const c = document.createElement("canvas");
+    c.width = 1200; c.height = 750;
+    const g = c.getContext("2d");
+
+    // Card background
+    const bg = g.createLinearGradient(0, 0, 1200, 750);
+    bg.addColorStop(0, "#0f172a");
+    bg.addColorStop(1, "#1e293b");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 1200, 750);
+
+    // 3D snapshot frame
+    if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
+      g.save();
+      g.beginPath();
+      const rx = 36, ry = 32, rw = 1128, rh = 540, rad = 28;
+      g.moveTo(rx + rad, ry); g.lineTo(rx + rw - rad, ry); g.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rad);
+      g.lineTo(rx + rw, ry + rh - rad); g.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rad, ry + rh);
+      g.lineTo(rx + rad, ry + rh); g.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rad);
+      g.lineTo(rx, ry + rad); g.quadraticCurveTo(rx, ry, rx + rad, ry); g.closePath();
+      g.clip();
+      const sAsp = srcCanvas.width / srcCanvas.height, dAsp = rw / rh;
+      let sx = 0, sy = 0, sw = srcCanvas.width, sh = srcCanvas.height;
+      if (sAsp > dAsp) { sw = sh * dAsp; sx = (srcCanvas.width - sw) / 2; }
+      else { sh = sw / dAsp; sy = (srcCanvas.height - sh) / 2; }
+      g.drawImage(srcCanvas, sx, sy, sw, sh, rx, ry, rw, rh);
+      g.restore();
+    }
+
+    // Bottom editorial info strip
+    g.fillStyle = GACCENT;
+    g.fillRect(36, 598, 10, 114);
+
+    g.fillStyle = "#ffffff";
+    g.font = "900 40px Inter, sans-serif";
+    g.fillText(GICON + "  " + GTITLES[lang], 66, 646);
+
+    g.fillStyle = "#94a3b8";
+    g.font = "700 22px Inter, sans-serif";
+    const dt = new Date();
+    const dateStr = dt.getFullYear() + "." + String(dt.getMonth()+1).padStart(2,"0") + "." + String(dt.getDate()).padStart(2,"0");
+    g.fillText("notopened.com  ·  3D Web Arcade  ·  " + dateStr, 66, 694);
+
+    // Right badge (Live Best/Score)
+    const stat = getBestSummaryText();
+    g.font = "900 32px Inter, sans-serif";
+    const tw = g.measureText(stat).width;
+    const bx = 1164 - tw - 56, by = 616, bw = tw + 56, bh = 74;
+    g.fillStyle = GACCENT;
+    g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 20) : g.fillRect(bx, by, bw, bh); g.fill();
+    g.fillStyle = "#ffffff";
+    g.fillText(stat, bx + 28, by + 48);
+
+    try {
+      const url = c.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.download = "notopened-3d-" + GID + "-" + dateStr.replace(/\./g, "") + ".png";
+      a.href = url;
+      document.body.appendChild(a); a.click(); a.remove();
+      const t = document.getElementById("toast");
+      if (t) {
+        const msgs = { ko: "📸 공유용 결과 카드 PNG를 저장했습니다!", en: "📸 Saved PNG Share Card!", ja: "📸 シェア用PNGカードを保存しました！", zh: "📸 已儲存分享用 PNG 卡片！" };
+        t.textContent = msgs[lang]; t.classList.add("show");
+        clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+    } catch (e) {}
+  }
+
+  // Also inject a PNG Save button into any result modal's .btn-row next to share button
+  function attachModalSnapBtn() {
+    const shareBtn = document.querySelector('[id="btn-share"]');
+    if (shareBtn && shareBtn.parentElement && !document.getElementById("no-modal-snap")) {
+      const b = document.createElement("button");
+      b.id = "no-modal-snap";
+      b.type = "button";
+      b.className = shareBtn.className || "btn-secondary";
+      b.textContent = translateString("📸 카드 저장", lang);
+      b.addEventListener("click", downloadShareCard);
+      shareBtn.parentElement.appendChild(b);
+    }
+  }
+
+  document.getElementById("no-lang-btn").addEventListener("click", () => {
+    lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
+    try { localStorage.setItem("notopened_lang", lang); } catch (e) {}
+    applyLangToDOM();
+  });
+  document.getElementById("no-snap-btn").addEventListener("click", downloadShareCard);
+
+  window.addEventListener("load", () => {
+    attachModalSnapBtn();
+    applyLangToDOM();
+  });
+  setTimeout(() => { attachModalSnapBtn(); applyLangToDOM(); }, 600);
+})();
+</script>
+
+</body>
+</html>

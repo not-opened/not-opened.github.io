@@ -1,0 +1,3466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NotOpened 3D 미니골프 — 데일리 5-깃발 섬 &amp; 30홀 월드 투어</title>
+<meta name="description" content="데일리 5홀 무한 파스텔 아일랜드와 30홀 월드 투어(포털·얼음·부스터·스피너)를 무료로 즐기는 3D 미니골프" />
+<meta property="og:title" content="3D 파스텔 미니골프 — NotOpened" />
+<meta property="og:description" content="데일리 5홀 무한 파스텔 아일랜드와 30홀 월드 투어(포털·얼음·부스터·스피너)를 무료로 즐기는 3D 미니골프" />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://notopened.com/arcade/notopened-3d-mini-golf.html" />
+<meta property="og:site_name" content="NotOpened" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://notopened.com/arcade/notopened-3d-mini-golf.html" />
+<meta property="og:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="3D 파스텔 미니골프 — NotOpened" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="3D 파스텔 미니골프 — NotOpened" />
+<meta name="twitter:description" content="데일리 5홀 무한 파스텔 아일랜드와 30홀 월드 투어(포털·얼음·부스터·스피너)를 무료로 즐기는 3D 미니골프" />
+<meta name="twitter:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta name="theme-color" content="#10b981" />
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root {
+    --glass-bg: rgba(255, 252, 248, 0.84);
+    --glass-border: rgba(255, 255, 255, 0.76);
+    --glass-shadow: 0 8px 28px rgba(42, 62, 76, 0.14);
+    --text-main: #243440;
+    --text-sub: #5b7080;
+    --accent: #ff7b6b;
+    --accent-2: #2eb895;
+    --pill-bg: rgba(255, 255, 255, 0.68);
+    --sky-top: #cbe7f6;
+    --sky-mid: #e5f2f6;
+    --sky-bot: #fce5d6;
+  }
+
+  body.night {
+    --glass-bg: rgba(20, 25, 48, 0.80);
+    --glass-border: rgba(154, 178, 255, 0.24);
+    --glass-shadow: 0 10px 32px rgba(4, 8, 24, 0.48);
+    --text-main: #eef3ff;
+    --text-sub: #9fb0d6;
+    --accent: #ff8e7a;
+    --accent-2: #4be3b8;
+    --pill-bg: rgba(34, 42, 78, 0.76);
+    --sky-top: #0d132b;
+    --sky-mid: #192045;
+    --sky-bot: #2b244c;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--sky-bot) 100%);
+    color: var(--text-main);
+    transition: background 0.55s ease, color 0.3s ease;
+  }
+
+  #canvas-wrap {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+  }
+  #canvas-wrap.aiming { cursor: crosshair; }
+  #canvas-wrap.orbiting { cursor: grabbing; }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Top HUD */
+  .hud-top {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .hud-card {
+    pointer-events: auto;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 16px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100vw - 120px);
+  }
+
+  .brand-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .mode-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-2);
+    color: #fff;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+  }
+  .mode-badge.tour { background: #7c6ae6; }
+
+  .hole-sub {
+    font-size: 11px;
+    color: var(--text-sub);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 5-Flag Progress Dots in Daily Island Mode */
+  .flag-strip {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .flag-strip.show { display: flex; }
+  .flag-chip {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 900;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.85);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .flag-chip.done {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+  .flag-chip.pending {
+    opacity: 0.42;
+  }
+
+  .score-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .stat-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 42px;
+    padding: 3px 7px;
+    border-radius: 11px;
+    background: var(--pill-bg);
+  }
+
+  .stat-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text-sub);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .stat-val {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-val.under { color: var(--accent-2); }
+  .stat-val.over { color: var(--accent); }
+
+  .icon-btn {
+    pointer-events: auto;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-main);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    height: 36px;
+    min-width: 36px;
+    padding: 0 10px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .icon-btn:hover { transform: translateY(-1px); }
+  .icon-btn:active { transform: scale(0.95); }
+  .icon-btn.active {
+    background: var(--accent-2);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+  }
+
+  /* Power Meter */
+  #power-pill {
+    position: fixed;
+    left: 50%;
+    bottom: 76px;
+    transform: translateX(-50%) translateY(10px);
+    opacity: 0;
+    pointer-events: none;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 999px;
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 25;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+  #power-pill.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .power-bar-track {
+    width: 112px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(120, 140, 160, 0.22);
+    overflow: hidden;
+  }
+  #power-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #35d0a2 0%, #f6c453 60%, #ff6b6b 100%);
+    transition: width 0.04s linear;
+  }
+  #power-pct {
+    font-size: 12px;
+    font-weight: 800;
+    min-width: 34px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Hint & Toast */
+  #hint-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 64px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-sub);
+    white-space: nowrap;
+    z-index: 18;
+    transition: opacity 0.4s ease;
+  }
+  #hint-bar.hidden { opacity: 0; }
+
+  #toast {
+    position: fixed;
+    top: 78px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    background: #22303c;
+    color: #fff;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    z-index: 60;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    white-space: nowrap;
+  }
+  body.night #toast { background: #3b477a; }
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Bottom Control Dock */
+  .hud-bottom {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 20;
+    max-width: calc(100vw - 16px);
+    flex-wrap: nowrap;
+  }
+
+  /* Modal Overlay */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 24, 38, 0.38);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+  .modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 420px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 54px rgba(15, 25, 45, 0.28);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 20px 18px 16px;
+    text-align: center;
+    transform: translateY(14px) scale(0.97);
+    transition: transform 0.24s ease;
+  }
+  .modal-backdrop.open .modal-card {
+    transform: translateY(0) scale(1);
+  }
+
+  .badge-hero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #2eb895, #47c9af);
+    margin-bottom: 8px;
+  }
+  .badge-hero.gold { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+  .badge-hero.silver { background: linear-gradient(135deg, #64748b, #94a3b8); }
+  .badge-hero.coral { background: linear-gradient(135deg, #ff6b6b, #ff9671); }
+
+  .modal-title {
+    margin: 0 0 4px;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+  .modal-sub {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+
+  .scorecard-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 12px 0 14px;
+  }
+  .scorecard-grid.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .sc-cell {
+    background: var(--pill-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 7px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .sc-hole { font-size: 10px; font-weight: 700; color: var(--text-sub); }
+  .sc-strokes { font-size: 16px; font-weight: 900; }
+  .sc-par { font-size: 9.5px; font-weight: 700; color: var(--text-sub); }
+
+  .streak-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+  .streak-row strong { color: var(--text-main); }
+
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .btn-primary, .btn-secondary {
+    flex: 1;
+    border: none;
+    border-radius: 14px;
+    padding: 11px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.14s ease, opacity 0.15s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #2eb895, #259e88);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(46, 184, 149, 0.34);
+  }
+  .btn-secondary {
+    background: var(--pill-bg);
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+  }
+  .btn-primary:active, .btn-secondary:active { transform: scale(0.97); }
+
+  /* Mode & Chapter Selector */
+  .mode-tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--pill-bg);
+    padding: 4px;
+    border-radius: 13px;
+    margin-bottom: 10px;
+  }
+  .mode-tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .mode-tab.active {
+    background: var(--accent-2);
+    color: #fff;
+  }
+
+  .chapter-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .chapter-tab {
+    flex: 1;
+    border: 1px solid var(--glass-border);
+    background: var(--pill-bg);
+    color: var(--text-sub);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .chapter-tab.active {
+    background: #7c6ae6;
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .daily-hero-box {
+    background: var(--pill-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 14px;
+    text-align: left;
+    margin-bottom: 12px;
+  }
+  .daily-hero-box h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 900;
+  }
+  .daily-hero-box p {
+    margin: 0 0 10px;
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.45;
+    font-weight: 600;
+  }
+  .medal-legend {
+    display: flex;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .medal-tag {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(120,140,160,0.14);
+  }
+
+  .course-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin: 6px 0 12px;
+    text-align: left;
+    max-height: 44vh;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .course-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--pill-bg);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .course-item:hover { transform: translateY(-1px); border-color: var(--accent-2); }
+  .course-item.current { border: 2px solid var(--accent-2); }
+  .course-item-title { font-size: 12.5px; font-weight: 800; }
+  .course-item-meta { font-size: 10.5px; color: var(--text-sub); font-weight: 600; margin-top: 1px; }
+
+  @media (max-width: 540px) {
+    .hud-top { top: 8px; left: 8px; right: 8px; }
+    .hud-card { padding: 6px 9px; gap: 7px; border-radius: 14px; }
+    .brand-row { font-size: 12px; }
+    .stat-pill { min-width: 36px; padding: 2px 5px; }
+    .stat-val { font-size: 14px; }
+    .icon-btn { height: 34px; min-width: 34px; padding: 0 8px; font-size: 12px; }
+    .hide-xs { display: none; }
+    #hint-bar { font-size: 10.5px; bottom: 56px; }
+  }
+</style>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+
+<div id="canvas-wrap"></div>
+
+<!-- Top HUD -->
+<div class="hud-top">
+  <div class="hud-card">
+    <div class="brand-col">
+      <div class="brand-row">
+        <span>⛳ 미니골프</span>
+        <span class="mode-badge" id="mode-badge" title="모드 전환">데일리 #1</span>
+      </div>
+      <div class="hole-sub" id="hole-sub-row">
+        <span id="hole-label">5개 깃발 자유 공략</span>
+        <span id="hole-sep">·</span>
+        <span id="hole-name">오늘의 파스텔 섬</span>
+      </div>
+      <div class="flag-strip" id="flag-strip"></div>
+    </div>
+    <div class="score-group">
+      <div class="stat-pill" id="pill-par">
+        <span class="stat-label" id="par-label">목표</span>
+        <span class="stat-val" id="par-val">12</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">타수</span>
+        <span class="stat-val" id="stroke-val">0</span>
+      </div>
+      <div class="stat-pill" id="pill-total">
+        <span class="stat-label" id="total-label">깃발</span>
+        <span class="stat-val" id="total-val">0/5</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <button class="icon-btn" id="btn-theme" title="낮/야간 모드 전환">☀️<span class="hide-xs"> 낮</span></button>
+    <button class="icon-btn" id="btn-sound" title="효과음 켜기/끄기">🔊</button>
+  </div>
+</div>
+
+<!-- Power indicator -->
+<div id="power-pill">
+  <span style="font-size:11px;font-weight:800;color:var(--text-sub);">파워</span>
+  <div class="power-bar-track"><div id="power-bar-fill"></div></div>
+  <span id="power-pct">0%</span>
+</div>
+
+<!-- Hint -->
+<div id="hint-bar">뒤로 드래그해서 퍼팅 · 깃발 5개를 원하는 순서로 공략하세요</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Bottom Control Dock -->
+<div class="hud-bottom">
+  <button class="icon-btn" id="btn-rot-l" title="카메라 왼쪽 회전">⟲</button>
+  <button class="icon-btn" id="btn-rot-r" title="카메라 오른쪽 회전">⟳</button>
+  <button class="icon-btn" id="btn-cam-mode" title="카메라 회전 모드 전환">🎥<span class="hide-xs"> 회전</span></button>
+  <button class="icon-btn" id="btn-topview" title="탑뷰 전환">🗺️<span class="hide-xs"> 탑뷰</span></button>
+  <button class="icon-btn" id="btn-reset" title="현재 라운드/홀 리셋">↺<span class="hide-xs"> 리셋</span></button>
+  <button class="icon-btn" id="btn-courses" title="모드 및 30홀 코스 선택">📋<span class="hide-xs"> 모드·코스</span></button>
+</div>
+
+<!-- Result Modal -->
+<div class="modal-backdrop" id="result-modal">
+  <div class="modal-card">
+    <div class="badge-hero" id="res-badge">완료!</div>
+    <h2 class="modal-title" id="res-title">라운드 완료</h2>
+    <p class="modal-sub" id="res-sub"></p>
+    <div class="scorecard-grid" id="res-grid"></div>
+    <div class="streak-row" id="res-streak" style="display:none;"></div>
+    <div class="btn-row" id="res-buttons"></div>
+  </div>
+</div>
+
+<!-- Mode & Course Selector Modal -->
+<div class="modal-backdrop" id="course-modal">
+  <div class="modal-card">
+    <h2 class="modal-title" style="font-size:19px;">모드 &amp; 코스 선택</h2>
+    <p class="modal-sub" id="course-modal-sub">매일 새 5-깃발 섬 + 수작업 30홀 월드 투어</p>
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tab-daily">🏝️ 데일리 5-깃발 섬</button>
+      <button class="mode-tab" id="tab-tour">🏆 월드 투어 30홀</button>
+    </div>
+
+    <div id="panel-daily">
+      <div class="daily-hero-box">
+        <h3 id="daily-box-title">오늘의 데일리 섬 #1</h3>
+        <p>매일 KST 자정에 완전히 새로운 파스텔 섬이 생성됩니다. 5개의 색깔 깃발을 <strong>원하는 순서대로</strong> 최소 타수로 모두 공략해 보세요!</p>
+        <div class="medal-legend">
+          <span class="medal-tag">🥇 ≤12타</span>
+          <span class="medal-tag">🥈 ≤15타</span>
+          <span class="medal-tag">🥉 ≤18타</span>
+        </div>
+        <div class="btn-row" style="margin-top:4px;">
+          <button class="btn-primary" id="btn-play-today">오늘의 섬 플레이</button>
+          <button class="btn-secondary" id="btn-play-random">🎲 랜덤 섬 연습</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-tour" style="display:none;">
+      <div class="chapter-tabs">
+        <button class="chapter-tab active" data-ch="0">Ch.1 밸리 (1-10)</button>
+        <button class="chapter-tab" data-ch="1">Ch.2 기믹 (11-20)</button>
+        <button class="chapter-tab" data-ch="2">Ch.3 마스터 (21-30)</button>
+      </div>
+      <div class="course-list" id="course-list"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" id="btn-close-courses">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================
+     1. KST DATE SEED & LOCAL STORAGE
+  ============================================================ */
+  function getKstDateInfo() {
+    const now = new Date();
+    const kst = new Date(now.getTime() + 9 * 3600 * 1000);
+    const y = kst.getUTCFullYear();
+    const m = String(kst.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(kst.getUTCDate()).padStart(2, '0');
+    const key = `${y}-${m}-${d}`;
+    const epoch = Date.UTC(2026, 0, 1);
+    const cur = Date.UTC(y, kst.getUTCMonth(), kst.getUTCDate());
+    const dayNum = Math.max(1, Math.floor((cur - epoch) / 86400000) + 1);
+    return { key, dayNum };
+  }
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function() {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const STORAGE_KEY = 'notopened_3d_minigolf_v2';
+  function loadSave() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { streak: 0, lastDailyKey: null, dailyBest: {}, tourBest: {}, theme: 'day' };
+  }
+  function writeSave(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  const KST = getKstDateInfo();
+  let saveData = loadSave();
+
+  /* ============================================================
+     2. WEB AUDIO SYNTHESIZER (Zero External Audio Files)
+  ============================================================ */
+  const Sound = (() => {
+    let ctx = null;
+    let muted = false;
+
+    function ensure() {
+      if (muted) return null;
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) ctx = new AC();
+      }
+      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    }
+
+    function tone(freq, dur, type = 'sine', gainVal = 0.15, freqEnd = null, delay = 0) {
+      const c = ensure();
+      if (!c) return;
+      const t0 = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (freqEnd !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(gainVal, t0 + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+
+    function noise(dur, gainVal = 0.12, filterFreq = 900) {
+      const c = ensure();
+      if (!c) return;
+      const len = Math.floor(c.sampleRate * dur);
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      const filt = c.createBiquadFilter();
+      filt.type = 'bandpass';
+      filt.frequency.value = filterFreq;
+      const g = c.createGain();
+      g.gain.value = gainVal;
+      src.connect(filt);
+      filt.connect(g);
+      g.connect(c.destination);
+      src.start();
+    }
+
+    return {
+      toggle: () => { muted = !muted; return muted; },
+      putt: (p) => {
+        tone(220 + p * 180, 0.085, 'triangle', 0.14 + p * 0.12, 95);
+        noise(0.04, 0.05 + p * 0.05, 1600);
+      },
+      wall: (spd) => {
+        const v = Math.min(1, spd / 14);
+        tone(340 + v * 120, 0.06, 'sine', 0.05 + v * 0.14, 180);
+      },
+      bumper: () => tone(390, 0.14, 'triangle', 0.18, 660),
+      sand: () => noise(0.11, 0.08, 650),
+      ice: () => tone(1280, 0.07, 'sine', 0.04, 1520),
+      boost: () => tone(440, 0.16, 'sine', 0.12, 880),
+      portal: () => {
+        tone(320, 0.22, 'sine', 0.14, 960);
+        tone(640, 0.18, 'triangle', 0.10, 1280, 0.05);
+      },
+      splash: () => {
+        noise(0.32, 0.18, 520);
+        tone(260, 0.22, 'sine', 0.12, 90);
+      },
+      cup: (isGrand) => {
+        tone(920, 0.06, 'sine', 0.12, 740, 0);
+        tone(1180, 0.06, 'sine', 0.11, 880, 0.055);
+        tone(760, 0.08, 'triangle', 0.13, 520, 0.11);
+        const notes = isGrand ? [523.25, 659.25, 783.99, 1046.5] : [523.25, 659.25, 783.99];
+        notes.forEach((n, i) => tone(n, 0.24, 'triangle', 0.12, null, 0.18 + i * 0.08));
+      }
+    };
+  })();
+
+  /* ============================================================
+     3. FLAG DEFINITIONS FOR COFFEE-GOLF STYLE 5-FLAG DAILY ISLAND
+  ============================================================ */
+  const FLAG_META = [
+    { id: 0, name: '코랄', emoji: '🔴', hex: 0xff6b6b, css: '#ff6b6b' },
+    { id: 1, name: '골드', emoji: '🟡', hex: 0xf6b93b, css: '#f6b93b' },
+    { id: 2, name: '스카이', emoji: '🔵', hex: 0x45aaf2, css: '#45aaf2' },
+    { id: 3, name: '라벤더', emoji: '🟣', hex: 0xa55eea, css: '#a55eea' },
+    { id: 4, name: '민트', emoji: '🟢', hex: 0x26de81, css: '#26de81' }
+  ];
+
+  /* ============================================================
+     4. PROCEDURAL DAILY 5-FLAG ISLAND GENERATOR (INFINITE)
+  ============================================================ */
+  function generateDailyIsland(seedNum, labelTitle) {
+    const rng = mulberry32(seedNum * 2654435761 + 1013904223);
+    const randRange = (a, b) => a + rng() * (b - a);
+    const pick = (arr) => arr[Math.floor(rng() * arr.length)];
+
+    const halfW = 10.6;
+    const halfD = 10.6;
+
+    const floors = [
+      { x: 0, z: 0, w: halfW * 2, d: halfD * 2, y: 0 }
+    ];
+
+    const wallCol = pick(['coral', 'peach', 'lavender', 'mint']);
+    const accentCol = pick(['coral', 'peach', 'lavender'].filter(c => c !== wallCol));
+
+    // Outer perimeter + 45° beveled corners
+    const walls = [
+      { x: -halfW - 0.18, z: 0, w: 0.36, d: halfD * 2 + 0.72, h: 0.85, color: wallCol },
+      { x: halfW + 0.18, z: 0, w: 0.36, d: halfD * 2 + 0.72, h: 0.85, color: wallCol },
+      { x: 0, z: halfD + 0.18, w: halfW * 2 + 0.72, d: 0.36, h: 0.85, color: wallCol },
+      { x: 0, z: -halfD - 0.18, w: halfW * 2 + 0.72, d: 0.36, h: 0.85, color: wallCol },
+      { x: -halfW + 1.1, z: -halfD + 1.1, w: 3.1, d: 0.36, h: 0.82, rotY: Math.PI / 4, color: accentCol },
+      { x: halfW - 1.1, z: -halfD + 1.1, w: 3.1, d: 0.36, h: 0.82, rotY: -Math.PI / 4, color: accentCol },
+      { x: -halfW + 1.1, z: halfD - 1.1, w: 3.1, d: 0.36, h: 0.82, rotY: -Math.PI / 4, color: accentCol },
+      { x: halfW - 1.1, z: halfD - 1.1, w: 3.1, d: 0.36, h: 0.82, rotY: Math.PI / 4, color: accentCol }
+    ];
+
+    // Tee near center-south or rotating quadrant
+    const teeAngle = randRange(0, Math.PI * 2);
+    const tee = {
+      x: Math.cos(teeAngle) * randRange(1.2, 2.8),
+      z: Math.sin(teeAngle) * randRange(1.2, 2.8)
+    };
+
+    // Place 5 flags in 5 distinct angular sectors around the island
+    const baseSector = randRange(0, Math.PI * 2);
+    const cups = [];
+    for (let i = 0; i < 5; i++) {
+      const ang = baseSector + (i / 5) * Math.PI * 2 + randRange(-0.22, 0.22);
+      const rad = randRange(6.2, 8.3);
+      const cx = Math.max(-halfW + 2.1, Math.min(halfW - 2.1, Math.cos(ang) * rad));
+      const cz = Math.max(-halfD + 2.1, Math.min(halfD - 2.1, Math.sin(ang) * rad));
+      cups.push({
+        id: i,
+        x: Number(cx.toFixed(2)),
+        z: Number(cz.toFixed(2)),
+        meta: FLAG_META[i],
+        cleared: false
+      });
+    }
+
+    const isNearKeyPoint = (x, z, minD) => {
+      if (Math.hypot(x - tee.x, z - tee.z) < minD) return true;
+      for (const c of cups) {
+        if (Math.hypot(x - c.x, z - c.z) < minD) return true;
+      }
+      return false;
+    };
+
+    // Sculpt 2–3 water ponds away from tee & cups
+    const waters = [];
+    for (let attempt = 0; attempt < 28 && waters.length < 3; attempt++) {
+      const wx = randRange(-6.6, 6.6);
+      const wz = randRange(-6.6, 6.6);
+      const ww = randRange(2.2, 3.6);
+      const wd = randRange(2.0, 3.4);
+      const safeR = Math.hypot(ww / 2, wd / 2) + 1.55;
+      if (isNearKeyPoint(wx, wz, safeR)) continue;
+      let overlaps = false;
+      for (const ew of waters) {
+        if (Math.abs(wx - ew.x) < (ww + ew.w) / 2 + 1.4 && Math.abs(wz - ew.z) < (wd + ew.d) / 2 + 1.4) {
+          overlaps = true; break;
+        }
+      }
+      if (!overlaps) waters.push({ x: wx, z: wz, w: ww, d: wd });
+    }
+
+    // Add 3–4 sand bunkers
+    const sands = [];
+    for (let attempt = 0; attempt < 25 && sands.length < 4; attempt++) {
+      const sx = randRange(-7.6, 7.6);
+      const sz = randRange(-7.6, 7.6);
+      const sw = randRange(1.8, 2.8);
+      const sd = randRange(1.8, 2.6);
+      if (isNearKeyPoint(sx, sz, Math.hypot(sw / 2, sd / 2) + 1.0)) continue;
+      let bad = false;
+      for (const wt of waters) {
+        if (Math.abs(sx - wt.x) < (sw + wt.w) / 2 + 0.6 && Math.abs(sz - wt.z) < (sd + wt.d) / 2 + 0.6) {
+          bad = true; break;
+        }
+      }
+      for (const es of sands) {
+        if (Math.abs(sx - es.x) < (sw + es.w) / 2 + 0.6 && Math.abs(sz - es.z) < (sd + es.d) / 2 + 0.6) {
+          bad = true; break;
+        }
+      }
+      if (!bad) sands.push({ x: sx, z: sz, w: sw, d: sd });
+    }
+
+    // Add 3–4 angled interior pastel bank walls
+    const innerWalls = [];
+    for (let attempt = 0; attempt < 30 && innerWalls.length < 4; attempt++) {
+      const wx = randRange(-6.8, 6.8);
+      const wz = randRange(-6.8, 6.8);
+      const ww = randRange(2.4, 3.8);
+      const rotY = pick([0, Math.PI / 4, -Math.PI / 4, Math.PI / 2]);
+      if (isNearKeyPoint(wx, wz, ww / 2 + 1.35)) continue;
+      let bad = false;
+      for (const wt of waters) {
+        if (Math.abs(wx - wt.x) < ww / 2 + wt.w / 2 + 0.5 && Math.abs(wz - wt.z) < ww / 2 + wt.d / 2 + 0.5) {
+          bad = true; break;
+        }
+      }
+      for (const iw of innerWalls) {
+        if (Math.hypot(wx - iw.x, wz - iw.z) < 3.6) { bad = true; break; }
+      }
+      if (!bad) {
+        const wObj = { x: wx, z: wz, w: ww, d: 0.42, h: 0.78, rotY, color: pick(['coral', 'peach', 'lavender', 'mint']) };
+        innerWalls.push(wObj);
+        walls.push(wObj);
+      }
+    }
+
+    // Add 3–4 bouncy bumpers
+    const bumpers = [];
+    for (let attempt = 0; attempt < 25 && bumpers.length < 4; attempt++) {
+      const bx = randRange(-7.2, 7.2);
+      const bz = randRange(-7.2, 7.2);
+      if (isNearKeyPoint(bx, bz, 1.9)) continue;
+      let bad = false;
+      for (const wt of waters) {
+        if (Math.abs(bx - wt.x) < wt.w / 2 + 0.9 && Math.abs(bz - wt.z) < wt.d / 2 + 0.9) { bad = true; break; }
+      }
+      for (const bm of bumpers) {
+        if (Math.hypot(bx - bm.x, bz - bm.z) < 2.8) { bad = true; break; }
+      }
+      for (const iw of innerWalls) {
+        if (Math.hypot(bx - iw.x, bz - iw.z) < iw.w / 2 + 1.1) { bad = true; break; }
+      }
+      if (!bad) bumpers.push({ x: bx, z: bz, r: 0.58, color: pick(['coral', 'lavender', 'peach', 'mint']) });
+    }
+
+    // Optional 1 boost pad or 1 ice patch for extra daily variety
+    const boosts = [];
+    const ices = [];
+    if (rng() > 0.35) {
+      for (let attempt = 0; attempt < 15; attempt++) {
+        const bx = randRange(-5.5, 5.5);
+        const bz = randRange(-5.5, 5.5);
+        if (isNearKeyPoint(bx, bz, 2.2)) continue;
+        let bad = false;
+        for (const wt of waters) {
+          if (Math.abs(bx - wt.x) < wt.w / 2 + 1.2 && Math.abs(bz - wt.z) < wt.d / 2 + 1.2) { bad = true; break; }
+        }
+        if (!bad) {
+          const ang = Math.atan2(-bz, -bx);
+          boosts.push({ x: bx, z: bz, w: 1.7, d: 1.7, vx: Math.cos(ang) * 13, vz: Math.sin(ang) * 13 });
+          break;
+        }
+      }
+    } else {
+      for (let attempt = 0; attempt < 15; attempt++) {
+        const ix = randRange(-5.5, 5.5);
+        const iz = randRange(-5.5, 5.5);
+        if (isNearKeyPoint(ix, iz, 2.5)) continue;
+        ices.push({ x: ix, z: iz, w: 3.4, d: 3.4 });
+        break;
+      }
+    }
+
+    // Perimeter diorama props (trees, pines, lamps, rocks)
+    const props = [];
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2 + randRange(-0.15, 0.15);
+      const rad = halfW + randRange(1.4, 2.4);
+      const px = Math.cos(ang) * rad;
+      const pz = Math.sin(ang) * rad;
+      const type = i % 3 === 0 ? 'lamp' : (i % 2 === 0 ? 'tree' : 'pine');
+      props.push({ type, x: px, z: pz, s: randRange(0.95, 1.25) });
+    }
+
+    return {
+      id: `daily-${seedNum}`,
+      isMultiFlag: true,
+      name: labelTitle,
+      par: 12,
+      desc: '5개 깃발을 원하는 순서로 최소 타수로 공략하세요',
+      tee,
+      cups,
+      camYaw: 0.45,
+      camDist: 25.5,
+      camHeight: 20.5,
+      floors,
+      walls,
+      bumpers,
+      sands,
+      waters,
+      ices,
+      slopes: [],
+      boosts,
+      movingWalls: [],
+      spinners: [],
+      portals: [],
+      props
+    };
+  }
+
+  /* ============================================================
+     5. 30 HANDCRAFTED WORLD TOUR HOLES (3 CHAPTERS x 10 HOLES)
+  ============================================================ */
+  function rectPerimeter(w, d, col = 'coral', h = 0.78) {
+    const hw = w / 2, hd = d / 2;
+    return [
+      { x: -hw - 0.17, z: 0, w: 0.34, d: d + 0.68, h, color: col },
+      { x: hw + 0.17, z: 0, w: 0.34, d: d + 0.68, h, color: col },
+      { x: 0, z: hd + 0.17, w: w + 0.68, d: 0.34, h, color: col },
+      { x: 0, z: -hd - 0.17, w: w + 0.68, d: 0.34, h, color: col }
+    ];
+  }
+
+  function makeProps(w, d, seed) {
+    const rng = mulberry32(seed * 997 + 13);
+    const out = [];
+    const hx = w / 2 + 1.35, hz = d / 2 + 0.6;
+    out.push({ type: 'tree', x: -hx, z: -hz * 0.6, s: 1.05 });
+    out.push({ type: 'pine', x: hx, z: -hz * 0.65, s: 1.05 });
+    out.push({ type: 'tree', x: hx, z: hz * 0.5, s: 0.95 + rng() * 0.2 });
+    out.push({ type: 'lamp', x: -hx + 0.25, z: hz * 0.25 });
+    out.push({ type: 'lamp', x: hx - 0.25, z: -hz * 0.15 });
+    return out;
+  }
+
+  function buildTourHoles() {
+    const list = [
+      // ================= CHAPTER 1: 파스텔 밸리 (1–10) =================
+      {
+        name: '파스텔 브리지', chapter: 0, par: 2,
+        desc: '45° 뱅크 코너와 중앙 범퍼가 반기는 오프닝 홀',
+        tee: { x: 0, z: 6.5 }, cup: { x: 0, z: -6.5 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 6.8, d: 16.4, y: 0 }],
+        walls: [
+          ...rectPerimeter(6.8, 16.4, 'coral'),
+          { x: -2.4, z: -7.1, w: 2.3, d: 0.35, h: 0.75, rotY: Math.PI / 4, color: 'peach' },
+          { x: 2.4, z: -7.1, w: 2.3, d: 0.35, h: 0.75, rotY: -Math.PI / 4, color: 'peach' },
+          { x: -1.7, z: 1.6, w: 2.2, d: 0.44, h: 0.72, color: 'lavender' },
+          { x: 1.7, z: -2.0, w: 2.2, d: 0.44, h: 0.72, color: 'lavender' }
+        ],
+        bumpers: [{ x: 0, z: -0.2, r: 0.55, color: 'coral' }],
+        props: makeProps(6.8, 16.4, 1)
+      },
+      {
+        name: '트윈 뱅크샷', chapter: 0, par: 3,
+        desc: 'L자 코너의 45° 리플렉터를 노려 원샷에 접근하세요',
+        tee: { x: -5.2, z: 4.8 }, cup: { x: 5.0, z: -4.2 }, camYaw: -0.45,
+        floors: [
+          { x: -5.0, z: 0.5, w: 5.4, d: 13.0, y: 0 },
+          { x: 2.2, z: -4.2, w: 9.8, d: 5.4, y: 0 }
+        ],
+        walls: [
+          { x: -7.85, z: 0.5, w: 0.35, d: 13.3, h: 0.75, color: 'peach' },
+          { x: -5.0, z: 7.15, w: 6.0, d: 0.35, h: 0.75, color: 'peach' },
+          { x: -2.15, z: 2.8, w: 0.35, d: 8.8, h: 0.75, color: 'peach' },
+          { x: -0.3, z: -7.05, w: 15.1, d: 0.35, h: 0.75, color: 'peach' },
+          { x: 7.25, z: -4.2, w: 0.35, d: 6.0, h: 0.75, color: 'peach' },
+          { x: 2.5, z: -1.35, w: 9.6, d: 0.35, h: 0.75, color: 'peach' },
+          { x: -6.3, z: -5.4, w: 3.6, d: 0.4, h: 0.8, rotY: Math.PI / 4, color: 'coral' }
+        ],
+        bumpers: [{ x: 1.5, z: -4.2, r: 0.55, color: 'lavender' }],
+        sands: [{ x: -4.8, z: -0.6, w: 2.4, d: 2.4 }],
+        props: [{ type: 'tree', x: 1.2, z: 2.2, s: 1.15 }, { type: 'pine', x: 3.4, z: 1.2, s: 1.0 }, { type: 'lamp', x: -8.6, z: -3.2 }, { type: 'lamp', x: 6.5, z: -0.4 }]
+      },
+      {
+        name: '선셋 램프', chapter: 0, par: 3,
+        desc: '언덕 정상에서 부드러운 내리막 경사로 그린에 안착하세요',
+        tee: { x: 0, z: 7.2 }, cup: { x: 0, z: -7.0 }, camYaw: 0,
+        floors: [
+          { x: 0, z: 5.4, w: 6.4, d: 6.0, y: 0 },
+          { x: 0, z: 0, w: 6.4, d: 5.0, y: 0.75 },
+          { x: 0, z: -5.4, w: 6.4, d: 6.0, y: 0 }
+        ],
+        slopes: [
+          { x: 0, z: 2.4, w: 6.2, d: 2.4, gx: 0, gz: 5.0, yStart: 0, yEnd: 0.75, dir: '-z' },
+          { x: 0, z: -2.4, w: 6.2, d: 2.4, gx: 0, gz: -5.0, yStart: 0.75, yEnd: 0, dir: '-z' }
+        ],
+        walls: [
+          ...rectPerimeter(6.4, 16.8, 'lavender', 1.1),
+          { x: -1.8, z: 0, w: 1.5, d: 0.55, h: 1.45, color: 'coral' },
+          { x: 1.8, z: 0, w: 1.5, d: 0.55, h: 1.45, color: 'coral' }
+        ],
+        sands: [{ x: -2.0, z: -5.2, w: 1.7, d: 2.2 }, { x: 2.0, z: -5.2, w: 1.7, d: 2.2 }],
+        props: makeProps(6.4, 16.8, 3)
+      },
+      {
+        name: '코랄 핀볼', chapter: 0, par: 3,
+        desc: '통통 튀는 파스텔 범퍼 사이로 정교한 각도를 찾아보세요',
+        tee: { x: 0, z: 7.0 }, cup: { x: 0, z: -7.0 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 8.6, d: 16.8, y: 0 }],
+        walls: [
+          ...rectPerimeter(8.6, 16.8, 'coral'),
+          { x: -3.2, z: -7.1, w: 2.8, d: 0.38, h: 0.75, rotY: Math.PI / 4, color: 'peach' },
+          { x: 3.2, z: -7.1, w: 2.8, d: 0.38, h: 0.75, rotY: -Math.PI / 4, color: 'peach' }
+        ],
+        bumpers: [
+          { x: 0, z: 2.8, r: 0.62, color: 'coral' },
+          { x: -2.1, z: 0.3, r: 0.6, color: 'lavender' },
+          { x: 2.1, z: 0.3, r: 0.6, color: 'lavender' },
+          { x: 0, z: -2.2, r: 0.65, color: 'peach' },
+          { x: -2.2, z: -4.4, r: 0.5, color: 'mint' },
+          { x: 2.2, z: -4.4, r: 0.5, color: 'mint' }
+        ],
+        props: makeProps(8.6, 16.8, 4)
+      },
+      {
+        name: '라군 아일랜드', chapter: 0, par: 3,
+        desc: '에메랄드 라군 위의 좁은 다리를 건너 섬 그린에 안착하세요',
+        tee: { x: 0, z: 7.2 }, cup: { x: 0, z: -6.8 }, camYaw: 0,
+        floors: [
+          { x: 0, z: 6.0, w: 6.2, d: 5.0, y: 0 },
+          { x: 0, z: 0, w: 2.4, d: 7.4, y: 0 },
+          { x: 0, z: -6.0, w: 6.6, d: 5.2, y: 0 }
+        ],
+        walls: [
+          { x: 0, z: 8.65, w: 6.5, d: 0.35, h: 0.75, color: 'peach' },
+          { x: -3.25, z: 6.0, w: 0.35, d: 5.3, h: 0.75, color: 'peach' },
+          { x: 3.25, z: 6.0, w: 0.35, d: 5.3, h: 0.75, color: 'peach' },
+          { x: 0, z: -8.75, w: 6.9, d: 0.35, h: 0.75, color: 'peach' },
+          { x: -3.45, z: -6.0, w: 0.35, d: 5.5, h: 0.75, color: 'peach' },
+          { x: 3.45, z: -6.0, w: 0.35, d: 5.5, h: 0.75, color: 'peach' }
+        ],
+        waters: [{ x: -3.3, z: 0, w: 3.9, d: 7.0 }, { x: 3.3, z: 0, w: 3.9, d: 7.0 }],
+        boosts: [{ x: 0, z: 1.2, w: 1.4, d: 2.2, vx: 0, vz: -12 }],
+        sands: [{ x: 0, z: -7.7, w: 3.2, d: 1.1 }],
+        props: makeProps(6.8, 17.0, 5)
+      },
+      {
+        name: '지그재그 가든', chapter: 0, par: 3,
+        desc: '3단 지그재그 벽을 부드러운 뱅크샷으로 통과하세요',
+        tee: { x: -2.0, z: 7.0 }, cup: { x: 2.0, z: -7.0 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 7.4, d: 16.8, y: 0 }],
+        walls: [
+          ...rectPerimeter(7.4, 16.8, 'mint'),
+          { x: -1.1, z: 3.4, w: 4.8, d: 0.42, h: 0.75, color: 'peach' },
+          { x: 1.1, z: 0, w: 4.8, d: 0.42, h: 0.75, color: 'coral' },
+          { x: -1.1, z: -3.4, w: 4.8, d: 0.42, h: 0.75, color: 'lavender' }
+        ],
+        sands: [{ x: 2.4, z: 5.2, w: 1.8, d: 1.8 }, { x: -2.4, z: -5.2, w: 1.8, d: 1.8 }],
+        props: makeProps(7.4, 16.8, 6)
+      },
+      {
+        name: '다이아몬드 캐니언', chapter: 0, par: 3,
+        desc: '중앙 다이아몬드 블록의 좌·우 어느 쪽으로 우회할지 선택하세요',
+        tee: { x: 0, z: 7.2 }, cup: { x: 0, z: -7.2 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 8.4, d: 17.0, y: 0 }],
+        walls: [
+          ...rectPerimeter(8.4, 17.0, 'lavender'),
+          { x: 0, z: 0, w: 3.1, d: 3.1, h: 0.85, rotY: Math.PI / 4, color: 'coral' }
+        ],
+        sands: [{ x: -3.0, z: 0, w: 1.6, d: 3.4 }],
+        boosts: [{ x: 3.0, z: 0, w: 1.4, d: 2.4, vx: 0, vz: -11 }],
+        bumpers: [{ x: 0, z: -4.4, r: 0.55, color: 'peach' }],
+        props: makeProps(8.4, 17.0, 7)
+      },
+      {
+        name: '샌드 듄즈', chapter: 0, par: 3,
+        desc: '모래 벙커 지대를 피해 좁은 페어웨이 라인을 지켜내세요',
+        tee: { x: -2.4, z: 6.8 }, cup: { x: 2.4, z: -6.8 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 8.2, d: 16.6, y: 0 }],
+        walls: [
+          ...rectPerimeter(8.2, 16.6, 'peach'),
+          { x: 0, z: 2.6, w: 0.42, d: 4.0, h: 0.75, rotY: 0.45, color: 'coral' },
+          { x: 0, z: -2.6, w: 0.42, d: 4.0, h: 0.75, rotY: 0.45, color: 'coral' }
+        ],
+        sands: [
+          { x: 2.3, z: 4.2, w: 2.8, d: 3.2 },
+          { x: -2.3, z: -4.2, w: 2.8, d: 3.2 }
+        ],
+        props: makeProps(8.2, 16.6, 8)
+      },
+      {
+        name: '스파이럴 테라스', chapter: 0, par: 4,
+        desc: 'S자 커브와 측면 경사가 어우러진 챕터 1의 테크니컬 코스',
+        tee: { x: -4.8, z: 6.4 }, cup: { x: 4.8, z: -6.4 }, camYaw: -0.35,
+        floors: [
+          { x: -4.6, z: 3.2, w: 4.8, d: 9.2, y: 0 },
+          { x: 0, z: 0, w: 13.8, d: 4.4, y: 0 },
+          { x: 4.6, z: -3.2, w: 4.8, d: 9.2, y: 0 }
+        ],
+        walls: [
+          { x: -7.15, z: 3.2, w: 0.35, d: 9.5, h: 0.78, color: 'lavender' },
+          { x: -4.6, z: 7.95, w: 5.4, d: 0.35, h: 0.78, color: 'lavender' },
+          { x: -2.05, z: 5.0, w: 0.35, d: 6.0, h: 0.78, color: 'lavender' },
+          { x: 2.5, z: 2.35, w: 9.1, d: 0.35, h: 0.78, color: 'lavender' },
+          { x: -2.5, z: -2.35, w: 9.1, d: 0.35, h: 0.78, color: 'lavender' },
+          { x: 2.05, z: -5.0, w: 0.35, d: 6.0, h: 0.78, color: 'lavender' },
+          { x: 7.15, z: -3.2, w: 0.35, d: 9.5, h: 0.78, color: 'lavender' },
+          { x: 4.6, z: -7.95, w: 5.4, d: 0.35, h: 0.78, color: 'lavender' },
+          { x: -5.9, z: -1.2, w: 2.6, d: 0.38, h: 0.8, rotY: Math.PI / 4, color: 'coral' },
+          { x: 5.9, z: 1.2, w: 2.6, d: 0.38, h: 0.8, rotY: Math.PI / 4, color: 'coral' }
+        ],
+        slopes: [{ x: 0, z: 0, w: 4.4, d: 4.0, gx: 3.5, gz: 0, yStart: 0, yEnd: 0, dir: '+x' }],
+        bumpers: [{ x: 0, z: 0, r: 0.55, color: 'peach' }],
+        props: [{ type: 'tree', x: 3.2, z: 5.2, s: 1.1 }, { type: 'pine', x: -3.4, z: -5.2, s: 1.1 }, { type: 'lamp', x: -1.2, z: 3.4 }, { type: 'lamp', x: 1.2, z: -3.4 }]
+      },
+      {
+        name: '밸리 피날레', chapter: 0, par: 4,
+        desc: '경사·범퍼·워터 해저드가 총출동하는 챕터 1 보스 홀',
+        tee: { x: 0, z: 8.0 }, cup: { x: 0, z: -7.8 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 8.4, d: 19.0, y: 0 }],
+        walls: [
+          ...rectPerimeter(8.4, 19.0, 'coral'),
+          { x: -2.4, z: 2.4, w: 2.8, d: 0.4, h: 0.78, rotY: 0.35, color: 'peach' },
+          { x: 2.4, z: 2.4, w: 2.8, d: 0.4, h: 0.78, rotY: -0.35, color: 'peach' }
+        ],
+        waters: [{ x: -2.9, z: -3.0, w: 2.2, d: 3.0 }, { x: 2.9, z: -3.0, w: 2.2, d: 3.0 }],
+        boosts: [{ x: 0, z: 2.2, w: 1.5, d: 2.2, vx: 0, vz: -14 }],
+        bumpers: [{ x: -1.4, z: -5.8, r: 0.52, color: 'lavender' }, { x: 1.4, z: -5.8, r: 0.52, color: 'lavender' }],
+        props: makeProps(8.4, 19.0, 10)
+      },
+
+      // ================= CHAPTER 2: 기믹 아일랜드 (11–20) =================
+      {
+        name: '슬라이딩 게이트', chapter: 1, par: 3,
+        desc: '움직이는 게이트 타이밍을 맞춰 부스트 패드로 질주하세요',
+        tee: { x: 0, z: 7.2 }, cup: { x: 0, z: -6.8 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 7.6, d: 17.2, y: 0 }],
+        walls: [
+          ...rectPerimeter(7.6, 17.2, 'mint'),
+          { x: -2.4, z: -0.6, w: 2.8, d: 0.4, h: 0.72, color: 'peach' },
+          { x: 2.4, z: -0.6, w: 2.8, d: 0.4, h: 0.72, color: 'peach' }
+        ],
+        movingWalls: [{ x: 0, z: 2.4, w: 2.5, d: 0.48, h: 0.82, axis: 'x', amp: 2.1, speed: 1.55, phase: 0, color: 'coral' }],
+        boosts: [{ x: 0, z: -0.6, w: 1.6, d: 2.6, vx: 0, vz: -15 }],
+        waters: [{ x: -2.4, z: -3.2, w: 2.5, d: 2.8 }, { x: 2.4, z: -3.2, w: 2.5, d: 2.8 }],
+        props: makeProps(7.6, 17.2, 11)
+      },
+      {
+        name: '파스텔 풍차', chapter: 1, par: 3,
+        desc: '중앙에서 회전하는 풍차 날개 사이를 꿰뚫어 보세요',
+        tee: { x: 0, z: 7.0 }, cup: { x: 0, z: -7.0 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 8.2, d: 16.8, y: 0 }],
+        walls: rectPerimeter(8.2, 16.8, 'peach'),
+        spinners: [{ x: 0, z: 0, len: 5.4, thick: 0.42, h: 0.78, speed: 1.35, color: 'coral' }],
+        bumpers: [{ x: -2.6, z: -4.2, r: 0.52, color: 'lavender' }, { x: 2.6, z: -4.2, r: 0.52, color: 'lavender' }],
+        props: makeProps(8.2, 16.8, 12)
+      },
+      {
+        name: '워프 포털 입문', chapter: 1, par: 2,
+        desc: '보라색 포털로 들어가면 막힌 벽 너머 그린으로 순간이동합니다!',
+        tee: { x: 0, z: 6.6 }, cup: { x: 0, z: -6.6 }, camYaw: 0,
+        floors: [
+          { x: 0, z: 4.5, w: 6.6, d: 7.4, y: 0 },
+          { x: 0, z: -4.5, w: 6.6, d: 7.4, y: 0 }
+        ],
+        walls: [
+          { x: -3.47, z: 4.5, w: 0.34, d: 7.7, h: 0.78, color: 'lavender' },
+          { x: 3.47, z: 4.5, w: 0.34, d: 7.7, h: 0.78, color: 'lavender' },
+          { x: 0, z: 8.37, w: 7.28, d: 0.34, h: 0.78, color: 'lavender' },
+          { x: 0, z: 0.63, w: 7.28, d: 0.34, h: 0.78, color: 'lavender' },
+          { x: -3.47, z: -4.5, w: 0.34, d: 7.7, h: 0.78, color: 'mint' },
+          { x: 3.47, z: -4.5, w: 0.34, d: 7.7, h: 0.78, color: 'mint' },
+          { x: 0, z: -8.37, w: 7.28, d: 0.34, h: 0.78, color: 'mint' },
+          { x: 0, z: -0.63, w: 7.28, d: 0.34, h: 0.78, color: 'mint' }
+        ],
+        portals: [
+          { ax: 0, az: 2.2, bx: 0, bz: -2.2, r: 0.72, color: 0xa55eea }
+        ],
+        props: makeProps(6.6, 16.4, 13)
+      },
+      {
+        name: '글래스 아이스링크', chapter: 1, par: 3,
+        desc: '미끄러운 빙판 위에서는 평소보다 훨씬 부드럽게 퍼팅하세요',
+        tee: { x: 0, z: 7.2 }, cup: { x: 0, z: -7.0 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 7.8, d: 17.2, y: 0 }],
+        walls: [
+          ...rectPerimeter(7.8, 17.2, 'mint'),
+          { x: -2.6, z: -7.4, w: 2.4, d: 0.36, h: 0.75, rotY: Math.PI / 4, color: 'lavender' },
+          { x: 2.6, z: -7.4, w: 2.4, d: 0.36, h: 0.75, rotY: -Math.PI / 4, color: 'lavender' }
+        ],
+        ices: [{ x: 0, z: 0, w: 7.2, d: 10.4 }],
+        bumpers: [{ x: -1.6, z: 1.8, r: 0.55, color: 'coral' }, { x: 1.6, z: -1.8, r: 0.55, color: 'coral' }],
+        props: makeProps(7.8, 17.2, 14)
+      },
+      {
+        name: '트와일라잇 아치', chapter: 1, par: 3,
+        desc: '양쪽 움직이는 게이트와 중앙 해자 사이를 돌파하세요',
+        tee: { x: 0, z: 7.2 }, cup: { x: 0, z: -7.2 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 8.6, d: 17.6, y: 0 }],
+        walls: [
+          ...rectPerimeter(8.6, 17.6, 'peach'),
+          { x: -3.3, z: -6.8, w: 2.6, d: 0.38, h: 0.78, rotY: Math.PI / 4, color: 'lavender' },
+          { x: 3.3, z: -6.8, w: 2.6, d: 0.38, h: 0.78, rotY: -Math.PI / 4, color: 'lavender' }
+        ],
+        waters: [{ x: 0, z: 0, w: 3.2, d: 4.4 }],
+        movingWalls: [
+          { x: -2.9, z: 0, w: 1.8, d: 0.45, h: 0.8, axis: 'z', amp: 2.2, speed: 1.4, phase: 0, color: 'coral' },
+          { x: 2.9, z: 0, w: 1.8, d: 0.45, h: 0.8, axis: 'z', amp: 2.2, speed: 1.4, phase: Math.PI, color: 'coral' }
+        ],
+        bumpers: [{ x: 0, z: -4.5, r: 0.55, color: 'mint' }],
+        props: makeProps(8.6, 17.6, 15)
+      },
+      {
+        name: '더블 스피너', chapter: 1, par: 3,
+        desc: '반대 방향으로 도는 2개의 회전바 리듬을 읽어보세요',
+        tee: { x: 0, z: 7.4 }, cup: { x: 0, z: -7.4 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 7.6, d: 17.6, y: 0 }],
+        walls: rectPerimeter(7.6, 17.6, 'lavender'),
+        spinners: [
+          { x: 0, z: 2.6, len: 4.6, thick: 0.4, h: 0.75, speed: 1.4, color: 'coral' },
+          { x: 0, z: -2.6, len: 4.6, thick: 0.4, h: 0.75, speed: -1.65, color: 'peach' }
+        ],
+        props: makeProps(7.6, 17.6, 16)
+      },
+      {
+        name: '트윈 포털 선택', chapter: 1, par: 3,
+        desc: '왼쪽·오른쪽 두 포털 중 그린에 더 유리한 출구를 찾아보세요',
+        tee: { x: 0, z: 7.2 }, cup: { x: 2.2, z: -6.8 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 8.6, d: 17.4, y: 0 }],
+        walls: [
+          ...rectPerimeter(8.6, 17.4, 'coral'),
+          { x: 0, z: 0, w: 8.2, d: 0.45, h: 0.85, color: 'peach' }
+        ],
+        portals: [
+          { ax: -2.6, az: 3.2, bx: -2.6, bz: -3.2, r: 0.7, color: 0x45aaf2 },
+          { ax: 2.6, az: 3.2, bx: 2.6, bz: -3.2, r: 0.7, color: 0xa55eea }
+        ],
+        sands: [{ x: -2.6, z: -5.6, w: 2.4, d: 2.0 }],
+        bumpers: [{ x: 0.2, z: -5.2, r: 0.55, color: 'mint' }],
+        props: makeProps(8.6, 17.4, 17)
+      },
+      {
+        name: '아이스 부스터', chapter: 1, par: 3,
+        desc: '부스트 패드와 빙판이 만나 초고속 뱅크샷이 펼쳐집니다',
+        tee: { x: -2.4, z: 7.0 }, cup: { x: 2.4, z: -6.6 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 8.4, d: 17.2, y: 0 }],
+        walls: [
+          ...rectPerimeter(8.4, 17.2, 'mint'),
+          { x: -3.1, z: -7.4, w: 2.8, d: 0.4, h: 0.8, rotY: Math.PI / 4, color: 'coral' },
+          { x: 0, z: 0.4, w: 0.44, d: 8.2, h: 0.78, color: 'peach' }
+        ],
+        ices: [{ x: 2.0, z: -1.0, w: 3.8, d: 10.0 }],
+        boosts: [{ x: -2.2, z: 1.5, w: 1.8, d: 2.6, vx: 0, vz: -14 }],
+        props: makeProps(8.4, 17.2, 18)
+      },
+      {
+        name: '프로펠러 라군', chapter: 1, par: 4,
+        desc: '물 위의 좁은 통로와 회전바를 넘어 반대편 섬으로!',
+        tee: { x: 0, z: 7.6 }, cup: { x: 0, z: -7.4 }, camYaw: 0,
+        floors: [
+          { x: 0, z: 6.0, w: 6.4, d: 5.4, y: 0 },
+          { x: 0, z: 0, w: 3.4, d: 7.4, y: 0 },
+          { x: 0, z: -6.0, w: 6.8, d: 5.4, y: 0 }
+        ],
+        walls: [
+          { x: 0, z: 8.85, w: 6.7, d: 0.35, h: 0.75, color: 'lavender' },
+          { x: -3.35, z: 6.0, w: 0.35, d: 5.7, h: 0.75, color: 'lavender' },
+          { x: 3.35, z: 6.0, w: 0.35, d: 5.7, h: 0.75, color: 'lavender' },
+          { x: 0, z: -8.85, w: 7.1, d: 0.35, h: 0.75, color: 'lavender' },
+          { x: -3.55, z: -6.0, w: 0.35, d: 5.7, h: 0.75, color: 'lavender' },
+          { x: 3.55, z: -6.0, w: 0.35, d: 5.7, h: 0.75, color: 'lavender' }
+        ],
+        waters: [{ x: -3.8, z: 0, w: 3.6, d: 7.2 }, { x: 3.8, z: 0, w: 3.6, d: 7.2 }],
+        spinners: [{ x: 0, z: 0, len: 3.2, thick: 0.38, h: 0.72, speed: 1.5, color: 'coral' }],
+        props: makeProps(7.2, 17.6, 19)
+      },
+      {
+        name: '기믹 페스티벌', chapter: 1, par: 4,
+        desc: '포털 → 빙판 → 슬라이딩 게이트까지 챕터 2 피날레!',
+        tee: { x: -2.4, z: 7.6 }, cup: { x: 2.2, z: -7.4 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 8.6, d: 18.4, y: 0 }],
+        walls: [
+          ...rectPerimeter(8.6, 18.4, 'coral'),
+          { x: 0, z: 2.2, w: 8.2, d: 0.42, h: 0.82, color: 'peach' }
+        ],
+        portals: [{ ax: -2.4, az: 4.4, bx: 2.4, bz: 0.2, r: 0.72, color: 0xa55eea }],
+        ices: [{ x: 0, z: -2.2, w: 7.6, d: 3.6 }],
+        movingWalls: [{ x: 0, z: -5.2, w: 2.8, d: 0.45, h: 0.8, axis: 'x', amp: 2.4, speed: 1.75, phase: 0, color: 'lavender' }],
+        props: makeProps(8.6, 18.4, 20)
+      },
+
+      // ================= CHAPTER 3: 마스터 피크 (21–30) =================
+      {
+        name: '핀볼 익스프레스', chapter: 2, par: 3,
+        desc: '부스트로 발사해 범퍼 군단을 뚫고 홀인원을 노려보세요',
+        tee: { x: 0, z: 7.6 }, cup: { x: 0, z: -7.6 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 8.8, d: 18.0, y: 0 }],
+        walls: rectPerimeter(8.8, 18.0, 'coral'),
+        boosts: [{ x: 0, z: 4.4, w: 1.8, d: 2.4, vx: 0, vz: -16 }],
+        bumpers: [
+          { x: -1.8, z: 1.0, r: 0.62, color: 'coral' },
+          { x: 1.8, z: 1.0, r: 0.62, color: 'coral' },
+          { x: 0, z: -1.4, r: 0.68, color: 'peach' },
+          { x: -2.4, z: -3.8, r: 0.58, color: 'lavender' },
+          { x: 2.4, z: -3.8, r: 0.58, color: 'lavender' },
+          { x: 0, z: -5.4, r: 0.48, color: 'mint' }
+        ],
+        props: makeProps(8.8, 18.0, 21)
+      },
+      {
+        name: '크로스 게이트', chapter: 2, par: 3,
+        desc: '엇갈려 움직이는 3중 슬라이딩 게이트를 한 번에 통과하세요',
+        tee: { x: 0, z: 7.8 }, cup: { x: 0, z: -7.8 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 7.4, d: 18.4, y: 0 }],
+        walls: rectPerimeter(7.4, 18.4, 'lavender'),
+        movingWalls: [
+          { x: 0, z: 3.6, w: 2.6, d: 0.44, h: 0.8, axis: 'x', amp: 2.1, speed: 1.6, phase: 0, color: 'coral' },
+          { x: 0, z: 0, w: 2.6, d: 0.44, h: 0.8, axis: 'x', amp: 2.1, speed: 1.9, phase: 2.1, color: 'peach' },
+          { x: 0, z: -3.6, w: 2.6, d: 0.44, h: 0.8, axis: 'x', amp: 2.1, speed: 1.7, phase: 4.2, color: 'mint' }
+        ],
+        props: makeProps(7.4, 18.4, 22)
+      },
+      {
+        name: '미러 포털 뱅크', chapter: 2, par: 3,
+        desc: '포털로 나온 속도를 그대로 살려 45° 벽에 튕겨 넣으세요',
+        tee: { x: -3.0, z: 6.8 }, cup: { x: 3.2, z: -6.4 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 9.0, d: 17.0, y: 0 }],
+        walls: [
+          ...rectPerimeter(9.0, 17.0, 'peach'),
+          { x: 0, z: 0, w: 0.45, d: 16.6, h: 0.82, color: 'lavender' },
+          { x: 3.4, z: -7.3, w: 2.6, d: 0.38, h: 0.8, rotY: -Math.PI / 4, color: 'coral' }
+        ],
+        portals: [{ ax: -2.6, az: -5.4, bx: 2.6, bz: 5.4, r: 0.72, color: 0x45aaf2 }],
+        spinners: [{ x: 2.2, z: 0, len: 3.2, thick: 0.38, h: 0.72, speed: 1.45, color: 'coral' }],
+        props: makeProps(9.0, 17.0, 23)
+      },
+      {
+        name: '프로즌 릿지', chapter: 2, par: 4,
+        desc: '오르막 경사 뒤에 빙판과 워터 해저드가 기다립니다',
+        tee: { x: 0, z: 7.4 }, cup: { x: 0, z: -7.2 }, camYaw: 0,
+        floors: [
+          { x: 0, z: 5.5, w: 7.2, d: 6.2, y: 0 },
+          { x: 0, z: 0, w: 7.2, d: 5.0, y: 0.75 },
+          { x: 0, z: -5.5, w: 7.2, d: 6.2, y: 0 }
+        ],
+        slopes: [
+          { x: 0, z: 2.4, w: 7.0, d: 2.4, gx: 0, gz: 5.2, yStart: 0, yEnd: 0.75, dir: '-z' },
+          { x: 0, z: -2.4, w: 7.0, d: 2.4, gx: 0, gz: -5.2, yStart: 0.75, yEnd: 0, dir: '-z' }
+        ],
+        walls: rectPerimeter(7.2, 17.2, 'mint', 1.1),
+        ices: [{ x: 0, z: -5.5, w: 6.8, d: 5.4 }],
+        waters: [{ x: -2.6, z: 0, w: 1.7, d: 3.6 }, { x: 2.6, z: 0, w: 1.7, d: 3.6 }],
+        props: makeProps(7.2, 17.2, 24)
+      },
+      {
+        name: '트리플 윈드밀', chapter: 2, par: 4,
+        desc: '세 개의 풍차가 삼각형으로 맞물린 정밀 타이밍 코스',
+        tee: { x: 0, z: 7.6 }, cup: { x: 0, z: -7.6 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 9.2, d: 18.2, y: 0 }],
+        walls: rectPerimeter(9.2, 18.2, 'coral'),
+        spinners: [
+          { x: -2.0, z: 2.4, len: 3.6, thick: 0.38, h: 0.75, speed: 1.5, color: 'peach' },
+          { x: 2.0, z: 2.4, len: 3.6, thick: 0.38, h: 0.75, speed: -1.5, color: 'peach' },
+          { x: 0, z: -2.8, len: 5.2, thick: 0.4, h: 0.78, speed: 1.75, color: 'lavender' }
+        ],
+        sands: [{ x: 0, z: -6.2, w: 2.6, d: 1.4 }],
+        props: makeProps(9.2, 18.2, 25)
+      },
+      {
+        name: '아일랜드 호핑', chapter: 2, par: 3,
+        desc: '세 개의 떠 있는 섬을 두 번의 워프로 건너뛰세요',
+        tee: { x: 0, z: 7.4 }, cup: { x: 0, z: -7.4 }, camYaw: 0,
+        floors: [
+          { x: 0, z: 6.6, w: 6.0, d: 4.8, y: 0 },
+          { x: 0, z: 0, w: 6.0, d: 4.8, y: 0.4 },
+          { x: 0, z: -6.6, w: 6.0, d: 4.8, y: 0 }
+        ],
+        walls: [
+          { x: -3.17, z: 6.6, w: 0.34, d: 5.1, h: 0.75, color: 'peach' },
+          { x: 3.17, z: 6.6, w: 0.34, d: 5.1, h: 0.75, color: 'peach' },
+          { x: 0, z: 9.17, w: 6.68, d: 0.34, h: 0.75, color: 'peach' },
+          { x: 0, z: 4.03, w: 6.68, d: 0.34, h: 0.75, color: 'peach' },
+          { x: -3.17, z: 0, w: 0.34, d: 5.1, h: 1.15, color: 'lavender' },
+          { x: 3.17, z: 0, w: 0.34, d: 5.1, h: 1.15, color: 'lavender' },
+          { x: 0, z: 2.57, w: 6.68, d: 0.34, h: 1.15, color: 'lavender' },
+          { x: 0, z: -2.57, w: 6.68, d: 0.34, h: 1.15, color: 'lavender' },
+          { x: -3.17, z: -6.6, w: 0.34, d: 5.1, h: 0.75, color: 'mint' },
+          { x: 3.17, z: -6.6, w: 0.34, d: 5.1, h: 0.75, color: 'mint' },
+          { x: 0, z: -9.17, w: 6.68, d: 0.34, h: 0.75, color: 'mint' },
+          { x: 0, z: -4.03, w: 6.68, d: 0.34, h: 0.75, color: 'mint' }
+        ],
+        portals: [
+          { ax: -1.6, az: 5.2, bx: 1.6, bz: 1.2, r: 0.68, color: 0xa55eea },
+          { ax: -1.6, az: -1.2, bx: 1.6, bz: -5.2, r: 0.68, color: 0x45aaf2 }
+        ],
+        bumpers: [{ x: 0, z: 0, r: 0.55, color: 'coral' }],
+        props: makeProps(6.4, 18.2, 26)
+      },
+      {
+        name: '라군 스네이크', chapter: 2, par: 4,
+        desc: '물길 사이 좁은 S자 페어웨이에서 정확한 힘 조절이 승부입니다',
+        tee: { x: -3.0, z: 7.4 }, cup: { x: 3.0, z: -7.4 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 9.0, d: 18.2, y: 0 }],
+        walls: rectPerimeter(9.0, 18.2, 'mint'),
+        waters: [
+          { x: 1.6, z: 4.0, w: 5.2, d: 2.2 },
+          { x: -1.6, z: 0, w: 5.2, d: 2.2 },
+          { x: 1.6, z: -4.0, w: 5.2, d: 2.2 }
+        ],
+        bumpers: [{ x: -3.1, z: 4.0, r: 0.45, color: 'coral' }, { x: 3.1, z: 0, r: 0.45, color: 'peach' }],
+        props: makeProps(9.0, 18.2, 27)
+      },
+      {
+        name: '네온 뱅크 아레나', chapter: 2, par: 3,
+        desc: '8각형 아레나에서 빙판 + 범퍼 콤보로 시원하게 튕겨 넣으세요',
+        tee: { x: 0, z: 7.0 }, cup: { x: 0, z: -7.0 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 9.6, d: 17.2, y: 0 }],
+        walls: [
+          ...rectPerimeter(9.6, 17.2, 'lavender'),
+          { x: -3.7, z: -7.5, w: 3.0, d: 0.38, h: 0.8, rotY: Math.PI / 4, color: 'coral' },
+          { x: 3.7, z: -7.5, w: 3.0, d: 0.38, h: 0.8, rotY: -Math.PI / 4, color: 'coral' },
+          { x: -3.7, z: 7.5, w: 3.0, d: 0.38, h: 0.8, rotY: -Math.PI / 4, color: 'coral' },
+          { x: 3.7, z: 7.5, w: 3.0, d: 0.38, h: 0.8, rotY: Math.PI / 4, color: 'coral' }
+        ],
+        ices: [{ x: 0, z: 0, w: 6.4, d: 9.4 }],
+        bumpers: [
+          { x: -2.4, z: 0, r: 0.65, color: 'coral' },
+          { x: 2.4, z: 0, r: 0.65, color: 'coral' },
+          { x: 0, z: 2.6, r: 0.55, color: 'peach' },
+          { x: 0, z: -2.6, r: 0.55, color: 'mint' }
+        ],
+        props: makeProps(9.6, 17.2, 28)
+      },
+      {
+        name: '스카이 가운틀릿', chapter: 2, par: 4,
+        desc: '부스트 → 회전바 → 슬라이딩 게이트를 연달아 돌파하세요',
+        tee: { x: 0, z: 8.2 }, cup: { x: 0, z: -8.0 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 8.4, d: 19.4, y: 0 }],
+        walls: rectPerimeter(8.4, 19.4, 'peach'),
+        boosts: [{ x: 0, z: 5.2, w: 1.8, d: 2.2, vx: 0, vz: -15 }],
+        spinners: [{ x: 0, z: 1.2, len: 5.2, thick: 0.4, h: 0.78, speed: 1.65, color: 'coral' }],
+        movingWalls: [{ x: 0, z: -3.6, w: 3.0, d: 0.45, h: 0.82, axis: 'x', amp: 2.3, speed: 1.85, phase: 0, color: 'lavender' }],
+        waters: [{ x: -3.1, z: -1.2, w: 1.8, d: 3.0 }, { x: 3.1, z: -1.2, w: 1.8, d: 3.0 }],
+        props: makeProps(8.4, 19.4, 29)
+      },
+      {
+        name: '그랜드 마스터 피날레', chapter: 2, par: 5,
+        desc: '30홀 월드 투어의 대미를 장식하는 올스타 파스텔 마스터 코스',
+        tee: { x: -2.6, z: 8.4 }, cup: { x: 2.6, z: -8.2 }, camYaw: 0,
+        floors: [{ x: 0, z: 0, w: 9.4, d: 19.8, y: 0 }],
+        walls: [
+          ...rectPerimeter(9.4, 19.8, 'coral'),
+          { x: 0, z: 3.6, w: 9.0, d: 0.42, h: 0.82, color: 'lavender' },
+          { x: 3.6, z: -8.6, w: 2.8, d: 0.38, h: 0.8, rotY: -Math.PI / 4, color: 'peach' }
+        ],
+        portals: [{ ax: -2.6, az: 5.6, bx: 2.6, bz: 1.4, r: 0.72, color: 0xa55eea }],
+        ices: [{ x: 0, z: -1.2, w: 8.4, d: 3.8 }],
+        spinners: [{ x: -1.2, z: -1.2, len: 4.2, thick: 0.38, h: 0.75, speed: 1.5, color: 'peach' }],
+        movingWalls: [{ x: 0, z: -5.2, w: 2.8, d: 0.45, h: 0.82, axis: 'x', amp: 2.8, speed: 1.9, phase: 0.7, color: 'mint' }],
+        waters: [{ x: -3.2, z: -7.4, w: 2.4, d: 3.2 }],
+        bumpers: [{ x: 0.4, z: -7.6, r: 0.55, color: 'coral' }],
+        props: makeProps(9.4, 19.8, 30)
+      }
+    ];
+
+    return list.map((h, idx) => ({
+      id: idx,
+      isMultiFlag: false,
+      cups: [{ id: 0, x: h.cup.x, z: h.cup.z, meta: FLAG_META[0], cleared: false }],
+      camDist: 19.2,
+      camHeight: 15.2,
+      sands: [],
+      waters: [],
+      ices: [],
+      slopes: [],
+      boosts: [],
+      bumpers: [],
+      movingWalls: [],
+      spinners: [],
+      portals: [],
+      ...h
+    }));
+  }
+
+  const TOUR_HOLES = buildTourHoles();
+
+  /* ============================================================
+     6. THREE.JS SCENE, LIGHTING & DAY/NIGHT PALETTE
+  ============================================================ */
+  const PALETTES = {
+    day: {
+      fog: 0xdcedf7,
+      hemiSky: 0xfff8ee,
+      hemiGround: 0x8cc7b8,
+      hemiInt: 0.76,
+      dirColor: 0xfff2dc,
+      dirInt: 0.82,
+      grassA: 0x6ec9a2,
+      grassB: 0x5eb892,
+      cliff: 0xe3bc94,
+      cliffDark: 0xc99c74,
+      sand: 0xecc98d,
+      water: 0x52cad6,
+      ice: 0xb9ecff,
+      coral: 0xff8a7a,
+      peach: 0xffbe8f,
+      lavender: 0xb39ddb,
+      mint: 0x55c5a8,
+      boost: 0xffe066,
+      cupGlow: 0xfff4c2,
+      lampGlow: 0xffdfa0,
+      lampLight: 0.0,
+      cloudOp: 0.72,
+      starOp: 0.0
+    },
+    night: {
+      fog: 0x141b38,
+      hemiSky: 0x6f86d6,
+      hemiGround: 0x1c2c42,
+      hemiInt: 0.62,
+      dirColor: 0x9ebcff,
+      dirInt: 0.54,
+      grassA: 0x2c6b6d,
+      grassB: 0x255d61,
+      cliff: 0x454063,
+      cliffDark: 0x332e4d,
+      sand: 0x7d768d,
+      water: 0x248aa6,
+      ice: 0x6fc8e8,
+      coral: 0xe66a78,
+      peach: 0xd99272,
+      lavender: 0x8a79c9,
+      mint: 0x3ba89a,
+      boost: 0x55f0c8,
+      cupGlow: 0x66ffd9,
+      lampGlow: 0xffcf70,
+      lampLight: 1.4,
+      cloudOp: 0.12,
+      starOp: 0.9
+    }
+  };
+
+  let isNight = saveData.theme === 'night';
+  if (isNight) document.body.classList.add('night');
+
+  const wrap = document.getElementById('canvas-wrap');
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(PALETTES[isNight ? 'night' : 'day'].fog, 0.012);
+
+  const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.2, 180);
+
+  const renderer = new THREE.WebGLRenderer({ preserveDrawingBuffer: true,  antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  wrap.appendChild(renderer.domElement);
+
+  const hemiLight = new THREE.HemisphereLight(0xfff8ee, 0x8cc7b8, 0.76);
+  scene.add(hemiLight);
+
+  const dirLight = new THREE.DirectionalLight(0xfff2dc, 0.82);
+  dirLight.position.set(16, 26, 14);
+  dirLight.castShadow = true;
+  dirLight.shadow.mapSize.width = 1024;
+  dirLight.shadow.mapSize.height = 1024;
+  dirLight.shadow.camera.near = 2;
+  dirLight.shadow.camera.far = 72;
+  const dCam = 22;
+  dirLight.shadow.camera.left = -dCam;
+  dirLight.shadow.camera.right = dCam;
+  dirLight.shadow.camera.top = dCam;
+  dirLight.shadow.camera.bottom = -dCam;
+  dirLight.shadow.bias = -0.0008;
+  scene.add(dirLight);
+
+  // Clouds & Stars
+  const cloudsGroup = new THREE.Group();
+  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, transparent: true, opacity: 0.72 });
+  for (let i = 0; i < 8; i++) {
+    const cg = new THREE.Group();
+    const ang = (i / 8) * Math.PI * 2;
+    const rad = 24 + (i % 3) * 6;
+    cg.position.set(Math.cos(ang) * rad, 6.5 + (i % 3) * 2.8, Math.sin(ang) * rad);
+    for (let j = 0; j < 3; j++) {
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(1.5 + (j === 1 ? 0.5 : 0), 10, 8), cloudMat);
+      puff.position.set((j - 1) * 1.4, j === 1 ? 0.3 : 0, (j % 2) * 0.4);
+      puff.scale.y = 0.65;
+      cg.add(puff);
+    }
+    cg.userData = { ang, rad, speed: 0.011 + (i % 3) * 0.004 };
+    cloudsGroup.add(cg);
+  }
+  scene.add(cloudsGroup);
+
+  const starGeo = new THREE.BufferGeometry();
+  const starPos = new Float32Array(140 * 3);
+  for (let i = 0; i < 140; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const r = 18 + Math.random() * 30;
+    starPos[i * 3] = Math.cos(a) * r;
+    starPos[i * 3 + 1] = 2 + Math.random() * 20;
+    starPos[i * 3 + 2] = Math.sin(a) * r;
+  }
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  const starMat = new THREE.PointsMaterial({ color: 0xfff3c4, size: 0.3, transparent: true, opacity: 0 });
+  scene.add(new THREE.Points(starGeo, starMat));
+
+  const courseGroup = new THREE.Group();
+  scene.add(courseGroup);
+
+  const particles = [];
+  const particleGroup = new THREE.Group();
+  scene.add(particleGroup);
+
+  function spawnParticles(pos, count, colors, speed = 4, up = 5, life = 0.9, size = 0.13) {
+    const geo = new THREE.BoxGeometry(size, size, size);
+    for (let i = 0; i < count; i++) {
+      const mat = new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.5 });
+      const m = new THREE.Mesh(geo, mat);
+      m.position.copy(pos);
+      const ang = Math.random() * Math.PI * 2;
+      const spd = (0.3 + Math.random() * 0.7) * speed;
+      particleGroup.add(m);
+      particles.push({
+        mesh: m,
+        vx: Math.cos(ang) * spd,
+        vy: (0.4 + Math.random() * 0.8) * up,
+        vz: Math.sin(ang) * spd,
+        rot: (Math.random() - 0.5) * 8,
+        life,
+        maxLife: life
+      });
+    }
+  }
+
+  /* ============================================================
+     7. BALL & 3D AIMING DOTS
+  ============================================================ */
+  const BALL_R = 0.28;
+  const ballMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.22, metalness: 0.04, emissive: 0x000000 });
+  const ballMesh = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 24, 20), ballMat);
+  ballMesh.castShadow = true;
+  ballMesh.receiveShadow = true;
+  scene.add(ballMesh);
+
+  const blobShadow = new THREE.Mesh(
+    new THREE.CircleGeometry(BALL_R * 1.15, 18),
+    new THREE.MeshBasicMaterial({ color: 0x162630, transparent: true, opacity: 0.26, depthWrite: false })
+  );
+  blobShadow.rotation.x = -Math.PI / 2;
+  scene.add(blobShadow);
+
+  const AIM_DOT_COUNT = 15;
+  const aimGroup = new THREE.Group();
+  const aimDots = [];
+  for (let i = 0; i < AIM_DOT_COUNT; i++) {
+    const scale = 1 - (i / AIM_DOT_COUNT) * 0.52;
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.12 * scale, 10, 8),
+      new THREE.MeshBasicMaterial({ color: 0x35d0a2, transparent: true, opacity: 0.92 - i * 0.045 })
+    );
+    dot.visible = false;
+    aimGroup.add(dot);
+    aimDots.push(dot);
+  }
+  scene.add(aimGroup);
+
+  /* ============================================================
+     8. GAME STATE & COURSE RENDERING
+  ============================================================ */
+  let appMode = 'daily'; // 'daily' | 'random' | 'tour'
+  let dailySeed = KST.dayNum;
+  let tourIndex = 0;
+  let activeHole = null;
+
+  let movingWallStates = [];
+  let spinnerStates = [];
+  let bumperMeshes = [];
+  let waterMeshes = [];
+  let boostMeshes = [];
+  let portalMeshes = [];
+  let cupVisuals = [];
+
+  // Scoring state
+  let totalStrokes = 0;
+  let legStrokes = 0;
+  let dailyClearLog = []; // [{ id, meta, strokes }]
+  let hasPuttedOnce = false;
+
+  const ball = {
+    x: 0, y: BALL_R, z: 0,
+    vx: 0, vz: 0,
+    safeX: 0, safeZ: 0,
+    moving: false,
+    sunk: false,
+    sunkCup: null,
+    sunkAnim: 0,
+    hazardFreeze: 0,
+    portalCooldown: 0,
+    sandSoundCooldown: 0,
+    iceSoundCooldown: 0
+  };
+
+  let camYaw = 0;
+  let camTargetYaw = 0;
+  let camZoom = 1.0;
+  let topView = false;
+  let camLook = new THREE.Vector3(0, 0, 0);
+
+  function getPalette() { return PALETTES[isNight ? 'night' : 'day']; }
+
+  function makeCheckerTexture(hexA, hexB) {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const g = c.getContext('2d');
+    g.fillStyle = '#' + hexA.toString(16).padStart(6, '0');
+    g.fillRect(0, 0, 128, 128);
+    g.fillStyle = '#' + hexB.toString(16).padStart(6, '0');
+    g.fillRect(0, 0, 64, 64);
+    g.fillRect(64, 64, 64, 64);
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  }
+
+  function getElevationAt(hole, x, z) {
+    for (const s of (hole.slopes || [])) {
+      if (Math.abs(x - s.x) <= s.w / 2 && Math.abs(z - s.z) <= s.d / 2) {
+        if (s.dir === '-z') {
+          const t = (s.z + s.d / 2 - z) / s.d;
+          return s.yStart + (s.yEnd - s.yStart) * Math.max(0, Math.min(1, t));
+        }
+      }
+    }
+    let highest = 0, found = false;
+    for (const f of hole.floors) {
+      if (Math.abs(x - f.x) <= f.w / 2 + 0.15 && Math.abs(z - f.z) <= f.d / 2 + 0.15) {
+        if (!found || f.y > highest) { highest = f.y; found = true; }
+      }
+    }
+    return found ? highest : 0;
+  }
+
+  function isOnAnyFloor(hole, x, z) {
+    for (const f of hole.floors) {
+      if (Math.abs(x - f.x) <= f.w / 2 + 0.1 && Math.abs(z - f.z) <= f.d / 2 + 0.1) return true;
+    }
+    return false;
+  }
+
+  function buildCourseMesh(hole) {
+    while (courseGroup.children.length > 0) courseGroup.remove(courseGroup.children[0]);
+    movingWallStates = [];
+    spinnerStates = [];
+    bumperMeshes = [];
+    waterMeshes = [];
+    boostMeshes = [];
+    portalMeshes = [];
+    cupVisuals = [];
+
+    const pal = getPalette();
+    const grassTex = makeCheckerTexture(pal.grassA, pal.grassB);
+
+    // 1. Floors & Cliffs
+    hole.floors.forEach((f) => {
+      const tex = grassTex.clone();
+      tex.needsUpdate = true;
+      tex.repeat.set(Math.max(1, f.w / 2.8), Math.max(1, f.d / 2.8));
+
+      const topH = 0.34;
+      const grass = new THREE.Mesh(
+        new THREE.BoxGeometry(f.w, topH, f.d),
+        new THREE.MeshStandardMaterial({ map: tex, roughness: 0.84, metalness: 0.02 })
+      );
+      grass.position.set(f.x, f.y - topH / 2, f.z);
+      grass.receiveShadow = true;
+      courseGroup.add(grass);
+
+      const cliff = new THREE.Mesh(
+        new THREE.BoxGeometry(f.w - 0.16, 1.75, f.d - 0.16),
+        new THREE.MeshStandardMaterial({ color: pal.cliff, roughness: 0.92 })
+      );
+      cliff.position.set(f.x, f.y - topH - 0.86, f.z);
+      cliff.receiveShadow = true;
+      courseGroup.add(cliff);
+
+      const base = new THREE.Mesh(
+        new THREE.BoxGeometry(f.w - 0.65, 0.78, f.d - 0.65),
+        new THREE.MeshStandardMaterial({ color: pal.cliffDark, roughness: 0.95 })
+      );
+      base.position.set(f.x, f.y - topH - 2.1, f.z);
+      courseGroup.add(base);
+    });
+
+    // 2. Slopes
+    (hole.slopes || []).forEach((s) => {
+      const dy = s.yEnd - s.yStart;
+      const len = Math.sqrt(s.d * s.d + dy * dy);
+      const ramp = new THREE.Mesh(
+        new THREE.BoxGeometry(s.w, 0.24, len),
+        new THREE.MeshStandardMaterial({ color: pal.grassB, roughness: 0.78 })
+      );
+      ramp.position.set(s.x, (s.yStart + s.yEnd) / 2 - 0.12, s.z);
+      if (s.dir === '-z') ramp.rotation.x = Math.atan2(dy, s.d);
+      else if (s.dir === '+x') ramp.rotation.z = -0.06;
+      ramp.receiveShadow = true;
+      courseGroup.add(ramp);
+
+      for (let i = -1; i <= 1; i++) {
+        const bar = new THREE.Mesh(
+          new THREE.BoxGeometry(s.dir === '+x' ? 0.16 : s.w * 0.42, 0.03, s.dir === '+x' ? s.d * 0.42 : 0.16),
+          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.28 })
+        );
+        const yMid = (s.yStart + s.yEnd) / 2 + (s.dir === '-z' ? (-i * dy * 0.26) : 0);
+        bar.position.set(s.x + (s.dir === '+x' ? i * 0.9 : 0), yMid + 0.03, s.z + (s.dir === '-z' ? i * 0.65 : 0));
+        courseGroup.add(bar);
+      }
+    });
+
+    // 3. Sand bunkers
+    (hole.sands || []).forEach((s) => {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(s.w, 0.06, s.d),
+        new THREE.MeshStandardMaterial({ color: pal.sand, roughness: 0.96 })
+      );
+      m.position.set(s.x, getElevationAt(hole, s.x, s.z) + 0.01, s.z);
+      m.receiveShadow = true;
+      courseGroup.add(m);
+    });
+
+    // 4. Ice patches
+    (hole.ices || []).forEach((ic) => {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(ic.w, 0.06, ic.d),
+        new THREE.MeshStandardMaterial({
+          color: pal.ice, roughness: 0.08, metalness: 0.15, transparent: true, opacity: 0.84,
+          emissive: isNight ? 0x1b4e68 : 0x000000
+        })
+      );
+      m.position.set(ic.x, getElevationAt(hole, ic.x, ic.z) + 0.015, ic.z);
+      m.receiveShadow = true;
+      courseGroup.add(m);
+    });
+
+    // 5. Water hazards
+    (hole.waters || []).forEach((w) => {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(w.w, 0.14, w.d),
+        new THREE.MeshStandardMaterial({
+          color: pal.water, roughness: 0.16, metalness: 0.08, transparent: true, opacity: 0.88,
+          emissive: isNight ? 0x0d3d52 : 0x000000
+        })
+      );
+      m.position.set(w.x, -0.05, w.z);
+      m.receiveShadow = true;
+      courseGroup.add(m);
+      waterMeshes.push(m);
+    });
+
+    // 6. Boost pads
+    (hole.boosts || []).forEach((b) => {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(b.w, 0.06, b.d),
+        new THREE.MeshStandardMaterial({
+          color: pal.boost, roughness: 0.3, emissive: pal.boost, emissiveIntensity: isNight ? 0.55 : 0.24
+        })
+      );
+      m.position.set(b.x, getElevationAt(hole, b.x, b.z) + 0.02, b.z);
+      courseGroup.add(m);
+      boostMeshes.push(m);
+    });
+
+    // 7. Warp Portals (paired glowing rings)
+    (hole.portals || []).forEach((pt) => {
+      const makeRing = (x, z) => {
+        const g = new THREE.Group();
+        const y = getElevationAt(hole, x, z);
+        const outer = new THREE.Mesh(
+          new THREE.TorusGeometry(pt.r, 0.1, 10, 28),
+          new THREE.MeshStandardMaterial({ color: pt.color, emissive: pt.color, emissiveIntensity: 0.75, roughness: 0.2 })
+        );
+        outer.rotation.x = Math.PI / 2;
+        outer.position.y = 0.08;
+        g.add(outer);
+
+        const core = new THREE.Mesh(
+          new THREE.CircleGeometry(pt.r * 0.82, 22),
+          new THREE.MeshBasicMaterial({ color: pt.color, transparent: true, opacity: 0.36 })
+        );
+        core.rotation.x = -Math.PI / 2;
+        core.position.y = 0.03;
+        g.add(core);
+
+        g.position.set(x, y, z);
+        courseGroup.add(g);
+        portalMeshes.push(g);
+      };
+      makeRing(pt.ax, pt.az);
+      makeRing(pt.bx, pt.bz);
+    });
+
+    // 8. Static Walls
+    hole.walls.forEach((w) => {
+      const col = pal[w.color] || pal.coral;
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(w.w, w.h, w.d),
+        new THREE.MeshStandardMaterial({ color: col, roughness: 0.6, metalness: 0.04 })
+      );
+      const baseY = getElevationAt(hole, w.x, w.z);
+      m.position.set(w.x, baseY + w.h / 2 - 0.05, w.z);
+      if (w.rotY) m.rotation.y = w.rotY;
+      m.castShadow = true;
+      m.receiveShadow = true;
+      courseGroup.add(m);
+    });
+
+    // 9. Moving Walls
+    (hole.movingWalls || []).forEach((mw) => {
+      const col = pal[mw.color] || pal.coral;
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(mw.w, mw.h, mw.d),
+        new THREE.MeshStandardMaterial({
+          color: col, roughness: 0.45, emissive: isNight ? col : 0x000000, emissiveIntensity: isNight ? 0.2 : 0
+        })
+      );
+      m.position.set(mw.x, mw.h / 2 - 0.02, mw.z);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      courseGroup.add(m);
+      movingWallStates.push({ def: mw, mesh: m, curX: mw.x, curZ: mw.z });
+    });
+
+    // 10. Spinning Windmills / Rotating Bars
+    (hole.spinners || []).forEach((sp) => {
+      const col = pal[sp.color] || pal.coral;
+      const g = new THREE.Group();
+      const baseY = getElevationAt(hole, sp.x, sp.z);
+      const blade = new THREE.Mesh(
+        new THREE.BoxGeometry(sp.len, sp.h, sp.thick),
+        new THREE.MeshStandardMaterial({ color: col, roughness: 0.45 })
+      );
+      blade.position.y = sp.h / 2;
+      blade.castShadow = true;
+      g.add(blade);
+
+      const hub = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.36, 0.42, sp.h + 0.24, 14),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 })
+      );
+      hub.position.y = (sp.h + 0.24) / 2;
+      hub.castShadow = true;
+      g.add(hub);
+
+      g.position.set(sp.x, baseY, sp.z);
+      courseGroup.add(g);
+      spinnerStates.push({ def: sp, group: g, angle: 0 });
+    });
+
+    // 11. Bumpers
+    (hole.bumpers || []).forEach((b) => {
+      const col = pal[b.color] || pal.coral;
+      const grp = new THREE.Group();
+      const baseY = getElevationAt(hole, b.x, b.z);
+      const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(b.r, b.r * 1.06, 0.72, 20),
+        new THREE.MeshStandardMaterial({ color: col, roughness: 0.38 })
+      );
+      body.position.y = 0.36;
+      body.castShadow = true;
+      grp.add(body);
+
+      const cap = new THREE.Mesh(
+        new THREE.CylinderGeometry(b.r * 0.72, b.r * 0.72, 0.12, 18),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, emissive: isNight ? col : 0x000000, emissiveIntensity: 0.35 })
+      );
+      cap.position.y = 0.74;
+      grp.add(cap);
+
+      grp.position.set(b.x, baseY, b.z);
+      courseGroup.add(grp);
+      bumperMeshes.push({ def: b, group: grp, pop: 0 });
+    });
+
+    // 12. Tee Pad
+    const teeY = getElevationAt(hole, hole.tee.x, hole.tee.z);
+    const teePad = new THREE.Mesh(
+      new THREE.RingGeometry(0.32, 0.48, 24),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, transparent: true, opacity: 0.58 })
+    );
+    teePad.rotation.x = -Math.PI / 2;
+    teePad.position.set(hole.tee.x, teeY + 0.025, hole.tee.z);
+    courseGroup.add(teePad);
+
+    // 13. Cups & Flags (1 cup in Tour, 5 colored cups in Daily Island)
+    hole.cups.forEach((cup) => {
+      const cupY = getElevationAt(hole, cup.x, cup.z);
+      const flagHex = cup.meta ? cup.meta.hex : pal.coral;
+
+      const cupHole = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.52, 0.52, 0.08, 24),
+        new THREE.MeshBasicMaterial({ color: 0x111722 })
+      );
+      cupHole.position.set(cup.x, cupY - 0.01, cup.z);
+      courseGroup.add(cupHole);
+
+      const rim = new THREE.Mesh(
+        new THREE.TorusGeometry(0.55, 0.06, 10, 28),
+        new THREE.MeshStandardMaterial({
+          color: hole.isMultiFlag ? flagHex : pal.cupGlow,
+          emissive: hole.isMultiFlag ? flagHex : pal.cupGlow,
+          emissiveIntensity: isNight ? 0.95 : 0.3,
+          roughness: 0.3
+        })
+      );
+      rim.rotation.x = Math.PI / 2;
+      rim.position.set(cup.x, cupY + 0.035, cup.z);
+      courseGroup.add(rim);
+
+      const fGrp = new THREE.Group();
+      fGrp.position.set(cup.x, cupY, cup.z);
+      const pole = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.042, 0.042, 3.2, 10),
+        new THREE.MeshStandardMaterial({ color: 0xfefefe, roughness: 0.3 })
+      );
+      pole.position.y = 1.6;
+      pole.castShadow = true;
+      fGrp.add(pole);
+
+      const fGeo = new THREE.BufferGeometry();
+      fGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 3.15, 0, 1.25, 2.78, 0, 0, 2.42, 0]), 3));
+      fGeo.computeVertexNormals();
+      const fMesh = new THREE.Mesh(
+        fGeo,
+        new THREE.MeshStandardMaterial({
+          color: flagHex, side: THREE.DoubleSide, roughness: 0.45,
+          emissive: isNight ? flagHex : 0x000000, emissiveIntensity: 0.4
+        })
+      );
+      fMesh.castShadow = true;
+      fGrp.add(fMesh);
+      fGrp.visible = !cup.cleared;
+      courseGroup.add(fGrp);
+
+      cupVisuals.push({ cup, rim, flagGroup: fGrp, baseY: cupY });
+    });
+
+    // 14. Diorama Props
+    (hole.props || []).forEach((p) => {
+      const s = p.s || 1;
+      if (p.type === 'tree') {
+        const g = new THREE.Group();
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14 * s, 0.2 * s, 1.0 * s, 8), new THREE.MeshStandardMaterial({ color: 0xb98a6b, roughness: 0.9 }));
+        trunk.position.y = 0.5 * s; trunk.castShadow = true; g.add(trunk);
+        const fol = new THREE.Mesh(new THREE.DodecahedronGeometry(0.75 * s, 0), new THREE.MeshStandardMaterial({ color: isNight ? 0x2d7b74 : 0x67c49a, roughness: 0.85 }));
+        fol.position.y = 1.45 * s; fol.castShadow = true; g.add(fol);
+        g.position.set(p.x, -0.5, p.z);
+        courseGroup.add(g);
+      } else if (p.type === 'pine') {
+        const g = new THREE.Group();
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * s, 0.18 * s, 0.8 * s, 8), new THREE.MeshStandardMaterial({ color: 0xa67c5e, roughness: 0.9 }));
+        trunk.position.y = 0.4 * s; g.add(trunk);
+        const c1 = new THREE.Mesh(new THREE.ConeGeometry(0.72 * s, 1.4 * s, 7), new THREE.MeshStandardMaterial({ color: isNight ? 0x246b68 : 0x52b788, roughness: 0.85 }));
+        c1.position.y = 1.35 * s; c1.castShadow = true; g.add(c1);
+        const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.52 * s, 1.1 * s, 7), new THREE.MeshStandardMaterial({ color: isNight ? 0x328a83 : 0x74cfa2, roughness: 0.85 }));
+        c2.position.y = 2.05 * s; c2.castShadow = true; g.add(c2);
+        g.position.set(p.x, -0.5, p.z);
+        courseGroup.add(g);
+      } else if (p.type === 'lamp') {
+        const g = new THREE.Group();
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 2.2, 8), new THREE.MeshStandardMaterial({ color: 0x455366, roughness: 0.5 }));
+        post.position.y = 1.1; g.add(post);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), new THREE.MeshStandardMaterial({ color: pal.lampGlow, emissive: pal.lampGlow, emissiveIntensity: isNight ? 1.2 : 0.2 }));
+        bulb.position.y = 2.3; g.add(bulb);
+        if (isNight) {
+          const pt = new THREE.PointLight(0xffcf70, pal.lampLight, 12, 1.6);
+          pt.position.set(0, 2.3, 0);
+          g.add(pt);
+        }
+        g.position.set(p.x, -0.45, p.z);
+        courseGroup.add(g);
+      }
+    });
+  }
+
+  function startDailyIsland(seedNum, isRandom = false) {
+    appMode = isRandom ? 'random' : 'daily';
+    dailySeed = seedNum;
+    const title = isRandom ? `랜덤 연습 섬 #${seedNum % 1000}` : `오늘의 파스텔 섬 #${KST.dayNum}`;
+    activeHole = generateDailyIsland(seedNum, title);
+    resetActiveState(false);
+  }
+
+  function startTourHole(index, keepCamera = false) {
+    appMode = 'tour';
+    tourIndex = Math.max(0, Math.min(TOUR_HOLES.length - 1, index));
+    // Deep clone cups so cleared flag resets cleanly
+    const base = TOUR_HOLES[tourIndex];
+    activeHole = { ...base, cups: base.cups.map(c => ({ ...c, cleared: false })) };
+    resetActiveState(keepCamera);
+  }
+
+  function resetActiveState(keepCamera) {
+    totalStrokes = 0;
+    legStrokes = 0;
+    dailyClearLog = [];
+    activeHole.cups.forEach(c => { c.cleared = false; });
+
+    ball.x = activeHole.tee.x;
+    ball.z = activeHole.tee.z;
+    ball.y = getElevationAt(activeHole, ball.x, ball.z) + BALL_R;
+    ball.vx = 0; ball.vz = 0;
+    ball.safeX = ball.x; ball.safeZ = ball.z;
+    ball.moving = false;
+    ball.sunk = false;
+    ball.sunkCup = null;
+    ball.sunkAnim = 0;
+    ball.hazardFreeze = 0;
+    ball.portalCooldown = 0;
+
+    buildCourseMesh(activeHole);
+    if (!keepCamera) {
+      camTargetYaw = activeHole.camYaw || 0;
+      camYaw = camTargetYaw;
+    }
+    camLook.set(ball.x * 0.28, 0.2, ball.z * 0.28);
+    updateBallVisual();
+    updateHud();
+  }
+
+  /* ============================================================
+     9. THEME SWITCH
+  ============================================================ */
+  function applyTheme() {
+    const pal = getPalette();
+    document.body.classList.toggle('night', isNight);
+    scene.fog.color.setHex(pal.fog);
+    hemiLight.color.setHex(pal.hemiSky);
+    hemiLight.groundColor.setHex(pal.hemiGround);
+    hemiLight.intensity = pal.hemiInt;
+    dirLight.color.setHex(pal.dirColor);
+    dirLight.intensity = pal.dirInt;
+    cloudMat.opacity = pal.cloudOp;
+    starMat.opacity = pal.starOp;
+    ballMat.emissive.setHex(isNight ? 0x1e2b45 : 0x000000);
+
+    document.getElementById('btn-theme').innerHTML = isNight
+      ? '🌙<span class="hide-xs"> 야간</span>'
+      : '☀️<span class="hide-xs"> 낮</span>';
+
+    if (activeHole) buildCourseMesh(activeHole);
+    saveData.theme = isNight ? 'night' : 'day';
+    writeSave(saveData);
+  }
+
+  /* ============================================================
+     10. PHYSICS ENGINE (OBB, Spinners, Portals, Ice, Slopes, Cups)
+  ============================================================ */
+  function resolveOBB(cx, cz, w, d, rotY, restitution = 0.78) {
+    const cos = Math.cos(-rotY);
+    const sin = Math.sin(-rotY);
+    const dx = ball.x - cx;
+    const dz = ball.z - cz;
+    const lx = dx * cos - dz * sin;
+    const lz = dx * sin + dz * cos;
+
+    const hw = w / 2, hd = d / 2;
+    const clx = Math.max(-hw, Math.min(hw, lx));
+    const clz = Math.max(-hd, Math.min(hd, lz));
+    const diffX = lx - clx;
+    const diffZ = lz - clz;
+    const distSq = diffX * diffX + diffZ * diffZ;
+
+    if (distSq < BALL_R * BALL_R && distSq > 1e-9) {
+      const dist = Math.sqrt(distSq);
+      const overlap = BALL_R - dist;
+      const nlx = diffX / dist;
+      const nlz = diffZ / dist;
+      const cosW = Math.cos(rotY);
+      const sinW = Math.sin(rotY);
+      const nx = nlx * cosW - nlz * sinW;
+      const nz = nlx * sinW + nlz * cosW;
+
+      ball.x += nx * overlap;
+      ball.z += nz * overlap;
+
+      const vn = ball.vx * nx + ball.vz * nz;
+      if (vn < 0) {
+        ball.vx -= (1 + restitution) * vn * nx;
+        ball.vz -= (1 + restitution) * vn * nz;
+        if (Math.abs(vn) > 1.2) Sound.wall(Math.abs(vn));
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function triggerWaterHazard() {
+    if (ball.hazardFreeze > 0) return;
+    Sound.splash();
+    spawnParticles(new THREE.Vector3(ball.x, 0.1, ball.z), 16, [0x7ce8f0, 0xffffff, 0x45b8cc], 3.8, 5.2, 0.75, 0.11);
+    totalStrokes += 1;
+    legStrokes += 1;
+    updateHud();
+    showToast('💧 워터 해저드! (+1타 페널티)');
+    ball.vx = 0; ball.vz = 0;
+    ball.moving = false;
+    ball.hazardFreeze = 0.65;
+  }
+
+  function stepPhysics(dt, elapsed) {
+    if (!activeHole) return;
+
+    // Update moving walls
+    for (const mw of movingWallStates) {
+      const def = mw.def;
+      const off = Math.sin(elapsed * def.speed + (def.phase || 0)) * def.amp;
+      mw.curX = def.x + (def.axis === 'x' ? off : 0);
+      mw.curZ = def.z + (def.axis === 'z' ? off : 0);
+      mw.mesh.position.x = mw.curX;
+      mw.mesh.position.z = mw.curZ;
+    }
+
+    // Update spinners
+    for (const sp of spinnerStates) {
+      sp.angle = elapsed * sp.def.speed;
+      sp.group.rotation.y = sp.angle;
+    }
+
+    // Bumper pops
+    for (const bm of bumperMeshes) {
+      if (bm.pop > 0) {
+        bm.pop = Math.max(0, bm.pop - dt * 5);
+        const s = 1 + Math.sin(bm.pop * Math.PI) * 0.22;
+        bm.group.scale.set(s, 1, s);
+      }
+    }
+
+    if (ball.portalCooldown > 0) ball.portalCooldown -= dt;
+    if (ball.sandSoundCooldown > 0) ball.sandSoundCooldown -= dt;
+    if (ball.iceSoundCooldown > 0) ball.iceSoundCooldown -= dt;
+
+    if (ball.hazardFreeze > 0) {
+      ball.hazardFreeze -= dt;
+      if (ball.hazardFreeze <= 0) {
+        ball.x = ball.safeX;
+        ball.z = ball.safeZ;
+        ball.y = getElevationAt(activeHole, ball.x, ball.z) + BALL_R;
+        updateBallVisual();
+      }
+      return;
+    }
+
+    // Sunk animation
+    if (ball.sunk && ball.sunkCup) {
+      ball.sunkAnim = Math.min(1, ball.sunkAnim + dt * 3.4);
+      const cupY = getElevationAt(activeHole, ball.sunkCup.x, ball.sunkCup.z);
+      ball.x += (ball.sunkCup.x - ball.x) * Math.min(1, dt * 14);
+      ball.z += (ball.sunkCup.z - ball.z) * Math.min(1, dt * 14);
+      ball.y = cupY + BALL_R - ball.sunkAnim * (BALL_R * 1.65);
+      updateBallVisual();
+      return;
+    }
+
+    if (!ball.moving) return;
+
+    const SUBSTEPS = 6;
+    const sdt = dt / SUBSTEPS;
+
+    for (let s = 0; s < SUBSTEPS; s++) {
+      // Slopes
+      for (const sl of (activeHole.slopes || [])) {
+        if (Math.abs(ball.x - sl.x) <= sl.w / 2 && Math.abs(ball.z - sl.z) <= sl.d / 2) {
+          ball.vx += (sl.gx || 0) * sdt;
+          ball.vz += (sl.gz || 0) * sdt;
+        }
+      }
+
+      // Boost pads
+      for (const bp of (activeHole.boosts || [])) {
+        if (Math.abs(ball.x - bp.x) <= bp.w / 2 && Math.abs(ball.z - bp.z) <= bp.d / 2) {
+          ball.vx += bp.vx * sdt * 2.2;
+          ball.vz += bp.vz * sdt * 2.2;
+          if (s === 0 && Math.random() < 0.25) Sound.boost();
+        }
+      }
+
+      ball.x += ball.vx * sdt;
+      ball.z += ball.vz * sdt;
+
+      // Static walls
+      for (const w of activeHole.walls) resolveOBB(w.x, w.z, w.w, w.d, w.rotY || 0, 0.78);
+      // Moving walls
+      for (const mw of movingWallStates) resolveOBB(mw.curX, mw.curZ, mw.def.w, mw.def.d, 0, 0.85);
+      // Spinners
+      for (const sp of spinnerStates) {
+        if (resolveOBB(sp.def.x, sp.def.z, sp.def.len, sp.def.thick, sp.angle, 0.92)) {
+          // Slight tangential kick from rotating blade
+          const rx = ball.x - sp.def.x;
+          const rz = ball.z - sp.def.z;
+          ball.vx += (-rz * sp.def.speed) * 0.12;
+          ball.vz += (rx * sp.def.speed) * 0.12;
+        }
+      }
+
+      // Bumpers
+      for (const bm of bumperMeshes) {
+        const b = bm.def;
+        const dx = ball.x - b.x, dz = ball.z - b.z;
+        const dist = Math.hypot(dx, dz);
+        const minD = b.r + BALL_R;
+        if (dist < minD && dist > 1e-6) {
+          const nx = dx / dist, nz = dz / dist;
+          ball.x = b.x + nx * minD;
+          ball.z = b.z + nz * minD;
+          const vn = ball.vx * nx + ball.vz * nz;
+          if (vn < 0) {
+            ball.vx -= 2.08 * vn * nx;
+            ball.vz -= 2.08 * vn * nz;
+            if (Math.hypot(ball.vx, ball.vz) < 5.5) { ball.vx = nx * 5.5; ball.vz = nz * 5.5; }
+            bm.pop = 1.0;
+            Sound.bumper();
+          }
+        }
+      }
+
+      // Warp Portals
+      if (ball.portalCooldown <= 0) {
+        for (const pt of (activeHole.portals || [])) {
+          const dA = Math.hypot(ball.x - pt.ax, ball.z - pt.az);
+          const dB = Math.hypot(ball.x - pt.bx, ball.z - pt.bz);
+          if (dA < pt.r * 0.78) {
+            ball.x = pt.bx; ball.z = pt.bz;
+            ball.portalCooldown = 0.55;
+            Sound.portal();
+            spawnParticles(new THREE.Vector3(pt.bx, getElevationAt(activeHole, pt.bx, pt.bz) + 0.3, pt.bz), 14, [pt.color, 0xffffff], 3.5, 4.2, 0.65, 0.11);
+            break;
+          } else if (dB < pt.r * 0.78) {
+            ball.x = pt.ax; ball.z = pt.az;
+            ball.portalCooldown = 0.55;
+            Sound.portal();
+            spawnParticles(new THREE.Vector3(pt.ax, getElevationAt(activeHole, pt.ax, pt.az) + 0.3, pt.az), 14, [pt.color, 0xffffff], 3.5, 4.2, 0.65, 0.11);
+            break;
+          }
+        }
+      }
+
+      // Water / Out of bounds
+      let hitWater = !isOnAnyFloor(activeHole, ball.x, ball.z);
+      if (!hitWater) {
+        for (const wt of (activeHole.waters || [])) {
+          if (Math.abs(ball.x - wt.x) <= wt.w / 2 && Math.abs(ball.z - wt.z) <= wt.d / 2) {
+            hitWater = true; break;
+          }
+        }
+      }
+      if (hitWater) { triggerWaterHazard(); return; }
+
+      // Surface friction (Sand vs Ice vs Grass)
+      let inSand = false, inIce = false;
+      for (const sd of (activeHole.sands || [])) {
+        if (Math.abs(ball.x - sd.x) <= sd.w / 2 && Math.abs(ball.z - sd.z) <= sd.d / 2) { inSand = true; break; }
+      }
+      if (!inSand) {
+        for (const ic of (activeHole.ices || [])) {
+          if (Math.abs(ball.x - ic.x) <= ic.w / 2 && Math.abs(ball.z - ic.z) <= ic.d / 2) { inIce = true; break; }
+        }
+      }
+
+      const dragRate = inSand ? 5.8 : (inIce ? 0.34 : 1.38);
+      const damp = Math.exp(-dragRate * sdt);
+      ball.vx *= damp;
+      ball.vz *= damp;
+
+      const spdNow = Math.hypot(ball.vx, ball.vz);
+      if (inSand && spdNow > 1.8 && ball.sandSoundCooldown <= 0) {
+        Sound.sand();
+        spawnParticles(new THREE.Vector3(ball.x, ball.y - 0.1, ball.z), 5, [0xecc98d, 0xd8b170], 1.6, 2.0, 0.45, 0.08);
+        ball.sandSoundCooldown = 0.24;
+      } else if (inIce && spdNow > 2.4 && ball.iceSoundCooldown <= 0) {
+        Sound.ice();
+        ball.iceSoundCooldown = 0.42;
+      }
+
+      // Check all active (uncleared) cups
+      for (const cup of activeHole.cups) {
+        if (cup.cleared) continue;
+        const cdx = cup.x - ball.x;
+        const cdz = cup.z - ball.z;
+        const cdist = Math.hypot(cdx, cdz);
+        if (cdist < 0.56) {
+          if (spdNow < 8.8 && cdist > 0.01) {
+            const pull = (1 - cdist / 0.56) * 14 * sdt;
+            ball.vx += (cdx / cdist) * pull;
+            ball.vz += (cdz / cdist) * pull;
+          }
+          if (cdist < 0.43 && spdNow < 6.6) {
+            onCupCaptured(cup);
+            return;
+          }
+        }
+      }
+    }
+
+    const speedEnd = Math.hypot(ball.vx, ball.vz);
+    let onSlope = false;
+    for (const sl of (activeHole.slopes || [])) {
+      if (Math.abs(ball.x - sl.x) <= sl.w / 2 && Math.abs(ball.z - sl.z) <= sl.d / 2) { onSlope = true; break; }
+    }
+    if (speedEnd < 0.14 && !onSlope) {
+      ball.vx = 0; ball.vz = 0;
+      ball.moving = false;
+      ball.safeX = ball.x; ball.safeZ = ball.z;
+    }
+
+    ball.y = getElevationAt(activeHole, ball.x, ball.z) + BALL_R;
+    updateBallVisual();
+  }
+
+  function updateBallVisual() {
+    ballMesh.position.set(ball.x, ball.y, ball.z);
+    const gy = activeHole ? getElevationAt(activeHole, ball.x, ball.z) : 0;
+    blobShadow.position.set(ball.x, gy + 0.022, ball.z);
+    blobShadow.visible = !ball.sunk;
+  }
+
+  /* ============================================================
+     11. CUP CAPTURE, DAILY 5-FLAG CONTINUATION & RESULT MODAL
+  ============================================================ */
+  function getTourScoreLabel(st, par) {
+    if (st === 1) return { text: '홀인원! ✨', cls: 'gold' };
+    const diff = st - par;
+    if (diff <= -2) return { text: '이글! 🦅', cls: 'gold' };
+    if (diff === -1) return { text: '버디! 🐦', cls: '' };
+    if (diff === 0) return { text: '파 (PAR)', cls: '' };
+    if (diff === 1) return { text: '보기 (+1)', cls: 'coral' };
+    return { text: `+${diff} 오버`, cls: 'coral' };
+  }
+
+  function getDailyMedal(st) {
+    if (st <= 12) return { text: '🥇 골드 메달!', cls: 'gold', icon: '🥇' };
+    if (st <= 15) return { text: '🥈 실버 메달!', cls: 'silver', icon: '🥈' };
+    if (st <= 18) return { text: '🥉 브론즈 메달!', cls: 'coral', icon: '🥉' };
+    return { text: '🏝️ 섬 완주!', cls: '', icon: '⛳' };
+  }
+
+  function onCupCaptured(cup) {
+    cup.cleared = true;
+    ball.sunk = true;
+    ball.sunkCup = cup;
+    ball.sunkAnim = 0;
+    ball.moving = false;
+    ball.vx = 0; ball.vz = 0;
+
+    // Hide flag immediately, dim cup rim
+    const vis = cupVisuals.find(v => v.cup === cup);
+    if (vis) {
+      vis.flagGroup.visible = false;
+      vis.rim.material.emissiveIntensity = 0.08;
+      vis.rim.material.opacity = 0.45;
+      vis.rim.material.transparent = true;
+    }
+
+    const cupY = getElevationAt(activeHole, cup.x, cup.z);
+    const burstColor = cup.meta ? cup.meta.hex : 0x4be3b8;
+    spawnParticles(new THREE.Vector3(cup.x, cupY + 0.4, cup.z), 28, [burstColor, 0xffe066, 0xffffff, 0x4be3b8], 5.4, 7.0, 1.25, 0.14);
+
+    if (activeHole.isMultiFlag) {
+      dailyClearLog.push({ id: cup.id, meta: cup.meta, strokes: legStrokes });
+      const clearedCount = dailyClearLog.length;
+      const isAllDone = clearedCount >= activeHole.cups.length;
+      Sound.cup(isAllDone || legStrokes === 1);
+      updateHud();
+
+      if (!isAllDone) {
+        const msg = legStrokes === 1
+          ? `${cup.meta.emoji} ${cup.meta.name} 홀인원! (${clearedCount}/5)`
+          : `${cup.meta.emoji} ${cup.meta.name} 클리어! ${legStrokes}타 (${clearedCount}/5)`;
+        showToast(msg);
+        legStrokes = 0;
+        // Pop ball back onto the cleared cup spot so player continues seamlessly to next flag!
+        setTimeout(() => {
+          if (!activeHole || !activeHole.isMultiFlag) return;
+          ball.sunk = false;
+          ball.sunkCup = null;
+          ball.sunkAnim = 0;
+          ball.x = cup.x;
+          ball.z = cup.z;
+          ball.safeX = cup.x;
+          ball.safeZ = cup.z;
+          ball.y = getElevationAt(activeHole, cup.x, cup.z) + BALL_R;
+          updateBallVisual();
+        }, 680);
+      } else {
+        // Daily 5-Flag Complete!
+        if (appMode === 'daily') {
+          const prev = saveData.dailyBest[KST.key];
+          if (!prev || totalStrokes < prev) saveData.dailyBest[KST.key] = totalStrokes;
+          if (saveData.lastDailyKey !== KST.key) {
+            saveData.streak = (saveData.streak || 0) + 1;
+            saveData.lastDailyKey = KST.key;
+          }
+          writeSave(saveData);
+        }
+        setTimeout(() => showDailyResultModal(), 700);
+      }
+    } else {
+      // Tour single-hole complete
+      Sound.cup(totalStrokes <= activeHole.par);
+      const prev = saveData.tourBest[activeHole.id];
+      if (!prev || totalStrokes < prev) {
+        saveData.tourBest[activeHole.id] = totalStrokes;
+        writeSave(saveData);
+      }
+      updateHud();
+      setTimeout(() => showTourResultModal(), 650);
+    }
+  }
+
+  function buildShareText() {
+    const themeIcon = isNight ? '🌙' : '☀️';
+    if (activeHole.isMultiFlag) {
+      const medal = getDailyMedal(totalStrokes);
+      const orderStr = dailyClearLog.map(c => `${c.meta.emoji}${c.strokes}`).join(' ');
+      const tag = appMode === 'daily' ? `데일리 #${KST.dayNum}` : `연습 섬`;
+      return `⛳ NotOpened 3D 미니골프 (${tag}) ${themeIcon}\n${orderStr}\n총 ${totalStrokes}타 ${medal.icon}\nnotopened.com`;
+    } else {
+      const info = getTourScoreLabel(totalStrokes, activeHole.par);
+      return `⛳ NotOpened 3D 미니골프 — 투어 #${tourIndex + 1} ${activeHole.name} ${themeIcon}\nPAR ${activeHole.par} · ${totalStrokes}타 (${info.text})\nnotopened.com`;
+    }
+  }
+
+  function copyShareText() {
+    const text = buildShareText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('📋 스코어카드가 복사되었습니다!')).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('📋 스코어카드가 복사되었습니다!'); }
+    catch (e) { showToast('복사에 실패했습니다'); }
+    document.body.removeChild(ta);
+  }
+
+  function showDailyResultModal() {
+    const modal = document.getElementById('result-modal');
+    const badge = document.getElementById('res-badge');
+    const title = document.getElementById('res-title');
+    const sub = document.getElementById('res-sub');
+    const grid = document.getElementById('res-grid');
+    const streakRow = document.getElementById('res-streak');
+    const btns = document.getElementById('res-buttons');
+
+    const medal = getDailyMedal(totalStrokes);
+    badge.className = 'badge-hero ' + medal.cls;
+    badge.textContent = medal.text;
+    title.textContent = `총 ${totalStrokes}타 완주!`;
+    sub.textContent = appMode === 'daily'
+      ? `데일리 섬 #${KST.dayNum} · 5개 깃발 공략 순서 기록`
+      : `${activeHole.name} · 5개 깃발 완주`;
+
+    grid.className = 'scorecard-grid';
+    grid.innerHTML = '';
+    dailyClearLog.forEach((c, idx) => {
+      const cell = document.createElement('div');
+      cell.className = 'sc-cell';
+      cell.innerHTML = `
+        <span class="sc-hole">${idx + 1}번 ${c.meta.emoji}</span>
+        <span class="sc-strokes" style="color:${c.strokes === 1 ? '#f59e0b' : 'var(--text-main)'}">${c.strokes}타</span>
+        <span class="sc-par">${c.meta.name}</span>
+      `;
+      grid.appendChild(cell);
+    });
+
+    if (appMode === 'daily') {
+      streakRow.style.display = 'flex';
+      streakRow.innerHTML = `<span>🔥 연속 출석 <strong>${saveData.streak || 1}일</strong></span><span>🏆 오늘 최고 <strong>${saveData.dailyBest[KST.key] || totalStrokes}타</strong></span>`;
+    } else {
+      streakRow.style.display = 'none';
+    }
+
+    btns.innerHTML = '';
+    const bShare = document.createElement('button');
+    bShare.className = 'btn-primary';
+    bShare.textContent = '📋 결과 복사';
+    bShare.onclick = copyShareText;
+    btns.appendChild(bShare);
+
+    const bRetry = document.createElement('button');
+    bRetry.className = 'btn-secondary';
+    bRetry.textContent = '↺ 기록 갱신 도전';
+    bRetry.onclick = () => { modal.classList.remove('open'); resetActiveState(true); };
+    btns.appendChild(bRetry);
+
+    const bRand = document.createElement('button');
+    bRand.className = 'btn-secondary';
+    bRand.textContent = '🎲 새 섬';
+    bRand.onclick = () => { modal.classList.remove('open'); startDailyIsland(Math.floor(Math.random() * 90000) + 1000, true); };
+    btns.appendChild(bRand);
+
+    modal.classList.add('open');
+  }
+
+  function showTourResultModal() {
+    const modal = document.getElementById('result-modal');
+    const badge = document.getElementById('res-badge');
+    const title = document.getElementById('res-title');
+    const sub = document.getElementById('res-sub');
+    const grid = document.getElementById('res-grid');
+    const streakRow = document.getElementById('res-streak');
+    const btns = document.getElementById('res-buttons');
+
+    const info = getTourScoreLabel(totalStrokes, activeHole.par);
+    badge.className = 'badge-hero ' + info.cls;
+    badge.textContent = info.text;
+    title.textContent = `홀 ${tourIndex + 1} · ${activeHole.name}`;
+    sub.textContent = `PAR ${activeHole.par} · ${totalStrokes}타로 클리어`;
+
+    const clearedTotal = Object.keys(saveData.tourBest).length;
+    grid.className = 'scorecard-grid three';
+    grid.innerHTML = `
+      <div class="sc-cell"><span class="sc-hole">PAR</span><span class="sc-strokes">${activeHole.par}</span><span class="sc-par">기준</span></div>
+      <div class="sc-cell"><span class="sc-hole">이번 기록</span><span class="sc-strokes" style="color:var(--accent-2)">${totalStrokes}타</span><span class="sc-par">완료</span></div>
+      <div class="sc-cell"><span class="sc-hole">최고 기록</span><span class="sc-strokes">${saveData.tourBest[activeHole.id]}타</span><span class="sc-par">${clearedTotal}/30 클리어</span></div>
+    `;
+    streakRow.style.display = 'none';
+
+    btns.innerHTML = '';
+    if (tourIndex < TOUR_HOLES.length - 1) {
+      const bNext = document.createElement('button');
+      bNext.className = 'btn-primary';
+      bNext.textContent = `다음 홀 (${tourIndex + 2}/30) →`;
+      bNext.onclick = () => { modal.classList.remove('open'); startTourHole(tourIndex + 1); };
+      btns.appendChild(bNext);
+    } else {
+      const bShare = document.createElement('button');
+      bShare.className = 'btn-primary';
+      bShare.textContent = '📋 결과 복사';
+      bShare.onclick = copyShareText;
+      btns.appendChild(bShare);
+    }
+
+    const bReplay = document.createElement('button');
+    bReplay.className = 'btn-secondary';
+    bReplay.textContent = '↺ 다시 치기';
+    bReplay.onclick = () => { modal.classList.remove('open'); resetActiveState(true); };
+    btns.appendChild(bReplay);
+
+    modal.classList.add('open');
+  }
+
+  /* ============================================================
+     12. INPUT HANDLING (Slingshot Drag Aim + Orbit Camera)
+  ============================================================ */
+  let pointerState = { active: false, mode: 'none', pointerId: null, startX: 0, startY: 0, curX: 0, curY: 0, power: 0, dirX: 0, dirZ: 0 };
+  let orbitToggleMode = false;
+
+  const powerPill = document.getElementById('power-pill');
+  const powerBarFill = document.getElementById('power-bar-fill');
+  const powerPct = document.getElementById('power-pct');
+  const hintBar = document.getElementById('hint-bar');
+
+  function hideAim() {
+    for (const d of aimDots) d.visible = false;
+    powerPill.classList.remove('show');
+    wrap.classList.remove('aiming', 'orbiting');
+  }
+
+  function updateAimVisual() {
+    const rawLen = Math.hypot(pointerState.startX - pointerState.curX, pointerState.startY - pointerState.curY);
+    const maxPx = Math.min(185, Math.min(window.innerWidth, window.innerHeight) * 0.32);
+    const power = Math.min(1, rawLen / maxPx);
+    pointerState.power = power;
+
+    if (power < 0.06) {
+      for (const d of aimDots) d.visible = false;
+      powerPill.classList.remove('show');
+      return;
+    }
+
+    const fwd = new THREE.Vector3();
+    camera.getWorldDirection(fwd);
+    fwd.y = 0;
+    if (fwd.lengthSq() < 1e-4) fwd.set(0, 0, -1);
+    fwd.normalize();
+    const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+
+    const pullBack = (pointerState.curY - pointerState.startY) / rawLen;
+    const pullLeft = (pointerState.startX - pointerState.curX) / rawLen;
+
+    const wx = fwd.x * pullBack + right.x * pullLeft;
+    const wz = fwd.z * pullBack + right.z * pullLeft;
+    const wLen = Math.hypot(wx, wz) || 1;
+    pointerState.dirX = wx / wLen;
+    pointerState.dirZ = wz / wLen;
+
+    const dotCol = power < 0.45 ? 0x35d0a2 : (power < 0.78 ? 0xf6c453 : 0xff6b6b);
+    const totalDist = 1.4 + power * 7.4;
+
+    for (let i = 0; i < AIM_DOT_COUNT; i++) {
+      const frac = (i + 1) / AIM_DOT_COUNT;
+      const px = ball.x + pointerState.dirX * totalDist * frac;
+      const pz = ball.z + pointerState.dirZ * totalDist * frac;
+      const py = getElevationAt(activeHole, px, pz) + 0.25;
+      aimDots[i].position.set(px, py, pz);
+      aimDots[i].material.color.setHex(dotCol);
+      aimDots[i].visible = true;
+    }
+
+    powerBarFill.style.width = `${Math.round(power * 100)}%`;
+    powerPct.textContent = `${Math.round(power * 100)}%`;
+    powerPill.classList.add('show');
+  }
+
+  wrap.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  wrap.addEventListener('pointerdown', (e) => {
+    if (document.querySelector('.modal-backdrop.open')) return;
+    if (pointerState.active) return;
+
+    const isRight = e.button === 2;
+    const wantOrbit = isRight || orbitToggleMode || ball.moving || ball.sunk || ball.hazardFreeze > 0;
+
+    pointerState.active = true;
+    pointerState.pointerId = e.pointerId;
+    pointerState.startX = e.clientX;
+    pointerState.startY = e.clientY;
+    pointerState.curX = e.clientX;
+    pointerState.curY = e.clientY;
+    pointerState.power = 0;
+    pointerState.mode = wantOrbit ? 'orbit' : 'aim';
+
+    wrap.setPointerCapture(e.pointerId);
+    wrap.classList.add(wantOrbit ? 'orbiting' : 'aiming');
+  });
+
+  wrap.addEventListener('pointermove', (e) => {
+    if (!pointerState.active || e.pointerId !== pointerState.pointerId) return;
+    const dx = e.clientX - pointerState.curX;
+    pointerState.curX = e.clientX;
+    pointerState.curY = e.clientY;
+
+    if (pointerState.mode === 'orbit') {
+      camTargetYaw -= dx * 0.0085;
+    } else if (pointerState.mode === 'aim') {
+      updateAimVisual();
+    }
+  });
+
+  function finishPointer(e, cancelled = false) {
+    if (!pointerState.active || (e && e.pointerId !== pointerState.pointerId)) return;
+    if (pointerState.mode === 'aim' && !cancelled && pointerState.power >= 0.06 && !ball.moving && !ball.sunk) {
+      const MAX_SPEED = 21.5;
+      const speed = 2.0 + Math.pow(pointerState.power, 1.15) * (MAX_SPEED - 2.0);
+      ball.safeX = ball.x;
+      ball.safeZ = ball.z;
+      ball.vx = pointerState.dirX * speed;
+      ball.vz = pointerState.dirZ * speed;
+      ball.moving = true;
+      totalStrokes += 1;
+      legStrokes += 1;
+      Sound.putt(pointerState.power);
+      updateHud();
+
+      if (!hasPuttedOnce) {
+        hasPuttedOnce = true;
+        hintBar.classList.add('hidden');
+      }
+    }
+    pointerState.active = false;
+    pointerState.mode = 'none';
+    hideAim();
+  }
+
+  wrap.addEventListener('pointerup', (e) => finishPointer(e, false));
+  wrap.addEventListener('pointercancel', (e) => finishPointer(e, true));
+
+  wrap.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    camZoom = Math.max(0.62, Math.min(1.48, camZoom + e.deltaY * 0.0008));
+  }, { passive: false });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && pointerState.active) finishPointer(null, true);
+    else if (e.key === 'q' || e.key === 'Q' || e.key === 'ArrowLeft') camTargetYaw -= 0.4;
+    else if (e.key === 'e' || e.key === 'E' || e.key === 'ArrowRight') camTargetYaw += 0.4;
+    else if (e.key === 'r' || e.key === 'R') { resetActiveState(true); showToast('처음부터 다시 시작합니다'); }
+    else if (e.key === 't' || e.key === 'T') toggleTopView();
+  });
+
+  /* ============================================================
+     13. HUD & MODE / COURSE MODAL
+  ============================================================ */
+  function updateHud() {
+    if (!activeHole) return;
+    const badge = document.getElementById('mode-badge');
+    const flagStrip = document.getElementById('flag-strip');
+    const holeLabel = document.getElementById('hole-label');
+    const holeName = document.getElementById('hole-name');
+    const parLabel = document.getElementById('par-label');
+    const parVal = document.getElementById('par-val');
+    const strokeVal = document.getElementById('stroke-val');
+    const totalLabel = document.getElementById('total-label');
+    const totalVal = document.getElementById('total-val');
+
+    strokeVal.textContent = totalStrokes;
+
+    if (activeHole.isMultiFlag) {
+      badge.className = 'mode-badge';
+      badge.textContent = appMode === 'daily' ? `데일리 #${KST.dayNum}` : '랜덤 섬';
+      holeLabel.textContent = '5-깃발 자유 공략';
+      holeName.textContent = activeHole.name;
+      parLabel.textContent = '골드';
+      parVal.textContent = '≤12';
+      totalLabel.textContent = '깃발';
+      totalVal.textContent = `${dailyClearLog.length}/5`;
+      totalVal.className = 'stat-val' + (dailyClearLog.length > 0 ? ' under' : '');
+
+      flagStrip.classList.add('show');
+      flagStrip.innerHTML = '';
+      activeHole.cups.forEach((c) => {
+        const chip = document.createElement('span');
+        chip.className = 'flag-chip ' + (c.cleared ? 'done' : 'pending');
+        chip.style.background = c.meta.css;
+        chip.title = c.meta.name;
+        const rec = dailyClearLog.find(r => r.id === c.id);
+        chip.textContent = rec ? rec.strokes : '';
+        flagStrip.appendChild(chip);
+      });
+    } else {
+      badge.className = 'mode-badge tour';
+      badge.textContent = '월드 투어';
+      holeLabel.textContent = `홀 ${tourIndex + 1}/30`;
+      holeName.textContent = activeHole.name;
+      parLabel.textContent = 'PAR';
+      parVal.textContent = activeHole.par;
+      totalLabel.textContent = '최고';
+      const best = saveData.tourBest[activeHole.id];
+      totalVal.textContent = best ? `${best}타` : '-';
+      totalVal.className = 'stat-val' + (best && best <= activeHole.par ? ' under' : '');
+      flagStrip.classList.remove('show');
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function toggleTopView() {
+    topView = !topView;
+    document.getElementById('btn-topview').classList.toggle('active', topView);
+  }
+
+  let activeChapter = 0;
+  function openCourseModal(tab = null) {
+    const useTab = tab || (appMode === 'tour' ? 'tour' : 'daily');
+    document.getElementById('tab-daily').classList.toggle('active', useTab === 'daily');
+    document.getElementById('tab-tour').classList.toggle('active', useTab === 'tour');
+    document.getElementById('panel-daily').style.display = useTab === 'daily' ? 'block' : 'none';
+    document.getElementById('panel-tour').style.display = useTab === 'tour' ? 'block' : 'none';
+
+    const bestToday = saveData.dailyBest[KST.key];
+    document.getElementById('daily-box-title').textContent = bestToday
+      ? `오늘의 데일리 섬 #${KST.dayNum} (최고 ${bestToday}타)`
+      : `오늘의 데일리 섬 #${KST.dayNum}`;
+
+    if (useTab === 'tour') {
+      activeChapter = Math.floor(tourIndex / 10);
+      renderTourList(activeChapter);
+    }
+    document.getElementById('course-modal').classList.add('open');
+  }
+
+  function renderTourList(ch) {
+    activeChapter = ch;
+    document.querySelectorAll('.chapter-tab').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.ch) === ch);
+    });
+    const listEl = document.getElementById('course-list');
+    listEl.innerHTML = '';
+    const start = ch * 10;
+    const slice = TOUR_HOLES.slice(start, start + 10);
+    slice.forEach((h) => {
+      const item = document.createElement('div');
+      const isCur = appMode === 'tour' && tourIndex === h.id;
+      item.className = 'course-item' + (isCur ? ' current' : '');
+      const best = saveData.tourBest[h.id];
+      const badgeColor = best ? (best <= h.par ? 'var(--accent-2)' : 'var(--accent)') : 'var(--text-sub)';
+      item.innerHTML = `
+        <div style="min-width:0;padding-right:8px;">
+          <div class="course-item-title">${h.id + 1}. ${h.name}</div>
+          <div class="course-item-meta">${h.desc}</div>
+        </div>
+        <div style="text-align:right;min-width:56px;flex-shrink:0;">
+          <div style="font-size:11.5px;font-weight:800;color:var(--accent-2);">PAR ${h.par}</div>
+          <div style="font-size:10px;font-weight:800;color:${badgeColor};">${best ? `최고 ${best}타` : '미도전'}</div>
+        </div>
+      `;
+      item.onclick = () => {
+        document.getElementById('course-modal').classList.remove('open');
+        startTourHole(h.id);
+      };
+      listEl.appendChild(item);
+    });
+  }
+
+  document.getElementById('mode-badge').onclick = () => openCourseModal();
+  document.getElementById('btn-courses').onclick = () => openCourseModal();
+  document.getElementById('btn-close-courses').onclick = () => document.getElementById('course-modal').classList.remove('open');
+  document.getElementById('tab-daily').onclick = () => openCourseModal('daily');
+  document.getElementById('tab-tour').onclick = () => openCourseModal('tour');
+  document.querySelectorAll('.chapter-tab').forEach((btn) => {
+    btn.onclick = () => renderTourList(Number(btn.dataset.ch));
+  });
+
+  document.getElementById('btn-play-today').onclick = () => {
+    document.getElementById('course-modal').classList.remove('open');
+    startDailyIsland(KST.dayNum, false);
+  };
+  document.getElementById('btn-play-random').onclick = () => {
+    document.getElementById('course-modal').classList.remove('open');
+    startDailyIsland(Math.floor(Math.random() * 90000) + 1000, true);
+  };
+
+  document.getElementById('btn-theme').onclick = () => { isNight = !isNight; applyTheme(); };
+  document.getElementById('btn-sound').onclick = () => {
+    document.getElementById('btn-sound').textContent = Sound.toggle() ? '🔇' : '🔊';
+  };
+  document.getElementById('btn-rot-l').onclick = () => { camTargetYaw -= 0.55; };
+  document.getElementById('btn-rot-r').onclick = () => { camTargetYaw += 0.55; };
+  document.getElementById('btn-cam-mode').onclick = () => {
+    orbitToggleMode = !orbitToggleMode;
+    document.getElementById('btn-cam-mode').classList.toggle('active', orbitToggleMode);
+    showToast(orbitToggleMode ? '🎥 드래그로 카메라 회전 모드' : '⛳ 드래그로 퍼팅 모드');
+  };
+  document.getElementById('btn-topview').onclick = toggleTopView;
+  document.getElementById('btn-reset').onclick = () => {
+    resetActiveState(true);
+    showToast('처음부터 다시 시작합니다');
+  };
+
+  /* ============================================================
+     14. MAIN ANIMATION LOOP & RESIZE
+  ============================================================ */
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  let lastTime = performance.now();
+  let elapsed = 0;
+
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    elapsed += dt;
+
+    stepPhysics(dt, elapsed);
+
+    for (const cg of cloudsGroup.children) {
+      cg.userData.ang += cg.userData.speed * dt;
+      cg.position.x = Math.cos(cg.userData.ang) * cg.userData.rad;
+      cg.position.z = Math.sin(cg.userData.ang) * cg.userData.rad;
+    }
+
+    for (const wm of waterMeshes) {
+      wm.position.y = -0.06 + Math.sin(elapsed * 2.2 + wm.position.x) * 0.025;
+    }
+
+    for (const bm of boostMeshes) {
+      bm.material.emissiveIntensity = (isNight ? 0.55 : 0.24) + Math.sin(elapsed * 5.2) * 0.14;
+    }
+
+    for (const pm of portalMeshes) {
+      pm.rotation.y = elapsed * 1.4;
+    }
+
+    // Lift flag slightly when ball is nearby
+    for (const cv of cupVisuals) {
+      if (!cv.flagGroup.visible) continue;
+      const d = Math.hypot(ball.x - cv.cup.x, ball.z - cv.cup.z);
+      const lift = d < 2.2 ? 1.5 : 0;
+      cv.flagGroup.position.y += (cv.baseY + lift - cv.flagGroup.position.y) * Math.min(1, dt * 8);
+    }
+
+    // Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life -= dt;
+      if (p.life <= 0) {
+        particleGroup.remove(p.mesh);
+        particles.splice(i, 1);
+        continue;
+      }
+      p.vy -= 13.5 * dt;
+      p.mesh.position.x += p.vx * dt;
+      p.mesh.position.y += p.vy * dt;
+      p.mesh.position.z += p.vz * dt;
+      p.mesh.rotation.x += p.rot * dt;
+      p.mesh.rotation.y += p.rot * dt;
+      p.mesh.scale.setScalar(Math.max(0.01, p.life / p.maxLife));
+    }
+
+    // Smooth diorama camera
+    camYaw += (camTargetYaw - camYaw) * Math.min(1, dt * 8.5);
+    const targetLook = topView
+      ? new THREE.Vector3(0, 0, 0)
+      : new THREE.Vector3(ball.x * 0.28, 0.2, ball.z * 0.28);
+    camLook.lerp(targetLook, Math.min(1, dt * 6));
+
+    const aspectAdjust = window.innerWidth < window.innerHeight ? 1.24 : 1.0;
+    const baseDist = activeHole ? (activeHole.camDist || 19.2) : 19.2;
+    const baseHeight = activeHole ? (activeHole.camHeight || 15.2) : 15.2;
+
+    if (topView) {
+      const h = (activeHole && activeHole.isMultiFlag ? 33 : 26) * camZoom * aspectAdjust;
+      camera.position.lerp(new THREE.Vector3(Math.sin(camYaw) * 2.5, h, Math.cos(camYaw) * 2.5), Math.min(1, dt * 6));
+    } else {
+      const dist = baseDist * camZoom * aspectAdjust;
+      const height = baseHeight * camZoom * aspectAdjust;
+      camera.position.lerp(
+        new THREE.Vector3(camLook.x + Math.sin(camYaw) * dist, camLook.y + height, camLook.z + Math.cos(camYaw) * dist),
+        Math.min(1, dt * 6.5)
+      );
+    }
+    camera.lookAt(camLook);
+
+    renderer.render(scene, camera);
+  }
+
+  // Boot directly into Today's Infinite Daily 5-Flag Island!
+  applyTheme();
+  startDailyIsland(KST.dayNum, false);
+  requestAnimationFrame(animate);
+})();
+</script>
+
+
+<!-- NotOpened Global Kit (4-Lang + PNG Share Card + Daily Streak) -->
+<div id="no-kit-bar" style="position:fixed;bottom:16px;left:14px;z-index:45;display:flex;align-items:center;gap:6px;">
+  <a href="./index.html" id="no-home-btn" title="NotOpened 3D Arcade" style="height:34px;padding:0 11px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 12px/34px Inter,sans-serif;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.16);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;">← 아케이드</a>
+  <button id="no-lang-btn" type="button" title="Language / 언어" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">🌐 KO</button>
+  <button id="no-snap-btn" type="button" title="Save Share Card PNG" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">📸 카드</button>
+</div>
+<script>
+(() => {
+  const GID = "golf";
+  const GICON = "⛳";
+  const GACCENT = "#10b981";
+  const GTITLES = {'ko': '3D 파스텔 미니골프', 'en': '3D Pastel Mini Golf', 'ja': '3D パステルミニゴルフ', 'zh': '3D 粉彩迷你高爾夫'};
+  const LANGS = ["ko", "en", "ja", "zh"];
+  const LLAB = { ko: "🌐 KO", en: "🌐 EN", ja: "🌐 JA", zh: "🌐 繁體" };
+
+  // 1. Daily Streak & Play Tracker
+  (function trackDaily() {
+    try {
+      const d = new Date();
+      const today = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+      const y = new Date(d.getTime() - 86400000);
+      const yest = y.getFullYear() + "-" + String(y.getMonth()+1).padStart(2,"0") + "-" + String(y.getDate()).padStart(2,"0");
+      const st = JSON.parse(localStorage.getItem("notopened_daily_v1") || "{}") || {};
+      if (st.date !== today) {
+        st.streak = (st.date === yest) ? (st.streak || 0) + 1 : 1;
+        st.bestStreak = Math.max(st.bestStreak || 0, st.streak);
+        st.date = today;
+        st.played = [];
+      }
+      if (!Array.isArray(st.played)) st.played = [];
+      if (!st.played.includes(GID)) st.played.push(GID);
+      localStorage.setItem("notopened_daily_v1", JSON.stringify(st));
+    } catch (e) {}
+  })();
+
+  // 2. 4-Language Live Dictionary Translator
+  function detectLang() {
+    try {
+      const saved = localStorage.getItem("notopened_lang");
+      if (LANGS.includes(saved)) return saved;
+    } catch (e) {}
+    const nav = (navigator.language || "ko").toLowerCase();
+    if (nav.startsWith("ko")) return "ko";
+    if (nav.startsWith("ja")) return "ja";
+    if (nav.startsWith("zh")) return "zh";
+    return "en";
+  }
+  let lang = detectLang();
+
+  const DICT = [
+    ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
+    ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
+    ["📸 카드 저장", "📸 Save Card", "📸 カード保存", "📸 儲存卡片"],
+    ["과일 떨어뜨리기 (Space)", "Drop Fruit (Space)", "フルーツを落とす (Space)", "投下水果 (Space)"],
+    ["⚙️ 다리 회전 (R)", "⚙️ Rotate Bridge (R)", "⚙️ 橋を回転 (R)", "⚙️ 旋轉橋樑 (R)"],
+    ["📋 스테이지", "📋 Stages", "📋 ステージ", "📋 關卡"],
+    ["🏁 서킷", "🏁 Circuits", "🏁 サーキット", "🏁 賽道"],
+    ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
+    ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
+    ["감속", "Brake", "ブレーキ", "減速"],
+    ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
+    ["↺ 다시 도전", "↺ Play Again", "↺ もう一度", "↺ 再次挑戰"],
+    ["↺ 고스트와 재도전", "↺ Race Ghost Again", "↺ ゴーストと再戦", "↺ 再戰幽靈車"],
+    ["📋 결과 복사", "📋 Copy Result", "📋 結果をコピー", "📋 複製成績"],
+    ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
+    ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
+    ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
+    ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
+    ["닫기", "Close", "閉じる", "關閉"],
+    ["진화", "EVO", "進化", "進化"],
+    ["흔들기", "Shake", "シェイク", "搖晃"],
+    ["최고", "Best", "ベスト", "最高"],
+    ["행동", "Moves", "手数", "步數"],
+    ["넘침 주의!", "Overflow Warning!", "あふれ注意！", "注意溢出！"],
+    ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
+    ["해안", "Coast", "海岸", "海岸"],
+    ["설산", "Snow", "雪山", "雪山"],
+    ["네온", "Neon", "ネオン", "霓虹"],
+    ["노을", "Sunset", "夕暮れ", "日落"],
+    ["쿠페", "Coupe", "クーペ", "跑車"],
+    ["캠퍼밴", "Van", "バン", "露營車"],
+    ["체이스", "Chase", "チェイス", "追尾"],
+    ["로파이", "Lo-Fi", "ローファイ", "Lo-Fi"],
+    ["빗소리", "Rain", "雨音", "雨聲"],
+    ["시티팝", "CityPop", "シティポップ", "城市流行"],
+    ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
+    ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
+    ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
+    ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
+    ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"]
+  ];
+
+  const origTextMap = new WeakMap();
+  function translateString(koText, targetLang) {
+    if (targetLang === "ko") return koText;
+    const idx = LANGS.indexOf(targetLang);
+    if (idx < 1) return koText;
+    let out = koText;
+    for (const row of DICT) {
+      if (out.includes(row[0])) out = out.split(row[0]).join(row[idx]);
+    }
+    return out;
+  }
+
+  function applyLangToDOM() {
+    document.getElementById("no-lang-btn").textContent = LLAB[lang];
+    document.title = GTITLES[lang] + " — NotOpened";
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.parentElement || node.parentElement.tagName === "SCRIPT" || node.parentElement.tagName === "STYLE") continue;
+      if (node.parentElement.id === "no-lang-btn") continue;
+      const raw = node.nodeValue;
+      if (!raw || !raw.trim()) continue;
+      if (!origTextMap.has(node)) {
+        if (/[\uAC00-\uD7A3]/.test(raw)) origTextMap.set(node, raw);
+      }
+      if (origTextMap.has(node)) {
+        const koOrig = origTextMap.get(node);
+        const next = translateString(koOrig, lang);
+        if (node.nodeValue !== next) node.nodeValue = next;
+      }
+    }
+  }
+
+  // 3. Viral PNG Share Card Generator
+  function getBestSummaryText() {
+    try {
+      if (GID === "suika") return (parseInt(localStorage.getItem("notopened_3d_suika_deluxe_v1")||"0",10)||0).toLocaleString() + " PTS";
+      if (GID === "stack") { const d = JSON.parse(localStorage.getItem("notopened_3d_stack_deluxe_v1")||"{}"); return (d.best||0) + "F TOWER"; }
+      if (GID === "racing") { const d = JSON.parse(localStorage.getItem("notopened_3d_racing_deluxe_v1")||"{}"); return Object.keys(d.best||{}).length + "/5 CIRCUITS"; }
+      if (GID === "monument") { const d = JSON.parse(localStorage.getItem("notopened_3d_monument_deluxe_v1")||"{}"); const s = Object.values(d).reduce((a,b)=>a+(Number(b)||0),0); return "★ " + s + " / 36"; }
+      if (GID === "zen") return (parseFloat(localStorage.getItem("notopened_3d_zen_drive_v1")||"0")||0).toFixed(2) + " KM";
+      if (GID === "golf") { const d = JSON.parse(localStorage.getItem("notopened_3d_minigolf_v2")||"{}"); return Object.keys(d.tourBest||{}).length + "/30 HOLES"; }
+    } catch (e) {}
+    return "NOTOPENED 3D";
+  }
+
+  function downloadShareCard() {
+    const srcCanvas = document.querySelector("#canvas-wrap canvas") || document.querySelector("canvas");
+    const c = document.createElement("canvas");
+    c.width = 1200; c.height = 750;
+    const g = c.getContext("2d");
+
+    // Card background
+    const bg = g.createLinearGradient(0, 0, 1200, 750);
+    bg.addColorStop(0, "#0f172a");
+    bg.addColorStop(1, "#1e293b");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 1200, 750);
+
+    // 3D snapshot frame
+    if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
+      g.save();
+      g.beginPath();
+      const rx = 36, ry = 32, rw = 1128, rh = 540, rad = 28;
+      g.moveTo(rx + rad, ry); g.lineTo(rx + rw - rad, ry); g.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rad);
+      g.lineTo(rx + rw, ry + rh - rad); g.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rad, ry + rh);
+      g.lineTo(rx + rad, ry + rh); g.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rad);
+      g.lineTo(rx, ry + rad); g.quadraticCurveTo(rx, ry, rx + rad, ry); g.closePath();
+      g.clip();
+      const sAsp = srcCanvas.width / srcCanvas.height, dAsp = rw / rh;
+      let sx = 0, sy = 0, sw = srcCanvas.width, sh = srcCanvas.height;
+      if (sAsp > dAsp) { sw = sh * dAsp; sx = (srcCanvas.width - sw) / 2; }
+      else { sh = sw / dAsp; sy = (srcCanvas.height - sh) / 2; }
+      g.drawImage(srcCanvas, sx, sy, sw, sh, rx, ry, rw, rh);
+      g.restore();
+    }
+
+    // Bottom editorial info strip
+    g.fillStyle = GACCENT;
+    g.fillRect(36, 598, 10, 114);
+
+    g.fillStyle = "#ffffff";
+    g.font = "900 40px Inter, sans-serif";
+    g.fillText(GICON + "  " + GTITLES[lang], 66, 646);
+
+    g.fillStyle = "#94a3b8";
+    g.font = "700 22px Inter, sans-serif";
+    const dt = new Date();
+    const dateStr = dt.getFullYear() + "." + String(dt.getMonth()+1).padStart(2,"0") + "." + String(dt.getDate()).padStart(2,"0");
+    g.fillText("notopened.com  ·  3D Web Arcade  ·  " + dateStr, 66, 694);
+
+    // Right badge (Live Best/Score)
+    const stat = getBestSummaryText();
+    g.font = "900 32px Inter, sans-serif";
+    const tw = g.measureText(stat).width;
+    const bx = 1164 - tw - 56, by = 616, bw = tw + 56, bh = 74;
+    g.fillStyle = GACCENT;
+    g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 20) : g.fillRect(bx, by, bw, bh); g.fill();
+    g.fillStyle = "#ffffff";
+    g.fillText(stat, bx + 28, by + 48);
+
+    try {
+      const url = c.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.download = "notopened-3d-" + GID + "-" + dateStr.replace(/\./g, "") + ".png";
+      a.href = url;
+      document.body.appendChild(a); a.click(); a.remove();
+      const t = document.getElementById("toast");
+      if (t) {
+        const msgs = { ko: "📸 공유용 결과 카드 PNG를 저장했습니다!", en: "📸 Saved PNG Share Card!", ja: "📸 シェア用PNGカードを保存しました！", zh: "📸 已儲存分享用 PNG 卡片！" };
+        t.textContent = msgs[lang]; t.classList.add("show");
+        clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+    } catch (e) {}
+  }
+
+  // Also inject a PNG Save button into any result modal's .btn-row next to share button
+  function attachModalSnapBtn() {
+    const shareBtn = document.querySelector('[id="btn-share"]');
+    if (shareBtn && shareBtn.parentElement && !document.getElementById("no-modal-snap")) {
+      const b = document.createElement("button");
+      b.id = "no-modal-snap";
+      b.type = "button";
+      b.className = shareBtn.className || "btn-secondary";
+      b.textContent = translateString("📸 카드 저장", lang);
+      b.addEventListener("click", downloadShareCard);
+      shareBtn.parentElement.appendChild(b);
+    }
+  }
+
+  document.getElementById("no-lang-btn").addEventListener("click", () => {
+    lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
+    try { localStorage.setItem("notopened_lang", lang); } catch (e) {}
+    applyLangToDOM();
+  });
+  document.getElementById("no-snap-btn").addEventListener("click", downloadShareCard);
+
+  window.addEventListener("load", () => {
+    attachModalSnapBtn();
+    applyLangToDOM();
+  });
+  setTimeout(() => { attachModalSnapBtn(); applyLangToDOM(); }, 600);
+})();
+</script>
+
+</body>
+</html>

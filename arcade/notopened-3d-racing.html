@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NotOpened 3D 타임어택 레이싱 Deluxe — PolyTrack 스타일 고스트 서킷</title>
+<meta name="description" content="5개 하늘 서킷, 드리프트 미니 부스트, AI/최고기록 고스트 카, 실시간 미니맵과 구간 델타를 갖춘 3D 타임어택 레이싱" />
+<meta property="og:title" content="3D 타임어택 레이싱 Deluxe — NotOpened" />
+<meta property="og:description" content="5개 하늘 서킷, 드리프트 미니 부스트, AI/최고기록 고스트 카, 실시간 미니맵과 구간 델타를 갖춘 3D 타임어택 레이싱" />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://notopened.com/arcade/notopened-3d-racing.html" />
+<meta property="og:site_name" content="NotOpened" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://notopened.com/arcade/notopened-3d-racing.html" />
+<meta property="og:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="3D 타임어택 레이싱 Deluxe — NotOpened" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="3D 타임어택 레이싱 Deluxe — NotOpened" />
+<meta name="twitter:description" content="5개 하늘 서킷, 드리프트 미니 부스트, AI/최고기록 고스트 카, 실시간 미니맵과 구간 델타를 갖춘 3D 타임어택 레이싱" />
+<meta name="twitter:image" content="https://notopened.com/assets/share-default.jpg" />
+<meta name="theme-color" content="#ef4444" />
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root {
+    --glass-bg: rgba(255, 252, 248, 0.84);
+    --glass-border: rgba(255, 255, 255, 0.78);
+    --glass-shadow: 0 8px 28px rgba(32, 48, 64, 0.16);
+    --text-main: #1f2e3a;
+    --text-sub: #566b7a;
+    --accent: #ff5e5b;
+    --accent-2: #2eb895;
+    --gold: #f59e0b;
+    --sky-top: #7fc4f5;
+    --sky-mid: #cbe7fb;
+    --sky-bot: #fde6d4;
+  }
+  body.sunset {
+    --glass-bg: rgba(44, 24, 44, 0.74);
+    --glass-border: rgba(255, 198, 165, 0.34);
+    --text-main: #fff4ec;
+    --text-sub: #f0c2b0;
+    --sky-top: #37255c;
+    --sky-mid: #b35978;
+    --sky-bot: #ffb778;
+  }
+  body.night {
+    --glass-bg: rgba(16, 20, 44, 0.82);
+    --glass-border: rgba(140, 170, 255, 0.26);
+    --text-main: #eef3ff;
+    --text-sub: #9fb0d6;
+    --sky-top: #090e24;
+    --sky-mid: #161f47;
+    --sky-bot: #282452;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 54%, var(--sky-bot) 100%);
+    color: var(--text-main);
+    transition: background 0.6s ease, color 0.3s ease;
+  }
+
+  #canvas-wrap { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  /* Top HUD */
+  .hud-top {
+    position: fixed; top: 10px; left: 10px; right: 10px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    pointer-events: none; z-index: 20;
+  }
+  .hud-card {
+    pointer-events: auto; background: var(--glass-bg); border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-radius: 16px; padding: 8px 13px; display: flex; align-items: center; gap: 12px;
+  }
+  .timer-col { display: flex; flex-direction: column; }
+  .timer-val { font-size: 25px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .split-delta {
+    font-size: 11px; font-weight: 900; margin-top: 2px; min-height: 14px; font-variant-numeric: tabular-nums;
+  }
+  .split-delta.fast { color: var(--accent-2); }
+  .split-delta.slow { color: var(--accent); }
+
+  .meta-col { display: flex; flex-direction: column; gap: 3px; border-left: 1px solid rgba(130,150,170,0.25); padding-left: 11px; }
+  .meta-row { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .lap-badge { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: var(--accent); color: #fff; }
+  .meta-sub { font-size: 11px; color: var(--text-sub); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .top-btns { display: flex; gap: 6px; pointer-events: none; }
+  .icon-btn {
+    pointer-events: auto; border: 1px solid var(--glass-border); background: var(--glass-bg);
+    color: var(--text-main); box-shadow: var(--glass-shadow); backdrop-filter: blur(12px);
+    height: 36px; min-width: 36px; padding: 0 10px; border-radius: 12px;
+    font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    transition: transform 0.12s ease;
+  }
+  .icon-btn:active { transform: scale(0.95); }
+
+  /* Countdown Overlay */
+  #countdown {
+    position: fixed; top: 34%; left: 50%; transform: translate(-50%, -50%) scale(0.7);
+    font-size: 74px; font-weight: 900; letter-spacing: -0.04em; color: #fff;
+    text-shadow: 0 10px 34px rgba(15, 25, 45, 0.42);
+    opacity: 0; pointer-events: none; z-index: 35;
+    transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #countdown.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+  /* Live Minimap */
+  #minimap-box {
+    position: fixed; bottom: 72px; left: 12px;
+    width: 112px; height: 112px;
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow); backdrop-filter: blur(12px);
+    border-radius: 16px; padding: 6px; pointer-events: none; z-index: 18;
+  }
+  #minimap-canvas { width: 100%; height: 100%; display: block; }
+
+  /* Speedometer + Drift Boost Gauge */
+  .speed-card {
+    position: fixed; bottom: 72px; right: 12px;
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow); backdrop-filter: blur(12px);
+    border-radius: 16px; padding: 8px 13px; text-align: right; pointer-events: none; z-index: 18;
+    min-width: 104px;
+  }
+  #spd-val { font-size: 28px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  .boost-bar {
+    width: 100%; height: 6px; border-radius: 999px; background: rgba(120,140,160,0.22);
+    margin-top: 6px; overflow: hidden;
+  }
+  #boost-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, #35d0a2, #ffe066, #ff5e5b);
+    transition: width 0.05s linear;
+  }
+
+  /* Bottom Controls */
+  .hud-bottom {
+    position: fixed; bottom: 12px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 20;
+  }
+  .pad-group { display: flex; gap: 7px; }
+  .pad-btn {
+    pointer-events: auto; height: 46px; min-width: 50px; padding: 0 14px; border-radius: 14px;
+    border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-main);
+    box-shadow: var(--glass-shadow); backdrop-filter: blur(12px);
+    font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .pad-btn.drift { color: #f59e0b; }
+  .pad-btn.pressed, .pad-btn:active { background: var(--accent); color: #fff; border-color: transparent; transform: scale(0.95); }
+
+  #hint-bar {
+    position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%);
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px); border-radius: 999px; padding: 5px 13px;
+    font-size: 11px; font-weight: 700; color: var(--text-sub); white-space: nowrap;
+    pointer-events: none; z-index: 16; transition: opacity 0.4s ease;
+  }
+  #hint-bar.hidden { opacity: 0; }
+
+  #toast {
+    position: fixed; top: 78px; left: 50%; transform: translateX(-50%) translateY(-10px);
+    opacity: 0; pointer-events: none; background: rgba(24,34,48,0.9); color: #fff;
+    border-radius: 999px; padding: 8px 16px; font-size: 12.5px; font-weight: 700; z-index: 60;
+    transition: opacity 0.2s ease, transform 0.2s ease; white-space: nowrap;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(14, 20, 36, 0.42);
+    backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center;
+    padding: 16px; z-index: 50; opacity: 0; pointer-events: none; transition: opacity 0.24s ease;
+  }
+  .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+  .modal-card {
+    width: 100%; max-width: 400px; max-height: 86vh; overflow-y: auto;
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    box-shadow: 0 22px 58px rgba(10, 18, 38, 0.34); backdrop-filter: blur(20px);
+    border-radius: 24px; padding: 22px 18px; text-align: center;
+  }
+  .medal-pill {
+    display: inline-block; padding: 5px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 900; color: #fff; margin-bottom: 8px;
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  }
+  .medal-pill.silver { background: linear-gradient(135deg, #64748b, #94a3b8); }
+  .medal-pill.bronze { background: linear-gradient(135deg, #d97706, #f59e0b); }
+
+  .modal-title { margin: 0 0 4px; font-size: 22px; font-weight: 900; }
+  .modal-sub { margin: 0 0 14px; font-size: 12.5px; color: var(--text-sub); font-weight: 600; }
+
+  .lap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
+  .lap-box { background: rgba(120,140,160,0.13); border-radius: 12px; padding: 8px 6px; }
+  .lap-box .l { font-size: 10px; font-weight: 700; color: var(--text-sub); }
+  .lap-box .v { font-size: 14px; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  .track-list { display: grid; gap: 7px; margin-bottom: 14px; text-align: left; }
+  .track-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px; border-radius: 13px; background: rgba(120,140,160,0.13);
+    border: 2px solid transparent; cursor: pointer;
+  }
+  .track-item.cur { border-color: var(--accent-2); }
+
+  .btn-row { display: flex; gap: 8px; }
+  .btn-primary, .btn-secondary {
+    flex: 1; border: none; border-radius: 14px; padding: 12px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .btn-primary { background: linear-gradient(135deg, #ff5e5b, #ff8566); color: #fff; box-shadow: 0 6px 18px rgba(255,94,91,0.34); }
+  .btn-secondary { background: rgba(120, 140, 160, 0.16); color: var(--text-main); }
+
+  @media (max-width: 560px) {
+    .hud-card { padding: 6px 10px; gap: 8px; }
+    .timer-val { font-size: 20px; }
+    #minimap-box { width: 88px; height: 88px; bottom: 66px; }
+    .speed-card { bottom: 66px; min-width: 86px; padding: 6px 10px; }
+    #spd-val { font-size: 22px; }
+    .hide-xs { display: none; }
+    #hint-bar { display: none; }
+  }
+</style>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+
+<div id="canvas-wrap"></div>
+
+<div class="hud-top">
+  <div class="hud-card">
+    <div class="timer-col">
+      <div class="timer-val" id="timer-val">00:00.00</div>
+      <div class="split-delta" id="split-delta"></div>
+    </div>
+    <div class="meta-col">
+      <div class="meta-row">
+        <span id="track-name">선셋 오벌 루프</span>
+        <span class="lap-badge" id="lap-badge">LAP 1/3</span>
+      </div>
+      <div class="meta-sub">🥇 <span id="gold-target">00:34</span> · 최고 <span id="best-time">--:--.--</span></div>
+    </div>
+  </div>
+
+  <div class="top-btns">
+    <button class="icon-btn" id="btn-tracks">🏁<span class="hide-xs"> 서킷</span></button>
+    <button class="icon-btn" id="btn-reset" title="즉시 재시작 (R)">↺</button>
+    <button class="icon-btn" id="btn-time" title="낮/노을/야간">☀️</button>
+    <button class="icon-btn" id="btn-sound" title="사운드 켜기/끄기">🔊</button>
+  </div>
+</div>
+
+<div id="countdown">3</div>
+
+<div id="minimap-box"><canvas id="minimap-canvas" width="120" height="120"></canvas></div>
+
+<div class="speed-card">
+  <div><span id="spd-val">0</span> <span style="font-size:10.5px;font-weight:800;color:var(--text-sub);">km/h</span></div>
+  <div class="boost-bar"><div id="boost-fill"></div></div>
+</div>
+
+<div id="hint-bar">WASD / 방향키 운전 · Shift/Space 드리프트 부스트 · R 즉시 리셋</div>
+<div id="toast"></div>
+
+<div class="hud-bottom">
+  <div class="pad-group">
+    <button class="pad-btn" id="btn-l">◀</button>
+    <button class="pad-btn" id="btn-r">▶</button>
+  </div>
+  <div class="pad-group">
+    <button class="pad-btn drift" id="btn-drift">⚡ 드리프트</button>
+    <button class="pad-btn" id="btn-b">감속</button>
+    <button class="pad-btn" id="btn-g">가속 ▲</button>
+  </div>
+</div>
+
+<!-- Finish Modal -->
+<div class="modal-backdrop" id="finish-modal">
+  <div class="modal-card">
+    <div class="medal-pill" id="fin-medal">🥇 골드 메달!</div>
+    <h2 class="modal-title" id="fin-title">00:32.45</h2>
+    <p class="modal-sub" id="fin-sub"></p>
+    <div class="lap-grid" id="fin-laps"></div>
+    <div class="btn-row">
+      <button class="btn-primary" id="btn-again">↺ 고스트와 재도전</button>
+      <button class="btn-secondary" id="btn-share">📋 기록 복사</button>
+    </div>
+  </div>
+</div>
+
+<!-- Track Selector Modal -->
+<div class="modal-backdrop" id="track-modal">
+  <div class="modal-card">
+    <h2 class="modal-title" style="font-size:19px;">🏁 5대 스카이 서킷</h2>
+    <p class="modal-sub">반투명 청록색 고스트 카를 추월해 골드 메달에 도전하세요!</p>
+    <div class="track-list" id="track-list"></div>
+    <div class="btn-row"><button class="btn-secondary" id="btn-close-tracks">닫기</button></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  function getKstDay() {
+    const kst = new Date(Date.now() + 9 * 3600 * 1000);
+    return Math.max(1, Math.floor((Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate()) - Date.UTC(2026, 0, 1)) / 86400000) + 1);
+  }
+  const DAY_NUM = getKstDay();
+
+  const TRACKS = [
+    { id: 0, name: '선셋 오벌 루프', desc: '초고속 뱅크 커브와 4중 부스트 직선', rx: 56, rz: 38, waveA: 8, waveF: 2, elev: 4.0, col: 0xff6b6b, gold: 24, silver: 29, aiSec: 26.5 },
+    { id: 1, name: '파스텔 S-서킷', desc: '연속 S자 드리프트와 언덕 코너링', rx: 60, rz: 45, waveA: 15, waveF: 3, elev: 5.5, col: 0x45aaf2, gold: 28, silver: 34, aiSec: 30.5 },
+    { id: 2, name: '스카이 롤러코스터', desc: '큰 고저차와 쾌속 다운힐 점프 감각', rx: 64, rz: 42, waveA: 12, waveF: 4, elev: 9.2, col: 0xa55eea, gold: 30, silver: 36, aiSec: 32.5 },
+    { id: 3, name: '트윈 헤어핀 아레나', desc: '드리프트 미니부스트 탈출이 승부처', rx: 50, rz: 50, waveA: 18, waveF: 2, elev: 3.5, col: 0x2eb895, gold: 26, silver: 32, aiSec: 28.5 },
+    { id: 4, name: '네온 그랑프리', desc: '5연속 하이웨이브 마스터 서킷', rx: 68, rz: 48, waveA: 14, waveF: 5, elev: 7.0, col: 0xf6b93b, gold: 33, silver: 40, aiSec: 36.0 }
+  ];
+
+  const TIMES = [
+    { id: 'day', icon: '☀️', cls: '', fog: 0xcbe7fb, hemi: 0.88, dirC: 0xfff4df, dirI: 0.9, wat: 0x52c8d8, head: 0 },
+    { id: 'sunset', icon: '🌅', cls: 'sunset', fog: 0xd88885, hemi: 0.76, dirC: 0xff9e66, dirI: 0.95, wat: 0x5c8ab0, head: 0.6 },
+    { id: 'night', icon: '🌙', cls: 'night', fog: 0x111738, hemi: 0.56, dirC: 0x8eaaff, dirI: 0.5, wat: 0x133e5c, head: 1.8 }
+  ];
+
+  const STORE = 'notopened_3d_racing_deluxe_v1';
+  let save = { bestTimes: {}, bestSplits: {}, timeIdx: 0 };
+  try { const r = localStorage.getItem(STORE); if (r) save = { ...save, ...JSON.parse(r) }; } catch (e) {}
+  const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(save)); } catch (e) {} };
+
+  /* ============================================================
+     1. WEB AUDIO ENGINE HUM + RACE SFX
+  ============================================================ */
+  const Sound = (() => {
+    let ctx = null, muted = false, engOsc = null, engGain = null;
+    function ensure() {
+      if (muted) return null;
+      if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      if (ctx && !engOsc) {
+        engOsc = ctx.createOscillator();
+        const filt = ctx.createBiquadFilter();
+        engGain = ctx.createGain();
+        engOsc.type = 'sawtooth'; engOsc.frequency.value = 65;
+        filt.type = 'lowpass'; filt.frequency.value = 260;
+        engGain.gain.value = 0.0001;
+        engOsc.connect(filt); filt.connect(engGain); engGain.connect(ctx.destination);
+        engOsc.start();
+      }
+      return ctx;
+    }
+    function beep(f, d, t = 'triangle', v = 0.14, f2 = null, delay = 0) {
+      const c = ensure(); if (!c) return;
+      const now = c.currentTime + delay;
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = t; o.frequency.setValueAtTime(f, now);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + d);
+      g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(v, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+      o.connect(g); g.connect(c.destination); o.start(now); o.stop(now + d + 0.02);
+    }
+    return {
+      toggle: () => {
+        muted = !muted;
+        if (muted && engGain && ctx) engGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
+        return muted;
+      },
+      updateEngine: (spd) => {
+        if (muted || !ctx || !engOsc || !engGain) return;
+        const frac = Math.min(1, Math.abs(spd) / 68);
+        engOsc.frequency.setTargetAtTime(58 + frac * 115, ctx.currentTime, 0.08);
+        engGain.gain.setTargetAtTime(0.012 + frac * 0.024, ctx.currentTime, 0.1);
+      },
+      count: (go) => beep(go ? 880 : 440, go ? 0.28 : 0.14, 'triangle', 0.16),
+      boost: () => beep(360, 0.24, 'sawtooth', 0.11, 980),
+      cp: () => beep(680, 0.12, 'triangle', 0.12, 920),
+      lap: () => { beep(523, 0.15, 'triangle', 0.15); beep(784, 0.24, 'triangle', 0.15, null, 0.09); },
+      finish: () => [523, 659, 784, 1046].forEach((n, i) => beep(n, 0.3, 'triangle', 0.14, null, i * 0.085))
+    };
+  })();
+
+  /* ============================================================
+     2. PROCEDURAL ASPHALT & RACING CURB TEXTURE
+  ============================================================ */
+  function createRoadTexture(isNight) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = isNight ? '#22283d' : '#414b59';
+    g.fillRect(0, 0, 256, 256);
+
+    // Subtle asphalt grain
+    for (let i = 0; i < 600; i++) {
+      g.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.045)';
+      g.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+    }
+
+    // Crisp side racing stripes
+    g.fillStyle = isNight ? '#56f0d0' : '#ffffff';
+    g.fillRect(10, 0, 6, 256);
+    g.fillRect(240, 0, 6, 256);
+
+    // Dashed centerline
+    g.fillStyle = isNight ? '#ffe066' : '#fff3c4';
+    g.fillRect(125, 24, 6, 92);
+    g.fillRect(125, 152, 6, 92);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  }
+
+  function createCurbTexture(accentHex) {
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 128;
+    const g = c.getContext('2d');
+    g.fillStyle = '#' + accentHex.toString(16).padStart(6, '0');
+    g.fillRect(0, 0, 64, 64);
+    g.fillStyle = '#ffffff';
+    g.fillRect(0, 64, 64, 64);
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  }
+
+  /* ============================================================
+     3. THREE.JS SCENE, OCEAN, FLOATING ISLANDS & CLOUDS
+  ============================================================ */
+  let timeIdx = save.timeIdx || 0;
+  let trackIdx = DAY_NUM % TRACKS.length;
+
+  const wrap = document.getElementById('canvas-wrap');
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0xcbe7fb, 0.0038);
+
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.2, 480);
+  const renderer = new THREE.WebGLRenderer({ preserveDrawingBuffer: true,  antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  wrap.appendChild(renderer.domElement);
+
+  const hemi = new THREE.HemisphereLight(0xfff8ee, 0x7cb0c4, 0.88);
+  scene.add(hemi);
+  const dir = new THREE.DirectionalLight(0xfff4df, 0.9);
+  dir.position.set(50, 75, 40);
+  dir.castShadow = true;
+  scene.add(dir);
+
+  // Shimmering ocean far below the sky circuit
+  const oceanMat = new THREE.MeshStandardMaterial({ color: 0x52c8d8, roughness: 0.22, metalness: 0.14 });
+  const ocean = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), oceanMat);
+  ocean.rotation.x = -Math.PI / 2;
+  ocean.position.y = -14;
+  scene.add(ocean);
+
+  // Scenic surrounding pastel islands & clouds
+  const sceneryGroup = new THREE.Group();
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2 + 0.2;
+    const r = 105 + (i % 3) * 32;
+    const ig = new THREE.Group();
+    const h = 14 + (i % 4) * 7;
+    const rad = 14 + (i % 3) * 6;
+    const mound = new THREE.Mesh(
+      new THREE.ConeGeometry(rad, h, 7),
+      new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0x6ec9a2 : 0x7fd4af, flatShading: true, roughness: 0.9 })
+    );
+    mound.position.y = -14 + h / 2;
+    ig.add(mound);
+    ig.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
+    sceneryGroup.add(ig);
+  }
+  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, transparent: true, opacity: 0.78 });
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2;
+    const r = 82 + (i % 3) * 28;
+    const cg = new THREE.Group();
+    for (let j = 0; j < 3; j++) {
+      const p = new THREE.Mesh(new THREE.SphereGeometry(3.2 + (j === 1 ? 1.2 : 0), 10, 8), cloudMat);
+      p.position.set((j - 1) * 3.0, j === 1 ? 0.6 : 0, 0);
+      p.scale.y = 0.58;
+      cg.add(p);
+    }
+    cg.position.set(Math.cos(a) * r, 22 + (i % 4) * 6, Math.sin(a) * r);
+    sceneryGroup.add(cg);
+  }
+  scene.add(sceneryGroup);
+
+  const trackGroup = new THREE.Group();
+  const sparkGroup = new THREE.Group();
+  scene.add(trackGroup, sparkGroup);
+
+  /* ============================================================
+     4. TRACK BUILDER & MINIMAP
+  ============================================================ */
+  const SAMPLES = 140;
+  const ROAD_W = 13.4;
+  let trackPts = [];
+  let boostIndices = [];
+  const checkpointIndices = [35, 70, 105];
+
+  function evalTrackPoint(tr, t) {
+    const a = t * Math.PI * 2;
+    const radMod = 1 + (tr.waveA / 60) * Math.sin(a * tr.waveF);
+    const x = Math.cos(a) * tr.rx * radMod;
+    const z = Math.sin(a) * tr.rz * radMod;
+    const y = 4.5 + Math.sin(a * 2 + 0.5) * tr.elev;
+    return new THREE.Vector3(x, y, z);
+  }
+
+  function buildTrack(tr) {
+    while (trackGroup.children.length) trackGroup.remove(trackGroup.children[0]);
+    trackPts = [];
+    for (let i = 0; i < SAMPLES; i++) trackPts.push(evalTrackPoint(tr, i / SAMPLES));
+
+    const verts = [], uvs = [], idx = [];
+    const cVerts = [], cUvs = [], cIdx = [];
+    let vAcc = 0;
+
+    for (let i = 0; i <= SAMPLES; i++) {
+      const p = trackPts[i % SAMPLES];
+      const next = trackPts[(i + 1) % SAMPLES];
+      const fwd = new THREE.Vector3().subVectors(next, p).normalize();
+      const right = new THREE.Vector3(-fwd.z, 0, fwd.x).normalize();
+
+      const l = p.clone().addScaledVector(right, -ROAD_W / 2);
+      const r = p.clone().addScaledVector(right, ROAD_W / 2);
+      verts.push(l.x, l.y, l.z, r.x, r.y, r.z);
+      uvs.push(0, vAcc, 1, vAcc);
+
+      const cl = p.clone().addScaledVector(right, -ROAD_W / 2 - 0.85);
+      const cr = p.clone().addScaledVector(right, ROAD_W / 2 + 0.85);
+      cVerts.push(cl.x, cl.y + 0.08, cl.z, l.x, l.y + 0.08, l.z, r.x, r.y + 0.08, r.z, cr.x, cr.y + 0.08, cr.z);
+      cUvs.push(0, vAcc * 2, 1, vAcc * 2, 0, vAcc * 2, 1, vAcc * 2);
+
+      if (i < SAMPLES) {
+        idx.push(i * 2, i * 2 + 1, (i + 1) * 2, i * 2 + 1, (i + 1) * 2 + 1, (i + 1) * 2);
+        const b0 = i * 4, b1 = (i + 1) * 4;
+        cIdx.push(b0, b0 + 1, b1, b0 + 1, b1 + 1, b1, b0 + 2, b0 + 3, b1 + 2, b0 + 3, b1 + 3, b1 + 2);
+        vAcc += p.distanceTo(next) / 8;
+      }
+    }
+
+    const rGeo = new THREE.BufferGeometry();
+    rGeo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+    rGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    rGeo.setIndex(idx);
+    rGeo.computeVertexNormals();
+    const rMesh = new THREE.Mesh(rGeo, new THREE.MeshStandardMaterial({
+      map: createRoadTexture(TIMES[timeIdx].id === 'night'), roughness: 0.78, side: THREE.DoubleSide
+    }));
+    rMesh.receiveShadow = true;
+    trackGroup.add(rMesh);
+
+    const cGeo = new THREE.BufferGeometry();
+    cGeo.setAttribute('position', new THREE.Float32BufferAttribute(cVerts, 3));
+    cGeo.setAttribute('uv', new THREE.Float32BufferAttribute(cUvs, 2));
+    cGeo.setIndex(cIdx);
+    cGeo.computeVertexNormals();
+    trackGroup.add(new THREE.Mesh(cGeo, new THREE.MeshStandardMaterial({
+      map: createCurbTexture(tr.col), roughness: 0.55, side: THREE.DoubleSide
+    })));
+
+    // Procedural Start/Finish Banner & Boost Chevron Textures
+    const makeBannerTex = (accentHex) => {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 96;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#182130'; ctx.fillRect(0, 0, 512, 96);
+      const sq = 16;
+      for (let x = 0; x < 512; x += sq) {
+        for (let y = 0; y < 32; y += sq) {
+          ctx.fillStyle = ((x / sq + y / sq) % 2 === 0) ? '#ffffff' : '#182130';
+          ctx.fillRect(x, y, sq, sq);
+          ctx.fillRect(x, 96 - sq - y, sq, sq);
+        }
+      }
+      ctx.fillStyle = '#' + accentHex.toString(16).padStart(6, '0');
+      ctx.fillRect(0, 28, 512, 40);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 26px Inter, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('START  •  FINISH', 256, 49);
+      const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+    };
+    const makeBoostTex = () => {
+      const c = document.createElement('canvas'); c.width = 128; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 128, 256);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      [56, 128, 200].forEach(y => {
+        ctx.beginPath(); ctx.moveTo(22, y + 26); ctx.lineTo(64, y - 16); ctx.lineTo(106, y + 26); ctx.stroke();
+      });
+      const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+    };
+    const bannerTex = makeBannerTex(tr.col);
+    const boostTex = makeBoostTex();
+
+    // Start/Finish Gantry + Checkpoints
+    const makeArch = (ptIdx, col, isStart) => {
+      const p = trackPts[ptIdx];
+      const next = trackPts[(ptIdx + 1) % SAMPLES];
+      const yaw = Math.atan2(next.x - p.x, next.z - p.z);
+      const g = new THREE.Group();
+      const pillarH = isStart ? 7.2 : 5.8;
+      const mat = new THREE.MeshStandardMaterial({ color: isStart ? 0xf8fafc : col, roughness: 0.32, emissive: col, emissiveIntensity: TIMES[timeIdx].id === 'night' ? 0.55 : 0.12 });
+      const pL = new THREE.Mesh(new THREE.BoxGeometry(0.65, pillarH, 0.65), mat); pL.position.set(-ROAD_W / 2 - 0.55, pillarH / 2, 0); g.add(pL);
+      const pR = new THREE.Mesh(new THREE.BoxGeometry(0.65, pillarH, 0.65), mat); pR.position.set(ROAD_W / 2 + 0.55, pillarH / 2, 0); g.add(pR);
+      if (isStart) {
+        const bMat = new THREE.MeshStandardMaterial({ map: bannerTex, roughness: 0.35, emissive: 0x222222, emissiveIntensity: TIMES[timeIdx].id === 'night' ? 0.6 : 0.15 });
+        const top = new THREE.Mesh(new THREE.BoxGeometry(ROAD_W + 1.8, 1.35, 0.55), [mat, mat, mat, mat, bMat, bMat]);
+        top.position.set(0, pillarH - 0.3, 0); g.add(top);
+        // 3 racing start light pods hanging beneath banner
+        [-2.2, 0, 2.2].forEach((lx, idx) => {
+          const pod = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.45, 0.45), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 }));
+          pod.position.set(lx, pillarH - 1.2, 0); g.add(pod);
+          const bulbCol = idx === 2 ? 0x22c55e : (idx === 1 ? 0xf59e0b : 0xef4444);
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), new THREE.MeshStandardMaterial({ color: bulbCol, emissive: bulbCol, emissiveIntensity: 0.9 }));
+          bulb.position.set(lx, pillarH - 1.2, -0.24); g.add(bulb);
+        });
+        // Checkered road finish strip
+        const strip = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_W - 0.4, 1.8), new THREE.MeshStandardMaterial({ map: bannerTex, roughness: 0.6 }));
+        strip.rotation.x = -Math.PI / 2; strip.position.set(0, 0.06, 0); g.add(strip);
+      } else {
+        const top = new THREE.Mesh(new THREE.BoxGeometry(ROAD_W + 1.6, 0.55, 0.55), mat);
+        top.position.set(0, pillarH - 0.15, 0); g.add(top);
+      }
+      g.position.copy(p); g.rotation.y = yaw;
+      trackGroup.add(g);
+    };
+    makeArch(2, 0xffffff, true);
+    checkpointIndices.forEach(ci => makeArch(ci, tr.col, false));
+
+    // Boost Pads (glowing cyan chevrons)
+    boostIndices = [18, 52, 86, 120];
+    boostIndices.forEach(bi => {
+      const p = trackPts[bi], next = trackPts[(bi + 1) % SAMPLES];
+      const pad = new THREE.Mesh(
+        new THREE.BoxGeometry(4.6, 0.12, 6.4),
+        new THREE.MeshStandardMaterial({ map: boostTex, emissive: 0x0ea5e9, emissiveIntensity: 0.55, roughness: 0.3 })
+      );
+      pad.position.set(p.x, p.y + 0.07, p.z);
+      pad.rotation.y = Math.atan2(next.x - p.x, next.z - p.z);
+      trackGroup.add(pad);
+    });
+
+    // Support pillars + roadside pastel trees/flags
+    for (let i = 0; i < SAMPLES; i += 7) {
+      const p = trackPts[i];
+      const pil = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.6, 0.95, 24, 8),
+        new THREE.MeshStandardMaterial({ color: TIMES[timeIdx].id === 'night' ? 0x262d4c : 0xe0cbb6, roughness: 0.88 })
+      );
+      pil.position.set(p.x, p.y - 12.1, p.z);
+      trackGroup.add(pil);
+    }
+  }
+
+  /* ============================================================
+     5. DETAILED LOW-POLY FORMULA RACER + GHOST CAR
+  ============================================================ */
+  let playerWheels = [], flameMesh = null, headSpot = null;
+
+  function makeRacer(colorHex, isGhost = false) {
+    const g = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({
+      color: colorHex, roughness: 0.28, metalness: 0.18,
+      transparent: isGhost, opacity: isGhost ? 0.36 : 1.0,
+      emissive: isGhost ? colorHex : 0x000000, emissiveIntensity: isGhost ? 0.45 : 0
+    });
+    const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e2736, roughness: 0.5, transparent: isGhost, opacity: isGhost ? 0.28 : 1 });
+
+    // Sculpted F1 chassis
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.46, 3.85), mat);
+    body.position.y = 0.48; body.castShadow = !isGhost; g.add(body);
+    const nose = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.32, 1.3), mat);
+    nose.position.set(0, 0.38, 2.25); g.add(nose);
+    const fWing = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.1, 0.45), mat);
+    fWing.position.set(0, 0.24, 2.7); g.add(fWing);
+    const rWing = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.12, 0.58), mat);
+    rWing.position.set(0, 1.04, -1.78); g.add(rWing);
+    const cock = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.44, 1.35), darkMat);
+    cock.position.set(0, 0.84, -0.1); g.add(cock);
+
+    // 4 Wheels
+    const wheels = [];
+    [[-1.0, 0.34, 1.35], [1.0, 0.34, 1.35], [-1.04, 0.36, -1.3], [1.04, 0.36, -1.3]].forEach(([wx, wy, wz]) => {
+      const wg = new THREE.Group();
+      const t = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.34, 14), darkMat);
+      t.rotation.z = Math.PI / 2; wg.add(t);
+      wg.position.set(wx, wy, wz);
+      g.add(wg);
+      wheels.push(wg);
+    });
+
+    if (!isGhost) {
+      playerWheels = wheels;
+      flameMesh = new THREE.Mesh(
+        new THREE.ConeGeometry(0.28, 1.2, 8),
+        new THREE.MeshBasicMaterial({ color: 0xffe066, transparent: true, opacity: 0.85 })
+      );
+      flameMesh.rotation.x = -Math.PI / 2;
+      flameMesh.position.set(0, 0.44, -2.5);
+      flameMesh.visible = false;
+      g.add(flameMesh);
+
+      headSpot = new THREE.SpotLight(0xfff1c4, TIMES[timeIdx].head, 50, Math.PI / 4.5, 0.5, 1.2);
+      headSpot.position.set(0, 0.9, 1.8);
+      const tgt = new THREE.Object3D(); tgt.position.set(0, 0.1, 22);
+      g.add(headSpot, tgt); headSpot.target = tgt;
+    }
+    return g;
+  }
+
+  const carMesh = makeRacer(0xff5e5b, false);
+  const ghostMesh = makeRacer(0x4be3b8, true);
+  scene.add(carMesh, ghostMesh);
+
+  /* ============================================================
+     6. RACE STATE, AI/PLAYER GHOST, DRIFT & PARTICLES
+  ============================================================ */
+  const camPos = new THREE.Vector3();
+  const camLook = new THREE.Vector3();
+  let car = { x: 0, y: 0, z: 0, yaw: 0, speed: 0, steer: 0, driftCharge: 0, boostTime: 0 };
+  let lap = 1, nextCp = 0, raceTime = 0, lapStart = 0, lapTimes = [];
+  let phase = 'countdown'; // 'countdown' | 'racing' | 'finished'
+  let countdownVal = 3.0;
+  let lastCountInt = 4;
+  let currentRunGhost = [], bestGhosts = {}, ghostTimer = 0;
+  let sparks = [];
+
+  function fmtTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    const ms = Math.floor((sec % 1) * 100);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(ms).padStart(2, '0')}`;
+  }
+
+  function spawnSpark(pos, col) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.14), new THREE.MeshBasicMaterial({ color: col }));
+    m.position.copy(pos);
+    sparkGroup.add(m);
+    sparks.push({ mesh: m, vx: (Math.random() - 0.5) * 4, vy: 1.5 + Math.random() * 2.5, vz: (Math.random() - 0.5) * 4, life: 0.32 });
+  }
+
+  function startTrack(idx) {
+    trackIdx = idx;
+    const tr = TRACKS[trackIdx];
+    buildTrack(tr);
+
+    const p0 = trackPts[0], p1 = trackPts[1];
+    car = { x: p0.x, y: p0.y, z: p0.z, yaw: Math.atan2(p1.x - p0.x, p1.z - p0.z), speed: 0, steer: 0, driftCharge: 0, boostTime: 0 };
+    const fx = Math.sin(car.yaw), fz = Math.cos(car.yaw);
+    camPos.set(car.x - fx * 9.5, car.y + 4.4, car.z - fz * 9.5);
+    camLook.set(car.x + fx * 15, car.y + 1.2, car.z + fz * 15);
+    camera.position.copy(camPos);
+    camera.lookAt(camLook);
+
+    carMesh.position.set(car.x, car.y, car.z);
+    carMesh.rotation.set(0, car.yaw, 0);
+
+    lap = 1; nextCp = 0; raceTime = 0; lapStart = 0; lapTimes = [];
+    phase = 'countdown'; countdownVal = 2.6; lastCountInt = 4;
+    currentRunGhost = []; ghostTimer = 0;
+
+    document.getElementById('track-name').textContent = tr.name;
+    document.getElementById('lap-badge').textContent = 'LAP 1/3';
+    document.getElementById('gold-target').textContent = fmtTime(tr.gold).slice(0, 5);
+    document.getElementById('best-time').textContent = save.bestTimes[tr.id] ? fmtTime(save.bestTimes[tr.id]) : '--:--.--';
+    document.getElementById('split-delta').textContent = '';
+    document.getElementById('timer-val').textContent = '00:00.00';
+    document.getElementById('finish-modal').classList.remove('open');
+  }
+
+  function showCountdown(txt) {
+    const el = document.getElementById('countdown');
+    el.textContent = txt;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 650);
+  }
+
+  function showSplit(deltaSec) {
+    const el = document.getElementById('split-delta');
+    const sign = deltaSec <= 0 ? '-' : '+';
+    el.textContent = `${sign}${Math.abs(deltaSec).toFixed(2)}s`;
+    el.className = 'split-delta ' + (deltaSec <= 0 ? 'fast' : 'slow');
+  }
+
+  /* ============================================================
+     7. MINIMAP RENDERER
+  ============================================================ */
+  const mmCanvas = document.getElementById('minimap-canvas');
+  const mmCtx = mmCanvas.getContext('2d');
+  let ghostWorldPos = new THREE.Vector3();
+
+  function drawMinimap() {
+    mmCtx.clearRect(0, 0, 120, 120);
+    if (!trackPts.length) return;
+    const scale = 0.64;
+    const cx = 60, cy = 60;
+
+    mmCtx.beginPath();
+    trackPts.forEach((p, i) => {
+      const mx = cx + p.x * scale, my = cy + p.z * scale;
+      if (i === 0) mmCtx.moveTo(mx, my); else mmCtx.lineTo(mx, my);
+    });
+    mmCtx.closePath();
+    mmCtx.strokeStyle = 'rgba(130, 150, 175, 0.55)';
+    mmCtx.lineWidth = 4.5;
+    mmCtx.stroke();
+
+    // Ghost dot
+    mmCtx.fillStyle = '#4be3b8';
+    mmCtx.beginPath();
+    mmCtx.arc(cx + ghostWorldPos.x * scale, cy + ghostWorldPos.z * scale, 4, 0, Math.PI * 2);
+    mmCtx.fill();
+
+    // Player dot
+    mmCtx.fillStyle = '#ff5e5b';
+    mmCtx.beginPath();
+    mmCtx.arc(cx + car.x * scale, cy + car.z * scale, 5, 0, Math.PI * 2);
+    mmCtx.fill();
+  }
+
+  /* ============================================================
+     8. INPUTS & UI EVENTS
+  ============================================================ */
+  const keys = { l: false, r: false, g: false, b: false, drift: false };
+  window.addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase();
+    if (k === 'a' || k === 'arrowleft') keys.l = true;
+    else if (k === 'd' || k === 'arrowright') keys.r = true;
+    else if (k === 'w' || k === 'arrowup') keys.g = true;
+    else if (k === 's' || k === 'arrowdown') keys.b = true;
+    else if (k === 'shift' || e.code === 'Space') { e.preventDefault(); keys.drift = true; }
+    else if (k === 'r') startTrack(trackIdx);
+  });
+  window.addEventListener('keyup', (e) => {
+    const k = e.key.toLowerCase();
+    if (k === 'a' || k === 'arrowleft') keys.l = false;
+    else if (k === 'd' || k === 'arrowright') keys.r = false;
+    else if (k === 'w' || k === 'arrowup') keys.g = false;
+    else if (k === 's' || k === 'arrowdown') keys.b = false;
+    else if (k === 'shift' || e.code === 'Space') keys.drift = false;
+  });
+
+  function bindHold(id, prop) {
+    const el = document.getElementById(id);
+    const dn = (e) => { e.preventDefault(); keys[prop] = true; el.classList.add('pressed'); };
+    const up = () => { keys[prop] = false; el.classList.remove('pressed'); };
+    el.addEventListener('pointerdown', dn); el.addEventListener('pointerup', up);
+    el.addEventListener('pointerleave', up); el.addEventListener('pointercancel', up);
+  }
+  bindHold('btn-l', 'l'); bindHold('btn-r', 'r'); bindHold('btn-g', 'g'); bindHold('btn-b', 'b'); bindHold('btn-drift', 'drift');
+
+  let toastT = null;
+  function showToast(m) {
+    const el = document.getElementById('toast'); el.textContent = m; el.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  function applyTime() {
+    const t = TIMES[timeIdx];
+    document.body.className = t.cls;
+    document.getElementById('btn-time').textContent = t.icon;
+    scene.fog.color.setHex(t.fog);
+    hemi.intensity = t.hemi;
+    dir.color.setHex(t.dirC);
+    dir.intensity = t.dirI;
+    oceanMat.color.setHex(t.wat);
+    if (headSpot) headSpot.intensity = t.head;
+    save.timeIdx = timeIdx; persist();
+    buildTrack(TRACKS[trackIdx]);
+  }
+
+  document.getElementById('btn-time').onclick = () => { timeIdx = (timeIdx + 1) % TIMES.length; applyTime(); };
+  document.getElementById('btn-sound').onclick = () => { document.getElementById('btn-sound').textContent = Sound.toggle() ? '🔇' : '🔊'; };
+  document.getElementById('btn-reset').onclick = () => startTrack(trackIdx);
+  document.getElementById('btn-again').onclick = () => startTrack(trackIdx);
+  document.getElementById('btn-share').onclick = () => {
+    const tr = TRACKS[trackIdx];
+    const m = raceTime <= tr.gold ? '🥇' : (raceTime <= tr.silver ? '🥈' : '🥉');
+    const txt = `🏎️ NotOpened 3D 타임어택 — ${tr.name}\n⏱️ 3랩 기록: ${fmtTime(raceTime)} ${m}\nnotopened.com`;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast('📋 기록이 복사되었습니다!'));
+  };
+  document.getElementById('btn-tracks').onclick = () => {
+    const list = document.getElementById('track-list'); list.innerHTML = '';
+    TRACKS.forEach((tr) => {
+      const el = document.createElement('div');
+      el.className = 'track-item' + (tr.id === trackIdx ? ' cur' : '');
+      const bt = save.bestTimes[tr.id];
+      const badge = bt ? (bt <= tr.gold ? '🥇' : (bt <= tr.silver ? '🥈' : '🥉')) : '';
+      el.innerHTML = `<div><div style="font-size:13px;font-weight:800;">${tr.id + 1}. ${tr.name} ${badge}</div><div style="font-size:11px;color:var(--text-sub);">${tr.desc}</div></div><div style="font-size:12px;font-weight:800;color:var(--accent-2);">${bt ? fmtTime(bt) : `🥇${tr.gold}s`}</div>`;
+      el.onclick = () => { document.getElementById('track-modal').classList.remove('open'); startTrack(tr.id); };
+      list.appendChild(el);
+    });
+    document.getElementById('track-modal').classList.add('open');
+  };
+  document.getElementById('btn-close-tracks').onclick = () => document.getElementById('track-modal').classList.remove('open');
+  setTimeout(() => document.getElementById('hint-bar').classList.add('hidden'), 6500);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  /* ============================================================
+     9. MAIN LOOP
+  ============================================================ */
+  let last = performance.now();
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+
+    if (phase === 'countdown') {
+      countdownVal -= dt;
+      const curInt = Math.ceil(countdownVal);
+      if (curInt !== lastCountInt && curInt >= 1) {
+        lastCountInt = curInt;
+        showCountdown(String(curInt));
+        Sound.count(false);
+      }
+      if (countdownVal <= 0) {
+        phase = 'racing';
+        showCountdown('GO!');
+        Sound.count(true);
+      }
+    } else if (phase === 'racing') {
+      raceTime += dt;
+
+      const steerIn = (keys.l ? 1 : 0) - (keys.r ? 1 : 0);
+      car.steer += (steerIn - car.steer) * Math.min(1, dt * 11);
+
+      // Drift charging & Mini-Turbo release
+      const isDrifting = keys.drift && Math.abs(steerIn) > 0.2 && car.speed > 18;
+      if (isDrifting) {
+        car.driftCharge = Math.min(1, car.driftCharge + dt * 0.9);
+        if (Math.random() < 0.45) {
+          const spCol = car.driftCharge > 0.7 ? 0xff9f1c : 0x4be3b8;
+          spawnSpark(new THREE.Vector3(car.x, car.y + 0.15, car.z), spCol);
+        }
+      } else {
+        if (car.driftCharge > 0.55) {
+          car.boostTime = 0.85;
+          Sound.boost();
+          showToast('⚡ 드리프트 미니 터보!');
+        }
+        car.driftCharge = Math.max(0, car.driftCharge - dt * 2.5);
+      }
+
+      if (car.boostTime > 0) {
+        car.boostTime -= dt;
+        car.speed = Math.min(72, car.speed + 48 * dt);
+      } else if (keys.g) {
+        car.speed = Math.min(58, car.speed + 34 * dt);
+      } else if (keys.b) {
+        car.speed = Math.max(-10, car.speed - 44 * dt);
+      } else {
+        car.speed *= Math.exp(-0.75 * dt);
+      }
+
+      const driftMult = isDrifting ? 1.48 : 1.0;
+      const turnRate = 2.15 * driftMult * Math.min(1, Math.abs(car.speed) / 12 + 0.15) * (car.speed >= 0 ? 1 : -1);
+      car.yaw += car.steer * turnRate * dt;
+      car.x += Math.sin(car.yaw) * car.speed * dt;
+      car.z += Math.cos(car.yaw) * car.speed * dt;
+
+      // Nearest track point
+      let bestI = 0, bestD2 = 1e9;
+      for (let i = 0; i < SAMPLES; i++) {
+        const dx = car.x - trackPts[i].x, dz = car.z - trackPts[i].z;
+        const d2 = dx * dx + dz * dz;
+        if (d2 < bestD2) { bestD2 = d2; bestI = i; }
+      }
+      const tp = trackPts[bestI];
+      const tpNext = trackPts[(bestI + 1) % SAMPLES];
+      car.y += (tp.y - car.y) * Math.min(1, dt * 15);
+
+      const distC = Math.sqrt(bestD2);
+      if (distC > ROAD_W / 2 - 0.65) {
+        const pull = (distC - (ROAD_W / 2 - 0.65)) / Math.max(0.01, distC);
+        car.x -= (car.x - tp.x) * pull * 0.88;
+        car.z -= (car.z - tp.z) * pull * 0.88;
+        car.speed *= Math.exp(-2.2 * dt);
+      }
+
+      // Boost pad hit
+      if (boostIndices.includes(bestI) && distC < 3.8 && car.boostTime < 0.35) {
+        car.boostTime = 0.65;
+        Sound.boost();
+      }
+
+      // Checkpoints & Laps
+      const tr = TRACKS[trackIdx];
+      const targetCp = checkpointIndices[nextCp];
+      if (targetCp !== undefined && Math.abs(bestI - targetCp) <= 4) {
+        const cpKey = `${tr.id}_${lap}_${nextCp}`;
+        if (save.bestSplits[cpKey]) showSplit(raceTime - save.bestSplits[cpKey]);
+        if (!save.bestSplits[cpKey] || raceTime < save.bestSplits[cpKey]) save.bestSplits[cpKey] = raceTime;
+        nextCp++;
+        Sound.cp();
+      } else if (nextCp >= checkpointIndices.length && (bestI <= 4 || bestI >= SAMPLES - 4)) {
+        nextCp = 0;
+        lapTimes.push(raceTime - lapStart);
+        lapStart = raceTime;
+        if (lap < 3) {
+          lap++;
+          document.getElementById('lap-badge').textContent = `LAP ${lap}/3`;
+          Sound.lap();
+          showToast(`🏁 LAP ${lap} / 3!`);
+        } else {
+          phase = 'finished';
+          Sound.finish();
+          const prev = save.bestTimes[tr.id];
+          const isNew = !prev || raceTime < prev;
+          if (isNew) { save.bestTimes[tr.id] = raceTime; bestGhosts[tr.id] = [...currentRunGhost]; }
+          persist();
+
+          const mp = document.getElementById('fin-medal');
+          if (raceTime <= tr.gold) { mp.className = 'medal-pill'; mp.textContent = '🥇 골드 메달!'; }
+          else if (raceTime <= tr.silver) { mp.className = 'medal-pill silver'; mp.textContent = '🥈 실버 메달!'; }
+          else { mp.className = 'medal-pill bronze'; mp.textContent = '🥉 완주 달성!'; }
+
+          document.getElementById('fin-title').textContent = fmtTime(raceTime);
+          document.getElementById('fin-sub').textContent = `${tr.name} · 최고 ${fmtTime(save.bestTimes[tr.id])}`;
+          const lg = document.getElementById('fin-laps'); lg.innerHTML = '';
+          lapTimes.forEach((lt, i) => {
+            const d = document.createElement('div'); d.className = 'lap-box';
+            d.innerHTML = `<div class="l">LAP ${i + 1}</div><div class="v">${fmtTime(lt)}</div>`;
+            lg.appendChild(d);
+          });
+          document.getElementById('finish-modal').classList.add('open');
+        }
+      }
+
+      // Record & Replay Ghost (or built-in AI Target Ghost if no PB yet!)
+      ghostTimer += dt;
+      if (ghostTimer >= 0.08) {
+        ghostTimer = 0;
+        currentRunGhost.push({ t: raceTime, x: car.x, y: car.y, z: car.z, yaw: car.yaw });
+      }
+      const gData = bestGhosts[tr.id];
+      if (gData && gData.length > 1) {
+        let gi = 0;
+        while (gi < gData.length - 1 && gData[gi + 1].t < raceTime) gi++;
+        const g0 = gData[gi], g1 = gData[Math.min(gData.length - 1, gi + 1)];
+        const a = g1.t > g0.t ? Math.max(0, Math.min(1, (raceTime - g0.t) / (g1.t - g0.t))) : 0;
+        ghostWorldPos.set(g0.x + (g1.x - g0.x) * a, g0.y + (g1.y - g0.y) * a, g0.z + (g1.z - g0.z) * a);
+        ghostMesh.position.copy(ghostWorldPos);
+        ghostMesh.rotation.y = g0.yaw;
+      } else {
+        // Built-in smooth AI target ghost on track centerline!
+        const frac = (raceTime / (tr.aiSec / 3)) % 1;
+        const pAI = evalTrackPoint(tr, frac);
+        const pAI2 = evalTrackPoint(tr, (frac + 0.008) % 1);
+        ghostWorldPos.copy(pAI);
+        ghostMesh.position.copy(pAI);
+        ghostMesh.rotation.y = Math.atan2(pAI2.x - pAI.x, pAI2.z - pAI.z);
+      }
+
+      const pitch = Math.atan2(tpNext.y - tp.y, Math.hypot(tpNext.x - tp.x, tpNext.z - tp.z));
+      carMesh.position.set(car.x, car.y, car.z);
+      carMesh.rotation.set(-pitch, car.yaw, -car.steer * (isDrifting ? 0.16 : 0.08));
+      playerWheels.forEach((w, idx) => { w.rotation.x += car.speed * dt * 2.5; if (idx < 2) w.rotation.y = car.steer * 0.35; });
+      if (flameMesh) flameMesh.visible = car.boostTime > 0;
+
+      document.getElementById('timer-val').textContent = fmtTime(raceTime);
+      document.getElementById('spd-val').textContent = Math.round(Math.abs(car.speed) * 3.8);
+      document.getElementById('boost-fill').style.width = `${Math.round(Math.max(car.driftCharge, car.boostTime > 0 ? 1 : 0) * 100)}%`;
+      Sound.updateEngine(car.speed);
+    }
+
+    // Sparks
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i]; s.life -= dt;
+      if (s.life <= 0) { sparkGroup.remove(s.mesh); sparks.splice(i, 1); continue; }
+      s.vy -= 12 * dt;
+      s.mesh.position.x += s.vx * dt; s.mesh.position.y += s.vy * dt; s.mesh.position.z += s.vz * dt;
+      s.mesh.scale.setScalar(s.life / 0.32);
+    }
+
+    // Dynamic Chase Camera + Speed FOV
+    const fwdX = Math.sin(car.yaw), fwdZ = Math.cos(car.yaw);
+    const desCam = new THREE.Vector3(car.x - fwdX * 9.5, car.y + 4.3, car.z - fwdZ * 9.5);
+    const desLook = new THREE.Vector3(car.x + fwdX * 15, car.y + 1.2, car.z + fwdZ * 15);
+    camPos.lerp(desCam, Math.min(1, dt * 8));
+    camLook.lerp(desLook, Math.min(1, dt * 10));
+    camera.position.copy(camPos);
+    camera.lookAt(camLook);
+
+    const tgtFov = 58 + Math.min(16, Math.abs(car.speed) * 0.25 + (car.boostTime > 0 ? 8 : 0));
+    camera.fov += (tgtFov - camera.fov) * Math.min(1, dt * 6);
+    camera.updateProjectionMatrix();
+
+    drawMinimap();
+    renderer.render(scene, camera);
+  }
+
+  applyTime();
+  startTrack(trackIdx);
+  requestAnimationFrame(loop);
+})();
+</script>
+
+
+<!-- NotOpened Global Kit (4-Lang + PNG Share Card + Daily Streak) -->
+<div id="no-kit-bar" style="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:6px;">
+  <a href="./index.html" id="no-home-btn" title="NotOpened 3D Arcade" style="height:34px;padding:0 11px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 12px/34px Inter,sans-serif;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.16);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;">← 아케이드</a>
+  <button id="no-lang-btn" type="button" title="Language / 언어" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">🌐 KO</button>
+  <button id="no-snap-btn" type="button" title="Save Share Card PNG" style="height:34px;padding:0 10px;border-radius:11px;background:rgba(15,23,42,0.8);color:#fff;font:800 11px/34px Inter,sans-serif;border:1px solid rgba(255,255,255,0.16);cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(0,0,0,0.22);">📸 카드</button>
+</div>
+<script>
+(() => {
+  const GID = "racing";
+  const GICON = "🏎️";
+  const GACCENT = "#ef4444";
+  const GTITLES = {'ko': '3D 타임어택 레이싱', 'en': '3D Time Attack Racing', 'ja': '3D タイムアタックレース', 'zh': '3D 計時賽車'};
+  const LANGS = ["ko", "en", "ja", "zh"];
+  const LLAB = { ko: "🌐 KO", en: "🌐 EN", ja: "🌐 JA", zh: "🌐 繁體" };
+
+  // 1. Daily Streak & Play Tracker
+  (function trackDaily() {
+    try {
+      const d = new Date();
+      const today = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+      const y = new Date(d.getTime() - 86400000);
+      const yest = y.getFullYear() + "-" + String(y.getMonth()+1).padStart(2,"0") + "-" + String(y.getDate()).padStart(2,"0");
+      const st = JSON.parse(localStorage.getItem("notopened_daily_v1") || "{}") || {};
+      if (st.date !== today) {
+        st.streak = (st.date === yest) ? (st.streak || 0) + 1 : 1;
+        st.bestStreak = Math.max(st.bestStreak || 0, st.streak);
+        st.date = today;
+        st.played = [];
+      }
+      if (!Array.isArray(st.played)) st.played = [];
+      if (!st.played.includes(GID)) st.played.push(GID);
+      localStorage.setItem("notopened_daily_v1", JSON.stringify(st));
+    } catch (e) {}
+  })();
+
+  // 2. 4-Language Live Dictionary Translator
+  function detectLang() {
+    try {
+      const saved = localStorage.getItem("notopened_lang");
+      if (LANGS.includes(saved)) return saved;
+    } catch (e) {}
+    const nav = (navigator.language || "ko").toLowerCase();
+    if (nav.startsWith("ko")) return "ko";
+    if (nav.startsWith("ja")) return "ja";
+    if (nav.startsWith("zh")) return "zh";
+    return "en";
+  }
+  let lang = detectLang();
+
+  const DICT = [
+    ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
+    ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
+    ["📸 카드 저장", "📸 Save Card", "📸 カード保存", "📸 儲存卡片"],
+    ["과일 떨어뜨리기 (Space)", "Drop Fruit (Space)", "フルーツを落とす (Space)", "投下水果 (Space)"],
+    ["⚙️ 다리 회전 (R)", "⚙️ Rotate Bridge (R)", "⚙️ 橋を回転 (R)", "⚙️ 旋轉橋樑 (R)"],
+    ["📋 스테이지", "📋 Stages", "📋 ステージ", "📋 關卡"],
+    ["🏁 서킷", "🏁 Circuits", "🏁 サーキット", "🏁 賽道"],
+    ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
+    ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
+    ["감속", "Brake", "ブレーキ", "減速"],
+    ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
+    ["↺ 다시 도전", "↺ Play Again", "↺ もう一度", "↺ 再次挑戰"],
+    ["↺ 고스트와 재도전", "↺ Race Ghost Again", "↺ ゴーストと再戦", "↺ 再戰幽靈車"],
+    ["📋 결과 복사", "📋 Copy Result", "📋 結果をコピー", "📋 複製成績"],
+    ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
+    ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
+    ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
+    ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
+    ["닫기", "Close", "閉じる", "關閉"],
+    ["진화", "EVO", "進化", "進化"],
+    ["흔들기", "Shake", "シェイク", "搖晃"],
+    ["최고", "Best", "ベスト", "最高"],
+    ["행동", "Moves", "手数", "步數"],
+    ["넘침 주의!", "Overflow Warning!", "あふれ注意！", "注意溢出！"],
+    ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
+    ["해안", "Coast", "海岸", "海岸"],
+    ["설산", "Snow", "雪山", "雪山"],
+    ["네온", "Neon", "ネオン", "霓虹"],
+    ["노을", "Sunset", "夕暮れ", "日落"],
+    ["쿠페", "Coupe", "クーペ", "跑車"],
+    ["캠퍼밴", "Van", "バン", "露營車"],
+    ["체이스", "Chase", "チェイス", "追尾"],
+    ["로파이", "Lo-Fi", "ローファイ", "Lo-Fi"],
+    ["빗소리", "Rain", "雨音", "雨聲"],
+    ["시티팝", "CityPop", "シティポップ", "城市流行"],
+    ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
+    ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
+    ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
+    ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
+    ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"]
+  ];
+
+  const origTextMap = new WeakMap();
+  function translateString(koText, targetLang) {
+    if (targetLang === "ko") return koText;
+    const idx = LANGS.indexOf(targetLang);
+    if (idx < 1) return koText;
+    let out = koText;
+    for (const row of DICT) {
+      if (out.includes(row[0])) out = out.split(row[0]).join(row[idx]);
+    }
+    return out;
+  }
+
+  function applyLangToDOM() {
+    document.getElementById("no-lang-btn").textContent = LLAB[lang];
+    document.title = GTITLES[lang] + " — NotOpened";
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.parentElement || node.parentElement.tagName === "SCRIPT" || node.parentElement.tagName === "STYLE") continue;
+      if (node.parentElement.id === "no-lang-btn") continue;
+      const raw = node.nodeValue;
+      if (!raw || !raw.trim()) continue;
+      if (!origTextMap.has(node)) {
+        if (/[\uAC00-\uD7A3]/.test(raw)) origTextMap.set(node, raw);
+      }
+      if (origTextMap.has(node)) {
+        const koOrig = origTextMap.get(node);
+        const next = translateString(koOrig, lang);
+        if (node.nodeValue !== next) node.nodeValue = next;
+      }
+    }
+  }
+
+  // 3. Viral PNG Share Card Generator
+  function getBestSummaryText() {
+    try {
+      if (GID === "suika") return (parseInt(localStorage.getItem("notopened_3d_suika_deluxe_v1")||"0",10)||0).toLocaleString() + " PTS";
+      if (GID === "stack") { const d = JSON.parse(localStorage.getItem("notopened_3d_stack_deluxe_v1")||"{}"); return (d.best||0) + "F TOWER"; }
+      if (GID === "racing") { const d = JSON.parse(localStorage.getItem("notopened_3d_racing_deluxe_v1")||"{}"); return Object.keys(d.best||{}).length + "/5 CIRCUITS"; }
+      if (GID === "monument") { const d = JSON.parse(localStorage.getItem("notopened_3d_monument_deluxe_v1")||"{}"); const s = Object.values(d).reduce((a,b)=>a+(Number(b)||0),0); return "★ " + s + " / 36"; }
+      if (GID === "zen") return (parseFloat(localStorage.getItem("notopened_3d_zen_drive_v1")||"0")||0).toFixed(2) + " KM";
+      if (GID === "golf") { const d = JSON.parse(localStorage.getItem("notopened_3d_minigolf_v2")||"{}"); return Object.keys(d.tourBest||{}).length + "/30 HOLES"; }
+    } catch (e) {}
+    return "NOTOPENED 3D";
+  }
+
+  function downloadShareCard() {
+    const srcCanvas = document.querySelector("#canvas-wrap canvas") || document.querySelector("canvas");
+    const c = document.createElement("canvas");
+    c.width = 1200; c.height = 750;
+    const g = c.getContext("2d");
+
+    // Card background
+    const bg = g.createLinearGradient(0, 0, 1200, 750);
+    bg.addColorStop(0, "#0f172a");
+    bg.addColorStop(1, "#1e293b");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 1200, 750);
+
+    // 3D snapshot frame
+    if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
+      g.save();
+      g.beginPath();
+      const rx = 36, ry = 32, rw = 1128, rh = 540, rad = 28;
+      g.moveTo(rx + rad, ry); g.lineTo(rx + rw - rad, ry); g.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rad);
+      g.lineTo(rx + rw, ry + rh - rad); g.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rad, ry + rh);
+      g.lineTo(rx + rad, ry + rh); g.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rad);
+      g.lineTo(rx, ry + rad); g.quadraticCurveTo(rx, ry, rx + rad, ry); g.closePath();
+      g.clip();
+      const sAsp = srcCanvas.width / srcCanvas.height, dAsp = rw / rh;
+      let sx = 0, sy = 0, sw = srcCanvas.width, sh = srcCanvas.height;
+      if (sAsp > dAsp) { sw = sh * dAsp; sx = (srcCanvas.width - sw) / 2; }
+      else { sh = sw / dAsp; sy = (srcCanvas.height - sh) / 2; }
+      g.drawImage(srcCanvas, sx, sy, sw, sh, rx, ry, rw, rh);
+      g.restore();
+    }
+
+    // Bottom editorial info strip
+    g.fillStyle = GACCENT;
+    g.fillRect(36, 598, 10, 114);
+
+    g.fillStyle = "#ffffff";
+    g.font = "900 40px Inter, sans-serif";
+    g.fillText(GICON + "  " + GTITLES[lang], 66, 646);
+
+    g.fillStyle = "#94a3b8";
+    g.font = "700 22px Inter, sans-serif";
+    const dt = new Date();
+    const dateStr = dt.getFullYear() + "." + String(dt.getMonth()+1).padStart(2,"0") + "." + String(dt.getDate()).padStart(2,"0");
+    g.fillText("notopened.com  ·  3D Web Arcade  ·  " + dateStr, 66, 694);
+
+    // Right badge (Live Best/Score)
+    const stat = getBestSummaryText();
+    g.font = "900 32px Inter, sans-serif";
+    const tw = g.measureText(stat).width;
+    const bx = 1164 - tw - 56, by = 616, bw = tw + 56, bh = 74;
+    g.fillStyle = GACCENT;
+    g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 20) : g.fillRect(bx, by, bw, bh); g.fill();
+    g.fillStyle = "#ffffff";
+    g.fillText(stat, bx + 28, by + 48);
+
+    try {
+      const url = c.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.download = "notopened-3d-" + GID + "-" + dateStr.replace(/\./g, "") + ".png";
+      a.href = url;
+      document.body.appendChild(a); a.click(); a.remove();
+      const t = document.getElementById("toast");
+      if (t) {
+        const msgs = { ko: "📸 공유용 결과 카드 PNG를 저장했습니다!", en: "📸 Saved PNG Share Card!", ja: "📸 シェア用PNGカードを保存しました！", zh: "📸 已儲存分享用 PNG 卡片！" };
+        t.textContent = msgs[lang]; t.classList.add("show");
+        clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+    } catch (e) {}
+  }
+
+  // Also inject a PNG Save button into any result modal's .btn-row next to share button
+  function attachModalSnapBtn() {
+    const shareBtn = document.querySelector('[id="btn-share"]');
+    if (shareBtn && shareBtn.parentElement && !document.getElementById("no-modal-snap")) {
+      const b = document.createElement("button");
+      b.id = "no-modal-snap";
+      b.type = "button";
+      b.className = shareBtn.className || "btn-secondary";
+      b.textContent = translateString("📸 카드 저장", lang);
+      b.addEventListener("click", downloadShareCard);
+      shareBtn.parentElement.appendChild(b);
+    }
+  }
+
+  document.getElementById("no-lang-btn").addEventListener("click", () => {
+    lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
+    try { localStorage.setItem("notopened_lang", lang); } catch (e) {}
+    applyLangToDOM();
+  });
+  document.getElementById("no-snap-btn").addEventListener("click", downloadShareCard);
+
+  window.addEventListener("load", () => {
+    attachModalSnapBtn();
+    applyLangToDOM();
+  });
+  setTimeout(() => { attachModalSnapBtn(); applyLangToDOM(); }, 600);
+})();
+</script>
+
+</body>
+</html>

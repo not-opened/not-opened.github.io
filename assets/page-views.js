@@ -11,7 +11,8 @@
     ['/quiz/daily-games/','daily-games'],['/en/daily-games/','en-daily-games'],
     ['/ja/daily-games/','ja-daily-games'],['/zh-hant/daily-games/','zh-daily-games'],
     ['/ja/','ja-home'],['/zh-hant/','zh-hant-home'],
-    ['/ja/travel/','ja-travel'],['/zh-hant/travel/','zh-hant-travel']
+    ['/ja/travel/','ja-travel'],['/zh-hant/travel/','zh-hant-travel'],
+    ['/arcade/','arcade']
   ]);
   const path=location.pathname.replace(/\/index\.html$/,'/').replace(/([^/])$/,'$1/');
   const page=pages.get(path), configured=script.dataset.counter;
