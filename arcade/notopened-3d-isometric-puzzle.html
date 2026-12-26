@@ -576,11 +576,12 @@
   function normYaw(idx) { return ((idx % 4) + 4) % 4; }
 
   function rotOffset(ox, oz, rotSteps) {
+    // Matches Three.js right-handed +Y rotation: x' = x*cos(a) + z*sin(a), z' = -x*sin(a) + z*cos(a)
     const r = ((rotSteps % 4) + 4) % 4;
     if (r === 0) return [ox, oz];
-    if (r === 1) return [-oz, ox];
+    if (r === 1) return [oz, -ox];
     if (r === 2) return [-ox, -oz];
-    return [oz, -ox];
+    return [-oz, ox];
   }
 
   function tileKey(x, z, y) { return `${x},${z},${y}`; }
@@ -1270,32 +1271,79 @@
     ["다리를 돌려 차원문까지 이동한 뒤 북쪽 높은 제단으로 건너가세요", "Turn the bridge to reach the portal, then cross over to the high northern altar", "橋を回して次元門まで移動し、北の高い祭壇へ渡りましょう", "轉動橋樑前往傳送門，再跨越到北側高處的祭壇"],
     ["먼저 청록색 스위치를 밟아 물속에 잠긴 계단 다리를 떠올리세요", "First step on the teal switch to raise the staircase bridge from underwater", "まず青緑のスイッチを踏んで、水に沈んだ階段の橋を浮かび上がらせましょう", "先踩下青綠色開關，讓沉在水中的階梯橋浮出水面"],
     ["중앙 다리로 서쪽 스위치를 밟아 숨겨진 차원문 발판을 깨우세요", "Take the central bridge to step on the west switch and wake the hidden portal pad", "中央の橋から西のスイッチを踏んで、隠された次元門の足場を目覚めさせましょう", "走中央橋樑踩下西側開關，喚醒隱藏的傳送門踏板"],
+    ["3D 모뉴먼트 퍼즐 Ultimate — NotOpened", "3D Monument Puzzle Ultimate — NotOpened", "3D モニュメントパズル Ultimate — NotOpened", "3D 紀念碑解謎 Ultimate — NotOpened"],
     ["⚠️ 다리 위에 서 있을 때는 회전할 수 없습니다!", "⚠️ You can't rotate while standing on the bridge!", "⚠️ 橋の上に立っている間は回転できません！", "⚠️ 站在橋上時無法旋轉！"],
     ["4개 챕터 · 입체 계단 & 원근 착시 브릿지", "4 chapters · 3D stairs & optical-illusion bridges", "4チャプター · 立体階段＆錯視ブリッジ", "4 章 · 立體階梯 & 錯覺橋樑"],
+    ["다리 위에 서 있을 때는 회전할 수 없습니다!", "Cannot rotate while standing on the bridge!", "橋の上に立っている時は回転できません！", "站在橋樑上時無法旋轉！"],
     ["✨ 원근 착시로 숨겨진 길이 이어졌습니다!", "✨ A hidden path linked by optical illusion!", "✨ 錯視で隠された道がつながりました！", "✨ 錯覺讓隱藏的道路連接起來了！"],
     ["✨ 비밀 돌다리가 수면 위로 떠올랐습니다!", "✨ A secret stone bridge rose above the water!", "✨ 秘密の石橋が水面に浮かび上がりました！", "✨ 秘密石橋浮出水面了！"],
+    ["비밀 돌다리가 수면 위로 떠올랐습니다!", "A secret stone bridge rose from the water!", "秘密の石橋が水面から浮上しました！", "秘密石橋已浮出水面！"],
+    ["원근 착시로 숨겨진 길이 이어졌습니다!", "Optical illusion connected a hidden path!", "遠近錯視で隠れた道が繋がりました！", "透視錯覺已連接隱藏道路！"],
+    ["시점 90° 오른쪽 회전 (E)", "Rotate View 90° Right (E)", "視点90°右回転 (E)", "視角向右旋轉 90° (E)"],
     ["과일 떨어뜨리기 (Space)", "Drop Fruit (Space)", "フルーツを落とす (Space)", "投下水果 (Space)"],
+    ["로파이 힐링 사운드 켜기/끄기", "Toggle Lo-Fi Healing Sound", "Lo-Fiヒーリング音 オン/オフ", "開啟/關閉 Lo-Fi 療癒音樂"],
+    ["시점 90° 왼쪽 회전 (Q)", "Rotate View 90° Left (Q)", "視点90°左回転 (Q)", "視角向左旋轉 90° (Q)"],
     ["🏛️ 12스테이지 올클리어!", "🏛️ All 12 stages cleared!", "🏛️ 全12ステージクリア！", "🏛️ 12 關全部通關！"],
     ["🏛️ 모뉴먼트 12 스테이지", "🏛️ Monument 12 Stages", "🏛️ モニュメント 12ステージ", "🏛️ 紀念碑 12 關卡"],
+    ["우주 고도 게이지 (40층)", "Space Altitude Gauge (40F)", "宇宙高度ゲージ (40F)", "宇宙高度計 (40F)"],
     ["✨ 착시와 스위치의 천문대", "✨ Observatory of Illusion and Switches", "✨ 錯視とスイッチの天文台", "✨ 錯覺與開關的天文台"],
     ["별빛의 계단과 십자 교차로", "Starlight Stairs and the Crossroads", "星光の階段と十字交差路", "星光階梯與十字路口"],
     ["✨ 이중 착시의 하늘 계단", "✨ Sky Stairs of Double Illusion", "✨ 二重錯視の天空階段", "✨ 雙重錯覺的天空階梯"],
     ["✨ 그랜드 모뉴먼트 피날레", "✨ Grand Monument Finale", "✨ グランドモニュメント・フィナーレ", "✨ 大紀念碑終章"],
+    ["모드 및 30홀 코스 선택", "Select Mode & 30-Hole Course", "モード・30ホールコース選択", "選擇模式與30洞球場"],
+    ["낮 / 노을 / 야간 전환", "Switch Day / Sunset / Night", "昼/夕焼け/夜 切替", "切換日間/黃昏/夜間"],
+    ["화면 깔끔하게 보기 (H)", "Clean View / Hide HUD (H)", "UI非表示で鑑賞 (H)", "隱藏介面純淨視角 (H)"],
+    ["박스 흔들기 (남은 횟수)", "Shake Box (Remaining)", "ボックスを揺らす (残り回数)", "搖晃盒子 (剩餘次數)"],
     ["🌀 차원문으로 순간이동!", "🌀 Teleported through the portal!", "🌀 次元門でワープ！", "🌀 傳送到傳送門了！"],
     ["📋 결과를 복사했습니다!", "📋 Result copied!", "📋 結果をコピーしました！", "📋 已複製結果！"],
+    ["카메라 시점 전환 (V)", "Switch Camera View (V)", "カメラ視点切替 (V)", "切換鏡頭視角 (V)"],
+    ["박스 오른쪽 회전 (E)", "Rotate Box Right (E)", "ボックスを右回転 (E)", "向右旋轉盒子 (E)"],
     ["쌍둥이 기어의 고공 춤", "High Dance of the Twin Gears", "双子の歯車の高空ダンス", "雙子齒輪的高空之舞"],
     ["⚙️ 다리 회전 (R)", "⚙️ Rotate Bridge (R)", "⚙️ 橋を回転 (R)", "⚙️ 旋轉橋樑 (R)"],
+    ["12스테이지 올클리어!", "All 12 Stages Cleared!", "全12ステージ完全制覇！", "12關全數通關！"],
+    ["모뉴먼트 12 스테이지", "Monument 12 Stages", "モニュメント 12ステージ", "紀念碑 12 關卡"],
+    ["Ch.3 자수정 천문대", "Ch.3 Amethyst Observatory", "Ch.3 紫水晶の天文台", "Ch.3 紫水晶天文台"],
+    ["Ch.4 황금빛 하늘궁", "Ch.4 Golden Citadel", "Ch.4 黄金の天空宮", "Ch.4 黃金天空宮"],
+    ["착시와 스위치의 천문대", "Illusion Switch Observatory", "錯視とスイッチの天文台", "錯覺與開關天文台"],
+    ["이중 착시의 하늘 계단", "Double Illusion Sky Stairs", "二重錯視の天空階段", "雙重錯覺天空階梯"],
+    ["그랜드 모뉴먼트 피날레", "Grand Monument Finale", "グランドモニュメント終章", "宏偉紀念碑終章"],
+    ["카메라 회전 모드 전환", "Toggle Camera Orbit Mode", "カメラ回転モード切替", "切換鏡頭旋轉模式"],
+    ["블록 재질/팔레트 전환", "Switch Block Material/Palette", "ブロック素材/パレット切替", "切換方塊材質/配色"],
+    ["박스 왼쪽 회전 (Q)", "Rotate Box Left (Q)", "ボックスを左回転 (Q)", "向左旋轉盒子 (Q)"],
+    ["기록이 복사되었습니다!", "Record copied!", "記録をコピーしました！", "已複製紀錄！"],
     ["잠긴 돌계단의 스위치", "Switch of the Sunken Stairs", "沈んだ石階段のスイッチ", "沉沒石階的開關"],
     ["✨ 원근 착시의 다리", "✨ Bridge of Optical Illusion", "✨ 錯視の橋", "✨ 錯覺之橋"],
     ["회전과 차원문의 조화", "Harmony of Bridges and Portals", "回転橋と次元門の調和", "旋轉橋與傳送門的和諧"],
     ["제단에 도달했습니다!", "You reached the altar!", "祭壇に到達しました！", "抵達祭壇了！"],
+    ["차원문으로 순간이동!", "Teleported through portal!", "ポータルで瞬間移動！", "已透過傳送門瞬間移動！"],
+    ["Ch.1 산호빛 신전", "Ch.1 Coral Sanctuary", "Ch.1 珊瑚の神殿", "Ch.1 珊瑚神殿"],
+    ["Ch.2 비취빛 정원", "Ch.2 Jade Aqueduct", "Ch.2 翡翠の庭園", "Ch.2 翡翠花園"],
+    ["현재 라운드/홀 리셋", "Reset Current Round/Hole", "現在のラウンド/ホールをリセット", "重設目前回合/球洞"],
+    ["오토 드라이브 (C)", "Autopilot (C)", "オートドライブ (C)", "自動駕駛 (C)"],
+    ["결과를 복사했습니다!", "Result copied!", "結果をコピーしました！", "已複製成績！"],
+    ["3D 모뉴먼트 퍼즐", "3D Monument Puzzle", "3D モニュメントパズル", "3D 紀念碑解謎"],
     ["첫 번째 회전 다리", "First Rotating Bridge", "最初の回転橋", "第一座旋轉橋"],
     ["기억의 기역자 다리", "L-Bridge of Memory", "記憶のL字橋", "記憶的 L 形橋"],
     ["↺ 고스트와 재도전", "↺ Race Ghost Again", "↺ ゴーストと再戦", "↺ 再戰幽靈車"],
     ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
+    ["낮/야간 모드 전환", "Toggle Day/Night", "昼/夜モード切替", "切換日間/夜間模式"],
+    ["카메라 오른쪽 회전", "Rotate Camera Right", "カメラを右に回転", "鏡頭向右旋轉"],
+    ["모드 & 테마 선택", "Select Mode & Theme", "モード・テーマ選択", "選擇模式與主題"],
+    ["즉시 재시작 (R)", "Instant Restart (R)", "即リスタート (R)", "立即重開 (R)"],
+    ["복사에 실패했습니다", "Copy failed", "コピーに失敗しました", "複製失敗"],
     ["비취빛 이중 회랑", "Jade Twin Corridor", "翡翠の二重回廊", "翡翠雙重迴廊"],
     ["하늘궁의 쌍차원문", "Twin Portals of the Sky Palace", "天空宮の双次元門", "天空宮的雙傳送門"],
     ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
+    ["원근 착시의 다리", "Bridge of Optical Illusion", "遠近錯視の橋", "透視錯覺之橋"],
+    ["다리 회전 (R)", "Rotate Bridge (R)", "橋を回転 (R)", "旋轉橋樑 (R)"],
+    ["카메라 왼쪽 회전", "Rotate Camera Left", "カメラを左に回転", "鏡頭向左旋轉"],
+    ["효과음 켜기/끄기", "Toggle Sound Effects", "効果音オン/オフ", "開啟/關閉音效"],
+    ["다시 시작 (R)", "Restart (R)", "リスタート (R)", "重新開始 (R)"],
+    ["사운드 켜기/끄기", "Toggle Sound", "サウンド オン/オフ", "開啟/關閉聲音"],
+    ["낮/노을/밤 전환", "Switch Day/Sunset/Night", "昼/夕/夜 切替", "切換日/黃昏/夜"],
+    ["회 행동 (목표", " moves (Par", "手（目標", "步（目標"],
+    ["풍경 테마 전환", "Switch Scenery Theme", "風景テーマ切替", "切換風景主題"],
+    ["스테이지 초기화", "Reset Stage", "ステージ初期化", "重設關卡"],
     ["자수정 천문대", "Amethyst Observatory", "アメジスト天文台", "紫水晶天文台"],
     ["황금빛 하늘궁", "Golden Sky Palace", "黄金の天空宮", "黃金天空宮"],
     ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
@@ -1303,6 +1351,7 @@
     ["↺ 다시 도전", "↺ Play Again", "↺ もう一度", "↺ 再次挑戰"],
     ["📋 결과 복사", "📋 Copy Result", "📋 結果をコピー", "📋 複製成績"],
     ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
+    ["브론즈 메달!", "Bronze Medal!", "ブロンズメダル！", "銅牌！"],
     ["산호빛 신전", "Coral Sanctuary", "珊瑚の神殿", "珊瑚神殿"],
     ["비취빛 정원", "Jade Garden", "翡翠の庭園", "翡翠花園"],
     ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
@@ -1310,10 +1359,21 @@
     ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
     ["넘침 주의!", "Overflow Warning!", "あふれ注意！", "注意溢出！"],
     ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
+    ["골드 메달!", "Gold Medal!", "ゴールドメダル！", "金牌！"],
+    ["실버 메달!", "Silver Medal!", "シルバーメダル！", "銀牌！"],
     ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
     ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
     ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
     ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"],
+    ["모드 전환", "Switch Mode", "モード切替", "切換模式"],
+    ["탑뷰 전환", "Toggle Top View", "トップビュー切替", "切換俯視視角"],
+    ["차량 변경", "Change Vehicle", "車種変更", "更換車輛"],
+    ["다시 시작", "Restart", "リスタート", "重新開始"],
+    ["최고 기록", "Best Record", "ベスト記録", "最高紀錄"],
+    ["이번 기록", "This Run", "今回の記録", "本次紀錄"],
+    ["결과 복사", "Copy Result", "結果をコピー", "複製成績"],
+    ["기록 복사", "Copy Record", "記録をコピー", "複製紀錄"],
+    ["연속 출석", "Streak", "連続プレイ", "連續遊玩"],
     ["클리어!", "Cleared!", "クリア！", "通關！"],
     ["스테이지", "Stage", "ステージ", "關卡"],
     ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
@@ -1327,6 +1387,11 @@
     ["로파이", "Lo-Fi", "ローファイ", "Lo-Fi"],
     ["빗소리", "Rain", "雨音", "雨聲"],
     ["시티팝", "CityPop", "シティポップ", "城市流行"],
+    ["우회전", "Turn Right", "右折", "右轉"],
+    ["좌회전", "Turn Left", "左折", "左轉"],
+    ["미도전", "Not Played", "未挑戦", "未挑戰"],
+    ["완료!", "Complete!", "完了！", "完成！"],
+    ["누적", "Total", "累計", "累計"],
     ["행동", "Moves", "手数", "步數"],
     ["감속", "Brake", "ブレーキ", "減速"],
     ["닫기", "Close", "閉じる", "關閉"],
@@ -1337,7 +1402,14 @@
     ["네온", "Neon", "ネオン", "霓虹"],
     ["노을", "Sunset", "夕暮れ", "日落"],
     ["쿠페", "Coupe", "クーペ", "跑車"],
-    ["회", "", "", ""]
+    ["리셋", "Reset", "リセット", "重置"],
+    ["목표", "Goal", "目標", "目標"],
+    ["복사", "Copy", "コピー", "複製"],
+    ["야간", "Night", "夜", "夜晚"],
+    ["회", "", "", ""],
+    ["총", "Total", "計", "總計"],
+    ["낮", "Day", "昼", "白天"],
+    ["일", "d", "日", "天"],
   ];
   const PRE = [
     [/총 (\d+)회 행동 \(목표 (\d+)회\)/g, "Total $1 moves (par $2)", "計 $1手 (目標 $2手)", "共 $1 步 (目標 $2 步)"]
@@ -1367,6 +1439,26 @@
     for (const rule of RX) { out = out.replace(rule[0], rule[idx]); }
     return out;
   }
+  const origAttrMap = new WeakMap();
+  function translateAttrs(el) {
+    if (!el || el.nodeType !== 1) return;
+    ["title", "aria-label", "placeholder"].forEach(attr => {
+      const v = el.getAttribute(attr);
+      if (v === null) return;
+      let rec = origAttrMap.get(el);
+      if (!rec) { rec = {}; origAttrMap.set(el, rec); }
+      if (!(attr in rec)) {
+        if (/[가-힣]/.test(v)) rec[attr] = v; else return;
+      }
+      const next = translateString(rec[attr], lang);
+      if (v !== next) el.setAttribute(attr, next);
+    });
+  }
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && !navigator.clipboard._noWrapped) {
+    const _origWriteText = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = (text) => _origWriteText(typeof text === "string" ? translateString(text, lang) : text);
+    navigator.clipboard._noWrapped = true;
+  }
   const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
   function processNode(node) {
     const p = node.parentElement;
@@ -1393,6 +1485,7 @@
       let node;
       while ((node = walker.nextNode())) nodes.push(node);
       for (const n of nodes) processNode(n);
+      document.querySelectorAll("[title],[aria-label],[placeholder]").forEach(translateAttrs);
       if (mo) mo.takeRecords();
     } finally { applying = false; }
   }
@@ -1403,15 +1496,15 @@
   function startObserver() {
     if (mo || typeof MutationObserver === "undefined") return;
     mo = new MutationObserver(() => { if (!applying) scheduleApply(); });
-    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["title", "aria-label", "placeholder"] });
   }
 
   // 3. Viral PNG Share Card Generator
   function getBestSummaryText() {
     try {
       if (GID === "suika") return (parseInt(localStorage.getItem("notopened_3d_suika_deluxe_v1")||"0",10)||0).toLocaleString() + " PTS";
-      if (GID === "stack") { const d = JSON.parse(localStorage.getItem("notopened_3d_stack_deluxe_v1")||"{}"); return (d.best||0) + "F TOWER"; }
-      if (GID === "racing") { const d = JSON.parse(localStorage.getItem("notopened_3d_racing_deluxe_v1")||"{}"); return Object.keys(d.best||{}).length + "/5 CIRCUITS"; }
+      if (GID === "stack") { const d = JSON.parse(localStorage.getItem("notopened_3d_stack_deluxe_v1")||"{}"); const dv = Object.values(d.dailyBest||{}).map(v=>Number(v)||0); const b = Math.max(d.endlessBest||0, d.best||0, ...dv); return b + "F TOWER"; }
+      if (GID === "racing") { const d = JSON.parse(localStorage.getItem("notopened_3d_racing_deluxe_v1")||"{}"); return Object.keys(d.bestTimes||d.best||{}).length + "/5 CIRCUITS"; }
       if (GID === "monument") { const d = JSON.parse(localStorage.getItem("notopened_3d_monument_deluxe_v1")||"{}"); const s = Object.values(d).reduce((a,b)=>a+(Number(b)||0),0); return "★ " + s + " / 36"; }
       if (GID === "zen") return (parseFloat(localStorage.getItem("notopened_3d_zen_drive_v1")||"0")||0).toFixed(2) + " KM";
       if (GID === "golf") { const d = JSON.parse(localStorage.getItem("notopened_3d_minigolf_v2")||"{}"); return Object.keys(d.tourBest||{}).length + "/30 HOLES"; }
@@ -1485,7 +1578,7 @@
       b.id = "no-modal-snap";
       b.type = "button";
       b.className = shareBtn.className || "btn-secondary";
-      b.textContent = "📸 카드 저장";
+      b.textContent = translateString("📸 카드 저장", lang);
       b.addEventListener("click", downloadShareCard);
       shareBtn.parentElement.appendChild(b);
     }

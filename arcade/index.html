@@ -386,14 +386,16 @@
   const dailyData = readJSON('notopened_daily_v1', {});
 
   const monStars = Object.values(monData).reduce((a, b) => a + (Number(b) || 0), 0);
-  const raceTracksDone = Object.keys((raceData && raceData.best) || {}).length;
+  const raceTracksDone = Object.keys((raceData && (raceData.bestTimes || raceData.best)) || {}).length;
   const golfCleared = Object.keys((golfData && golfData.tourBest) || {}).length;
-  const stackBest = (stackData && stackData.best) || 0;
+  const golfDailyCount = Object.keys((golfData && golfData.dailyBest) || {}).length;
+  const stackDailyVals = Object.values((stackData && stackData.dailyBest) || {}).map(v => Number(v) || 0);
+  const stackBest = Math.max((stackData && stackData.endlessBest) || 0, (stackData && stackData.best) || 0, ...stackDailyVals);
   const streak = Math.max(1, dailyData.streak || 1);
   const playedToday = Array.isArray(dailyData.played) ? dailyData.played.length : 0;
 
   let playedCount = 0;
-  if (golfCleared > 0 || (golfData && golfData.dailyBest)) playedCount++;
+  if (golfCleared > 0 || golfDailyCount > 0) playedCount++;
   if (zenKm > 0) playedCount++;
   if (stackBest > 0) playedCount++;
   if (raceTracksDone > 0) playedCount++;

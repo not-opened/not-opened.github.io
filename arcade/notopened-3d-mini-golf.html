@@ -3288,6 +3288,7 @@
 
   const DICT = [
     ["매일 KST 자정에 완전히 새로운 파스텔 섬이 생성됩니다. 5개의 색깔 깃발을", "Every KST midnight a brand-new pastel island is generated. Clear all 5 colored flags in", "毎日KSTの深夜0時に全く新しいパステル島が生成されます。5色のフラッグを", "每天 KST 午夜都會生成全新的粉彩島。將 5 面彩色旗"],
+    ["NotOpened 3D 미니골프 — 데일리 5-깃발 섬 & 30홀 월드 투어", "NotOpened 3D Mini Golf — Daily 5-Flag Island & 30-Hole World Tour", "NotOpened 3D ミニゴルフ — デイリー5フラッグ島＆30Hツアー", "NotOpened 3D 迷你高爾夫 — 每日5旗島與30洞世界巡迴"],
     ["뒤로 드래그해서 퍼팅 · 깃발 5개를 원하는 순서로 공략하세요", "Drag back to putt · Clear the 5 flags in any order", "後ろにドラッグしてパット · 5つのフラッグを好きな順で攻略", "向後拖曳推桿 · 依任意順序攻略 5 面旗"],
     ["중앙 다이아몬드 블록의 좌·우 어느 쪽으로 우회할지 선택하세요", "Choose whether to go left or right around the central diamond block", "中央のダイヤブロックを左から回るか右から回るか選びましょう", "選擇從中央鑽石方塊的左側或右側繞行"],
     ["보라색 포털로 들어가면 막힌 벽 너머 그린으로 순간이동합니다!", "Enter the purple portal to teleport beyond the wall onto the green!", "紫のポータルに入ると壁の向こうのグリーンへワープします！", "進入紫色傳送門，就會傳送到牆後的果嶺！"],
@@ -3320,26 +3321,56 @@
     ["중앙에서 회전하는 풍차 날개 사이를 꿰뚫어 보세요", "Shoot between the windmill blades spinning at the center", "中央で回転する風車の羽根の間を抜きましょう", "穿透中央旋轉的風車葉片之間"],
     ["오르막 경사 뒤에 빙판과 워터 해저드가 기다립니다", "Beyond the uphill slope, ice and water hazards await", "上り坂の先には氷とウォーターハザードが待っています", "上坡之後，等著你的是冰面與水池"],
     ["세 개의 떠 있는 섬을 두 번의 워프로 건너뛰세요", "Skip across three floating islands with two warps", "3つの浮かぶ島を2回のワープで渡りましょう", "用兩次傳送跳過三座漂浮島嶼"],
+    ["5개 깃발을 원하는 순서로 최소 타수로 공략하세요", "Sink all 5 flags in any order with minimum strokes", "5つの旗を好きな順番で最少打数攻略しよう", "自由決定順序以最少桿數攻克全部5面旗幟"],
     ["💧 워터 해저드! (+1타 페널티)", "💧 Water hazard! (+1 stroke penalty)", "💧 ウォーターハザード！(+1打ペナルティ)", "💧 落水！(+1 桿罰則)"],
     ["최소 타수로 모두 공략해 보세요!", "as few strokes as possible!", "最少打数で攻略してみましょう！", "以最少桿數全部攻略吧！"],
     ["📋 스코어카드가 복사되었습니다!", "📋 Scorecard copied!", "📋 スコアカードをコピーしました！", "📋 已複製計分卡！"],
+    ["워터 해저드! (+1타 페널티)", "Water Hazard! (+1 Stroke)", "ウォーターハザード！（+1打）", "落水障礙！（+1桿罰桿）"],
+    ["시점 90° 오른쪽 회전 (E)", "Rotate View 90° Right (E)", "視点90°右回転 (E)", "視角向右旋轉 90° (E)"],
     ["Ch.3 마스터 (21-30)", "Ch.3 Master (21-30)", "Ch.3 マスター (21-30)", "Ch.3 大師 (21-30)"],
     ["🎥 드래그로 카메라 회전 모드", "🎥 Drag to rotate camera", "🎥 ドラッグでカメラ回転モード", "🎥 拖曳旋轉鏡頭模式"],
     ["과일 떨어뜨리기 (Space)", "Drop Fruit (Space)", "フルーツを落とす (Space)", "投下水果 (Space)"],
+    ["로파이 힐링 사운드 켜기/끄기", "Toggle Lo-Fi Healing Sound", "Lo-Fiヒーリング音 オン/オフ", "開啟/關閉 Lo-Fi 療癒音樂"],
+    ["시점 90° 왼쪽 회전 (Q)", "Rotate View 90° Left (Q)", "視点90°左回転 (Q)", "視角向左旋轉 90° (Q)"],
     ["Ch.2 기믹 (11-20)", "Ch.2 Gimmick (11-20)", "Ch.2 ギミック (11-20)", "Ch.2 機關 (11-20)"],
+    ["스코어카드가 복사되었습니다!", "Scorecard copied!", "スコアカードをコピーしました！", "已複製記分卡！"],
+    ["우주 고도 게이지 (40층)", "Space Altitude Gauge (40F)", "宇宙高度ゲージ (40F)", "宇宙高度計 (40F)"],
     ["Ch.1 밸리 (1-10)", "Ch.1 Valley (1-10)", "Ch.1 バレー (1-10)", "Ch.1 山谷 (1-10)"],
+    ["드래그로 카메라 회전 모드", "Drag to Orbit Camera", "ドラッグでカメラ回転モード", "拖曳旋轉視角模式"],
+    ["5개 깃발 공략 순서 기록", "5-Flag Route Order", "5フラッグ攻略順", "5旗攻克順序紀錄"],
+    ["모드 및 30홀 코스 선택", "Select Mode & 30-Hole Course", "モード・30ホールコース選択", "選擇模式與30洞球場"],
+    ["낮 / 노을 / 야간 전환", "Switch Day / Sunset / Night", "昼/夕焼け/夜 切替", "切換日間/黃昏/夜間"],
+    ["화면 깔끔하게 보기 (H)", "Clean View / Hide HUD (H)", "UI非表示で鑑賞 (H)", "隱藏介面純淨視角 (H)"],
+    ["박스 흔들기 (남은 횟수)", "Shake Box (Remaining)", "ボックスを揺らす (残り回数)", "搖晃盒子 (剩餘次數)"],
     ["🏝️ 데일리 5-깃발 섬", "🏝️ Daily 5-Flag Island", "🏝️ デイリー5フラッグ島", "🏝️ 每日 5 旗島"],
     ["처음부터 다시 시작합니다", "Restarting from the beginning", "最初からやり直します", "從頭開始"],
+    ["카메라 시점 전환 (V)", "Switch Camera View (V)", "カメラ視点切替 (V)", "切換鏡頭視角 (V)"],
+    ["박스 오른쪽 회전 (E)", "Rotate Box Right (E)", "ボックスを右回転 (E)", "向右旋轉盒子 (E)"],
     ["⛳ 드래그로 퍼팅 모드", "⛳ Drag to putt mode", "⛳ ドラッグでパットモード", "⛳ 拖曳推桿模式"],
     ["⚙️ 다리 회전 (R)", "⚙️ Rotate Bridge (R)", "⚙️ 橋を回転 (R)", "⚙️ 旋轉橋樑 (R)"],
+    ["카메라 회전 모드 전환", "Toggle Camera Orbit Mode", "カメラ回転モード切替", "切換鏡頭旋轉模式"],
+    ["블록 재질/팔레트 전환", "Switch Block Material/Palette", "ブロック素材/パレット切替", "切換方塊材質/配色"],
+    ["박스 왼쪽 회전 (Q)", "Rotate Box Left (Q)", "ボックスを左回転 (Q)", "向左旋轉盒子 (Q)"],
+    ["기록이 복사되었습니다!", "Record copied!", "記録をコピーしました！", "已複製紀錄！"],
     ["5개 깃발 자유 공략", "5-Flag Free Run", "5フラッグ自由攻略", "5 旗自由攻略"],
     ["🏆 월드 투어 30홀", "🏆 World Tour 30 Holes", "🏆 ワールドツアー30ホール", "🏆 世界巡迴 30 洞"],
     ["그랜드 마스터 피날레", "Grand Master Finale", "グランドマスターフィナーレ", "大師總決賽"],
+    ["오늘의 데일리 섬 #", "Today's Daily Island #", "本日のデイリー島 #", "今日每日島嶼 #"],
+    ["현재 라운드/홀 리셋", "Reset Current Round/Hole", "現在のラウンド/ホールをリセット", "重設目前回合/球洞"],
+    ["오토 드라이브 (C)", "Autopilot (C)", "オートドライブ (C)", "自動駕駛 (C)"],
+    ["결과를 복사했습니다!", "Result copied!", "結果をコピーしました！", "已複製成績！"],
     ["5-깃발 자유 공략", "5-Flag Free Run", "5フラッグ自由攻略", "5 旗自由攻略"],
     ["모드 & 코스 선택", "Mode & Course Select", "モード＆コース選択", "模式 & 球場選擇"],
     ["↺ 기록 갱신 도전", "↺ Beat Your Record", "↺ 記録更新に挑戦", "↺ 挑戰刷新紀錄"],
     ["↺ 고스트와 재도전", "↺ Race Ghost Again", "↺ ゴーストと再戦", "↺ 再戰幽靈車"],
     ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
+    ["드래그로 퍼팅 모드", "Drag to Putt Mode", "ドラッグでパットモード", "拖曳推桿模式"],
+    ["데일리 5-깃발 섬", "Daily 5-Flag Island", "デイリー5フラッグ島", "每日5旗島嶼"],
+    ["낮/야간 모드 전환", "Toggle Day/Night", "昼/夜モード切替", "切換日間/夜間模式"],
+    ["카메라 오른쪽 회전", "Rotate Camera Right", "カメラを右に回転", "鏡頭向右旋轉"],
+    ["모드 & 테마 선택", "Select Mode & Theme", "モード・テーマ選択", "選擇模式與主題"],
+    ["즉시 재시작 (R)", "Instant Restart (R)", "即リスタート (R)", "立即重開 (R)"],
+    ["복사에 실패했습니다", "Copy failed", "コピーに失敗しました", "複製失敗"],
     ["오늘의 파스텔 섬", "Today's Pastel Island", "今日のパステル島", "今日粉彩島"],
     ["오늘의 데일리 섬", "Today's Daily Island", "今日のデイリー島", "今日每日島"],
     ["오늘의 섬 플레이", "Play Today's Island", "今日の島をプレイ", "玩今日島"],
@@ -3348,6 +3379,13 @@
     ["글래스 아이스링크", "Glass Ice Rink", "グラスアイスリンク", "玻璃溜冰場"],
     ["네온 뱅크 아레나", "Neon Bank Arena", "ネオンバンクアリーナ", "霓虹反射競技場"],
     ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
+    ["월드 투어 30홀", "30-Hole World Tour", "ワールドツアー30H", "30洞世界巡迴"],
+    ["랜덤 연습 섬 #", "Random Practice Island #", "ランダム練習島 #", "隨機練習島 #"],
+    ["카메라 왼쪽 회전", "Rotate Camera Left", "カメラを左に回転", "鏡頭向左旋轉"],
+    ["효과음 켜기/끄기", "Toggle Sound Effects", "効果音オン/オフ", "開啟/關閉音效"],
+    ["다시 시작 (R)", "Restart (R)", "リスタート (R)", "重新開始 (R)"],
+    ["사운드 켜기/끄기", "Toggle Sound", "サウンド オン/オフ", "開啟/關閉聲音"],
+    ["낮/노을/밤 전환", "Switch Day/Sunset/Night", "昼/夕/夜 切替", "切換日/黃昏/夜"],
     ["5개 깃발 완주", "5 flags cleared", "5フラッグ完走", "5 旗完賽"],
     ["원하는 순서대로", "any order you like", "好きな順番で", "依任意順序"],
     ["🥇 골드 메달!", "🥇 Gold Medal!", "🥇 ゴールドメダル！", "🥇 金牌！"],
@@ -3361,6 +3399,9 @@
     ["핀볼 익스프레스", "Pinball Express", "ピンボールエクスプレス", "彈珠特快"],
     ["미러 포털 뱅크", "Mirror Portal Bank", "ミラーポータルバンク", "鏡面傳送門反射"],
     ["스카이 가운틀릿", "Sky Gauntlet", "スカイガントレット", "天空試煉"],
+    ["기록 갱신 도전", "Beat Best Record", "ベスト更新に挑戦", "挑戰刷新紀錄"],
+    ["풍경 테마 전환", "Switch Scenery Theme", "風景テーマ切替", "切換風景主題"],
+    ["스테이지 초기화", "Reset Stage", "ステージ初期化", "重設關卡"],
     ["랜덤 연습 섬", "Random Practice Island", "ランダム練習島", "隨機練習島"],
     ["랜덤 섬 연습", "Random Island Practice", "ランダム島練習", "隨機島練習"],
     ["파 (PAR)", "Par (PAR)", "パー (PAR)", "標準桿 (PAR)"],
@@ -3381,6 +3422,8 @@
     ["📋 결과 복사", "📋 Copy Result", "📋 結果をコピー", "📋 複製成績"],
     ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
     ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
+    ["데일리 섬 #", "Daily Island #", "デイリー島 #", "每日島嶼 #"],
+    ["브론즈 메달!", "Bronze Medal!", "ブロンズメダル！", "銅牌！"],
     ["⛳ 미니골프", "⛳ Mini Golf", "⛳ ミニゴルフ", "⛳ 迷你高爾夫"],
     ["라운드 완료", "Round Complete", "ラウンド完了", "回合結束"],
     ["🥇 ≤12타", "🥇 ≤12 strokes", "🥇 ≤12打", "🥇 ≤12 桿"],
@@ -3397,6 +3440,8 @@
     ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
     ["넘침 주의!", "Overflow Warning!", "あふれ注意！", "注意溢出！"],
     ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
+    ["골드 메달!", "Gold Medal!", "ゴールドメダル！", "金牌！"],
+    ["실버 메달!", "Silver Medal!", "シルバーメダル！", "銀牌！"],
     ["모드·코스", "Mode·Course", "モード·コース", "模式·球場"],
     ["이글! 🦅", "Eagle! 🦅", "イーグル！🦅", "老鷹球！🦅"],
     ["버디! 🐦", "Birdie! 🐦", "バーディー！🐦", "小鳥球！🐦"],
@@ -3412,6 +3457,17 @@
     ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
     ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
     ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"],
+    ["다시 치기", "Retry Hole", "もう一度打つ", "重打此洞"],
+    ["섬 완주!", "Island Complete!", "島完走！", "島嶼完賽！"],
+    ["데일리 #", "Daily #", "デイリー #", "每日 #"],
+    ["모드 전환", "Switch Mode", "モード切替", "切換模式"],
+    ["탑뷰 전환", "Toggle Top View", "トップビュー切替", "切換俯視視角"],
+    ["차량 변경", "Change Vehicle", "車種変更", "更換車輛"],
+    ["다시 시작", "Restart", "リスタート", "重新開始"],
+    ["최고 기록", "Best Record", "ベスト記録", "最高紀錄"],
+    ["이번 기록", "This Run", "今回の記録", "本次紀錄"],
+    ["결과 복사", "Copy Result", "結果をコピー", "複製成績"],
+    ["기록 복사", "Copy Record", "記録をコピー", "複製紀錄"],
     ["랜덤 섬", "Random Island", "ランダム島", "隨機島"],
     ["연습 섬", "Practice Island", "練習島", "練習島"],
     ["홀인원!", "Hole in One!", "ホールインワン！", "一桿進洞！"],
@@ -3422,6 +3478,8 @@
     ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
     ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
     ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
+    ["미니골프", "Mini Golf", "ミニゴルフ", "迷你高爾夫"],
+    ["투어 #", "Tour #", "ツアー #", "巡迴 #"],
     ["데일리", "Daily", "デイリー", "每日"],
     ["완료!", "Complete!", "クリア！", "完成！"],
     [" 오버", " Over", " オーバー", " 超標"],
@@ -3432,6 +3490,13 @@
     ["로파이", "Lo-Fi", "ローファイ", "Lo-Fi"],
     ["빗소리", "Rain", "雨音", "雨聲"],
     ["시티팝", "CityPop", "シティポップ", "城市流行"],
+    ["이글!", "Eagle!", "イーグル！", "老鷹球！"],
+    ["버디!", "Birdie!", "バーディー！", "博蒂球！"],
+    ["새 섬", "New Island", "新しい島", "新島嶼"],
+    ["라벤더", "Lavender", "ラベンダー", "薰衣草"],
+    ["스카이", "Sky", "スカイ", "天空"],
+    ["우회전", "Turn Right", "右折", "右轉"],
+    ["좌회전", "Turn Left", "左折", "左轉"],
     ["골드", "Gold", "ゴールド", "金牌"],
     ["목표", "Target", "目標", "目標"],
     ["타수", "Strokes", "打数", "桿數"],
@@ -3453,9 +3518,15 @@
     ["네온", "Neon", "ネオン", "霓虹"],
     ["노을", "Sunset", "夕暮れ", "日落"],
     ["쿠페", "Coupe", "クーペ", "跑車"],
+    ["오버", "Over", "オーバー", "超標"],
+    ["민트", "Mint", "ミント", "薄荷"],
+    ["코랄", "Coral", "コーラル", "珊瑚"],
+    ["복사", "Copy", "コピー", "複製"],
     ["낮", "Day", "昼", "日間"],
     ["타", " strokes", "打", "桿"],
-    ["일", " days", "日", " 天"]
+    ["일", " days", "日", " 天"],
+    ["총", "Total", "計", "總計"],
+    ["홀", "Hole", "ホール", "洞"],
   ];
   const PRE = [
 
@@ -3484,6 +3555,26 @@
     for (const rule of RX) { out = out.replace(rule[0], rule[idx]); }
     return out;
   }
+  const origAttrMap = new WeakMap();
+  function translateAttrs(el) {
+    if (!el || el.nodeType !== 1) return;
+    ["title", "aria-label", "placeholder"].forEach(attr => {
+      const v = el.getAttribute(attr);
+      if (v === null) return;
+      let rec = origAttrMap.get(el);
+      if (!rec) { rec = {}; origAttrMap.set(el, rec); }
+      if (!(attr in rec)) {
+        if (/[가-힣]/.test(v)) rec[attr] = v; else return;
+      }
+      const next = translateString(rec[attr], lang);
+      if (v !== next) el.setAttribute(attr, next);
+    });
+  }
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && !navigator.clipboard._noWrapped) {
+    const _origWriteText = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = (text) => _origWriteText(typeof text === "string" ? translateString(text, lang) : text);
+    navigator.clipboard._noWrapped = true;
+  }
   const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
   function processNode(node) {
     const p = node.parentElement;
@@ -3510,6 +3601,7 @@
       let node;
       while ((node = walker.nextNode())) nodes.push(node);
       for (const n of nodes) processNode(n);
+      document.querySelectorAll("[title],[aria-label],[placeholder]").forEach(translateAttrs);
       if (mo) mo.takeRecords();
     } finally { applying = false; }
   }
@@ -3520,15 +3612,15 @@
   function startObserver() {
     if (mo || typeof MutationObserver === "undefined") return;
     mo = new MutationObserver(() => { if (!applying) scheduleApply(); });
-    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["title", "aria-label", "placeholder"] });
   }
 
   // 3. Viral PNG Share Card Generator
   function getBestSummaryText() {
     try {
       if (GID === "suika") return (parseInt(localStorage.getItem("notopened_3d_suika_deluxe_v1")||"0",10)||0).toLocaleString() + " PTS";
-      if (GID === "stack") { const d = JSON.parse(localStorage.getItem("notopened_3d_stack_deluxe_v1")||"{}"); return (d.best||0) + "F TOWER"; }
-      if (GID === "racing") { const d = JSON.parse(localStorage.getItem("notopened_3d_racing_deluxe_v1")||"{}"); return Object.keys(d.best||{}).length + "/5 CIRCUITS"; }
+      if (GID === "stack") { const d = JSON.parse(localStorage.getItem("notopened_3d_stack_deluxe_v1")||"{}"); const dv = Object.values(d.dailyBest||{}).map(v=>Number(v)||0); const b = Math.max(d.endlessBest||0, d.best||0, ...dv); return b + "F TOWER"; }
+      if (GID === "racing") { const d = JSON.parse(localStorage.getItem("notopened_3d_racing_deluxe_v1")||"{}"); return Object.keys(d.bestTimes||d.best||{}).length + "/5 CIRCUITS"; }
       if (GID === "monument") { const d = JSON.parse(localStorage.getItem("notopened_3d_monument_deluxe_v1")||"{}"); const s = Object.values(d).reduce((a,b)=>a+(Number(b)||0),0); return "★ " + s + " / 36"; }
       if (GID === "zen") return (parseFloat(localStorage.getItem("notopened_3d_zen_drive_v1")||"0")||0).toFixed(2) + " KM";
       if (GID === "golf") { const d = JSON.parse(localStorage.getItem("notopened_3d_minigolf_v2")||"{}"); return Object.keys(d.tourBest||{}).length + "/30 HOLES"; }
@@ -3602,7 +3694,7 @@
       b.id = "no-modal-snap";
       b.type = "button";
       b.className = shareBtn.className || "btn-secondary";
-      b.textContent = "📸 카드 저장";
+      b.textContent = translateString("📸 카드 저장", lang);
       b.addEventListener("click", downloadShareCard);
       shareBtn.parentElement.appendChild(b);
     }

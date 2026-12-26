@@ -1182,54 +1182,109 @@
   let lang = savedLang();
 
   const DICT = [
+    ["NotOpened 3D 타임어택 레이싱 Deluxe — PolyTrack 스타일 고스트 서킷", "NotOpened 3D Time Attack Racing Deluxe — Ghost Circuits", "NotOpened 3D タイムアタックレース Deluxe — ゴーストサーキット", "NotOpened 3D 計時賽車 Deluxe — 幽靈車天空賽道"],
     ["WASD / 방향키 운전 · Shift/Space 드리프트 부스트 · R 즉시 리셋", "WASD / Arrows to drive · Shift/Space drift boost · R instant restart", "WASD / 矢印キーで運転 · Shift/Space ドリフトブースト · R 即リセット", "WASD / 方向鍵駕駛 · Shift/Space 甩尾加速 · R 立即重來"],
     ["반투명 청록색 고스트 카를 추월해 골드 메달에 도전하세요!", "Overtake the translucent teal ghost car and chase the gold medal!", "半透明のティール色ゴーストカーを追い越してゴールドメダルを目指そう！", "超越半透明藍綠色幽靈車，挑戰金牌！"],
     ["초고속 뱅크 커브와 4중 부스트 직선", "High-speed banked curves & a 4x boost straight", "超高速バンクカーブと4連ブースト直線", "超高速傾斜彎道與 4 連加速直道"],
     ["큰 고저차와 쾌속 다운힐 점프 감각", "Big elevation drops and fast downhill jumps", "大きな高低差と爽快なダウンヒルジャンプ感", "大落差與暢快下坡跳躍感"],
+    ["NotOpened 3D 타임어택 —", "NotOpened 3D Time Attack —", "NotOpened 3D タイムアタック —", "NotOpened 3D 計時賽車 —"],
     ["연속 S자 드리프트와 언덕 코너링", "Back-to-back S-drifts and hilly corners", "連続 S 字ドリフトと丘のコーナリング", "連續 S 彎甩尾與坡道過彎"],
     ["드리프트 미니부스트 탈출이 승부처", "Drift mini-boost exits decide the race", "ドリフトミニブーストの立ち上がりが勝負", "甩尾小加速出彎定勝負"],
+    ["시점 90° 오른쪽 회전 (E)", "Rotate View 90° Right (E)", "視点90°右回転 (E)", "視角向右旋轉 90° (E)"],
     ["5연속 하이웨이브 마스터 서킷", "5-chain high-wave master circuit", "5連ハイウェーブのマスターサーキット", "5 連高速波浪大師賽道"],
     ["과일 떨어뜨리기 (Space)", "Drop Fruit (Space)", "フルーツを落とす (Space)", "投下水果 (Space)"],
+    ["로파이 힐링 사운드 켜기/끄기", "Toggle Lo-Fi Healing Sound", "Lo-Fiヒーリング音 オン/オフ", "開啟/關閉 Lo-Fi 療癒音樂"],
+    ["시점 90° 왼쪽 회전 (Q)", "Rotate View 90° Left (Q)", "視点90°左回転 (Q)", "視角向左旋轉 90° (Q)"],
+    ["우주 고도 게이지 (40층)", "Space Altitude Gauge (40F)", "宇宙高度ゲージ (40F)", "宇宙高度計 (40F)"],
     ["📋 기록이 복사되었습니다!", "📋 Record copied!", "📋 記録をコピーしました！", "📋 已複製紀錄！"],
+    ["모드 및 30홀 코스 선택", "Select Mode & 30-Hole Course", "モード・30ホールコース選択", "選擇模式與30洞球場"],
+    ["낮 / 노을 / 야간 전환", "Switch Day / Sunset / Night", "昼/夕焼け/夜 切替", "切換日間/黃昏/夜間"],
+    ["화면 깔끔하게 보기 (H)", "Clean View / Hide HUD (H)", "UI非表示で鑑賞 (H)", "隱藏介面純淨視角 (H)"],
+    ["박스 흔들기 (남은 횟수)", "Shake Box (Remaining)", "ボックスを揺らす (残り回数)", "搖晃盒子 (剩餘次數)"],
     ["⚡ 드리프트 미니 터보!", "⚡ Drift mini turbo!", "⚡ ドリフトミニターボ！", "⚡ 甩尾小渦輪！"],
+    ["카메라 시점 전환 (V)", "Switch Camera View (V)", "カメラ視点切替 (V)", "切換鏡頭視角 (V)"],
+    ["박스 오른쪽 회전 (E)", "Rotate Box Right (E)", "ボックスを右回転 (E)", "向右旋轉盒子 (E)"],
     ["⚙️ 다리 회전 (R)", "⚙️ Rotate Bridge (R)", "⚙️ 橋を回転 (R)", "⚙️ 旋轉橋樑 (R)"],
+    ["카메라 회전 모드 전환", "Toggle Camera Orbit Mode", "カメラ回転モード切替", "切換鏡頭旋轉模式"],
+    ["블록 재질/팔레트 전환", "Switch Block Material/Palette", "ブロック素材/パレット切替", "切換方塊材質/配色"],
+    ["박스 왼쪽 회전 (Q)", "Rotate Box Left (Q)", "ボックスを左回転 (Q)", "向左旋轉盒子 (Q)"],
+    ["기록이 복사되었습니다!", "Record copied!", "記録をコピーしました！", "已複製紀錄！"],
     ["🏁 5대 스카이 서킷", "🏁 5 Sky Circuits", "🏁 5つのスカイサーキット", "🏁 5 條天空賽道"],
+    ["드리프트 미니 터보!", "Drift Mini-Turbo!", "ドリフトミニターボ！", "甩尾迷你渦輪！"],
+    ["현재 라운드/홀 리셋", "Reset Current Round/Hole", "現在のラウンド/ホールをリセット", "重設目前回合/球洞"],
+    ["오토 드라이브 (C)", "Autopilot (C)", "オートドライブ (C)", "自動駕駛 (C)"],
+    ["결과를 복사했습니다!", "Result copied!", "結果をコピーしました！", "已複製成績！"],
     ["트윈 헤어핀 아레나", "Twin Hairpin Arena", "ツインヘアピン・アリーナ", "雙髮夾彎競技場"],
     ["↺ 고스트와 재도전", "↺ Race Ghost Again", "↺ ゴーストと再戦", "↺ 再戰幽靈車"],
     ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
+    ["낮/야간 모드 전환", "Toggle Day/Night", "昼/夜モード切替", "切換日間/夜間模式"],
+    ["카메라 오른쪽 회전", "Rotate Camera Right", "カメラを右に回転", "鏡頭向右旋轉"],
+    ["모드 & 테마 선택", "Select Mode & Theme", "モード・テーマ選択", "選擇模式與主題"],
+    ["즉시 재시작 (R)", "Instant Restart (R)", "即リスタート (R)", "立即重開 (R)"],
+    ["복사에 실패했습니다", "Copy failed", "コピーに失敗しました", "複製失敗"],
     ["스카이 롤러코스터", "Sky Rollercoaster", "スカイ・ジェットコースター", "天空雲霄飛車"],
     ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
+    ["5대 스카이 서킷", "5 Sky Circuits", "5大スカイサーキット", "五大天空賽道"],
+    ["카메라 왼쪽 회전", "Rotate Camera Left", "カメラを左に回転", "鏡頭向左旋轉"],
+    ["효과음 켜기/끄기", "Toggle Sound Effects", "効果音オン/オフ", "開啟/關閉音效"],
+    ["다시 시작 (R)", "Restart (R)", "リスタート (R)", "重新開始 (R)"],
+    ["사운드 켜기/끄기", "Toggle Sound", "サウンド オン/オフ", "開啟/關閉聲音"],
+    ["낮/노을/밤 전환", "Switch Day/Sunset/Night", "昼/夕/夜 切替", "切換日/黃昏/夜"],
     ["선셋 오벌 루프", "Sunset Oval Loop", "サンセット・オーバルループ", "日落橢圓跑道"],
     ["파스텔 S-서킷", "Pastel S-Circuit", "パステル S サーキット", "粉彩 S 賽道"],
     ["🥇 골드 메달!", "🥇 Gold Medal!", "🥇 ゴールドメダル！", "🥇 金牌！"],
     ["🥈 실버 메달!", "🥈 Silver Medal!", "🥈 シルバーメダル！", "🥈 銀牌！"],
     ["🥉 완주 달성!", "🥉 Finished!", "🥉 完走達成！", "🥉 完賽達成！"],
+    ["고스트와 재도전", "Race Ghost Again", "ゴーストと再戦", "再戰幽靈車"],
+    ["풍경 테마 전환", "Switch Scenery Theme", "風景テーマ切替", "切換風景主題"],
+    ["스테이지 초기화", "Reset Stage", "ステージ初期化", "重設關卡"],
+    ["낮/노을/야간", "Day / Sunset / Night", "昼 / 夕焼け / 夜", "日間 / 黃昏 / 夜間"],
     ["네온 그랑프리", "Neon Grand Prix", "ネオングランプリ", "霓虹大獎賽"],
     ["📸 카드 저장", "📸 Save Card", "📸 カード保存", "📸 儲存卡片"],
     ["↺ 다시 도전", "↺ Play Again", "↺ もう一度", "↺ 再次挑戰"],
     ["📋 결과 복사", "📋 Copy Result", "📋 結果をコピー", "📋 複製成績"],
     ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
     ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
+    ["브론즈 메달!", "Bronze Medal!", "ブロンズメダル！", "銅牌！"],
     ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
     ["📋 스테이지", "📋 Stages", "📋 ステージ", "📋 關卡"],
     ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
     ["넘침 주의!", "Overflow Warning!", "あふれ注意！", "注意溢出！"],
     ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
+    ["완주 달성!", "Finished!", "完走達成！", "完賽達成！"],
+    ["3랩 기록:", "3-Lap Time:", "3周タイム:", "3圈紀錄:"],
+    ["골드 메달!", "Gold Medal!", "ゴールドメダル！", "金牌！"],
+    ["실버 메달!", "Silver Medal!", "シルバーメダル！", "銀牌！"],
     ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
     ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
     ["최대 콤보", "Max Combo", "最大コンボ", "最大連擊"],
     ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"],
+    ["모드 전환", "Switch Mode", "モード切替", "切換模式"],
+    ["탑뷰 전환", "Toggle Top View", "トップビュー切替", "切換俯視視角"],
+    ["차량 변경", "Change Vehicle", "車種変更", "更換車輛"],
+    ["다시 시작", "Restart", "リスタート", "重新開始"],
+    ["최고 기록", "Best Record", "ベスト記録", "最高紀錄"],
+    ["이번 기록", "This Run", "今回の記録", "本次紀錄"],
+    ["결과 복사", "Copy Result", "結果をコピー", "複製成績"],
+    ["기록 복사", "Copy Record", "記録をコピー", "複製紀錄"],
+    ["연속 출석", "Streak", "連続プレイ", "連續遊玩"],
     ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
     ["🏁 서킷", "🏁 Circuits", "🏁 サーキット", "🏁 賽道"],
     ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
     ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
     ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
+    ["드리프트", "Drift", "ドリフト", "甩尾"],
+    ["클리어!", "Cleared!", "クリア！", "過關！"],
     ["흔들기", "Shake", "シェイク", "搖晃"],
     ["캠퍼밴", "Van", "バン", "露營車"],
     ["체이스", "Chase", "チェイス", "追尾"],
     ["로파이", "Lo-Fi", "ローファイ", "Lo-Fi"],
     ["빗소리", "Rain", "雨音", "雨聲"],
     ["시티팝", "CityPop", "シティポップ", "城市流行"],
+    ["우회전", "Turn Right", "右折", "右轉"],
+    ["좌회전", "Turn Left", "左折", "左轉"],
+    ["미도전", "Not Played", "未挑戦", "未挑戰"],
+    ["완료!", "Complete!", "完了！", "完成！"],
     ["감속", "Brake", "ブレーキ", "減速"],
     ["닫기", "Close", "閉じる", "關閉"],
     ["진화", "EVO", "進化", "進化"],
@@ -1239,7 +1294,14 @@
     ["설산", "Snow", "雪山", "雪山"],
     ["네온", "Neon", "ネオン", "霓虹"],
     ["노을", "Sunset", "夕暮れ", "日落"],
-    ["쿠페", "Coupe", "クーペ", "跑車"]
+    ["쿠페", "Coupe", "クーペ", "跑車"],
+    ["서킷", "Circuits", "サーキット", "賽道"],
+    ["리셋", "Reset", "リセット", "重置"],
+    ["목표", "Goal", "目標", "目標"],
+    ["복사", "Copy", "コピー", "複製"],
+    ["야간", "Night", "夜", "夜晚"],
+    ["낮", "Day", "昼", "白天"],
+    ["일", "d", "日", "天"],
   ];
   const PRE = [
 
@@ -1268,6 +1330,26 @@
     for (const rule of RX) { out = out.replace(rule[0], rule[idx]); }
     return out;
   }
+  const origAttrMap = new WeakMap();
+  function translateAttrs(el) {
+    if (!el || el.nodeType !== 1) return;
+    ["title", "aria-label", "placeholder"].forEach(attr => {
+      const v = el.getAttribute(attr);
+      if (v === null) return;
+      let rec = origAttrMap.get(el);
+      if (!rec) { rec = {}; origAttrMap.set(el, rec); }
+      if (!(attr in rec)) {
+        if (/[가-힣]/.test(v)) rec[attr] = v; else return;
+      }
+      const next = translateString(rec[attr], lang);
+      if (v !== next) el.setAttribute(attr, next);
+    });
+  }
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && !navigator.clipboard._noWrapped) {
+    const _origWriteText = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = (text) => _origWriteText(typeof text === "string" ? translateString(text, lang) : text);
+    navigator.clipboard._noWrapped = true;
+  }
   const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
   function processNode(node) {
     const p = node.parentElement;
@@ -1294,6 +1376,7 @@
       let node;
       while ((node = walker.nextNode())) nodes.push(node);
       for (const n of nodes) processNode(n);
+      document.querySelectorAll("[title],[aria-label],[placeholder]").forEach(translateAttrs);
       if (mo) mo.takeRecords();
     } finally { applying = false; }
   }
@@ -1304,15 +1387,15 @@
   function startObserver() {
     if (mo || typeof MutationObserver === "undefined") return;
     mo = new MutationObserver(() => { if (!applying) scheduleApply(); });
-    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["title", "aria-label", "placeholder"] });
   }
 
   // 3. Viral PNG Share Card Generator
   function getBestSummaryText() {
     try {
       if (GID === "suika") return (parseInt(localStorage.getItem("notopened_3d_suika_deluxe_v1")||"0",10)||0).toLocaleString() + " PTS";
-      if (GID === "stack") { const d = JSON.parse(localStorage.getItem("notopened_3d_stack_deluxe_v1")||"{}"); return (d.best||0) + "F TOWER"; }
-      if (GID === "racing") { const d = JSON.parse(localStorage.getItem("notopened_3d_racing_deluxe_v1")||"{}"); return Object.keys(d.best||{}).length + "/5 CIRCUITS"; }
+      if (GID === "stack") { const d = JSON.parse(localStorage.getItem("notopened_3d_stack_deluxe_v1")||"{}"); const dv = Object.values(d.dailyBest||{}).map(v=>Number(v)||0); const b = Math.max(d.endlessBest||0, d.best||0, ...dv); return b + "F TOWER"; }
+      if (GID === "racing") { const d = JSON.parse(localStorage.getItem("notopened_3d_racing_deluxe_v1")||"{}"); return Object.keys(d.bestTimes||d.best||{}).length + "/5 CIRCUITS"; }
       if (GID === "monument") { const d = JSON.parse(localStorage.getItem("notopened_3d_monument_deluxe_v1")||"{}"); const s = Object.values(d).reduce((a,b)=>a+(Number(b)||0),0); return "★ " + s + " / 36"; }
       if (GID === "zen") return (parseFloat(localStorage.getItem("notopened_3d_zen_drive_v1")||"0")||0).toFixed(2) + " KM";
       if (GID === "golf") { const d = JSON.parse(localStorage.getItem("notopened_3d_minigolf_v2")||"{}"); return Object.keys(d.tourBest||{}).length + "/30 HOLES"; }
@@ -1386,7 +1469,7 @@
       b.id = "no-modal-snap";
       b.type = "button";
       b.className = shareBtn.className || "btn-secondary";
-      b.textContent = "📸 카드 저장";
+      b.textContent = translateString("📸 카드 저장", lang);
       b.addEventListener("click", downloadShareCard);
       shareBtn.parentElement.appendChild(b);
     }

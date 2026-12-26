@@ -1399,25 +1399,60 @@
   const DICT = [
     ["높이 올라갈수록 초원 → 구름 → 노을 → 오로라 → 우주로 변합니다", "The higher you go, the scene shifts: meadow → clouds → sunset → aurora → space", "高く積むほど 草原 → 雲 → 夕焼け → オーロラ → 宇宙 へと変わります", "越往上，草原 → 雲層 → 日落 → 極光 → 宇宙 依序變換"],
     ["매일 새로운 색상·속도 시드 · 🥉15 / 🥈25 / 🥇40층 메달", "New colors & speed seed daily · 🥉15 / 🥈25 / 🥇40F medals", "毎日新しい色・速度シード · 🥉15 / 🥈25 / 🥇40階 メダル", "每天新色彩·速度種子 · 🥉15 / 🥈25 / 🥇40 層獎牌"],
+    ["NotOpened 3D 스태킹 Deluxe — 구름 너머 우주까지", "NotOpened 3D Stack Deluxe — Beyond Clouds to Space", "NotOpened 3D スタッキング Deluxe — 雲を越え宇宙まで", "NotOpened 3D 堆疊塔 Deluxe — 穿越雲海直上太空"],
     ["화면을 탭하거나 스페이스바를 눌러 정확한 타이밍에 쌓으세요", "Tap the screen or press Space at the right moment to stack", "画面をタップするかスペースキーで完璧なタイミングに積みましょう", "點擊畫面或按空白鍵，在最佳時機堆疊"],
     ["20층까지 가장 빠르게 쌓는 밀리초 기록 경쟁", "Race to stack 20F as fast as possible", "20階まで最速で積むミリ秒記録勝負", "比誰最快堆到 20 層的毫秒競速"],
     ["도달 · 배경에서 전체 타워가 회전합니다", " reached · the whole tower spins in the background", " に到達 · 背景でタワー全体が回転します", " 抵達 · 背景中整座塔會旋轉"],
     ["우주 궤도 너머 끝없는 고도 신기록 도전", "Push past orbit for endless new altitude records", "宇宙軌道の彼方へ、果てしない高度新記録に挑戦", "突破宇宙軌道，挑戰無止境的高度新紀錄"],
     ["20층까지 멈추지 말고 쌓아보세요", "Keep stacking to 20F without stopping", "20階まで止まらず積み上げよう", "一路堆到 20 層別停下"],
     ["📋 타워 기록이 복사되었습니다!", "📋 Tower record copied!", "📋 タワー記録をコピーしました！", "📋 已複製塔紀錄！"],
+    ["시점 90° 오른쪽 회전 (E)", "Rotate View 90° Right (E)", "視点90°右回転 (E)", "視角向右旋轉 90° (E)"],
     ["과일 떨어뜨리기 (Space)", "Drop Fruit (Space)", "フルーツを落とす (Space)", "投下水果 (Space)"],
+    ["로파이 힐링 사운드 켜기/끄기", "Toggle Lo-Fi Healing Sound", "Lo-Fiヒーリング音 オン/オフ", "開啟/關閉 Lo-Fi 療癒音樂"],
+    ["시점 90° 왼쪽 회전 (Q)", "Rotate View 90° Left (Q)", "視点90°左回転 (Q)", "視角向左旋轉 90° (Q)"],
+    ["타워 기록이 복사되었습니다!", "Tower record copied!", "タワー記録をコピーしました！", "已複製高塔紀錄！"],
+    ["우주 고도 게이지 (40층)", "Space Altitude Gauge (40F)", "宇宙高度ゲージ (40F)", "宇宙高度計 (40F)"],
     ["☀️ 오늘의 데일리 챌린지", "☀️ Today's Daily Challenge", "☀️ 今日のデイリーチャレンジ", "☀️ 今日每日挑戰"],
+    ["모드 및 30홀 코스 선택", "Select Mode & 30-Hole Course", "モード・30ホールコース選択", "選擇模式與30洞球場"],
+    ["낮 / 노을 / 야간 전환", "Switch Day / Sunset / Night", "昼/夕焼け/夜 切替", "切換日間/黃昏/夜間"],
+    ["화면 깔끔하게 보기 (H)", "Clean View / Hide HUD (H)", "UI非表示で鑑賞 (H)", "隱藏介面純淨視角 (H)"],
+    ["박스 흔들기 (남은 횟수)", "Shake Box (Remaining)", "ボックスを揺らす (残り回数)", "搖晃盒子 (剩餘次數)"],
     ["구름 바다까지 도달했어요", "You reached the sea of clouds", "雲の海まで到達しました", "抵達雲海了"],
     ["♾️ 무한 스카이 클라임", "♾️ Endless Sky Climb", "♾️ 無限スカイクライム", "♾️ 無限天空攀爬"],
+    ["카메라 시점 전환 (V)", "Switch Camera View (V)", "カメラ視点切替 (V)", "切換鏡頭視角 (V)"],
+    ["박스 오른쪽 회전 (E)", "Rotate Box Right (E)", "ボックスを右回転 (E)", "向右旋轉盒子 (E)"],
     ["🧱 모드 & 블록 테마", "🧱 Mode & Block Themes", "🧱 モード＆ブロックテーマ", "🧱 模式 & 方塊主題"],
     ["⚙️ 다리 회전 (R)", "⚙️ Rotate Bridge (R)", "⚙️ 橋を回転 (R)", "⚙️ 旋轉橋樑 (R)"],
+    ["카메라 회전 모드 전환", "Toggle Camera Orbit Mode", "カメラ回転モード切替", "切換鏡頭旋轉模式"],
+    ["블록 재질/팔레트 전환", "Switch Block Material/Palette", "ブロック素材/パレット切替", "切換方塊材質/配色"],
+    ["박스 왼쪽 회전 (Q)", "Rotate Box Left (Q)", "ボックスを左回転 (Q)", "向左旋轉盒子 (Q)"],
+    ["기록이 복사되었습니다!", "Record copied!", "記録をコピーしました！", "已複製紀錄！"],
     ["⚡ 20층 타임 러시", "⚡ 20F Time Rush", "⚡ 20階 タイムラッシュ", "⚡ 20 層限時衝刺"],
+    ["오늘의 데일리 챌린지", "Today's Daily Challenge", "本日のデイリーチャレンジ", "今日每日挑戰"],
+    ["현재 라운드/홀 리셋", "Reset Current Round/Hole", "現在のラウンド/ホールをリセット", "重設目前回合/球洞"],
+    ["오토 드라이브 (C)", "Autopilot (C)", "オートドライブ (C)", "自動駕駛 (C)"],
+    ["결과를 복사했습니다!", "Result copied!", "結果をコピーしました！", "已複製成績！"],
     ["↺ 고스트와 재도전", "↺ Race Ghost Again", "↺ ゴーストと再戦", "↺ 再戰幽靈車"],
     ["원근 착시 연결됨!", "Optical Illusion Linked!", "錯視ブリッジ接続！", "錯覺橋樑已連接！"],
+    ["20층 러시 완주!", "20F Rush Complete!", "20階ラッシュ完走！", "20層衝刺完成！"],
+    ["무한 스카이 클라임", "Endless Sky Climb", "無限スカイクライム", "無盡天空攀升"],
+    ["모드 & 블록 테마", "Mode & Block Theme", "モード＆ブロックテーマ", "模式與方塊主題"],
+    ["낮/야간 모드 전환", "Toggle Day/Night", "昼/夜モード切替", "切換日間/夜間模式"],
+    ["카메라 오른쪽 회전", "Rotate Camera Right", "カメラを右に回転", "鏡頭向右旋轉"],
+    ["모드 & 테마 선택", "Select Mode & Theme", "モード・テーマ選択", "選擇模式與主題"],
+    ["즉시 재시작 (R)", "Instant Restart (R)", "即リスタート (R)", "立即重開 (R)"],
+    ["복사에 실패했습니다", "Copy failed", "コピーに失敗しました", "複製失敗"],
     ["(+블록 확장!)", "(+block expand!)", "（+ブロック拡張！）", "（+方塊擴充！）"],
     ["🥉 브론즈 타워!", "🥉 Bronze Tower!", "🥉 ブロンズタワー！", "🥉 銅牌塔！"],
     [" 블록 테마 적용", " block theme applied", " ブロックテーマを適用", " 方塊主題已套用"],
     ["다음 스테이지 →", "Next Stage →", "次のステージ →", "下一關 →"],
+    ["20층 타임 러시", "20F Time Rush", "20階タイムラッシュ", "20層限時衝刺"],
+    ["최고 20층 기록", "Best 20F Time", "最速20階記録", "最快20層紀錄"],
+    ["카메라 왼쪽 회전", "Rotate Camera Left", "カメラを左に回転", "鏡頭向左旋轉"],
+    ["효과음 켜기/끄기", "Toggle Sound Effects", "効果音オン/オフ", "開啟/關閉音效"],
+    ["다시 시작 (R)", "Restart (R)", "リスタート (R)", "重新開始 (R)"],
+    ["사운드 켜기/끄기", "Toggle Sound", "サウンド オン/オフ", "開啟/關閉聲音"],
+    ["낮/노을/밤 전환", "Switch Day/Sunset/Night", "昼/夕/夜 切替", "切換日/黃昏/夜"],
     ["🌿 파스텔 초원", "🌿 Pastel Meadow", "🌿 パステル草原", "🌿 粉彩草原"],
     ["☁️ 구름 바다", "☁️ Sea of Clouds", "☁️ 雲の海", "☁️ 雲海"],
     ["(2배 점수!)", "(2x score!)", "（2倍スコア！）", "（2 倍分數！）"],
@@ -1427,6 +1462,10 @@
     ["🥇 골드 타워!", "🥇 Gold Tower!", "🥇 ゴールドタワー！", "🥇 金牌塔！"],
     ["🥈 실버 타워!", "🥈 Silver Tower!", "🥈 シルバータワー！", "🥈 銀牌塔！"],
     ["🧱 3D 스태킹", "🧱 3D Stacking", "🧱 3D スタッキング", "🧱 3D 堆疊"],
+    ["20층 타임러시", "20F Time Rush", "20階タイムラッシュ", "20層限時衝刺"],
+    ["블록 테마 적용", "Block Theme Applied", "ブロックテーマ適用", "已套用方塊主題"],
+    ["풍경 테마 전환", "Switch Scenery Theme", "風景テーマ切替", "切換風景主題"],
+    ["스테이지 초기화", "Reset Stage", "ステージ初期化", "重設關卡"],
     ["🌅 골든 선셋", "🌅 Golden Sunset", "🌅 ゴールデンサンセット", "🌅 黃金日落"],
     ["🌌 트와일라잇", "🌌 Twilight", "🌌 トワイライト", "🌌 暮光"],
     ["🪐 우주 궤도", "🪐 Space Orbit", "🪐 宇宙軌道", "🪐 宇宙軌道"],
@@ -1438,6 +1477,8 @@
     ["📋 결과 복사", "📋 Copy Result", "📋 結果をコピー", "📋 複製成績"],
     ["📋 기록 복사", "📋 Copy Record", "📋 記録をコピー", "📋 複製紀錄"],
     ["처음부터 다시", "Play From Start", "最初から遊ぶ", "從頭開始"],
+    ["브론즈 타워!", "Bronze Tower!", "ブロンズタワー！", "青銅高塔！"],
+    ["브론즈 메달!", "Bronze Medal!", "ブロンズメダル！", "銅牌！"],
     ["무한 클라임", "Endless Climb", "無限クライム", "無限攀爬"],
     ["타워 완성!", "Tower Complete!", "タワー完成！", "塔完成了！"],
     ["← 아케이드", "← Arcade", "← アーケード", "← 街機大廳"],
@@ -1445,6 +1486,15 @@
     ["⚡ 드리프트", "⚡ Drift", "⚡ ドリフト", "⚡ 甩尾"],
     ["넘침 주의!", "Overflow Warning!", "あふれ注意！", "注意溢出！"],
     ["파스텔 해안", "Pastel Coast", "パステル海岸", "粉彩海岸"],
+    ["20층 러시", "20F Rush", "20階ラッシュ", "20層衝刺"],
+    ["골드 타워!", "Gold Tower!", "ゴールドタワー！", "黃金高塔！"],
+    ["실버 타워!", "Silver Tower!", "シルバータワー！", "白銀高塔！"],
+    ["파스텔 초원", "Pastel Meadow", "パステル草原", "粉彩草原"],
+    ["오로라 입성", "Aurora Reached", "オーロラ到達", "進入極光"],
+    ["피버 마스터", "Fever Master", "フィーバーマスター", "狂熱大師"],
+    ["3D 스태킹", "3D Stack", "3D スタッキング", "3D 堆疊塔"],
+    ["골드 메달!", "Gold Medal!", "ゴールドメダル！", "金牌！"],
+    ["실버 메달!", "Silver Medal!", "シルバーメダル！", "銀牌！"],
     ["FEVER", "FEVER", "フィーバー", "狂熱"],
     ["타임 러시", "Time Rush", "タイムラッシュ", "限時衝刺"],
     ["아쉬워요!", "So close!", "おしい！", "好可惜！"],
@@ -1453,6 +1503,23 @@
     ["3D 수박", "3D Suika", "3D スイカ", "3D 西瓜"],
     ["최고 과일", "Top Fruit", "最高フルーツ", "最高水果"],
     ["수박 완성", "Watermelons", "スイカ完成", "西瓜完成"],
+    ["다시 쌓기", "Stack Again", "もう一度積む", "重新堆疊"],
+    ["구름 바다", "Sea of Clouds", "雲海", "雲海"],
+    ["구름 돌파", "Clouds Reached", "雲突破", "突破雲層"],
+    ["골든 선셋", "Golden Sunset", "ゴールデンサンセット", "金色日落"],
+    ["선셋 도달", "Sunset Reached", "夕暮れ到達", "抵達日落"],
+    ["트와일라잇", "Twilight", "トワイライト", "暮光極光"],
+    ["우주 궤도", "Space Orbit", "宇宙軌道", "太空軌道"],
+    ["데일리 #", "Daily #", "デイリー #", "每日 #"],
+    ["모드 전환", "Switch Mode", "モード切替", "切換模式"],
+    ["탑뷰 전환", "Toggle Top View", "トップビュー切替", "切換俯視視角"],
+    ["차량 변경", "Change Vehicle", "車種変更", "更換車輛"],
+    ["다시 시작", "Restart", "リスタート", "重新開始"],
+    ["최고 기록", "Best Record", "ベスト記録", "最高紀錄"],
+    ["이번 기록", "This Run", "今回の記録", "本次紀錄"],
+    ["결과 복사", "Copy Result", "結果をコピー", "複製成績"],
+    ["기록 복사", "Copy Record", "記録をコピー", "複製紀錄"],
+    ["연속 출석", "Streak", "連続プレイ", "連續遊玩"],
     [" 진입!", " reached!", " に到達！", " 到達！"],
     ["타임러시", "Time Rush", "タイムラッシュ", "限時衝刺"],
     ["📸 카드", "📸 Card", "📸 カード", "📸 卡片"],
@@ -1460,6 +1527,7 @@
     ["가속 ▲", "Gas ▲", "アクセル ▲", "加速 ▲"],
     ["✨ 오토", "✨ Auto", "✨ オート", "✨ 自動"],
     ["📋 복사", "📋 Copy", "📋 コピー", "📋 複製"],
+    ["클리어!", "Cleared!", "クリア！", "過關！"],
     ["파스텔", "Pastel", "パステル", "粉彩"],
     ["완주!", "Complete!", "完走！", "完成！"],
     ["미도전", "Not played", "未挑戦", "未挑戰"],
@@ -1471,6 +1539,10 @@
     ["로파이", "Lo-Fi", "ローファイ", "Lo-Fi"],
     ["빗소리", "Rain", "雨音", "雨聲"],
     ["시티팝", "CityPop", "シティポップ", "城市流行"],
+    ["진입!", "Entered!", "突入！", "進入！"],
+    ["우회전", "Turn Right", "右折", "右轉"],
+    ["좌회전", "Turn Left", "左折", "左轉"],
+    ["완료!", "Complete!", "完了！", "完成！"],
     ["마블", "Marble", "マーブル", "大理石"],
     ["골드", "Gold", "ゴールド", "金色"],
     ["목표", "Goal", "目標", "目標"],
@@ -1492,7 +1564,14 @@
     ["네온", "Neon", "ネオン", "霓虹"],
     ["노을", "Sunset", "夕暮れ", "日落"],
     ["쿠페", "Coupe", "クーペ", "跑車"],
-    ["층", "F", "階", "層"]
+    ["도달", "Reached", "到達", "達成"],
+    ["연속", "Streak", "連続", "連續"],
+    ["테마", "Theme", "テーマ", "主題"],
+    ["복사", "Copy", "コピー", "複製"],
+    ["야간", "Night", "夜", "夜晚"],
+    ["층", "F", "階", "層"],
+    ["낮", "Day", "昼", "白天"],
+    ["일", "d", "日", "天"],
   ];
   const PRE = [
 
@@ -1522,6 +1601,26 @@
     for (const rule of RX) { out = out.replace(rule[0], rule[idx]); }
     return out;
   }
+  const origAttrMap = new WeakMap();
+  function translateAttrs(el) {
+    if (!el || el.nodeType !== 1) return;
+    ["title", "aria-label", "placeholder"].forEach(attr => {
+      const v = el.getAttribute(attr);
+      if (v === null) return;
+      let rec = origAttrMap.get(el);
+      if (!rec) { rec = {}; origAttrMap.set(el, rec); }
+      if (!(attr in rec)) {
+        if (/[가-힣]/.test(v)) rec[attr] = v; else return;
+      }
+      const next = translateString(rec[attr], lang);
+      if (v !== next) el.setAttribute(attr, next);
+    });
+  }
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && !navigator.clipboard._noWrapped) {
+    const _origWriteText = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = (text) => _origWriteText(typeof text === "string" ? translateString(text, lang) : text);
+    navigator.clipboard._noWrapped = true;
+  }
   const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
   function processNode(node) {
     const p = node.parentElement;
@@ -1548,6 +1647,7 @@
       let node;
       while ((node = walker.nextNode())) nodes.push(node);
       for (const n of nodes) processNode(n);
+      document.querySelectorAll("[title],[aria-label],[placeholder]").forEach(translateAttrs);
       if (mo) mo.takeRecords();
     } finally { applying = false; }
   }
@@ -1558,15 +1658,15 @@
   function startObserver() {
     if (mo || typeof MutationObserver === "undefined") return;
     mo = new MutationObserver(() => { if (!applying) scheduleApply(); });
-    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["title", "aria-label", "placeholder"] });
   }
 
   // 3. Viral PNG Share Card Generator
   function getBestSummaryText() {
     try {
       if (GID === "suika") return (parseInt(localStorage.getItem("notopened_3d_suika_deluxe_v1")||"0",10)||0).toLocaleString() + " PTS";
-      if (GID === "stack") { const d = JSON.parse(localStorage.getItem("notopened_3d_stack_deluxe_v1")||"{}"); return (d.best||0) + "F TOWER"; }
-      if (GID === "racing") { const d = JSON.parse(localStorage.getItem("notopened_3d_racing_deluxe_v1")||"{}"); return Object.keys(d.best||{}).length + "/5 CIRCUITS"; }
+      if (GID === "stack") { const d = JSON.parse(localStorage.getItem("notopened_3d_stack_deluxe_v1")||"{}"); const dv = Object.values(d.dailyBest||{}).map(v=>Number(v)||0); const b = Math.max(d.endlessBest||0, d.best||0, ...dv); return b + "F TOWER"; }
+      if (GID === "racing") { const d = JSON.parse(localStorage.getItem("notopened_3d_racing_deluxe_v1")||"{}"); return Object.keys(d.bestTimes||d.best||{}).length + "/5 CIRCUITS"; }
       if (GID === "monument") { const d = JSON.parse(localStorage.getItem("notopened_3d_monument_deluxe_v1")||"{}"); const s = Object.values(d).reduce((a,b)=>a+(Number(b)||0),0); return "★ " + s + " / 36"; }
       if (GID === "zen") return (parseFloat(localStorage.getItem("notopened_3d_zen_drive_v1")||"0")||0).toFixed(2) + " KM";
       if (GID === "golf") { const d = JSON.parse(localStorage.getItem("notopened_3d_minigolf_v2")||"{}"); return Object.keys(d.tourBest||{}).length + "/30 HOLES"; }
@@ -1640,7 +1740,7 @@
       b.id = "no-modal-snap";
       b.type = "button";
       b.className = shareBtn.className || "btn-secondary";
-      b.textContent = "📸 카드 저장";
+      b.textContent = translateString("📸 카드 저장", lang);
       b.addEventListener("click", downloadShareCard);
       shareBtn.parentElement.appendChild(b);
     }
