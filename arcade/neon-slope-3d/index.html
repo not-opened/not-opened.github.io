@@ -674,12 +674,18 @@
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
   #no-kit-bar > * { pointer-events: auto; }
   #no-kit-bar > *:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (max-width: 380px) {
+    #no-kit-bar { gap: 4px; padding-left: 8px; padding-right: 8px; }
+    #no-kit-bar > * { padding-left: 8px !important; padding-right: 8px !important; }
+  }
   .touch-dock { bottom: calc(14px + var(--no-kit-h)); }
   .overlay { padding-bottom: calc(16px + var(--no-kit-h)); }
   .card { max-height: calc(100dvh - 28px - var(--no-kit-h)); overflow-y: auto; }
 </style>
 <div id="no-kit-bar">
   <a href="../index.html" id="no-home-btn" title="NotOpened 3D Arcade" data-i18n="backArcade" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 11px;font:800 12px/32px Inter,sans-serif;">← 아케이드</a>
+  <button id="no-lang-btn" type="button" title="Language / 언어" aria-label="Language" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">🌐 KO</button>
+  <button id="no-share-btn" type="button" title="링크 공유" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">📤 공유</button>
   <button id="no-snap-btn" type="button" title="Save Share Card PNG" data-i18n="cardBtn" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">📸 카드</button>
 </div>
 <script>
@@ -790,6 +796,38 @@
     } catch (e) {}
   }
 
+  // 3. Dock language switcher + Web Share API (navigator.share) first + clipboard fallback
+  const DOCK_LLAB = { ko: "🌐 KO", en: "🌐 EN", ja: "🌐 JA", zh: "🌐 繁體" };
+  const SHARE_LABEL = { ko: "📤 공유", en: "📤 Share", ja: "📤 共有", zh: "📤 分享" };
+  const SHARE_TITLE = { ko: "링크 공유", en: "Share link", ja: "リンクを共有", zh: "分享連結" };
+  const SHARE_TOAST = { ko: "📋 공유 링크가 복사되었습니다!", en: "📋 Share link copied to clipboard!", ja: "📋 共有リンクをコピーしました！", zh: "📋 已複製分享連結！" };
+  const SHARE_CTA = { ko: "🎮 NotOpened 3D 아케이드에서 지금 무료로 플레이해 보세요!", en: "🎮 Play free now at NotOpened 3D Arcade!", ja: "🎮 NotOpened 3Dアーケードで今すぐ無料プレイ！", zh: "🎮 立即在 NotOpened 3D 街機免費暢玩！" };
+  function updateDockLabels() {
+    const l = curLang();
+    const lb = document.getElementById("no-lang-btn");
+    if (lb) lb.textContent = DOCK_LLAB[l] || DOCK_LLAB.ko;
+    const sb = document.getElementById("no-share-btn");
+    if (sb) {
+      sb.textContent = SHARE_LABEL[l] || SHARE_LABEL.ko;
+      sb.title = SHARE_TITLE[l] || SHARE_TITLE.ko;
+    }
+  }
+  document.getElementById("no-lang-btn").addEventListener("click", () => {
+    const cur = curLang();
+    const next = LANGS[(LANGS.indexOf(cur) + 1) % LANGS.length];
+    try { localStorage.setItem("notopened_lang", next); } catch (e) {}
+    const btn = document.querySelector('.lang-btn[data-lang="' + next + '"]');
+    if (btn) btn.click(); else location.reload();
+    updateDockLabels();
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.closest && e.target.closest(".lang-btn")) setTimeout(updateDockLabels, 0);
+  });
+  document.getElementById("no-share-btn").addEventListener("click", () => {
+    const l = curLang();
+    if (window.__noShare) window.__noShare(SHARE_CTA[l] || SHARE_CTA.ko, SHARE_TOAST[l] || SHARE_TOAST.ko);
+  });
+  updateDockLabels();
   document.getElementById("no-snap-btn").addEventListener("click", downloadShareCard);
 })();
 </script>
@@ -1185,6 +1223,30 @@
     if (bannerTimer) clearTimeout(bannerTimer);
     bannerTimer = setTimeout(() => bannerToast.classList.remove('show'), 1400);
   }
+
+  // Web Share API (navigator.share) first + clipboard fallback — shared by dock & result modal
+  function webShareText(fullText, toastMsg) {
+    const url = location.protocol.startsWith('http') ? (location.origin + location.pathname) : 'https://notopened.com';
+    const title = document.title;
+    let text = String(fullText || title).replace(/\s+$/, '');
+    const lines = text.split('\n');
+    if (lines.length > 1 && /^https?:\/\//.test(lines[lines.length - 1].trim())) { lines.pop(); text = lines.join('\n'); }
+    const copyFallback = () => {
+      const full = text + '\n' + url;
+      const done = () => showBanner(toastMsg, '#3dff9e');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(done).catch(() => fallbackCopy(full, done));
+      else fallbackCopy(full, done);
+    };
+    if (navigator.share) {
+      try {
+        const p = navigator.share({ title, text, url });
+        if (p && typeof p.catch === 'function') p.catch(err => { if (err && err.name === 'AbortError') return; copyFallback(); });
+        return;
+      } catch (err) { if (err && err.name === 'AbortError') return; }
+    }
+    copyFallback();
+  }
+  window.__noShare = webShareText;
 
   // =========================================================
   // 5. THREE.JS SCENE SETUP
@@ -2213,13 +2275,7 @@
       ? t.shareDaily(todayKey, dist, player.gems, topKmh)
       : t.shareEndless(dist, player.gems, topKmh)) + '\n' + shareUrl;
 
-    const onCopied = () => showBanner(t.copied, '#3dff9e');
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(onCopied).catch(() => fallbackCopy(text, onCopied));
-    } else {
-      fallbackCopy(text, onCopied);
-    }
+    webShareText(text, t.copied);
   }
 
   function fallbackCopy(text, cb) {

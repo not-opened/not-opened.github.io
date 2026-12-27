@@ -1427,6 +1427,10 @@
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
   #no-kit-bar > * { pointer-events: auto; }
   #no-kit-bar > *:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (max-width: 380px) {
+    #no-kit-bar { gap: 4px; padding-left: 8px; padding-right: 8px; }
+    #no-kit-bar > * { padding-left: 8px !important; padding-right: 8px !important; }
+  }
   .hud-bottom { bottom: calc(14px + var(--no-kit-h)); }
   #hint-bar { bottom: calc(72px + var(--no-kit-h)); }
   @media (max-width: 560px) {
@@ -1441,6 +1445,7 @@
 <div id="no-kit-bar">
   <a href="./index.html" id="no-home-btn" title="NotOpened 3D Arcade" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 11px;font:800 12px/32px Inter,sans-serif;">← 아케이드</a>
   <button id="no-lang-btn" type="button" title="Language / 언어" aria-label="Language" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">🌐 KO</button>
+  <button id="no-share-btn" type="button" title="링크 공유" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">📤 공유</button>
   <button id="no-snap-btn" type="button" title="Save Share Card PNG" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">📸 카드</button>
 </div>
 <script>
@@ -1480,6 +1485,10 @@
   let lang = savedLang();
 
   const DICT = [
+    ["📤 공유", "📤 Share", "📤 共有", "📤 分享"],
+    ["📋 공유 링크가 복사되었습니다!", "📋 Share link copied to clipboard!", "📋 共有リンクをコピーしました！", "📋 已複製分享連結！"],
+    ["링크 공유", "Share link", "リンクを共有", "分享連結"],
+    ["🎮 NotOpened 3D 아케이드에서 지금 무료로 플레이해 보세요!", "🎮 Play free now at NotOpened 3D Arcade!", "🎮 NotOpened 3Dアーケードで今すぐ無料プレイ！", "🎮 立即在 NotOpened 3D 街機免費暢玩！"],
     ["WASD / 방향키로 운전 · C 오토 드라이브 · V 시점 전환 · 🔇 버튼으로 로파이 신스 ON", "WASD / Arrows to drive · C Auto Drive · V Camera view · 🔇 button for Lo-Fi synth", "WASD / 矢印キーで運転 · C オートドライブ · V 視点切替 · 🔇 ボタンでローファイシンセ ON", "WASD / 方向鍵駕駛 · C 自動駕駛 · V 切換視角 · 🔇 按鈕開啟 Lo-Fi 合成器"],
     ["NotOpened 3D 힐링 드라이브 — 무한 파스텔 로드트립", "NotOpened 3D Zen Drive — Endless Pastel Roadtrip", "NotOpened 3D ヒーリングドライブ — 無限パステルロードトリップ", "NotOpened 3D 療癒公路駕駛 — 無盡粉彩公路之旅"],
     ["✨ 오토 드라이브 ON — 편안하게 풍경을 감상하세요", "✨ Auto Drive ON — Sit back and enjoy the view", "✨ オートドライブ ON — ゆっくり景色をお楽しみください", "✨ 自動駕駛 ON — 悠閒欣賞風景吧"],
@@ -1780,6 +1789,51 @@
     lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
     try { localStorage.setItem("notopened_lang", lang); } catch (e) {}
     applyLangToDOM();
+  });
+  // 4. Web Share API (navigator.share) first + clipboard fallback — shared by dock & result modal
+  function noShareUrl() {
+    return location.protocol.startsWith("http") ? (location.origin + location.pathname) : "https://notopened.com";
+  }
+  function noToastLocal(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(el._tid); el._tid = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+  function noLegacyCopy(txt, cb) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) cb();
+    } catch (e) {}
+  }
+  window.__noShare = function (fullText, toastMsg, titleOverride) {
+    const url = noShareUrl();
+    const title = titleOverride || document.title;
+    let text = String(fullText || title).replace(/\s+$/, "");
+    const lines = text.split("\n");
+    if (lines.length > 1 && /^https?:\/\//.test(lines[lines.length - 1].trim())) { lines.pop(); text = lines.join("\n"); }
+    const toast = toastMsg || translateString("📋 공유 링크가 복사되었습니다!", lang);
+    const copyFallback = function () {
+      const full = text + "\n" + url;
+      const done = function () { noToastLocal(toast); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(done).catch(function () { noLegacyCopy(full, done); });
+      else noLegacyCopy(full, done);
+    };
+    if (navigator.share) {
+      try {
+        const p = navigator.share({ title: title, text: text, url: url });
+        if (p && typeof p.catch === "function") p.catch(function (err) { if (err && err.name === "AbortError") return; copyFallback(); });
+        return;
+      } catch (err) { if (err && err.name === "AbortError") return; }
+    }
+    copyFallback();
+  };
+  document.getElementById("no-share-btn").addEventListener("click", function () {
+    window.__noShare(translateString("🎮 NotOpened 3D 아케이드에서 지금 무료로 플레이해 보세요!", lang), translateString("📋 공유 링크가 복사되었습니다!", lang), document.title);
   });
   document.getElementById("no-snap-btn").addEventListener("click", downloadShareCard);
 

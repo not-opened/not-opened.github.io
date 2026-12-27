@@ -345,6 +345,15 @@
     background: linear-gradient(135deg, rgba(14,165,233,0.35), rgba(37,99,235,0.45));
     border-color: rgba(56,189,248,0.5); color: #e0f2fe;
   }
+  .dock-btn.dock-share {
+    background: linear-gradient(135deg, rgba(16,185,129,0.32), rgba(5,150,105,0.42));
+    border-color: rgba(52,211,153,0.5); color: #d1fae5;
+  }
+  @media (max-width: 400px) {
+    #no-dock { padding: 0 8px; gap: 5px; }
+    .dock-group { gap: 5px; }
+    .dock-btn { padding: 0 8px; font-size: 11.5px; gap: 4px; }
+  }
   .diff-btn { white-space: nowrap; word-break: keep-all; }
   #no-toast {
     position: fixed; left: 50%; bottom: calc(var(--no-kit-h) + 20px + env(safe-area-inset-bottom));
@@ -517,6 +526,7 @@
   <a class="dock-btn" id="dock-back" href="/arcade/">← 아케이드</a>
   <div class="dock-group">
     <button class="dock-btn" id="dock-lang" type="button" title="언어 변경">🌐 KO</button>
+    <button class="dock-btn dock-share" id="dock-share" type="button" title="링크 공유">📤 공유</button>
     <button class="dock-btn dock-card" id="dock-card" type="button" title="PNG 결과 카드 저장">📸 카드</button>
   </div>
 </nav>
@@ -539,6 +549,10 @@
       dockCard: '📸 카드',
       dockLangTitle: '언어 변경',
       dockCardTitle: 'PNG 결과 카드 저장',
+      dockShare: '📤 공유',
+      dockShareTitle: '링크 공유',
+      shareLinkToast: '📋 공유 링크가 복사되었습니다!',
+      shareDockText: '🎮 NotOpened 3D 아케이드에서 지금 무료로 플레이해 보세요!',
       soundTitle: '사운드 켜기/끄기',
       pauseBtnTitle: '일시정지',
       odTitle: '오버드라이브 (Space)',
@@ -615,6 +629,10 @@
       dockCard: '📸 Card',
       dockLangTitle: 'Switch Language',
       dockCardTitle: 'Save PNG Share Card',
+      dockShare: '📤 Share',
+      dockShareTitle: 'Share link',
+      shareLinkToast: '📋 Share link copied to clipboard!',
+      shareDockText: '🎮 Play free now at NotOpened 3D Arcade!',
       soundTitle: 'Toggle Sound',
       pauseBtnTitle: 'Pause',
       odTitle: 'Overdrive (Space)',
@@ -691,6 +709,10 @@
       dockCard: '📸 カード',
       dockLangTitle: '言語切替',
       dockCardTitle: 'PNG結果カードを保存',
+      dockShare: '📤 共有',
+      dockShareTitle: 'リンクを共有',
+      shareLinkToast: '📋 共有リンクをコピーしました！',
+      shareDockText: '🎮 NotOpened 3Dアーケードで今すぐ無料プレイ！',
       soundTitle: 'サウンド切替',
       pauseBtnTitle: '一時停止',
       odTitle: 'オーバードライブ (Space)',
@@ -767,6 +789,10 @@
       dockCard: '📸 戰績卡',
       dockLangTitle: '切換語言',
       dockCardTitle: '儲存 PNG 戰績卡',
+      dockShare: '📤 分享',
+      dockShareTitle: '分享連結',
+      shareLinkToast: '📋 已複製分享連結！',
+      shareDockText: '🎮 立即在 NotOpened 3D 街機免費暢玩！',
       soundTitle: '音效開關',
       pauseBtnTitle: '暫停',
       odTitle: '超載連射 (Space)',
@@ -2648,6 +2674,8 @@
     setText('dock-card', t.dockCard);
     setAttr('dock-lang', 'title', t.dockLangTitle);
     setAttr('dock-card', 'title', t.dockCardTitle);
+    setText('dock-share', t.dockShare);
+    setAttr('dock-share', 'title', t.dockShareTitle);
     setAttr('btn-sound', 'title', t.soundTitle);
     setAttr('btn-pause', 'title', t.pauseBtnTitle);
     setAttr('overdrive-btn', 'title', t.odTitle);
@@ -2716,14 +2744,33 @@
     const sq = Math.max(state.maxSquad || 1, state.mode === 'start' ? (store.maxSquad || 1) : 1);
     const diffTag = (state.difficulty || 'normal').toUpperCase();
     const txt = t.shareText(st, sc.toLocaleString(), sq.toLocaleString(), diffTag, getShareUrl());
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(() => showToast(t.copiedToast)).catch(() => fallbackCopy(txt));
-    } else {
-      fallbackCopy(txt);
-    }
+    webShareText(txt, t.copiedToast);
   }
 
-  function fallbackCopy(txt) {
+  // Web Share API (navigator.share) first + clipboard fallback — shared by dock & result modal
+  function webShareText(fullText, toastMsg) {
+    const url = location.protocol.startsWith('http') ? (location.origin + location.pathname) : 'https://notopened.com';
+    const title = document.title;
+    let text = String(fullText || title).replace(/\s+$/, '');
+    const lines = text.split('\n');
+    if (lines.length > 1 && /^https?:\/\//.test(lines[lines.length - 1].trim())) { lines.pop(); text = lines.join('\n'); }
+    const copyFallback = () => {
+      const full = text + '\n' + url;
+      const done = () => showToast(toastMsg);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(done).catch(() => fallbackCopy(full, toastMsg));
+      else fallbackCopy(full, toastMsg);
+    };
+    if (navigator.share) {
+      try {
+        const p = navigator.share({ title, text, url });
+        if (p && typeof p.catch === 'function') p.catch(err => { if (err && err.name === 'AbortError') return; copyFallback(); });
+        return;
+      } catch (err) { if (err && err.name === 'AbortError') return; }
+    }
+    copyFallback();
+  }
+
+  function fallbackCopy(txt, toastMsg) {
     try {
       const ta = document.createElement('textarea');
       ta.value = txt;
@@ -2731,9 +2778,9 @@
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand('copy');
+      const ok = document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast(T().copiedToast);
+      if (ok) showToast(toastMsg || T().copiedToast);
     } catch (e) {}
   }
 
@@ -2821,6 +2868,10 @@
     currentLang = LANG_LIST[(idx + 1) % LANG_LIST.length];
     try { localStorage.setItem('notopened_lang', currentLang); } catch (e) {}
     applyLang();
+  });
+  document.getElementById('dock-share').addEventListener('click', () => {
+    const t = T();
+    webShareText(t.shareDockText, t.shareLinkToast);
   });
   document.getElementById('dock-card').addEventListener('click', downloadShareCard);
   document.getElementById('btn-share-clear').addEventListener('click', copyShareResult);

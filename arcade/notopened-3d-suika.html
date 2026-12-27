@@ -1026,6 +1026,7 @@
   document.getElementById('btn-sound').addEventListener('click', e => { e.currentTarget.textContent = SFX.toggle() ? '🔇' : '🔊'; });
   document.getElementById('btn-share').addEventListener('click', () => {
     const txt = `🍉 NotOpened 3D 수박게임 Deluxe\n점수: ${score.toLocaleString()}점 | 최고 과일: ${FRUITS[highestTier].emoji}${FRUITS[highestTier].name} | 최대 콤보: ${maxCombo}x\n${location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://notopened.com'}`;
+    if (window.__noShare) { window.__noShare(txt, '📋 결과를 복사했습니다!'); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => showToast('📋 결과를 복사했습니다!')).catch(() => fallbackCopy(txt));
     } else fallbackCopy(txt);
@@ -1366,6 +1367,10 @@
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
   #no-kit-bar > * { pointer-events: auto; }
   #no-kit-bar > *:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (max-width: 380px) {
+    #no-kit-bar { gap: 4px; padding-left: 8px; padding-right: 8px; }
+    #no-kit-bar > * { padding-left: 8px !important; padding-right: 8px !important; }
+  }
   .hud-bottom { bottom: calc(16px + var(--no-kit-h)); }
   #hint-bar { bottom: calc(72px + var(--no-kit-h)); }
   @media (max-width: 680px) {
@@ -1382,6 +1387,7 @@
 <div id="no-kit-bar">
   <a href="./index.html" id="no-home-btn" title="NotOpened 3D Arcade" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 11px;font:800 12px/32px Inter,sans-serif;">← 아케이드</a>
   <button id="no-lang-btn" type="button" title="Language / 언어" aria-label="Language" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">🌐 KO</button>
+  <button id="no-share-btn" type="button" title="링크 공유" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">📤 공유</button>
   <button id="no-snap-btn" type="button" title="Save Share Card PNG" style="height:34px;border-radius:11px;background:rgba(15,23,42,0.86);color:#fff;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 16px rgba(0,0,0,0.22);white-space:nowrap;display:inline-flex;align-items:center;padding:0 10px;font:800 11px/32px Inter,sans-serif;cursor:pointer;">📸 카드</button>
 </div>
 <script>
@@ -1421,6 +1427,10 @@
   let lang = savedLang();
 
   const DICT = [
+    ["📤 공유", "📤 Share", "📤 共有", "📤 分享"],
+    ["📋 공유 링크가 복사되었습니다!", "📋 Share link copied to clipboard!", "📋 共有リンクをコピーしました！", "📋 已複製分享連結！"],
+    ["링크 공유", "Share link", "リンクを共有", "分享連結"],
+    ["🎮 NotOpened 3D 아케이드에서 지금 무료로 플레이해 보세요!", "🎮 Play free now at NotOpened 3D Arcade!", "🎮 NotOpened 3Dアーケードで今すぐ無料プレイ！", "🎮 立即在 NotOpened 3D 街機免費暢玩！"],
     ["🌍 글로벌 순위 (TOP 5)", "🌍 Global Ranking (TOP 5)", "🌍 グローバルランキング (TOP 5)", "🌍 全球排行榜 (TOP 5)"],
     ["닉네임 (최대 10자)", "Nickname (max 10)", "ニックネーム（最大10文字）", "暱稱（最多10字）"],
     ["첫 기록을 등록해 보세요!", "Be the first to post a record!", "最初の記録を登録してみましょう！", "快來登記第一筆紀錄吧！"],
@@ -1726,6 +1736,51 @@
     lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
     try { localStorage.setItem("notopened_lang", lang); } catch (e) {}
     applyLangToDOM();
+  });
+  // 4. Web Share API (navigator.share) first + clipboard fallback — shared by dock & result modal
+  function noShareUrl() {
+    return location.protocol.startsWith("http") ? (location.origin + location.pathname) : "https://notopened.com";
+  }
+  function noToastLocal(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(el._tid); el._tid = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+  function noLegacyCopy(txt, cb) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) cb();
+    } catch (e) {}
+  }
+  window.__noShare = function (fullText, toastMsg, titleOverride) {
+    const url = noShareUrl();
+    const title = titleOverride || document.title;
+    let text = String(fullText || title).replace(/\s+$/, "");
+    const lines = text.split("\n");
+    if (lines.length > 1 && /^https?:\/\//.test(lines[lines.length - 1].trim())) { lines.pop(); text = lines.join("\n"); }
+    const toast = toastMsg || translateString("📋 공유 링크가 복사되었습니다!", lang);
+    const copyFallback = function () {
+      const full = text + "\n" + url;
+      const done = function () { noToastLocal(toast); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(done).catch(function () { noLegacyCopy(full, done); });
+      else noLegacyCopy(full, done);
+    };
+    if (navigator.share) {
+      try {
+        const p = navigator.share({ title: title, text: text, url: url });
+        if (p && typeof p.catch === "function") p.catch(function (err) { if (err && err.name === "AbortError") return; copyFallback(); });
+        return;
+      } catch (err) { if (err && err.name === "AbortError") return; }
+    }
+    copyFallback();
+  };
+  document.getElementById("no-share-btn").addEventListener("click", function () {
+    window.__noShare(translateString("🎮 NotOpened 3D 아케이드에서 지금 무료로 플레이해 보세요!", lang), translateString("📋 공유 링크가 복사되었습니다!", lang), document.title);
   });
   document.getElementById("no-snap-btn").addEventListener("click", downloadShareCard);
 
