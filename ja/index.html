@@ -74,6 +74,57 @@
   @media(min-width:600px) and (max-width:739px) { .wrap { max-width:680px; } }
   @media(min-width:740px) { .bundle-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .bundle { padding:20px 18px 18px; } }
   @media print { .topbar, .hub-nav, .foot, .hero { background:#fff !important; color:#000 !important; } .topbar, .hub-nav, .foot { display:none; } .bundle { box-shadow:none; break-inside:avoid; } }
+
+/* 2026-12-27: 3D 아케이드 9종 간판 */
+.arcade-hero { position:relative; overflow:hidden; margin-top:6px; padding:clamp(22px,4vw,46px) clamp(16px,3.4vw,44px) clamp(20px,3vw,36px); border-radius:28px; color:#ffffff;
+  background:radial-gradient(110% 100% at 100% 0%,rgba(59,130,246,.55),transparent 56%),linear-gradient(152deg,#0b1226 0%,#172554 55%,#1e3a8a 100%); }
+.arcade-hero > * { position:relative; z-index:1; }
+.ah-eyebrow { display:inline-flex; align-items:center; gap:7px; margin:0 0 10px; font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#bfdbfe; }
+.ah-eyebrow::before { content:''; width:7px; height:7px; border-radius:50%; background:#60a5fa; box-shadow:0 0 0 3px rgba(96,165,250,.25); }
+.ah-title { margin:0 !important; font-size:clamp(2.05rem,7.2vw,3.7rem) !important; line-height:1.05 !important; letter-spacing:-.045em !important; font-weight:900; color:#ffffff !important; }
+.ah-title .ah-count { background:linear-gradient(120deg,#93c5fd,#38bdf8 50%,#a5b4fc); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.ah-lede { margin:10px 0 0; color:#dbeafe; font-size:.97rem; line-height:1.55; max-width:60ch; }
+.ah-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0; padding:0; list-style:none; }
+.ah-facts li { display:inline-flex; align-items:center; min-height:28px; padding:0 10px; border:1px solid rgba(147,197,253,.55); border-radius:999px; background:rgba(147,197,253,.14); color:#dbeafe; font-size:.76rem; font-weight:750; white-space:nowrap; }
+.ah-games { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:16px; }
+.ah-game { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid rgba(147,197,253,.32); border-radius:15px; background:rgba(8,15,38,.72); color:#ffffff; text-decoration:none; transition:border-color .18s ease, transform .18s ease; }
+.ah-game:hover, .ah-game:focus-visible { border-color:#facc15; transform:translateY(-2px); }
+.ah-game-lead { grid-column:1 / -1; }
+.ah-thumb { position:relative; display:block; overflow:hidden; aspect-ratio:16 / 10; background:#1b2447; }
+.ah-game-lead .ah-thumb { aspect-ratio:16 / 8.4; }
+.ah-thumb img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 45%; }
+.ah-game-lead .ah-thumb img { object-position:50% 32%; }
+.ah-new { position:absolute; top:8px; left:8px; padding:2px 8px; border-radius:999px; background:#facc15; color:#0f172a; font-size:.62rem; font-weight:850; letter-spacing:.06em; }
+.ah-body { display:flex; flex-direction:column; gap:2px; padding:9px 11px 10px; }
+.ah-body strong { font-size:.82rem; font-weight:850; letter-spacing:.005em; line-height:1.22; }
+.ah-body small { color:#b6c8e6; font-size:.71rem; line-height:1.4; }
+.ah-play { margin-top:4px; color:#93c5fd; font-size:.74rem; font-weight:800; }
+.ah-game-lead .ah-body { padding:12px 14px 13px; }
+.ah-game-lead .ah-body strong { font-size:1.1rem; }
+.ah-game-lead .ah-body small { font-size:.82rem; }
+.ah-game-lead .ah-play { font-size:.88rem; }
+.ah-actions { display:grid; gap:8px; margin-top:15px; }
+.ah-cta, .ah-sub { display:flex; align-items:center; justify-content:center; gap:6px; border-radius:13px; text-decoration:none; text-align:center; letter-spacing:-.01em; }
+.ah-cta { min-height:52px; padding:8px 16px; background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#2563eb); color:#ffffff; font-size:1.02rem; font-weight:850; box-shadow:0 10px 24px rgba(37,99,235,.35); }
+.ah-cta:hover { filter:brightness(1.05); }
+.ah-sub { min-height:46px; padding:8px 14px; border:1px solid rgba(147,197,253,.55); background:rgba(8,15,38,.4); color:#ffffff; font-size:.9rem; font-weight:780; }
+.ah-sub:hover, .ah-sub:focus-visible { border-color:#facc15; }
+.ah-more { margin:12px 0 0; color:#9fb6da; font-size:.75rem; line-height:1.7; }
+.ah-more b { color:#dbeafe; font-weight:800; }
+.ah-more .ah-item { display:inline-block; white-space:nowrap; }
+.card-badge { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#facc15; color:#0f172a; font-size:.62rem; font-weight:850; letter-spacing:.03em; vertical-align:2px; }
+.bundle-list a.is-feature { border-color:#3b82f6 !important; background:#eff6ff !important; box-shadow:0 0 0 1px rgba(59,130,246,.25); }
+@media(min-width:560px) { .ah-actions { grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); } }
+@media(min-width:740px) {
+  .ah-games { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .ah-game-lead { grid-column:auto; }
+  .ah-thumb, .ah-game-lead .ah-thumb { aspect-ratio:16 / 10; }
+  .ah-game-lead .ah-thumb img { object-position:50% 45%; }
+  .ah-body, .ah-game-lead .ah-body { padding:12px 14px 13px; }
+  .ah-body strong, .ah-game-lead .ah-body strong { font-size:1rem; }
+  .ah-body small, .ah-game-lead .ah-body small { font-size:.79rem; }
+  .ah-play, .ah-game-lead .ah-play { font-size:.82rem; }
+}
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -95,18 +146,39 @@
   <a href="#guides">韓国旅行ガイド</a>
 </div></nav>
 <main class="wrap">
-  <section class="hero">
-    <p class="eyebrow">NotOpened 日本語</p>
-    <h1>韓国旅行の準備も、毎日の頭の体操も。</h1>
-    <p>毎日遊べる無料パズル、韓国旅行の無料ツール5種、ガイド9編。3つの入口から、行きたいところへ1回のタップで。登録不要・無料です。</p>
+  <!-- 2026-12-27: 맨 위 간판 — 3D 아케이드 9종 -->
+  <section class="hero arcade-hero" aria-labelledby="arcade-hero-title">
+  <p class="ah-eyebrow">NotOpened 3D Arcade</p>
+  <h1 id="arcade-hero-title" class="ah-title">3Dアーケード <span class="ah-count">9種</span></h1>
+  <p class="ah-lede">インストールもログインも不要。ブラウザですぐ遊べる3Dゲーム9種。毎日のパズルと韓国旅行の無料ツールは、すぐ下にあります。</p>
+  <ul class="ah-facts" aria-label="features"><li>インストール不要</li><li>無料</li><li>世界ランキング</li><li>4言語</li></ul>
+  <div class="ah-games">
+  <a class="ah-game ah-game-lead" href="/arcade/last-bridge-3d/">
+  <span class="ah-thumb"><img src="/assets/arcade-thumbs/last-bridge-3d.webp" alt="LAST BRIDGE 3D — 雲の上の橋を駆け抜ける3Dシューター" width="640" height="400" decoding="async"><span class="ah-new">NEW</span></span>
+  <span class="ah-body"><strong>LAST BRIDGE 3D</strong><small>ゲート増殖ゾンビシューター — 部隊を増やしてタイタンボスを撃破</small><span class="ah-play">今すぐプレイ <span aria-hidden="true">→</span></span></span>
+  </a>
+  <a class="ah-game" href="/arcade/voxel-offroad-3d/">
+  <span class="ah-thumb"><img src="/assets/arcade-thumbs/voxel-offroad-3d.webp" alt="VOXEL OFFROAD 3D — ボクセルのオフロードトラックが草原を走る画面" width="640" height="400" decoding="async"></span>
+  <span class="ah-body"><strong>VOXEL OFFROAD 3D</strong><small>ボクセルオフロード全100ステージ</small><span class="ah-play">今すぐプレイ <span aria-hidden="true">→</span></span></span>
+  </a>
+  <a class="ah-game" href="/arcade/neon-slope-3d/">
+  <span class="ah-thumb"><img src="/assets/arcade-thumbs/neon-slope-3d.webp" alt="NEON SLOPE 3D — ネオンの坂を駆け下る3Dランナー" width="640" height="400" decoding="async"></span>
+  <span class="ah-body"><strong>NEON SLOPE 3D</strong><small>ネオン坂を駆け下る3Dダウンヒル</small><span class="ah-play">今すぐプレイ <span aria-hidden="true">→</span></span></span>
+  </a>
+  </div>
+  <div class="ah-actions">
+  <a class="ah-cta" href="/arcade/">全9種を見る <span aria-hidden="true">→</span></a>
+  <a class="ah-sub" href="/ja/daily-games/">デイリーゲーム 6種 <span aria-hidden="true">→</span></a>
+  </div>
+  <p class="ah-more"><b>ほか6種</b> <span class="ah-item">· ⛳ 3D パステルミニゴルフ</span> <span class="ah-item">· 🌅 3D ヒーリングドライブ</span> <span class="ah-item">· 🧱 3D スタッキング Deluxe</span> <span class="ah-item">· 🏎️ 3D タイムアタックレース</span> <span class="ah-item">· 🍉 3D スイカゲーム Deluxe</span> <span class="ah-item">· 🏛️ 3D モニュメントパズル</span></p>
   </section>
-  <div class="bundle-grid">
+    <div class="bundle-grid">
     <section class="bundle" id="daily-games" aria-labelledby="b-daily-games">
       <div class="bundle-head"><span class="bundle-no" aria-hidden="true">1</span><h2 id="b-daily-games">毎日ゲーム</h2></div>
       <p class="bundle-sub">毎日0時に新しい問題 · 登録不要・完全無料</p>
       <ul class="bundle-list">
+        <li><a href="/arcade/" class="is-feature"><strong>3Dアーケード · 9種<span class="card-badge">NEW</span></strong><small>LAST BRIDGE 3D・VOXEL OFFROAD 3D・NEON SLOPE 3D ＋ほか6種</small></a></li>
         <li><a href="/ja/daily-games/"><strong>デイリーゲーム（全775問）</strong><small>ことば4・和同開珎・日本語コネクションズ・詰チェス・ナンプレ・運ゼロ論理マインスイーパー</small></a></li>
-        <li><a href="/arcade/"><strong>3Dアーケード</strong><small>6種 · ゴルフ・ドライブ・パズル</small></a></li>
       </ul>
       <ul class="bundle-tags" aria-label="games"><li>ことば4</li><li>和同開珎</li><li>コネクションズ</li><li>詰チェス</li><li>ナンプレ</li><li>マインスイーパー</li></ul>
     </section>

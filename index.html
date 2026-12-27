@@ -247,6 +247,62 @@
     .dq-cta:hover { filter:brightness(1.05); }
     .dq-note { color:var(--muted); font-size:.75rem; line-height:1.45; }
     @media(min-width:600px) { .dq-options { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    /* 2026-12-27: 맨 위 간판 — 3D 아케이드 9종 */
+    .arcade-hero { position:relative; overflow:hidden; margin-top:4px; padding:clamp(18px,4.6vw,34px) clamp(14px,3.8vw,30px) clamp(16px,3.6vw,26px); border:1px solid #4a4a8c; border-radius:22px;
+      background:radial-gradient(120% 95% at 100% 0%,rgba(236,72,153,.30),transparent 56%),radial-gradient(110% 95% at 0% 0%,rgba(99,102,241,.34),transparent 58%),linear-gradient(160deg,#121a3c 0%,#0d1329 52%,#0b1220 100%); }
+    .arcade-hero::after { content:''; position:absolute; inset:auto -20% -78px -20%; height:170px; pointer-events:none; opacity:.5;
+      background:repeating-linear-gradient(90deg,rgba(129,140,248,.22) 0 1px,transparent 1px 34px),repeating-linear-gradient(0deg,rgba(129,140,248,.2) 0 1px,transparent 1px 26px);
+      transform:perspective(240px) rotateX(58deg); transform-origin:50% 100%; }
+    .arcade-hero > * { position:relative; z-index:1; }
+    .ah-eyebrow { display:inline-flex; align-items:center; gap:7px; margin:0 0 8px; font-size:.7rem; font-weight:800; letter-spacing:.14em; color:#c7d2fe; }
+    .ah-eyebrow::before { content:''; width:7px; height:7px; border-radius:50%; background:#34d399; box-shadow:0 0 0 3px rgba(52,211,153,.2); }
+    .ah-title { margin:0; font-size:clamp(1.85rem,8.4vw,3.1rem); line-height:1.08; letter-spacing:-.05em; font-weight:900; color:#f8fafc; }
+    .ah-title .ah-count { background:linear-gradient(120deg,#facc15,#fb923c 55%,#f472b6); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .ah-lede { margin:8px 0 0; color:#cbd5f5; font-size:.9rem; line-height:1.55; max-width:58ch; }
+    .ah-facts { display:flex; flex-wrap:wrap; gap:6px; margin:11px 0 0; padding:0; list-style:none; }
+    .ah-facts li { display:inline-flex; align-items:center; min-height:28px; padding:0 10px; border:1px solid rgba(250,204,21,.45); border-radius:999px; background:rgba(250,204,21,.10); color:#ffe591; font-size:.74rem; font-weight:750; white-space:nowrap; }
+    .ah-games { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:15px; }
+    .ah-game { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid rgba(148,163,255,.36); border-radius:15px; background:rgba(13,19,41,.86); color:var(--ink); text-decoration:none; transition:border-color .18s ease, transform .18s ease; }
+    .ah-game:hover, .ah-game:focus-visible { border-color:var(--gold); transform:translateY(-2px); }
+    .ah-game-lead { grid-column:1 / -1; }
+    .ah-thumb { position:relative; display:block; overflow:hidden; aspect-ratio:16 / 10; background:#1b2447; }
+    .ah-game-lead .ah-thumb { aspect-ratio:16 / 8.4; }
+    .ah-thumb img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 45%; }
+    .ah-game-lead .ah-thumb img { object-position:50% 32%; }
+    .ah-new { position:absolute; top:7px; left:7px; padding:2px 7px; border-radius:999px; background:var(--gold); color:#1a1403; font-size:.6rem; font-weight:850; letter-spacing:.06em; }
+    .ah-body { display:flex; flex-direction:column; gap:2px; padding:8px 10px 10px; }
+    .ah-body strong { font-size:.8rem; font-weight:850; letter-spacing:.005em; line-height:1.22; }
+    .ah-body small { color:var(--muted); font-size:.69rem; line-height:1.4; }
+    .ah-play { margin-top:4px; color:var(--gold); font-size:.72rem; font-weight:800; }
+    .ah-game-lead .ah-body { padding:11px 13px 12px; }
+    .ah-game-lead .ah-body strong { font-size:1.06rem; }
+    .ah-game-lead .ah-body small { font-size:.79rem; }
+    .ah-game-lead .ah-play { font-size:.86rem; }
+    .ah-actions { display:grid; gap:8px; margin-top:14px; }
+    .ah-cta, .ah-sub { display:flex; align-items:center; justify-content:center; gap:6px; border-radius:13px; text-decoration:none; text-align:center; letter-spacing:-.02em; }
+    .ah-cta { min-height:52px; padding:8px 16px; background:linear-gradient(135deg,#fde047,#facc15 45%,#f59e0b); color:#1a1403; font-size:1.02rem; font-weight:850; box-shadow:0 8px 22px rgba(250,204,21,.22); }
+    .ah-cta:hover { filter:brightness(1.05); }
+    .ah-sub { min-height:46px; padding:8px 14px; border:1px solid rgba(250,204,21,.42); background:rgba(22,32,55,.65); color:#f2f6ff; font-size:.9rem; font-weight:780; }
+    .ah-sub:hover, .ah-sub:focus-visible { border-color:var(--gold); }
+    .ah-more { margin:12px 0 0; color:#9fb0d0; font-size:.73rem; line-height:1.7; }
+    .ah-more b { color:#c7d2fe; font-weight:800; }
+    .ah-more .ah-item { display:inline-block; white-space:nowrap; }
+    .today-wrap { margin-top:22px; }
+    .today-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; margin-bottom:10px; font-size:1.12rem; letter-spacing:-.03em; }
+    .today-head small { color:var(--muted); font-size:.82rem; font-weight:500; letter-spacing:0; }
+    .bundle-list > li > a.is-feature { border-color:rgba(250,204,21,.62); background:linear-gradient(160deg,#1f2d4a,#172139); }
+    @media(min-width:560px) { .ah-actions { grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); } }
+    @media(min-width:740px) {
+      .ah-games { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+      .ah-game-lead { grid-column:auto; }
+      .ah-thumb, .ah-game-lead .ah-thumb { aspect-ratio:16 / 10; }
+      .ah-game-lead .ah-thumb img { object-position:50% 45%; }
+      .ah-body, .ah-game-lead .ah-body { padding:11px 13px 12px; }
+      .ah-body strong, .ah-game-lead .ah-body strong { font-size:.98rem; }
+      .ah-body small, .ah-game-lead .ah-body small { font-size:.76rem; }
+      .ah-play, .ah-game-lead .ah-play { font-size:.8rem; }
+    }
+
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
@@ -269,12 +325,103 @@
           <a href="/zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
         </nav>
       </div>
-      <div class="title-block">
-        <h1>오늘 뭐 열어볼까요?</h1>
-      </div>
     </header>
 
     <main>
+
+      <!-- 2026-12-27: 맨 위 간판 — 3D 아케이드 9종 -->
+      <section class="arcade-hero" aria-labelledby="arcade-hero-title">
+        <p class="ah-eyebrow">NOTOPENED 3D ARCADE</p>
+        <h1 id="arcade-hero-title" class="ah-title">3D 아케이드 <span class="ah-count">9종</span></h1>
+        <p class="ah-lede">설치도 로그인도 없이 브라우저에서 바로 켜지는 3D 게임 아홉 가지. 한 판이면 충분합니다.</p>
+        <ul class="ah-facts" aria-label="특징">
+          <li>설치 없음</li><li>무료</li><li>글로벌 랭킹</li><li>4개국어</li>
+        </ul>
+        <div class="ah-games">
+          <a class="ah-game ah-game-lead" href="/arcade/last-bridge-3d/">
+            <span class="ah-thumb">
+              <img src="/assets/arcade-thumbs/last-bridge-3d.webp" alt="LAST BRIDGE 3D — 하늘 위 다리를 질주하며 게이트를 쏘는 3D 슈터 화면" width="640" height="400" decoding="async">
+              <span class="ah-new">NEW</span>
+            </span>
+            <span class="ah-body">
+              <strong>LAST BRIDGE 3D</strong>
+              <small>빨간 문을 쏴 부대를 불리고 타이탄 보스를 격파하는 게이트 슈터</small>
+              <span class="ah-play">바로 플레이 <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+          <a class="ah-game" href="/arcade/voxel-offroad-3d/">
+            <span class="ah-thumb"><img src="/assets/arcade-thumbs/voxel-offroad-3d.webp" alt="VOXEL OFFROAD 3D — 복셀 오프로드 트럭이 초원을 달리는 화면" width="640" height="400" decoding="async"></span>
+            <span class="ah-body">
+              <strong>VOXEL OFFROAD 3D</strong>
+              <small>복셀 오프로드 100스테이지</small>
+              <span class="ah-play">바로 플레이 <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+          <a class="ah-game" href="/arcade/neon-slope-3d/">
+            <span class="ah-thumb"><img src="/assets/arcade-thumbs/neon-slope-3d.webp" alt="NEON SLOPE 3D — 네온 경사면을 내려가는 3D 다운힐 러너 화면" width="640" height="400" decoding="async"></span>
+            <span class="ah-body">
+              <strong>NEON SLOPE 3D</strong>
+              <small>네온 경사면 다운힐 러너</small>
+              <span class="ah-play">바로 플레이 <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </div>
+        <div class="ah-actions">
+          <a class="ah-cta" href="/arcade/">전체 9종 보러 가기 <span aria-hidden="true">→</span></a>
+          <a class="ah-sub" href="/quiz/daily-games/">데일리 게임즈 5종 <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="ah-more"><b>그 외 6종</b> <span class="ah-item">· ⛳ 3D 파스텔 미니골프</span> <span class="ah-item">· 🌅 3D 힐링 드라이브</span> <span class="ah-item">· 🧱 3D 스태킹 Deluxe</span> <span class="ah-item">· 🏎️ 3D 타임어택 레이싱</span> <span class="ah-item">· 🍉 3D 수박게임 Deluxe</span> <span class="ah-item">· 🏛️ 3D 모뉴먼트 퍼즐</span></p>
+      </section>
+
+      <nav class="services" aria-labelledby="services-title">
+        <div class="services-head">
+          <h2 id="services-title">바로 열기</h2>
+          <p class="services-sub">하고 싶은 것부터 고르세요 · 세 묶음이면 충분합니다</p>
+        </div>
+        <div class="service-grid">
+          <section class="bundle" aria-labelledby="bundle-games">
+            <div class="bundle-head"><span class="bundle-no" aria-hidden="true">1</span><h3 id="bundle-games">매일 하는 게임</h3></div>
+            <p class="bundle-sub">하루에 한 판씩, 짧게 즐기는 놀이</p>
+            <ul class="bundle-list">
+              <li><a href="/arcade/" data-key="arcade" class="is-feature"><span class="svc-head"><span>3D 아케이드 9종</span><span class="card-badge">NEW</span></span><small>LAST BRIDGE·VOXEL OFFROAD·NEON SLOPE + 6종</small></a></li>
+              <li><a href="/quiz/daily-games/" data-key="daily"><span class="svc-head"><span>데일리 게임즈</span></span><small>680제 · 낱말퍼즐·체스·스도쿠·지뢰찾기·커넥션스</small></a></li>
+              <li><a href="/go-chess/" data-key="chess"><span class="svc-head"><span>바둑·체스·장기</span></span><small>57문제 · 한 수씩 푸는 퍼즐</small></a></li>
+              <li><a href="/quiz/places/" data-key="places"><span class="svc-head"><span>여기 어디게?</span></span><small>사진 퀴즈 23곳 · 🎲 랜덤 1문제</small></a></li>
+            </ul>
+          </section>
+          <section class="bundle" aria-labelledby="bundle-quiz">
+            <div class="bundle-head"><span class="bundle-no" aria-hidden="true">2</span><h3 id="bundle-quiz">퀴즈 · 도구</h3></div>
+            <p class="bundle-sub">머리 깨우기와 생활에 쓰는 계산 도구</p>
+            <ul class="bundle-list">
+              <li><a href="/pay/" class="is-feature"><span class="svc-head"><span>💰 급여·근로 계산기</span><span class="card-badge">NEW</span></span><small>2027 최저임금 10,700원 · 시급·주휴수당·퇴직금</small></a></li>
+              <li><a href="/quiz/" data-key="quiz"><span class="svc-head"><span>상식 퀴즈</span></span><small>98문항 · 5문제 한 판</small></a></li>
+              <li><a href="/quiz/hub/"><span class="svc-head"><span>퀴즈 전체 허브</span></span><small>400문제 · 연표 게임 · 핵심 가이드</small></a></li>
+              <li><a href="/fortune/lunar-ics/"><span class="svc-head"><span>음력·기념일 달력 .ics</span></span><small>생신·제사 일정을 캘린더로</small></a></li>
+            </ul>
+          </section>
+          <section class="bundle" aria-labelledby="bundle-fortune">
+            <div class="bundle-head"><span class="bundle-no" aria-hidden="true">3</span><h3 id="bundle-fortune">운세 · 여행</h3></div>
+            <p class="bundle-sub">오늘의 운과 떠날 준비</p>
+            <ul class="bundle-list">
+              <li><a href="/today/"><span class="svc-head"><span>오늘의 카드</span></span><small>오늘 챙길 소식 한 장 · 지난 카드 모아 보기</small></a></li>
+              <li><a href="/fortune/" data-key="saju"><span class="svc-head"><span>사주·오늘의 운세</span></span><small>생년월일로 바로 보기</small></a></li>
+              <li><a href="/fortune/?tab=dream" data-key="dream"><span class="svc-head"><span>꿈풀이</span></span><small>78편 · 장면부터 찾기</small></a></li>
+              <li><a href="/fortune/?tab=mbti" data-key="mbti"><span class="svc-head"><span>MBTI 궁합</span></span><small>16×16 · 두 유형 비교</small></a></li>
+              <li><a href="/fortune/hub/"><span class="svc-head"><span>2027 길일·절기</span></span><small>정미년 운세 허브 · 만세력·택일·띠 달력</small></a></li>
+              <li><div class="bundle-travel"><span class="svc-head"><span>여행 가이드</span></span><small>벚꽃·제주·KTX 도구 5종 + 가이드 9편</small><span class="travel-langs"><a href="/en/travel/" lang="en" hreflang="en">English</a><a href="/ja/travel/" lang="ja" hreflang="ja">日本語</a><a href="/zh-hant/travel/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></span></div></li>
+            </ul>
+          </section>
+        </div>
+        <!-- 2026-12-11 4차: 상담은 이메일 한 줄로 신청하고 답장으로 받는 선택 코너입니다. -->
+        <a class="consult-row" href="/fortune/consult/" data-consult-cta="home">
+          <span class="consult-ico" aria-hidden="true">✉</span>
+          <span class="consult-copy"><strong>궁금한 고민 한 줄, 무료로 풀이 받기</strong><small>운세·꿈 상담 · 이메일 답변 · 로그인 없이</small></span>
+          <span class="consult-go" aria-hidden="true">→</span>
+        </a>
+      </nav>
+
+      <section class="today-wrap" aria-labelledby="today-title">
+        <h2 id="today-title" class="today-head">오늘 뭐 열어볼까요?<small>오늘의 카드 · 추천 한 판</small></h2>
       <div class="home-grid">
         <!-- Replace this card as a unit. The date is the editorial selection date (KST). -->
         <article class="story" id="today-story" aria-labelledby="story-title">
@@ -306,52 +453,8 @@
           </div>
         </aside>
       </div>
+      </section>
 
-      <nav class="services" aria-labelledby="services-title">
-        <div class="services-head">
-          <h2 id="services-title">바로 열기</h2>
-          <p class="services-sub">하고 싶은 것부터 고르세요 · 세 묶음이면 충분합니다</p>
-        </div>
-        <div class="service-grid">
-          <section class="bundle" aria-labelledby="bundle-games">
-            <div class="bundle-head"><span class="bundle-no" aria-hidden="true">1</span><h3 id="bundle-games">매일 하는 게임</h3></div>
-            <p class="bundle-sub">하루에 한 판씩, 짧게 즐기는 놀이</p>
-            <ul class="bundle-list">
-              <li><a href="/quiz/daily-games/" data-key="daily"><span class="svc-head"><span>데일리 게임즈</span></span><small>680제 · 낱말퍼즐·체스·스도쿠·지뢰찾기·커넥션스</small></a></li>
-              <li><a href="/go-chess/" data-key="chess"><span class="svc-head"><span>바둑·체스·장기</span></span><small>57문제 · 한 수씩 푸는 퍼즐</small></a></li>
-              <li><a href="/quiz/places/" data-key="places"><span class="svc-head"><span>여기 어디게?</span></span><small>사진 퀴즈 23곳 · 🎲 랜덤 1문제</small></a></li>
-              <li><a href="/arcade/" data-key="arcade"><span class="svc-head"><span>3D 아케이드</span></span><small>6종 · 미니골프·드라이브·수박·모뉴먼트</small></a></li>
-            </ul>
-          </section>
-          <section class="bundle" aria-labelledby="bundle-quiz">
-            <div class="bundle-head"><span class="bundle-no" aria-hidden="true">2</span><h3 id="bundle-quiz">퀴즈 · 도구</h3></div>
-            <p class="bundle-sub">머리 깨우기와 생활에 쓰는 계산 도구</p>
-            <ul class="bundle-list">
-              <li><a href="/quiz/" data-key="quiz"><span class="svc-head"><span>상식 퀴즈</span></span><small>98문항 · 5문제 한 판</small></a></li>
-              <li><a href="/quiz/hub/"><span class="svc-head"><span>퀴즈 전체 허브</span></span><small>400문제 · 연표 게임 · 핵심 가이드</small></a></li>
-              <li><a href="/fortune/lunar-ics/"><span class="svc-head"><span>음력·기념일 달력 .ics</span></span><small>생신·제사 일정을 캘린더로</small></a></li>
-              <li><a href="/pay/"><span class="svc-head"><span>💰 급여·근로 계산기</span></span><small>2027 최저임금 10,700원 · 시급·주휴수당·퇴직금</small></a></li>
-            </ul>
-          </section>
-          <section class="bundle" aria-labelledby="bundle-fortune">
-            <div class="bundle-head"><span class="bundle-no" aria-hidden="true">3</span><h3 id="bundle-fortune">운세 · 여행</h3></div>
-            <p class="bundle-sub">오늘의 운과 떠날 준비</p>
-            <ul class="bundle-list">
-              <li><a href="/fortune/" data-key="saju"><span class="svc-head"><span>사주·오늘의 운세</span></span><small>생년월일로 바로 보기</small></a></li>
-              <li><a href="/fortune/?tab=dream" data-key="dream"><span class="svc-head"><span>꿈풀이</span></span><small>78편 · 장면부터 찾기</small></a></li>
-              <li><a href="/fortune/?tab=mbti" data-key="mbti"><span class="svc-head"><span>MBTI 궁합</span></span><small>16×16 · 두 유형 비교</small></a></li>
-              <li><a href="/fortune/hub/"><span class="svc-head"><span>2027 길일·절기</span></span><small>정미년 운세 허브 · 만세력·택일·띠 달력</small></a></li>
-              <li><div class="bundle-travel"><span class="svc-head"><span>여행 가이드</span></span><small>벚꽃·제주·KTX 도구 5종 + 가이드 9편</small><span class="travel-langs"><a href="/en/travel/" lang="en" hreflang="en">English</a><a href="/ja/travel/" lang="ja" hreflang="ja">日本語</a><a href="/zh-hant/travel/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></span></div></li>
-            </ul>
-          </section>
-        </div>
-        <!-- 2026-12-11 4차: 상담은 이메일 한 줄로 신청하고 답장으로 받는 선택 코너입니다. -->
-        <a class="consult-row" href="/fortune/consult/" data-consult-cta="home">
-          <span class="consult-ico" aria-hidden="true">✉</span>
-          <span class="consult-copy"><strong>궁금한 고민 한 줄, 무료로 풀이 받기</strong><small>운세·꿈 상담 · 이메일 답변 · 로그인 없이</small></span>
-          <span class="consult-go" aria-hidden="true">→</span>
-        </a>
-      </nav>
       <section class="recent-cards" id="recent-cards" aria-labelledby="recent-cards-title" hidden>
         <div class="recent-head">
           <h2 id="recent-cards-title">지난 카드 세 장</h2>
