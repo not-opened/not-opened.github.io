@@ -803,16 +803,54 @@ function updateCountdown(){
 }
 setInterval(updateCountdown, 1000);
 
-/* Navigation & Topbar */
+/* Navigation & Topbar (deep links: #chess, ?game=chess, ?tab=chess) */
+const GAME_TABS = ["kotoba4","wado","connections","chess","sudoku","minesweeper"];
+const GAME_TAB_ALIASES = { crossword: "wado" };
 let activeTab = "kotoba4";
+
+function normalizeGameTab(raw){
+  if(!raw) return "";
+  let id;
+  try { id = decodeURIComponent(String(raw)).trim().replace(/^#/, "").toLowerCase(); }
+  catch(err){ id = String(raw).trim().replace(/^#/, "").toLowerCase(); }
+  if(GAME_TAB_ALIASES[id]) id = GAME_TAB_ALIASES[id];
+  return GAME_TABS.indexOf(id) !== -1 ? id : "";
+}
+
+function gameTabFromLocation(){
+  const hashId = normalizeGameTab(location.hash);
+  if(hashId) return hashId;
+  try {
+    const params = new URLSearchParams(location.search);
+    const queryId = normalizeGameTab(params.get("game") || params.get("tab"));
+    if(queryId) return queryId;
+  } catch(err){}
+  return "kotoba4";
+}
+
+function activateGameTab(target, opts){
+  const sfx = !opts || opts.sfx !== false;
+  const updateUrl = !!(opts && opts.updateUrl);
+  if(GAME_TABS.indexOf(target) === -1) target = "kotoba4";
+  const btn = document.querySelector('#gameTabs .gtab[data-tab="' + target + '"]');
+  if(!btn) return;
+  activeTab = target;
+  document.querySelectorAll("#gameTabs .gtab").forEach(b=>b.classList.toggle("active", b===btn));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", p.id==="panel-"+activeTab));
+  if(updateUrl && location.hash !== "#" + target){
+    try { history.replaceState(null, "", location.pathname + location.search + "#" + target); } catch(err){}
+  }
+  if(sfx) playSfx("tap");
+}
+
 document.querySelectorAll("#gameTabs .gtab").forEach(btn=>{
   btn.addEventListener("click", ()=>{
-    activeTab = btn.dataset.tab;
-    document.querySelectorAll("#gameTabs .gtab").forEach(b=>b.classList.toggle("active", b===btn));
-    document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", p.id==="panel-"+activeTab));
-    playSfx("tap");
+    activateGameTab(btn.dataset.tab, {sfx:true, updateUrl:true});
   });
 });
+
+activateGameTab(gameTabFromLocation(), {sfx:false, updateUrl:false});
+window.addEventListener("hashchange", ()=>{ activateGameTab(gameTabFromLocation(), {sfx:false, updateUrl:false}); });
 document.getElementById("btnSound").addEventListener("click", ()=>{
   STORE.sound = !STORE.sound; saveStore(); updateHeaderStatus();
   if(STORE.sound) playSfx("tap");
