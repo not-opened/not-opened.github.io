@@ -3864,5 +3864,185 @@
 })();
 </script>
 
+
+<script id="no-viral-challenge">
+(function () {
+  if (window.__noChallengeInit) return;
+  window.__noChallengeInit = true;
+  const L = () => {
+    try { const s = localStorage.getItem('notopened_lang'); if (['ko','en','ja','zh'].includes(s)) return s; } catch (e) {}
+    return 'ko';
+  };
+  const MSG = {
+    ko: (n, s) => `🔥 ${n}님의 도전장! 목표 기록: ${s}`,
+    en: (n, s) => `🔥 ${n}'s Challenge! Target: ${s}`,
+    ja: (n, s) => `🔥 ${n}さんの挑戦状！目標: ${s}`,
+    zh: (n, s) => `🔥 ${n} 的挑戰書！目標紀錄: ${s}`
+  };
+  const CTA = {
+    ko: '🔥 내 기록 깰 수 있어?',
+    en: '🔥 Can you beat my record?',
+    ja: '🔥 私の記録を超えられる？',
+    zh: '🔥 你能打破我的紀錄嗎？'
+  };
+  // 1) Show banner if ?chal=nick|score is in URL (auto-updates on lang switch)
+  try {
+    const raw = new URLSearchParams(location.search).get('chal');
+    if (raw) {
+      const parts = raw.split('|');
+      const nick = String(parts[0] || 'Player').slice(0, 12);
+      const target = String(parts[1] || '').slice(0, 24);
+      if (target) {
+        const bar = document.createElement('div');
+        bar.id = 'no-chal-banner';
+        bar.style.cssText = 'position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:58;max-width:calc(100vw - 24px);background:linear-gradient(135deg,rgba(234,88,12,0.95),rgba(220,38,38,0.95));color:#fff;border:1px solid rgba(254,215,170,0.65);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,0.42);display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:system-ui,sans-serif;';
+        const span = document.createElement('span');
+        const syncBanner = () => { span.textContent = (MSG[L()] || MSG.ko)(nick, target); };
+        syncBanner();
+        window.addEventListener('click', (ev) => {
+          if (ev.target && ev.target.closest && ev.target.closest('#no-kit-bar')) setTimeout(syncBanner, 40);
+        });
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.textContent = '×';
+        btn.style.cssText = 'background:none;border:none;color:#fff;font-size:15px;font-weight:900;cursor:pointer;padding:0 2px;line-height:1;';
+        btn.onclick = () => bar.remove();
+        bar.appendChild(span); bar.appendChild(btn);
+        document.body.appendChild(bar);
+      }
+    }
+  } catch (e) {}
+
+  // 2) Enhance window.__noShare so shared links carry ?chal=nick|score + punchy 4-lang challenge CTA
+  const origShare = window.__noShare;
+  if (typeof origShare === 'function') {
+    window.__noShare = function (fullText, toastMsg, titleOverride) {
+      try {
+        const txt = String(fullText || '');
+        const m = txt.match(/([0-9][0-9,\.]{0,9}\s*(?:점|층|m|km|초|타|pts|F|s|★))/i);
+        if (m && location.protocol.startsWith('http')) {
+          const lang = L();
+          let nick = '';
+          try { nick = (window.NotOpenedLB && window.NotOpenedLB.getSavedNick && window.NotOpenedLB.getSavedNick()) || ''; } catch (e) {}
+          if (!nick) nick = lang === 'ko' ? '도전자' : 'Challenger';
+          const chalUrl = location.origin + location.pathname + '?chal=' + encodeURIComponent(nick.slice(0, 10) + '|' + m[1].trim());
+          const cleanBase = txt.replace(/https?:\/\/\S+\s*$/m, '').trim();
+          const cta = CTA[lang] || CTA.ko;
+          const clean = cleanBase.includes(cta) ? cleanBase : (cleanBase + '\n' + cta);
+          const title = titleOverride || document.title;
+          const fallbackCopy = () => {
+            const full = clean + '\n' + chalUrl;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(full).then(() => { if (typeof window.showToast === 'function') window.showToast(toastMsg || '📋'); }).catch(() => {});
+            }
+          };
+          if (navigator.share) {
+            navigator.share({ title, text: clean, url: chalUrl }).catch(err => {
+              if (err && err.name === 'AbortError') return;
+              fallbackCopy();
+            });
+            return;
+          }
+          fallbackCopy();
+          return;
+        }
+      } catch (e) {}
+      return origShare.apply(this, arguments);
+    };
+  }
+})();
+</script>
+
+<script id="no-next-game-chip">
+(function () {
+  if (window.__noNextGameInit) return;
+  window.__noNextGameInit = true;
+  const CUR_ID = 'golf';
+  const PREFIX = './';
+  const MODAL_ID = 'result-modal';
+  const GAMES = [
+    { id: 'bridge',   icon: '🌉', path: 'last-bridge-3d/',                 ko: 'LAST BRIDGE 3D',   en: 'LAST BRIDGE 3D',   ja: 'LAST BRIDGE 3D',   zh: 'LAST BRIDGE 3D' },
+    { id: 'stack',    icon: '🧱', path: 'notopened-3d-stack.html',         ko: '3D 스택 디럭스',    en: '3D Stack Deluxe',  ja: '3Dスタック',       zh: '3D 堆疊豪華版' },
+    { id: 'suika',    icon: '🍉', path: 'notopened-3d-suika.html',         ko: '3D 수박게임',       en: '3D Suika Deluxe',  ja: '3Dスイカゲーム',   zh: '3D 西瓜遊戲' },
+    { id: 'neon',     icon: '⚡', path: 'neon-slope-3d/',                  ko: 'NEON SLOPE 3D',    en: 'NEON SLOPE 3D',    ja: 'NEON SLOPE 3D',    zh: 'NEON SLOPE 3D' },
+    { id: 'voxel',    icon: '🚙', path: 'voxel-offroad-3d/',               ko: 'VOXEL OFFROAD 3D', en: 'VOXEL OFFROAD 3D', ja: 'VOXEL OFFROAD 3D', zh: 'VOXEL OFFROAD 3D' },
+    { id: 'racing',   icon: '🏎️', path: 'notopened-3d-racing.html',        ko: '3D 아케이드 레이싱', en: '3D Arcade Racing', ja: '3Dレーシング',     zh: '3D 街機賽車' },
+    { id: 'golf',     icon: '⛳', path: 'notopened-3d-mini-golf.html',     ko: '3D 미니골프',       en: '3D Mini Golf',     ja: '3Dミニゴルフ',     zh: '3D 迷你高爾夫' },
+    { id: 'monument', icon: '🏛️', path: 'notopened-3d-isometric-puzzle.html', ko: '3D 착시 퍼즐',   en: '3D Illusion Puzzle', ja: '3D錯視パズル',   zh: '3D 錯覺解謎' },
+    { id: 'zen',      icon: '🌅', path: 'notopened-3d-zen-drive.html',     ko: '3D 젠 드라이브',    en: '3D Zen Drive',     ja: '3Dゼンドライブ',   zh: '3D 禪意兜風' }
+  ];
+  const LABEL = {
+    ko: '다음 추천 3D 게임',
+    en: 'Try Next 3D Game',
+    ja: '次のおすすめ3Dゲーム',
+    zh: '下一個推薦 3D 遊戲'
+  };
+  const getL = () => {
+    try { const s = localStorage.getItem('notopened_lang'); if (['ko','en','ja','zh'].includes(s)) return s; } catch (e) {}
+    return 'ko';
+  };
+  const pool = GAMES.filter(g => g.id !== CUR_ID);
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+
+  function mountChip() {
+    const modal = document.getElementById(MODAL_ID);
+    if (!modal || document.getElementById('no-next-game-link')) return;
+    const host = modal.querySelector('.modal, .card, .panel, .dialog, .modal-card, .box, .overlay-card') || modal;
+    const a = document.createElement('a');
+    a.id = 'no-next-game-link';
+    a.href = PREFIX + pick.path;
+    a.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.18);background:linear-gradient(135deg,rgba(99,102,241,0.22),rgba(236,72,153,0.18));color:#fff;text-decoration:none;font-family:system-ui,sans-serif;font-size:12px;font-weight:800;line-height:1.25;transition:transform 0.12s;';
+    const syncText = () => {
+      const l = getL();
+      a.innerHTML = `<span style="opacity:.82;font-size:11px;white-space:nowrap;">🎮 ${LABEL[l] || LABEL.ko}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pick.icon} ${pick[l] || pick.ko} →</span>`;
+    };
+    syncText();
+    window.addEventListener('click', (ev) => {
+      if (ev.target && ev.target.closest && (ev.target.closest('#no-kit-bar') || ev.target.closest('#no-dock'))) setTimeout(syncText, 40);
+    });
+    host.appendChild(a);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountChip);
+  else mountChip();
+})();
+</script>
+<script id="no-haptic-kit">
+(function () {
+  if (window.__noHapticInit) return;
+  window.__noHapticInit = true;
+  window.__noHaptic = function (pat) {
+    try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(pat); } catch (e) {}
+  };
+  let lastPulse = 0;
+  function pulse(pat, gapMs) {
+    const now = Date.now();
+    if (now - lastPulse < (gapMs || 60)) return;
+    lastPulse = now;
+    window.__noHaptic(pat);
+  }
+  document.addEventListener('pointerdown', (e) => {
+    const btn = e.target && e.target.closest && e.target.closest('button, .btn, .diff-btn, .icon-btn, .mode-btn, a#no-next-game-link');
+    if (btn) pulse(10, 50);
+  }, { passive: true });
+  function watchModal(id, pat) {
+    if (!id || typeof MutationObserver === 'undefined') return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    let wasVis = false;
+    const check = () => {
+      const cs = getComputedStyle(el);
+      const vis = cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.05;
+      if (vis && !wasVis) pulse(pat, 500);
+      wasVis = vis;
+    };
+    new MutationObserver(check).observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+  }
+  const boot = () => {
+    watchModal('result-modal', [18, 28, 36]);
+    watchModal('', [35, 30, 55]);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
 </body>
 </html>

@@ -142,16 +142,30 @@
   }
   .card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(15, 23, 42, 0.14); }
   .banner {
-    height: 122px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: flex-end;
-    position: relative; color: #fff;
+    height: 158px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: flex-end;
+    position: relative; color: #fff; overflow: hidden;
   }
-  .banner-icon { font-size: 46px; line-height: 1; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.22)); }
+  .banner-img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.35s ease; z-index: 0;
+  }
+  .card:hover .banner-img { transform: scale(1.05); }
+  .banner::after {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(15,23,42,0.18) 0%, rgba(15,23,42,0.08) 45%, rgba(15,23,42,0.72) 100%);
+  }
+  .banner-icon {
+    position: relative; z-index: 2; font-size: 32px; line-height: 1;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.55));
+  }
   .tier-badge {
-    position: absolute; top: 14px; left: 16px; padding: 4px 10px; border-radius: 999px;
-    background: rgba(0,0,0,0.28); backdrop-filter: blur(8px); font-size: 11px; font-weight: 800;
+    position: absolute; top: 12px; left: 14px; z-index: 2; padding: 4px 10px; border-radius: 999px;
+    background: rgba(15,23,42,0.62); border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(8px); font-size: 11px; font-weight: 800;
   }
   .rec-badge {
-    padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.24);
+    position: relative; z-index: 2; padding: 5px 11px; border-radius: 999px;
+    background: rgba(15,23,42,0.62); border: 1px solid rgba(255,255,255,0.22);
     backdrop-filter: blur(8px); font-size: 12px; font-weight: 800;
   }
   .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
@@ -185,6 +199,13 @@
     .trophy-grid > .t-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .t-val { font-size: 17px; }
   }
+  .card-global-top {
+    display: none; align-items: center; gap: 5px; margin-bottom: 8px;
+    padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 800;
+    background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.28);
+    color: #fde68a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .card-global-top.show { display: flex; }
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -208,6 +229,7 @@
         <button class="lang-opt" data-lang="ja">JA</button>
         <button class="lang-opt" data-lang="zh">繁體</button>
       </div>
+      <button class="ctrl-btn" id="btn-share-hub">📤 <span id="ui-share-btn">공유</span></button>
       <button class="ctrl-btn" id="btn-card">📸 <span id="ui-card-btn">트로피 카드</span></button>
       <button class="ctrl-btn" id="btn-theme">🌙</button>
     </div>
@@ -259,6 +281,9 @@
       brand: 'NotOpened 3D 아케이드',
       tagline: '로그인 X · 설치 X · 4개 국어 · 브라우저 초고속 3D 웹게임 9종',
       cardBtn: '트로피 카드',
+      shareBtn: '공유',
+      shareHubText: (played, streak) => `🎮 NotOpened 3D 아케이드에서 9종 무료 3D 웹게임 도전 중! (${played}/9 플레이 · 🔥${streak}일 연속)`,
+      sharedToast: '📋 아케이드 공유 링크가 복사되었습니다!',
       trophyTitle: '내 트로피 대시보드',
       missionTitle: '오늘의 아케이드 미션',
       streak: n => `🔥 ${n}일 연속 출석`,
@@ -284,13 +309,19 @@
         suika300: '🍉 3D 수박게임 300점 돌파',
         zen05: '🌅 힐링 드라이브 0.5km 이상 주행',
         mon3: '🏛️ 모뉴먼트 퍼즐 별 3개 이상 획득',
-        race1: '🏎️ 타임어택 레이싱 1개 서킷 완주'
+        race1: '🏎️ 타임어택 레이싱 1개 서킷 완주',
+        neon500: '⚡ NEON SLOPE 3D 500m 이상 질주',
+        voxel3: '🚙 VOXEL OFFROAD 3D 별 3개 이상 획득',
+        bridge1: '🌉 LAST BRIDGE 3D 스테이지 1 돌파'
       }
     },
     en: {
       brand: 'NotOpened 3D Arcade',
       tagline: 'No Login · No Install · 4 Languages · 9 Instant 3D Web Games',
       cardBtn: 'Trophy Card',
+      shareBtn: 'Share',
+      shareHubText: (played, streak) => `🎮 Playing 9 free 3D web games on NotOpened 3D Arcade! (${played}/9 played · 🔥${streak}-day streak)`,
+      sharedToast: '📋 Arcade share link copied!',
       trophyTitle: 'My Trophy Dashboard',
       missionTitle: "Today's 3D Missions",
       streak: n => `🔥 ${n}-Day Streak`,
@@ -316,13 +347,19 @@
         suika300: '🍉 Score 300+ in 3D Suika Game',
         zen05: '🌅 Drive 0.50+ km in Zen Drive',
         mon3: '🏛️ Earn 3+ Stars in Monument Puzzle',
-        race1: '🏎️ Finish 1 Circuit in Time Attack Racing'
+        race1: '🏎️ Finish 1 Circuit in Time Attack Racing',
+        neon500: '⚡ Run 500m+ in NEON SLOPE 3D',
+        voxel3: '🚙 Earn 3+ Stars in VOXEL OFFROAD 3D',
+        bridge1: '🌉 Clear Stage 1 in LAST BRIDGE 3D'
       }
     },
     ja: {
       brand: 'NotOpened 3D アーケード',
       tagline: 'ログイン不要・インストール不要・4言語対応・ブラウザ3Dゲーム9種',
       cardBtn: 'トロフィーカード',
+      shareBtn: '共有',
+      shareHubText: (played, streak) => `🎮 NotOpened 3Dアーケードで無料3Dゲーム9種に挑戦中！（${played}/9プレイ・🔥${streak}日連続）`,
+      sharedToast: '📋 アーケード共有リンクをコピーしました！',
       trophyTitle: 'マイ・トロフィー',
       missionTitle: '本日の3Dミッション',
       streak: n => `🔥 ${n}日連続プレイ`,
@@ -348,13 +385,19 @@
         suika300: '🍉 3Dスイカゲームで300点突破',
         zen05: '🌅 ヒーリングドライブで0.5km以上走行',
         mon3: '🏛️ モニュメントパズルで★3以上獲得',
-        race1: '🏎️ タイムアタックレースで1サーキット完走'
+        race1: '🏎️ タイムアタックレースで1サーキット完走',
+        neon500: '⚡ NEON SLOPE 3Dで500m以上走行',
+        voxel3: '🚙 VOXEL OFFROAD 3Dで★3以上獲得',
+        bridge1: '🌉 LAST BRIDGE 3Dでステージ1突破'
       }
     },
     zh: {
       brand: 'NotOpened 3D 街機大廳',
       tagline: '免登入・免安裝・4國語言・瀏覽器即開即玩 9 款 3D 網頁遊戲',
       cardBtn: '獎盃卡片',
+      shareBtn: '分享',
+      shareHubText: (played, streak) => `🎮 正在 NotOpened 3D 街機挑戰 9 款免費 3D 網頁遊戲！（已玩 ${played}/9 · 🔥連續 ${streak} 天）`,
+      sharedToast: '📋 已複製街機分享連結！',
       trophyTitle: '我的獎盃儀表板',
       missionTitle: '今日 3D 街機任務',
       streak: n => `🔥 連續遊玩 ${n} 天`,
@@ -380,7 +423,10 @@
         suika300: '🍉 3D 西瓜遊戲突破 300 分',
         zen05: '🌅 療癒公路駕駛行駛 0.5km 以上',
         mon3: '🏛️ 紀念碑解謎獲得 3 顆星以上',
-        race1: '🏎️ 計時賽車完成 1 座賽道'
+        race1: '🏎️ 計時賽車完成 1 座賽道',
+        neon500: '⚡ NEON SLOPE 3D 衝刺 500m 以上',
+        voxel3: '🚙 VOXEL OFFROAD 3D 獲得 3 顆星以上',
+        bridge1: '🌉 LAST BRIDGE 3D 突破第 1 關'
       }
     }
   };
@@ -390,11 +436,7 @@
 
   function detectLang() {
     try { const s = localStorage.getItem('notopened_lang'); if (LANGS.includes(s)) return s; } catch (e) {}
-    const n = (navigator.language || 'ko').toLowerCase();
-    if (n.startsWith('ko')) return 'ko';
-    if (n.startsWith('ja')) return 'ja';
-    if (n.startsWith('zh')) return 'zh';
-    return 'en';
+    return 'ko';
   }
   let lang = detectLang();
   let activeCat = 'all';
@@ -452,22 +494,25 @@
     { id: 'suika300', done: suikaBest >= 300 },
     { id: 'zen05',    done: zenKm >= 0.5 },
     { id: 'mon3',     done: monStars >= 3 },
-    { id: 'race1',    done: raceTracksDone >= 1 }
+    { id: 'race1',    done: raceTracksDone >= 1 },
+    { id: 'neon500',  done: neonBest >= 500 },
+    { id: 'voxel3',   done: voxelStars >= 3 },
+    { id: 'bridge1',  done: bridgeBestStage >= 2 || bridgeBest >= 5000 }
   ];
   const dNow = new Date();
   const seed = dNow.getFullYear() * 10000 + (dNow.getMonth() + 1) * 100 + dNow.getDate();
   const todayMissions = [0, 1, 2].map(i => MISSION_POOL[(seed + i * 2) % MISSION_POOL.length]);
 
   const GAME_LIST = [
-    { id: 'golf',     file: './notopened-3d-mini-golf.html',         cat: 'chill',  icon: '⛳', tier: 'FLAGSHIP', grad: 'linear-gradient(135deg, #10b981, #0ea5e9)', rec: `${golfCleared}/30` },
-    { id: 'zen',      file: './notopened-3d-zen-drive.html',         cat: 'chill',  icon: '🌅', tier: 'ULTIMATE', grad: 'linear-gradient(135deg, #f97316, #a855f7)', rec: `${zenKm.toFixed(2)} km` },
-    { id: 'stack',    file: './notopened-3d-stack.html',             cat: 'arcade', icon: '🧱', tier: 'DELUXE',   grad: 'linear-gradient(135deg, #ec4899, #f59e0b)', rec: `${stackBest}F` },
-    { id: 'racing',   file: './notopened-3d-racing.html',            cat: 'arcade', icon: '🏎️', tier: 'DELUXE',   grad: 'linear-gradient(135deg, #ef4444, #f97316)', rec: `${raceTracksDone}/5` },
-    { id: 'neon',     file: './neon-slope-3d/',                      cat: 'arcade', icon: '⚡', tier: 'DAILY',    grad: 'linear-gradient(135deg, #2ef2ff, #6366f1)', rec: `${Math.round(neonBest)}m` },
-    { id: 'voxel',    file: './voxel-offroad-3d/',                   cat: 'arcade', icon: '🚙', tier: 'MASTER',   grad: 'linear-gradient(135deg, #ffbe2e, #ff8a1f)', rec: voxelBest > 0 ? `★ ${voxelStars} · ${Math.round(voxelBest)}m` : `★ ${voxelStars}/300` },
-    { id: 'suika',    file: './notopened-3d-suika.html',             cat: 'arcade', icon: '🍉', tier: 'DELUXE',   grad: 'linear-gradient(135deg, #ff5e5b, #22c55e)', rec: `${suikaBest.toLocaleString()}` },
-    { id: 'monument', file: './notopened-3d-isometric-puzzle.html',  cat: 'chill',  icon: '🏛️', tier: 'ULTIMATE', grad: 'linear-gradient(135deg, #7c3aed, #06b6d4)', rec: `★ ${monStars}/36` },
-    { id: 'bridge',   file: './last-bridge-3d/',                     cat: 'arcade', icon: '🌉', tier: 'NEW',      grad: 'linear-gradient(135deg, #0ea5e9, #dc2626)', rec: bridgeBest > 0 ? Math.round(bridgeBest).toLocaleString() : 'ST.0' }
+    { id: 'golf',     file: './notopened-3d-mini-golf.html',         og: 'mini-golf.jpg',        cat: 'chill',  icon: '⛳', tier: 'FLAGSHIP', grad: 'linear-gradient(135deg, #10b981, #0ea5e9)', rec: `${golfCleared}/30` },
+    { id: 'zen',      file: './notopened-3d-zen-drive.html',         og: 'zen-drive.jpg',        cat: 'chill',  icon: '🌅', tier: 'ULTIMATE', grad: 'linear-gradient(135deg, #f97316, #a855f7)', rec: `${zenKm.toFixed(2)} km` },
+    { id: 'stack',    file: './notopened-3d-stack.html',             og: 'stack.jpg',            cat: 'arcade', icon: '🧱', tier: 'DELUXE',   grad: 'linear-gradient(135deg, #ec4899, #f59e0b)', rec: `${stackBest}F` },
+    { id: 'racing',   file: './notopened-3d-racing.html',            og: 'racing.jpg',           cat: 'arcade', icon: '🏎️', tier: 'DELUXE',   grad: 'linear-gradient(135deg, #ef4444, #f97316)', rec: `${raceTracksDone}/5` },
+    { id: 'neon',     file: './neon-slope-3d/',                      og: 'neon-slope-3d.jpg',    cat: 'arcade', icon: '⚡', tier: 'DAILY',    grad: 'linear-gradient(135deg, #2ef2ff, #6366f1)', rec: `${Math.round(neonBest)}m` },
+    { id: 'voxel',    file: './voxel-offroad-3d/',                   og: 'voxel-offroad-3d.jpg', cat: 'arcade', icon: '🚙', tier: 'MASTER',   grad: 'linear-gradient(135deg, #ffbe2e, #ff8a1f)', rec: voxelBest > 0 ? `★ ${voxelStars} · ${Math.round(voxelBest)}m` : `★ ${voxelStars}/300` },
+    { id: 'suika',    file: './notopened-3d-suika.html',             og: 'suika.jpg',            cat: 'arcade', icon: '🍉', tier: 'DELUXE',   grad: 'linear-gradient(135deg, #ff5e5b, #22c55e)', rec: `${suikaBest.toLocaleString()}` },
+    { id: 'monument', file: './notopened-3d-isometric-puzzle.html',  og: 'isometric-puzzle.jpg', cat: 'chill',  icon: '🏛️', tier: 'ULTIMATE', grad: 'linear-gradient(135deg, #7c3aed, #06b6d4)', rec: `★ ${monStars}/36` },
+    { id: 'bridge',   file: './last-bridge-3d/',                     og: 'last-bridge-3d.jpg',   cat: 'arcade', icon: '🌉', tier: 'NEW',      grad: 'linear-gradient(135deg, #0ea5e9, #dc2626)', rec: bridgeBest > 0 ? Math.round(bridgeBest).toLocaleString() : 'ST.0' }
   ];
 
   function showToast(msg) {
@@ -481,6 +526,7 @@
     document.getElementById('ui-brand').textContent = L.brand;
     document.getElementById('ui-tagline').textContent = L.tagline;
     document.getElementById('ui-card-btn').textContent = L.cardBtn;
+    const sb = document.getElementById('ui-share-btn'); if (sb) sb.textContent = L.shareBtn;
     document.getElementById('ui-trophy-title').textContent = L.trophyTitle;
     document.getElementById('ui-mission-title').textContent = L.missionTitle;
     document.getElementById('ui-streak').textContent = L.streak(streak);
@@ -526,6 +572,7 @@
       else card.addEventListener('click', () => showToast(L.previewNote(gm.t)));
       card.innerHTML = `
         <div class="banner" style="background:${g.grad}">
+          <img class="banner-img" src="/assets/og/arcade/${g.og}" alt="${gm.t}" loading="lazy" onerror="this.remove()">
           <span class="tier-badge">${g.tier}</span>
           <span class="banner-icon">${g.icon}</span>
           <span class="rec-badge">${g.rec}</span>
@@ -534,6 +581,7 @@
           <h3 class="title">${gm.t}</h3>
           <p class="desc">${gm.d}</p>
           <div class="pills">${gm.tags.map(t => `<span class="pill">${t}</span>`).join('')}</div>
+          <div class="card-global-top" data-gtop="${g.id}"></div>
           <div class="play-row"><span>${L.playNow}</span><span>→</span></div>
         </div>
       `;
@@ -605,6 +653,32 @@
     renderAll();
   });
 
+  function shareHub() {
+    const L = I18N[lang];
+    const url = location.protocol.startsWith('http') ? (location.origin + location.pathname) : 'https://notopened.com/arcade/';
+    const text = L.shareHubText(playedCount, streak);
+    const copyFallback = () => {
+      const full = text + '\n' + url;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(() => showToast(L.sharedToast)).catch(() => showToast(L.sharedToast));
+      } else {
+        try {
+          const ta = document.createElement('textarea'); ta.value = full; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        } catch (e) {}
+        showToast(L.sharedToast);
+      }
+    };
+    if (navigator.share) {
+      navigator.share({ title: document.title, text, url }).catch(err => {
+        if (err && err.name === 'AbortError') return;
+        copyFallback();
+      });
+    } else {
+      copyFallback();
+    }
+  }
+  document.getElementById('btn-share-hub').addEventListener('click', shareHub);
   document.getElementById('btn-card').addEventListener('click', exportTrophyCard);
   document.getElementById('btn-theme').addEventListener('click', e => {
     const dark = document.body.classList.toggle('dark');
@@ -612,6 +686,71 @@
   });
 
   renderAll();
+})();
+</script>
+<script id="no-hub-global-top">
+(function () {
+  if (window.__noHubGlobalTopInit) return;
+  window.__noHubGlobalTopInit = true;
+  const EP = 'https://notopened-leaderboard.notopened.workers.dev';
+  const kstDate = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  const getL = () => {
+    try { const s = localStorage.getItem('notopened_lang'); if (['ko','en','ja','zh'].includes(s)) return s; } catch (e) {}
+    return 'ko';
+  };
+  const UNIT = {
+    ko: { pts: '점', f: '층', st: '타' },
+    en: { pts: ' pts', f: 'F', st: ' st' },
+    ja: { pts: '点', f: '階', st: '打' },
+    zh: { pts: '分', f: '層', st: '桿' }
+  };
+  const SPECS = [
+    { id: 'bridge', game: 'last-bridge',   board: 'score',          order: 'desc', fmt: (s, u) => Math.round(s).toLocaleString() + u.pts },
+    { id: 'stack',  game: '3d-stack',      board: 'score',          order: 'desc', fmt: (s, u) => Math.round(s) + u.f },
+    { id: 'suika',  game: '3d-suika',      board: 'score',          order: 'desc', fmt: (s, u) => Math.round(s).toLocaleString() + u.pts },
+    { id: 'neon',   game: 'neon-slope',    board: 'daily_' + kstDate + '_normal', fallback: 'endless_normal', order: 'desc', fmt: (s) => Math.round(s) + 'm' },
+    { id: 'voxel',  game: 'voxel-offroad', board: 'endless_dist',   order: 'desc', fmt: (s) => Math.round(s) + 'm' },
+    { id: 'golf',   game: '3d-golf',       board: 'daily_' + kstDate, fallback: 'tour_1', order: 'asc',  fmt: (s, u) => Math.round(s) + u.st },
+    { id: 'racing', game: '3d-racing',     board: 'daily_' + kstDate, fallback: '0', order: 'asc', fmt: (s) => Number(s).toFixed(2) + 's' }
+  ];
+  const cache = {};
+  function paintAll() {
+    const u = UNIT[getL()] || UNIT.ko;
+    SPECS.forEach(sp => {
+      const row = cache[sp.id];
+      if (!row) return;
+      const el = document.querySelector(`.card-global-top[data-gtop="${sp.id}"]`);
+      if (!el) return;
+      const nick = String(row.nick || 'Player').slice(0, 12);
+      const val = sp.fmt(Number(row.score) || 0, u);
+      el.textContent = `👑 #1 ${nick} · ${val}`;
+      el.classList.add('show');
+    });
+  }
+  async function fetchOne(sp, boardName) {
+    const url = `${EP}/top?game=${encodeURIComponent(sp.game)}&board=${encodeURIComponent(boardName)}&order=${sp.order}&limit=1`;
+    const r = await fetch(url, { method: 'GET', mode: 'cors' });
+    if (!r.ok) return null;
+    const d = await r.json();
+    return (d && d.ok && Array.isArray(d.top) && d.top.length) ? d.top[0] : null;
+  }
+  async function loadAll() {
+    await Promise.all(SPECS.map(async sp => {
+      try {
+        let row = await fetchOne(sp, sp.board);
+        if (!row && sp.fallback) row = await fetchOne(sp, sp.fallback);
+        if (row) cache[sp.id] = row;
+      } catch (e) {}
+    }));
+    paintAll();
+  }
+  // Re-paint after Hub re-renders on language or category filter change
+  const grid = document.getElementById('grid');
+  if (grid && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(() => paintAll()).observe(grid, { childList: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadAll);
+  else loadAll();
 })();
 </script>
 </body>

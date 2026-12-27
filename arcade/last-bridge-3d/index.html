@@ -312,7 +312,7 @@
     color: #e2e8f0; text-align: left;
   }
   .rank-item:last-child { border-bottom: none; }
-  .lb-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 2px 0 8px; }
+  .lb-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 2px 0 8px; }
   .lb-tab {
     border: 1.5px solid rgba(255,255,255,0.14);
     background: rgba(30, 41, 59, 0.72);
@@ -323,6 +323,27 @@
   .lb-tab.active { border-color: #38bdf8; background: rgba(14, 165, 233, 0.28); color: #e0f2fe; box-shadow: 0 0 10px rgba(56,189,248,0.25); }
   .lb-tab.active[data-tab="hard"] { border-color: #f97316; background: rgba(234, 88, 12, 0.25); color: #fed7aa; box-shadow: 0 0 10px rgba(249,115,22,0.25); }
   .lb-tab.active[data-tab="hell"] { border-color: #ef4444; background: rgba(220, 38, 38, 0.28); color: #fecaca; box-shadow: 0 0 10px rgba(239,68,68,0.3); }
+  .lb-tab.active[data-tab="daily"] { border-color: #a78bfa; background: rgba(139, 92, 246, 0.28); color: #ede9fe; box-shadow: 0 0 10px rgba(139,92,246,0.3); }
+  .diff-badge.diff-daily { color: #ede9fe; background: rgba(139, 92, 246, 0.28); border-color: rgba(167, 139, 250, 0.7); }
+  .btn-daily-start {
+    width: 100%; border: 1px solid rgba(167,139,250,0.55); border-radius: 14px;
+    padding: 10px 14px; margin-top: 8px; font-size: 13.5px; font-weight: 900; cursor: pointer;
+    background: linear-gradient(135deg, rgba(139,92,246,0.28), rgba(59,130,246,0.28)); color: #ede9fe;
+    white-space: nowrap; word-break: keep-all; transition: transform 0.12s;
+  }
+  .btn-daily-start:active { transform: scale(0.98); }
+  #chal-banner {
+    display: none; position: fixed; top: calc(max(12px, env(safe-area-inset-top)) + 44px); left: 50%;
+    transform: translateX(-50%); z-index: 48; max-width: calc(100vw - 24px);
+    background: linear-gradient(135deg, rgba(234,88,12,0.94), rgba(220,38,38,0.94));
+    border: 1px solid rgba(254,215,170,0.65); border-radius: 999px;
+    padding: 7px 14px; font-size: 12px; font-weight: 900; color: #fff;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45); align-items: center; gap: 8px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #chal-banner.show { display: flex; }
+  #chal-banner.beaten { background: linear-gradient(135deg, rgba(16,185,129,0.95), rgba(14,165,233,0.95)); }
+  #chal-close { background: none; border: none; color: #fff; font-weight: 900; cursor: pointer; font-size: 14px; padding: 0 2px; }
   .rank-empty { color: #64748b; font-size: 12px; text-align: center; padding: 8px 0; line-height: 1.4; }
   .rank-row-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
   .rank-who { display: inline-flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; }
@@ -413,6 +434,7 @@
 </head>
 <body>
 <div id="game-container"></div>
+<div id="chal-banner"><span id="chal-text"></span><button id="chal-close" type="button" aria-label="Close">×</button></div>
 
 <!-- HUD -->
 <div id="hud">
@@ -467,10 +489,12 @@
       <button class="diff-btn" id="btn-diff-hell">💀 헬</button>
     </div>
     <button class="btn btn-primary" id="btn-start">🚀 출격하기 (STAGE 1)</button>
+    <button class="btn-daily-start" id="btn-start-daily" type="button">📅 오늘의 데일리 브릿지 도전</button>
     <div class="rank-box" id="start-rank-box">
       <div class="rank-title"><span id="start-rank-heading">🏆 명예의 전당 TOP 5</span><span id="best-summary">최고 기록 없음</span></div>
       <div class="lb-tabs" id="start-lb-tabs" role="tablist">
         <button class="lb-tab active" type="button" data-tab="all" role="tab" aria-selected="true">전체</button>
+        <button class="lb-tab" type="button" data-tab="daily" role="tab" aria-selected="false">데일리</button>
         <button class="lb-tab" type="button" data-tab="normal" role="tab" aria-selected="false">노멀</button>
         <button class="lb-tab" type="button" data-tab="hard" role="tab" aria-selected="false">하드</button>
         <button class="lb-tab" type="button" data-tab="hell" role="tab" aria-selected="false">헬</button>
@@ -532,6 +556,7 @@
       <div class="rank-title"><span id="go-rank-heading">🏆 명예의 전당 TOP 5</span><span id="go-rank-status">로컬 TOP 5</span></div>
       <div class="lb-tabs" id="go-lb-tabs" role="tablist">
         <button class="lb-tab active" type="button" data-tab="all" role="tab" aria-selected="true">전체</button>
+        <button class="lb-tab" type="button" data-tab="daily" role="tab" aria-selected="false">데일리</button>
         <button class="lb-tab" type="button" data-tab="normal" role="tab" aria-selected="false">노멀</button>
         <button class="lb-tab" type="button" data-tab="hard" role="tab" aria-selected="false">하드</button>
         <button class="lb-tab" type="button" data-tab="hell" role="tab" aria-selected="false">헬</button>
@@ -605,6 +630,10 @@
       diffHard: '🔥 하드',
       diffHell: '💀 헬',
       lbAll: '전체',
+      lbDaily: '데일리',
+      btnDailyStart: d => `📅 오늘의 데일리 브릿지 (${d})`,
+      chalText: (nick, sc, diff) => `🔥 ${nick}님의 도전장! 목표 ${sc}점 (${diff})`,
+      chalBeaten: nick => `🏆 ${nick}님의 도전장 격파!`,
       lbNormal: '노멀',
       lbHard: '하드',
       lbHell: '헬',
@@ -689,6 +718,10 @@
       diffHard: '🔥 Hard',
       diffHell: '💀 Hell',
       lbAll: 'All',
+      lbDaily: 'Daily',
+      btnDailyStart: d => `📅 Today's Daily Bridge (${d})`,
+      chalText: (nick, sc, diff) => `🔥 ${nick}'s Challenge! Beat ${sc} pts (${diff})`,
+      chalBeaten: nick => `🏆 Beat ${nick}'s Challenge!`,
       lbNormal: 'Normal',
       lbHard: 'Hard',
       lbHell: 'Hell',
@@ -773,6 +806,10 @@
       diffHard: '🔥 ハード',
       diffHell: '💀 ヘル',
       lbAll: '全体',
+      lbDaily: 'デイリー',
+      btnDailyStart: d => `📅 今日のデイリーブリッジ (${d})`,
+      chalText: (nick, sc, diff) => `🔥 ${nick}さんの挑戦状！目標 ${sc}点 (${diff})`,
+      chalBeaten: nick => `🏆 ${nick}さんの挑戦状を撃破！`,
       lbNormal: 'ノーマル',
       lbHard: 'ハード',
       lbHell: 'ヘル',
@@ -857,6 +894,10 @@
       diffHard: '🔥 困難',
       diffHell: '💀 地獄',
       lbAll: '全部',
+      lbDaily: '每日',
+      btnDailyStart: d => `📅 今日每日挑戰 (${d})`,
+      chalText: (nick, sc, diff) => `🔥 ${nick} 的挑戰書！目標 ${sc} 分 (${diff})`,
+      chalBeaten: nick => `🏆 擊破 ${nick} 的挑戰書！`,
       lbNormal: '普通',
       lbHard: '困難',
       lbHell: '地獄',
@@ -1086,13 +1127,52 @@
   const LB_KEY = 'notopened_3d_last_bridge_v1';
   const LEGACY_LB_KEY = 'last_bridge_3d_hall_of_fame_v1';
   // Unified leaderboard (assets/notopened-leaderboard.js): game id + board key checked by the Worker
+  function getKstDateStr() {
+    const kst = new Date(Date.now() + 9 * 3600 * 1000);
+    return kst.toISOString().slice(0, 10);
+  }
+  function makeSeededRng(seedStr) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+    let a = h >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  let dailyRngFn = null;
+  function gameRand() { return (state && state.dailyMode && dailyRngFn) ? dailyRngFn() : Math.random(); }
+
+  // Parse incoming viral challenge (?chal=nick|score|diff)
+  let activeChallenge = null;
+  let challengeBeaten = false;
+  (function initChallengeFromUrl() {
+    try {
+      const p = new URLSearchParams(location.search).get('chal');
+      if (!p) return;
+      const parts = p.split('|');
+      if (parts.length >= 2) {
+        const sc = Math.max(1, parseInt(parts[1], 10) || 0);
+        if (sc > 0) {
+          activeChallenge = {
+            nick: String(parts[0] || 'Player').slice(0, 12),
+            score: sc,
+            diff: String(parts[2] || 'NORMAL').toUpperCase().slice(0, 10)
+          };
+        }
+      }
+    } catch (e) {}
+  })();
+
   const LB_GAME = 'last-bridge';
   const LB_BOARD_ALL = 'score';
-  const LB_BOARD_BY_DIFF = { normal: 'score_normal', hard: 'score_hard', hell: 'score_hell' };
-  const LB_TABS = ['all', 'normal', 'hard', 'hell'];
+  const LB_BOARD_BY_DIFF = { daily: 'daily_' + getKstDateStr(), normal: 'score_normal', hard: 'score_hard', hell: 'score_hell' };
+  const LB_TABS = ['all', 'daily', 'normal', 'hard', 'hell'];
   const LB_SUBMIT_GAP_MS = 3300; // Worker anti-spam: 1 submit per IP per 3s → the difficulty board follows the 'score' submit
   let lbTab = 'all';
-  let lbCache = { all: null, normal: null, hard: null, hell: null }; // per tab: { mode: 'global'|'local', rows: [...] }
+  let lbCache = { all: null, daily: null, normal: null, hard: null, hell: null }; // per tab: { mode: 'global'|'local', rows: [...] }
   let lastSubmitNote = null;
 
   function loadStore() {
@@ -1133,7 +1213,7 @@
   }
 
   function diffFromMeta(meta) {
-    const m = /(NORMAL|HARD|HELL)/i.exec(String(meta || ''));
+    const m = /(DAILY|NORMAL|HARD|HELL)/i.exec(String(meta || ''));
     return m ? m[1].toLowerCase() : null;
   }
 
@@ -1170,7 +1250,7 @@
 
   function renderTabButtons() {
     const t = T();
-    const labels = { all: t.lbAll, normal: t.lbNormal, hard: t.lbHard, hell: t.lbHell };
+    const labels = { all: t.lbAll, daily: t.lbDaily, normal: t.lbNormal, hard: t.lbHard, hell: t.lbHell };
     document.querySelectorAll('.lb-tab').forEach(btn => {
       const tab = btn.getAttribute('data-tab');
       const active = tab === lbTab;
@@ -1200,7 +1280,7 @@
       el.innerHTML = `<div class="rank-empty">${escapeHtml(t.rankEmpty)}</div>`;
     } else {
       const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
-      const badgeLabel = d => d === 'normal' ? t.lbNormal : (d === 'hard' ? t.lbHard : (d === 'hell' ? t.lbHell : ''));
+      const badgeLabel = d => d === 'daily' ? t.lbDaily : (d === 'normal' ? t.lbNormal : (d === 'hard' ? t.lbHard : (d === 'hell' ? t.lbHell : '')));
       el.innerHTML = list.map((r, i) => {
         const badge = r.diff ? ` <span class="diff-badge diff-${r.diff}">${escapeHtml(badgeLabel(r.diff))}</span>` : '';
         return `<div class="rank-item">` +
@@ -1281,7 +1361,7 @@
   }
 
   function saveRank(entry) {
-    const diff = LB_BOARD_BY_DIFF[entry.diff] ? entry.diff : (LB_BOARD_BY_DIFF[state.difficulty] ? state.difficulty : 'normal');
+    const diff = state.dailyMode ? 'daily' : (LB_BOARD_BY_DIFF[entry.diff] ? entry.diff : (LB_BOARD_BY_DIFF[state.difficulty] ? state.difficulty : 'normal'));
     const store = loadStore();
     const list = Array.isArray(store.ranks) ? store.ranks.slice() : [];
     list.push(Object.assign({}, entry, { diff }));
@@ -1664,7 +1744,7 @@
     const negScale = (isHell ? 4 : (isHard ? 2 : 0)) + Math.max(0, state.stage - 1) * 2;
     const specs = [];
     const isEarlyStage1 = state.stage === 1 && state.distance < 48;
-    const r = Math.random();
+    const r = gameRand();
 
     if (isEarlyStage1) {
       // Guaranteed satisfying opening pair: one Blue + vs one easily flippable Red -
@@ -2029,6 +2109,17 @@
   // 10. UI & STAGE FLOW
   // =========================================================================
   function updateHud() {
+    if (activeChallenge && !challengeBeaten && state.score >= activeChallenge.score) {
+      challengeBeaten = true;
+      const cb = document.getElementById('chal-banner');
+      const ct = document.getElementById('chal-text');
+      if (cb && ct) {
+        ct.textContent = T().chalBeaten(activeChallenge.nick);
+        cb.classList.add('show', 'beaten');
+      }
+      if (typeof spawnFloatingText === 'function') spawnFloatingText(T().chalBeaten(activeChallenge.nick), window.innerWidth / 2, window.innerHeight * 0.28, '#34d399', 22);
+      if (typeof AudioFX !== 'undefined' && AudioFX.victory) (window.__noHaptic && window.__noHaptic([20,30,45]), AudioFX.victory());
+    }
     document.getElementById('hud-stage').textContent = state.stage;
     document.getElementById('hud-gold').textContent = state.gold.toLocaleString();
     document.getElementById('hud-weapon').textContent = T().weapons[WEAPONS[state.weaponIdx].id] || WEAPONS[state.weaponIdx].name;
@@ -2092,7 +2183,9 @@
     state.targetX = 0;
     squadGroup.position.x = 0;
 
+    if (state.dailyMode) { dailyRngFn = makeSeededRng('last-bridge-' + getKstDateStr() + '-S' + stageNum); }
     if (isFreshRun) {
+      challengeBeaten = false;
       state.gold = 0;
       state.score = 0;
       state.kills = 0;
@@ -2240,6 +2333,7 @@
     btnDiffNormal.className = mode === 'normal' ? 'diff-btn active-normal' : 'diff-btn';
     btnDiffHard.className = mode === 'hard' ? 'diff-btn active-hard' : 'diff-btn';
     btnDiffHell.className = mode === 'hell' ? 'diff-btn active-hell' : 'diff-btn';
+    state.dailyMode = false;
     if (lbTab !== mode) setLbTab(mode); // Hall of Fame tab follows the chosen difficulty
   }
   btnDiffNormal.addEventListener('click', () => setDiffUI('normal'));
@@ -2252,8 +2346,18 @@
   // Button listeners
   document.getElementById('btn-start').addEventListener('click', () => {
     AudioFX.init();
+    state.dailyMode = false;
     startStage(1, true);
   });
+  document.getElementById('btn-start-daily').addEventListener('click', () => {
+    AudioFX.init();
+    state.dailyMode = true;
+    state.difficulty = 'hard';
+    setLbTab('daily');
+    startStage(1, true);
+  });
+  const chalCloseEl = document.getElementById('chal-close');
+  if (chalCloseEl) chalCloseEl.addEventListener('click', () => { document.getElementById('chal-banner').classList.remove('show'); });
   document.getElementById('btn-next-stage').addEventListener('click', () => {
     AudioFX.init();
     startStage(state.stage + 1, false);
@@ -2373,7 +2477,7 @@
         ? (isHell ? 7 : 6) + Math.floor(Math.random() * 3)
         : (isHell ? 11 : (isHard ? 9 : 7)) + Math.floor(state.stage * 2.6 + Math.random() * 4);
       const isFirstEncounter = state.stage === 1 && state.distance < 25;
-      const roll = Math.random();
+      const roll = gameRand();
 
       if (isFirstEncounter) {
         spawnGatePair(-62);
@@ -2844,6 +2948,16 @@
     setText('btn-diff-hard', t.diffHard);
     setText('btn-diff-hell', t.diffHell);
     setText('btn-start', t.btnStart);
+    setText('btn-start-daily', t.btnDailyStart(getKstDateStr()));
+    if (activeChallenge) {
+      const cb = document.getElementById('chal-banner');
+      const ct = document.getElementById('chal-text');
+      if (cb && ct) {
+        ct.textContent = challengeBeaten ? t.chalBeaten(activeChallenge.nick) : t.chalText(activeChallenge.nick, activeChallenge.score.toLocaleString(), activeChallenge.diff);
+        cb.classList.add('show');
+        cb.classList.toggle('beaten', challengeBeaten);
+      }
+    }
     setText('start-rank-heading', t.rankHeading);
 
     setText('lbl-clr-squad', t.clrSquad);
@@ -2889,20 +3003,31 @@
     renderRankList('go-rank-list');
   }
 
+  function getChallengeShareUrl(sc, diffTag) {
+    const base = getShareUrl();
+    if (!sc || sc <= 0) return base;
+    let nick = '';
+    try { nick = (window.NotOpenedLB && window.NotOpenedLB.getSavedNick && window.NotOpenedLB.getSavedNick()) || ''; } catch (e) {}
+    if (!nick) nick = T().defaultCommander;
+    const chalVal = encodeURIComponent(`${String(nick).slice(0, 10)}|${Math.round(sc)}|${diffTag}`);
+    return `${base}?chal=${chalVal}`;
+  }
+
   function copyShareResult() {
     const t = T();
     const store = loadStore();
     const st = state.stage || store.bestStage || 1;
     const sc = Math.max(state.score || 0, state.mode === 'start' ? (store.bestScore || 0) : 0);
     const sq = Math.max(state.maxSquad || 1, state.mode === 'start' ? (store.maxSquad || 1) : 1);
-    const diffTag = (state.difficulty || 'normal').toUpperCase();
-    const txt = t.shareText(st, sc.toLocaleString(), sq.toLocaleString(), diffTag, getShareUrl());
-    webShareText(txt, t.copiedToast);
+    const diffTag = state.dailyMode ? 'DAILY' : (state.difficulty || 'normal').toUpperCase();
+    const shareUrl = getChallengeShareUrl(sc, diffTag);
+    const txt = t.shareText(st, sc.toLocaleString(), sq.toLocaleString(), diffTag, shareUrl);
+    webShareText(txt, t.copiedToast, shareUrl);
   }
 
   // Web Share API (navigator.share) first + clipboard fallback — shared by dock & result modal
-  function webShareText(fullText, toastMsg) {
-    const url = location.protocol.startsWith('http') ? (location.origin + location.pathname) : 'https://notopened.com';
+  function webShareText(fullText, toastMsg, urlOverride) {
+    const url = urlOverride || (location.protocol.startsWith('http') ? (location.origin + location.pathname) : 'https://notopened.com');
     const title = document.title;
     let text = String(fullText || title).replace(/\s+$/, '');
     const lines = text.split('\n');
@@ -3034,6 +3159,98 @@
 
   applyLang();
   window.addEventListener('load', () => fetchGlobalRanks());
+})();
+</script>
+<script id="no-next-game-chip">
+(function () {
+  if (window.__noNextGameInit) return;
+  window.__noNextGameInit = true;
+  const CUR_ID = 'bridge';
+  const PREFIX = '../';
+  const MODAL_ID = 'overlay-gameover';
+  const GAMES = [
+    { id: 'bridge',   icon: '🌉', path: 'last-bridge-3d/',                 ko: 'LAST BRIDGE 3D',   en: 'LAST BRIDGE 3D',   ja: 'LAST BRIDGE 3D',   zh: 'LAST BRIDGE 3D' },
+    { id: 'stack',    icon: '🧱', path: 'notopened-3d-stack.html',         ko: '3D 스택 디럭스',    en: '3D Stack Deluxe',  ja: '3Dスタック',       zh: '3D 堆疊豪華版' },
+    { id: 'suika',    icon: '🍉', path: 'notopened-3d-suika.html',         ko: '3D 수박게임',       en: '3D Suika Deluxe',  ja: '3Dスイカゲーム',   zh: '3D 西瓜遊戲' },
+    { id: 'neon',     icon: '⚡', path: 'neon-slope-3d/',                  ko: 'NEON SLOPE 3D',    en: 'NEON SLOPE 3D',    ja: 'NEON SLOPE 3D',    zh: 'NEON SLOPE 3D' },
+    { id: 'voxel',    icon: '🚙', path: 'voxel-offroad-3d/',               ko: 'VOXEL OFFROAD 3D', en: 'VOXEL OFFROAD 3D', ja: 'VOXEL OFFROAD 3D', zh: 'VOXEL OFFROAD 3D' },
+    { id: 'racing',   icon: '🏎️', path: 'notopened-3d-racing.html',        ko: '3D 아케이드 레이싱', en: '3D Arcade Racing', ja: '3Dレーシング',     zh: '3D 街機賽車' },
+    { id: 'golf',     icon: '⛳', path: 'notopened-3d-mini-golf.html',     ko: '3D 미니골프',       en: '3D Mini Golf',     ja: '3Dミニゴルフ',     zh: '3D 迷你高爾夫' },
+    { id: 'monument', icon: '🏛️', path: 'notopened-3d-isometric-puzzle.html', ko: '3D 착시 퍼즐',   en: '3D Illusion Puzzle', ja: '3D錯視パズル',   zh: '3D 錯覺解謎' },
+    { id: 'zen',      icon: '🌅', path: 'notopened-3d-zen-drive.html',     ko: '3D 젠 드라이브',    en: '3D Zen Drive',     ja: '3Dゼンドライブ',   zh: '3D 禪意兜風' }
+  ];
+  const LABEL = {
+    ko: '다음 추천 3D 게임',
+    en: 'Try Next 3D Game',
+    ja: '次のおすすめ3Dゲーム',
+    zh: '下一個推薦 3D 遊戲'
+  };
+  const getL = () => {
+    try { const s = localStorage.getItem('notopened_lang'); if (['ko','en','ja','zh'].includes(s)) return s; } catch (e) {}
+    return 'ko';
+  };
+  const pool = GAMES.filter(g => g.id !== CUR_ID);
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+
+  function mountChip() {
+    const modal = document.getElementById(MODAL_ID);
+    if (!modal || document.getElementById('no-next-game-link')) return;
+    const host = modal.querySelector('.modal, .card, .panel, .dialog, .modal-card, .box, .overlay-card') || modal;
+    const a = document.createElement('a');
+    a.id = 'no-next-game-link';
+    a.href = PREFIX + pick.path;
+    a.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.18);background:linear-gradient(135deg,rgba(99,102,241,0.22),rgba(236,72,153,0.18));color:#fff;text-decoration:none;font-family:system-ui,sans-serif;font-size:12px;font-weight:800;line-height:1.25;transition:transform 0.12s;';
+    const syncText = () => {
+      const l = getL();
+      a.innerHTML = `<span style="opacity:.82;font-size:11px;white-space:nowrap;">🎮 ${LABEL[l] || LABEL.ko}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pick.icon} ${pick[l] || pick.ko} →</span>`;
+    };
+    syncText();
+    window.addEventListener('click', (ev) => {
+      if (ev.target && ev.target.closest && (ev.target.closest('#no-kit-bar') || ev.target.closest('#no-dock'))) setTimeout(syncText, 40);
+    });
+    host.appendChild(a);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountChip);
+  else mountChip();
+})();
+</script>
+<script id="no-haptic-kit">
+(function () {
+  if (window.__noHapticInit) return;
+  window.__noHapticInit = true;
+  window.__noHaptic = function (pat) {
+    try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(pat); } catch (e) {}
+  };
+  let lastPulse = 0;
+  function pulse(pat, gapMs) {
+    const now = Date.now();
+    if (now - lastPulse < (gapMs || 60)) return;
+    lastPulse = now;
+    window.__noHaptic(pat);
+  }
+  document.addEventListener('pointerdown', (e) => {
+    const btn = e.target && e.target.closest && e.target.closest('button, .btn, .diff-btn, .icon-btn, .mode-btn, a#no-next-game-link');
+    if (btn) pulse(10, 50);
+  }, { passive: true });
+  function watchModal(id, pat) {
+    if (!id || typeof MutationObserver === 'undefined') return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    let wasVis = false;
+    const check = () => {
+      const cs = getComputedStyle(el);
+      const vis = cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.05;
+      if (vis && !wasVis) pulse(pat, 500);
+      wasVis = vis;
+    };
+    new MutationObserver(check).observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+  }
+  const boot = () => {
+    watchModal('overlay-clear', [18, 28, 36]);
+    watchModal('overlay-gameover', [35, 30, 55]);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 </body>
