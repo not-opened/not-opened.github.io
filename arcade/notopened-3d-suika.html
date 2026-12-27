@@ -1356,17 +1356,18 @@
   .no-lb-score { color: var(--accent-2, var(--accent)); white-space: nowrap; }
   .no-lb-empty { opacity: 0.6; padding: 3px 4px; }
   body.night .no-lb-nick, body.dark-ui .no-lb-nick { background: rgba(5,8,20,0.55); }
-  #over-modal .modal-card { max-height: calc(100vh - 32px); overflow-y: auto; }
+  #over-modal .modal-card { max-height: calc(100vh - 32px - var(--no-kit-h, 50px)); max-height: calc(100dvh - 32px - var(--no-kit-h, 50px) - env(safe-area-inset-bottom, 0px)); overflow-y: auto; }
 </style>
 
 <!-- NotOpened Global Kit (4-Lang + PNG Share Card + Daily Streak) -->
 <style id="no-kit-style">
   :root { --no-kit-h: 50px; }
-  #no-kit-bar { position: fixed; left: 0; right: 0; bottom: 0; top: auto; transform: none; z-index: 25;
+  #no-kit-bar { position: fixed; left: 0; right: 0; bottom: 0; top: auto; transform: none; z-index: 55;
     display: flex; align-items: center; justify-content: center; gap: 6px;
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
   #no-kit-bar > * { pointer-events: auto; }
   #no-kit-bar > *:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .modal-backdrop { padding-bottom: calc(16px + var(--no-kit-h, 50px) + env(safe-area-inset-bottom, 0px)); }
   @media (max-width: 380px) {
     #no-kit-bar { gap: 4px; padding-left: 8px; padding-right: 8px; }
     #no-kit-bar > * { padding-left: 8px !important; padding-right: 8px !important; }

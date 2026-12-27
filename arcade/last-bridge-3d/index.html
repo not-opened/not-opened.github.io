@@ -179,7 +179,7 @@
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     display: flex; align-items: center; justify-content: center;
-    padding: 16px;
+    padding: 16px 16px calc(var(--no-kit-h, 50px) + env(safe-area-inset-bottom, 0px) + 12px);
   }
   .overlay.hidden { display: none; }
   .card {
@@ -190,7 +190,9 @@
     padding: 22px 20px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.65);
     text-align: center;
-    max-height: 92vh; overflow-y: auto;
+    max-height: calc(100vh - 28px - var(--no-kit-h, 50px));
+    max-height: calc(100dvh - 28px - var(--no-kit-h, 50px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
   }
   .logo-badge {
     display: inline-block;
@@ -322,7 +324,7 @@
 
   /* NotOpened Bottom Dedicated Dock (--no-kit-h: 50px) */
   #no-dock {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
     height: calc(var(--no-kit-h) + env(safe-area-inset-bottom));
     padding: 0 12px env(safe-area-inset-bottom);
     background: rgba(7, 14, 28, 0.88);
