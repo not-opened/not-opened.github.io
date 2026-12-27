@@ -305,11 +305,32 @@
   }
   .rank-title { font-size: 12px; font-weight: 900; color: #fde047; margin-bottom: 6px; display: flex; justify-content: space-between; }
   .rank-item {
-    display: flex; justify-content: space-between; font-size: 12px;
-    padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
-    color: #e2e8f0;
+    display: flex; flex-direction: column; gap: 1px; font-size: 12px;
+    padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: #e2e8f0; text-align: left;
   }
   .rank-item:last-child { border-bottom: none; }
+  .lb-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 2px 0 8px; }
+  .lb-tab {
+    border: 1.5px solid rgba(255,255,255,0.14);
+    background: rgba(30, 41, 59, 0.72);
+    color: #94a3b8; border-radius: 9px; padding: 5px 2px;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; line-height: 1.2;
+    white-space: nowrap; word-break: keep-all; transition: all 0.15s;
+  }
+  .lb-tab.active { border-color: #38bdf8; background: rgba(14, 165, 233, 0.28); color: #e0f2fe; box-shadow: 0 0 10px rgba(56,189,248,0.25); }
+  .lb-tab.active[data-tab="hard"] { border-color: #f97316; background: rgba(234, 88, 12, 0.25); color: #fed7aa; box-shadow: 0 0 10px rgba(249,115,22,0.25); }
+  .lb-tab.active[data-tab="hell"] { border-color: #ef4444; background: rgba(220, 38, 38, 0.28); color: #fecaca; box-shadow: 0 0 10px rgba(239,68,68,0.3); }
+  .rank-empty { color: #64748b; font-size: 12px; text-align: center; padding: 8px 0; line-height: 1.4; }
+  .rank-row-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .rank-who { display: inline-flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; }
+  .rank-who b { overflow: hidden; text-overflow: ellipsis; max-width: 118px; }
+  .rank-score { color: #38bdf8; font-weight: 800; white-space: nowrap; }
+  .rank-row-sub { font-size: 10.5px; color: #94a3b8; }
+  .diff-badge { display: inline-block; font-size: 10px; font-weight: 900; line-height: 1; padding: 2px 5px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+  .diff-badge.diff-normal { color: #bae6fd; background: rgba(14, 165, 233, 0.22); border-color: rgba(56, 189, 248, 0.55); }
+  .diff-badge.diff-hard { color: #fed7aa; background: rgba(234, 88, 12, 0.25); border-color: rgba(249, 115, 22, 0.65); }
+  .diff-badge.diff-hell { color: #fecaca; background: rgba(220, 38, 38, 0.28); border-color: rgba(239, 68, 68, 0.7); }
   .nick-row { display: flex; gap: 6px; margin-top: 10px; }
   .nick-input {
     flex: 1; background: rgba(15, 23, 42, 0.9);
@@ -383,6 +404,8 @@
     .icon-btn { width: 32px; height: 32px; font-size: 14px; }
     .dock-btn { padding: 0 10px; font-size: 11.5px; }
     .diff-btn { font-size: 11px; padding: 7px 3px; }
+    .lb-tabs { gap: 4px; }
+    .lb-tab { font-size: 11px; padding: 5px 1px; }
   }
 </style>
 </head>
@@ -444,6 +467,12 @@
     <button class="btn btn-primary" id="btn-start">🚀 출격하기 (STAGE 1)</button>
     <div class="rank-box" id="start-rank-box">
       <div class="rank-title"><span id="start-rank-heading">🏆 명예의 전당 TOP 5</span><span id="best-summary">최고 기록 없음</span></div>
+      <div class="lb-tabs" id="start-lb-tabs" role="tablist">
+        <button class="lb-tab active" type="button" data-tab="all" role="tab" aria-selected="true">전체</button>
+        <button class="lb-tab" type="button" data-tab="normal" role="tab" aria-selected="false">노멀</button>
+        <button class="lb-tab" type="button" data-tab="hard" role="tab" aria-selected="false">하드</button>
+        <button class="lb-tab" type="button" data-tab="hell" role="tab" aria-selected="false">헬</button>
+      </div>
       <div id="start-rank-list"></div>
     </div>
   </div>
@@ -499,6 +528,12 @@
     </div>
     <div class="rank-box">
       <div class="rank-title"><span id="go-rank-heading">🏆 명예의 전당 TOP 5</span><span id="go-rank-status">로컬 TOP 5</span></div>
+      <div class="lb-tabs" id="go-lb-tabs" role="tablist">
+        <button class="lb-tab active" type="button" data-tab="all" role="tab" aria-selected="true">전체</button>
+        <button class="lb-tab" type="button" data-tab="normal" role="tab" aria-selected="false">노멀</button>
+        <button class="lb-tab" type="button" data-tab="hard" role="tab" aria-selected="false">하드</button>
+        <button class="lb-tab" type="button" data-tab="hell" role="tab" aria-selected="false">헬</button>
+      </div>
       <div id="go-rank-list"></div>
     </div>
     <div class="share-row">
@@ -567,6 +602,10 @@
       diffNormal: '⚡ 노멀 (추천)',
       diffHard: '🔥 하드',
       diffHell: '💀 헬',
+      lbAll: '전체',
+      lbNormal: '노멀',
+      lbHard: '하드',
+      lbHell: '헬',
       btnStart: '🚀 출격하기 (STAGE 1)',
       rankHeading: '🏆 명예의 전당 TOP 5',
       rankEmpty: '아직 등록된 기록이 없습니다. 첫 1위에 도전하세요!',
@@ -647,6 +686,10 @@
       diffNormal: '⚡ Normal',
       diffHard: '🔥 Hard',
       diffHell: '💀 Hell',
+      lbAll: 'All',
+      lbNormal: 'Normal',
+      lbHard: 'Hard',
+      lbHell: 'Hell',
       btnStart: '🚀 Deploy (STAGE 1)',
       rankHeading: '🏆 Hall of Fame TOP 5',
       rankEmpty: 'No records yet. Claim the #1 spot!',
@@ -727,6 +770,10 @@
       diffNormal: '⚡ ノーマル',
       diffHard: '🔥 ハード',
       diffHell: '💀 ヘル',
+      lbAll: '全体',
+      lbNormal: 'ノーマル',
+      lbHard: 'ハード',
+      lbHell: 'ヘル',
       btnStart: '🚀 出撃 (STAGE 1)',
       rankHeading: '🏆 殿堂入り TOP 5',
       rankEmpty: 'まだ記録がありません。最初の1位を目指そう！',
@@ -807,6 +854,10 @@
       diffNormal: '⚡ 普通',
       diffHard: '🔥 困難',
       diffHell: '💀 地獄',
+      lbAll: '全部',
+      lbNormal: '普通',
+      lbHard: '困難',
+      lbHell: '地獄',
       btnStart: '🚀 出擊 (STAGE 1)',
       rankHeading: '🏆 名人堂 TOP 5',
       rankEmpty: '尚無紀錄，快來搶下第一名！',
@@ -1034,8 +1085,12 @@
   const LEGACY_LB_KEY = 'last_bridge_3d_hall_of_fame_v1';
   // Unified leaderboard (assets/notopened-leaderboard.js): game id + board key checked by the Worker
   const LB_GAME = 'last-bridge';
-  const LB_BOARD = 'score';
-  let globalRanksCache = null;
+  const LB_BOARD_ALL = 'score';
+  const LB_BOARD_BY_DIFF = { normal: 'score_normal', hard: 'score_hard', hell: 'score_hell' };
+  const LB_TABS = ['all', 'normal', 'hard', 'hell'];
+  const LB_SUBMIT_GAP_MS = 3300; // Worker anti-spam: 1 submit per IP per 3s → the difficulty board follows the 'score' submit
+  let lbTab = 'all';
+  let lbCache = { all: null, normal: null, hard: null, hell: null }; // per tab: { mode: 'global'|'local', rows: [...] }
   let lastSubmitNote = null;
 
   function loadStore() {
@@ -1075,10 +1130,159 @@
     return loadStore().ranks || [];
   }
 
+  function diffFromMeta(meta) {
+    const m = /(NORMAL|HARD|HELL)/i.exec(String(meta || ''));
+    return m ? m[1].toLowerCase() : null;
+  }
+
+  function parseGlobalRows(top) {
+    return (Array.isArray(top) ? top : []).slice(0, 5).map(r => {
+      const meta = String(r.meta || '');
+      const m = /S(\d+)\s+Q(\d+)/.exec(meta);
+      return {
+        name: r.nick || r.nickname || r.name || T().defaultCommander,
+        score: Number(r.score) || 0,
+        stage: m ? Number(m[1]) : (Number(r.stage) || 1),
+        maxSquad: m ? Number(m[2]) : (Number(r.maxSquad) || 1),
+        diff: diffFromMeta(meta)
+      };
+    });
+  }
+
+  function localRowsForTab(tab) {
+    const rows = loadRanks().map(r => ({
+      name: r.name || T().defaultCommander,
+      score: Number(r.score) || 0,
+      stage: Number(r.stage) || 1,
+      maxSquad: Number(r.maxSquad) || 1,
+      diff: r.diff || null
+    }));
+    const list = tab === 'all' ? rows : rows.filter(r => r.diff === tab);
+    list.sort((a, b) => b.score - a.score || b.stage - a.stage);
+    return list.slice(0, 5);
+  }
+
+  function currentTabCache(tab) {
+    return lbCache[tab] || { mode: 'local', rows: localRowsForTab(tab) };
+  }
+
+  function renderTabButtons() {
+    const t = T();
+    const labels = { all: t.lbAll, normal: t.lbNormal, hard: t.lbHard, hell: t.lbHell };
+    document.querySelectorAll('.lb-tab').forEach(btn => {
+      const tab = btn.getAttribute('data-tab');
+      const active = tab === lbTab;
+      btn.textContent = labels[tab] || '';
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  function updateRankStatus() {
+    const statusEl = document.getElementById('go-rank-status');
+    if (!statusEl) return;
+    const t = T();
+    if (state.rankSaved) statusEl.textContent = lastSubmitNote || t.rankSaved;
+    else statusEl.textContent = currentTabCache(lbTab).mode === 'global' ? t.rankGlobal : t.rankLocal;
+  }
+
+  function renderRankList(containerId) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const t = T();
+    renderTabButtons();
+    const cur = currentTabCache(lbTab);
+    const list = cur.rows || [];
+    const store = loadStore();
+    if (!list.length) {
+      el.innerHTML = `<div class="rank-empty">${escapeHtml(t.rankEmpty)}</div>`;
+    } else {
+      const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+      const badgeLabel = d => d === 'normal' ? t.lbNormal : (d === 'hard' ? t.lbHard : (d === 'hell' ? t.lbHell : ''));
+      el.innerHTML = list.map((r, i) => {
+        const badge = r.diff ? ` <span class="diff-badge diff-${r.diff}">${escapeHtml(badgeLabel(r.diff))}</span>` : '';
+        return `<div class="rank-item">` +
+          `<div class="rank-row-top"><span class="rank-who">${medals[i] || (i+1)} <b>${escapeHtml(r.name)}</b>${badge}</span>` +
+          `<span class="rank-score">${r.score.toLocaleString()}${escapeHtml(t.scoreUnit)}</span></div>` +
+          `<div class="rank-row-sub">ST.${r.stage} · 👥 ${r.maxSquad.toLocaleString()}</div></div>`;
+      }).join('');
+    }
+    const bs = document.getElementById('best-summary');
+    if (bs) {
+      const topScore = Math.max(list.length ? (list[0].score || 0) : 0, lbTab === 'all' ? (store.bestScore || 0) : 0);
+      bs.textContent = topScore ? t.bestFmt(topScore.toLocaleString()) : t.noRecord;
+    }
+    updateRankStatus();
+  }
+
+  function fetchGlobalRanks(tab) {
+    if (!window.NotOpenedLB || typeof window.NotOpenedLB.fetchTop !== 'function') return;
+    const target = LB_TABS.includes(tab) ? tab : lbTab;
+    try {
+      const board = target === 'all' ? LB_BOARD_ALL : LB_BOARD_BY_DIFF[target];
+      Promise.resolve(window.NotOpenedLB.fetchTop({ game: LB_GAME, board, order: 'desc', limit: 5 })).then(res => {
+        lbCache[target] = {
+          mode: res && res.mode === 'global' ? 'global' : 'local',
+          rows: parseGlobalRows(res && res.top)
+        };
+        renderRankList('start-rank-list');
+        renderRankList('go-rank-list');
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function setLbTab(tab) {
+    if (!LB_TABS.includes(tab)) return;
+    lbTab = tab;
+    renderRankList('start-rank-list');
+    renderRankList('go-rank-list');
+    fetchGlobalRanks(tab);
+  }
+
+  function submitBoard(board, payload) {
+    if (!window.NotOpenedLB || typeof window.NotOpenedLB.submitScore !== 'function') return Promise.resolve(null);
+    try {
+      return Promise.resolve(window.NotOpenedLB.submitScore({
+        game: LB_GAME,
+        board,
+        nick: payload.nick,
+        score: payload.score,
+        order: 'desc',
+        meta: payload.meta
+      })).then(res => {
+        if (!res || !res.ok) return res;
+        const tab = board === LB_BOARD_ALL ? 'all' : payload.diff;
+        if (tab && lbCache[tab] !== undefined) {
+          lbCache[tab] = { mode: res.mode === 'global' ? 'global' : 'local', rows: parseGlobalRows(res.top) };
+        }
+        if (res.mode === 'global' && res.rank && res.total) {
+          lastSubmitNote = `${T().rankSaved} 🌍 #${res.rank}/${res.total}`;
+        }
+        renderRankList('start-rank-list');
+        renderRankList('go-rank-list');
+        return res;
+      }).catch(() => null);
+    } catch (e) { return Promise.resolve(null); }
+  }
+
+  function submitBoardWithRetry(board, payload, attempt) {
+    return submitBoard(board, payload).then(res => {
+      if (res && res.mode === 'global') return res;
+      const online = (typeof navigator === 'undefined') || navigator.onLine !== false;
+      if (attempt < 2 && online) {
+        return new Promise(resolve => {
+          setTimeout(() => { resolve(submitBoardWithRetry(board, payload, attempt + 1)); }, LB_SUBMIT_GAP_MS);
+        });
+      }
+      return res;
+    });
+  }
+
   function saveRank(entry) {
+    const diff = LB_BOARD_BY_DIFF[entry.diff] ? entry.diff : (LB_BOARD_BY_DIFF[state.difficulty] ? state.difficulty : 'normal');
     const store = loadStore();
     const list = Array.isArray(store.ranks) ? store.ranks.slice() : [];
-    list.push(entry);
+    list.push(Object.assign({}, entry, { diff }));
     list.sort((a, b) => b.score - a.score || b.stage - a.stage);
     store.ranks = list.slice(0, 5);
     if (entry.score > (store.bestScore || 0)) store.bestScore = entry.score;
@@ -1086,82 +1290,25 @@
     if (entry.maxSquad > (store.maxSquad || 0)) store.maxSquad = entry.maxSquad;
     try { localStorage.setItem(LB_KEY, JSON.stringify(store)); } catch (e) {}
 
-    // Submit to the live NotOpened Global Leaderboard (client API: submitScore / fetchTop)
-    if (window.NotOpenedLB && typeof window.NotOpenedLB.submitScore === 'function' && Math.round(entry.score) > 0) {
-      try {
-        const diffTag = String(state.difficulty || 'normal').toUpperCase();
-        Promise.resolve(window.NotOpenedLB.submitScore({
-          game: LB_GAME,
-          board: LB_BOARD,
-          nick: entry.name,
-          score: Math.min(10000000, Math.max(1, Math.round(entry.score))),
-          order: 'desc',
-          meta: `S${entry.stage} Q${entry.maxSquad} ${diffTag}`
-        })).then(res => {
-          if (!res || !res.ok) return;
-          const rows = parseGlobalRows(res.top);
-          if (rows.length) {
-            globalRanksCache = rows;
-            renderRankList('start-rank-list');
-            renderRankList('go-rank-list');
-          }
-          if (res.mode === 'global' && res.rank && res.total) {
-            lastSubmitNote = `${T().rankSaved} 🌍 #${res.rank}/${res.total}`;
-            const statusEl = document.getElementById('go-rank-status');
-            if (statusEl) statusEl.textContent = lastSubmitNote;
-          }
-        }).catch(() => {});
-      } catch (e) {}
+    // Submit to the live NotOpened Global Leaderboard:
+    //   1) 'score' (전체) now  2) 'score_<diff>' after the Worker's 3s per-IP anti-spam window
+    const score = Math.min(10000000, Math.max(0, Math.round(Number(entry.score) || 0)));
+    if (window.NotOpenedLB && typeof window.NotOpenedLB.submitScore === 'function' && score > 0) {
+      const payload = {
+        nick: entry.name,
+        score,
+        diff,
+        meta: `S${entry.stage} Q${entry.maxSquad} ${diff.toUpperCase()}`
+      };
+      submitBoardWithRetry(LB_BOARD_ALL, payload, 0);
+      const diffBoard = LB_BOARD_BY_DIFF[diff];
+      if (diffBoard) {
+        setTimeout(() => { submitBoardWithRetry(diffBoard, payload, 0); }, LB_SUBMIT_GAP_MS);
+      }
     }
     return store.ranks;
   }
 
-  function parseGlobalRows(top) {
-    return (Array.isArray(top) ? top : []).slice(0, 5).map(r => {
-      const m = /S(\d+)\s+Q(\d+)/.exec(String(r.meta || ''));
-      return {
-        name: r.nick || r.nickname || r.name || T().defaultCommander,
-        score: Number(r.score) || 0,
-        stage: m ? Number(m[1]) : (Number(r.stage) || 1),
-        maxSquad: m ? Number(m[2]) : (Number(r.maxSquad) || 1)
-      };
-    });
-  }
-
-  function fetchGlobalRanks() {
-    if (!window.NotOpenedLB || typeof window.NotOpenedLB.fetchTop !== 'function') return;
-    try {
-      Promise.resolve(window.NotOpenedLB.fetchTop({ game: LB_GAME, board: LB_BOARD, order: 'desc', limit: 5 })).then(res => {
-        const rows = parseGlobalRows(res && res.top);
-        if (rows.length) {
-          globalRanksCache = rows;
-          renderRankList('start-rank-list');
-          renderRankList('go-rank-list');
-        }
-      }).catch(() => {});
-    } catch (e) {}
-  }
-
-  function renderRankList(containerId) {
-    const el = document.getElementById(containerId);
-    if (!el) return;
-    const t = T();
-    const list = (globalRanksCache && globalRanksCache.length) ? globalRanksCache : loadRanks();
-    const store = loadStore();
-    if (!list.length) {
-      el.innerHTML = `<div class="rank-item" style="color:#64748b; justify-content:center;">${escapeHtml(t.rankEmpty)}</div>`;
-      const bs = document.getElementById('best-summary');
-      if (bs) bs.textContent = store.bestScore ? t.bestFmt(store.bestScore.toLocaleString()) : t.noRecord;
-      return;
-    }
-    const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
-    el.innerHTML = list.map((r, i) =>
-      `<div class="rank-item"><span>${medals[i] || (i+1)} <b>${escapeHtml(r.name)}</b> (ST.${r.stage})</span><span style="color:#38bdf8;font-weight:800;">${r.score.toLocaleString()}${t.scoreUnit} · 👥${r.maxSquad}</span></div>`
-    ).join('');
-    const bs = document.getElementById('best-summary');
-    const topScore = Math.max(list[0].score || 0, store.bestScore || 0);
-    if (bs) bs.textContent = t.bestFmt(topScore.toLocaleString());
-  }
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
@@ -2021,7 +2168,6 @@
     document.getElementById('go-score').textContent = state.score.toLocaleString();
     document.getElementById('go-maxsquad').textContent = state.maxSquad.toLocaleString();
     document.getElementById('nick-row').style.display = state.rankSaved ? 'none' : 'flex';
-    document.getElementById('go-rank-status').textContent = state.rankSaved ? T().rankSaved : (globalRanksCache ? T().rankGlobal : T().rankLocal);
     renderRankList('go-rank-list');
     updatePersonalBest(state.score, state.stage, state.maxSquad);
     document.getElementById('overlay-gameover').classList.remove('hidden');
@@ -2092,10 +2238,14 @@
     btnDiffNormal.className = mode === 'normal' ? 'diff-btn active-normal' : 'diff-btn';
     btnDiffHard.className = mode === 'hard' ? 'diff-btn active-hard' : 'diff-btn';
     btnDiffHell.className = mode === 'hell' ? 'diff-btn active-hell' : 'diff-btn';
+    if (lbTab !== mode) setLbTab(mode); // Hall of Fame tab follows the chosen difficulty
   }
   btnDiffNormal.addEventListener('click', () => setDiffUI('normal'));
   btnDiffHard.addEventListener('click', () => setDiffUI('hard'));
   btnDiffHell.addEventListener('click', () => setDiffUI('hell'));
+  document.querySelectorAll('.lb-tab').forEach(btn => {
+    btn.addEventListener('click', () => setLbTab(btn.getAttribute('data-tab')));
+  });
 
   // Button listeners
   document.getElementById('btn-start').addEventListener('click', () => {
@@ -2169,7 +2319,7 @@
     if (state.rankSaved) return;
     const inp = document.getElementById('nick-input');
     const name = (inp.value || '').trim() || T().defaultCommander;
-    saveRank({ name, stage: state.stage, score: state.score, maxSquad: state.maxSquad });
+    saveRank({ name, stage: state.stage, score: state.score, maxSquad: state.maxSquad, diff: state.difficulty });
     state.rankSaved = true;
     document.getElementById('nick-row').style.display = 'none';
     document.getElementById('go-rank-status').textContent = T().rankSaved;
@@ -2713,7 +2863,6 @@
     setAttr('nick-input', 'placeholder', t.nickPlaceholder);
     setText('btn-save-rank', t.btnSaveRank);
     setText('go-rank-heading', t.rankHeading);
-    setText('go-rank-status', state.rankSaved ? (lastSubmitNote || t.rankSaved) : (globalRanksCache ? t.rankGlobal : t.rankLocal));
     setText('btn-retry', t.btnRetry);
 
     setText('pause-title', t.pauseTitle);
