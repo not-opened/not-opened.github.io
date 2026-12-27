@@ -745,7 +745,7 @@
     paintAll();
   }
   // Re-paint after Hub re-renders on language or category filter change
-  const grid = document.getElementById('grid');
+  const grid = document.getElementById('game-grid');
   if (grid && typeof MutationObserver !== 'undefined') {
     new MutationObserver(() => paintAll()).observe(grid, { childList: true });
   }
