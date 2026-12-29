@@ -90,7 +90,8 @@
   .gauge-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 800; color: #e2e8f0; gap: 8px; }
   .gauge-head .g-left { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
   #hud-tilt { color: #fdba74; font-variant-numeric: tabular-nums; }
-  .combo-tag { color: #fde047; white-space: nowrap; }
+  .combo-tag { color: #fde047; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .combo-tag .combo-mult { color: #fdba74; font-size: 0.9em; font-weight: 800; }
   .gauge-track {
     position: relative; height: 15px; border-radius: 999px; margin-top: 5px;
     background: linear-gradient(90deg, rgba(239,68,68,0.62) 0%, rgba(250,204,21,0.5) 20%, rgba(34,197,94,0.55) 50%, rgba(250,204,21,0.5) 80%, rgba(239,68,68,0.62) 100%);
@@ -121,6 +122,7 @@
   }
   #combo-pop.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   #combo-pop .cp-main { font-size: 34px; font-weight: 900; color: #fde047; letter-spacing: -0.5px; }
+  #combo-pop .cp-main .cp-mult { font-size: 0.6em; color: #fdba74; letter-spacing: 0; }
   #combo-pop .cp-sub { font-size: 19px; font-weight: 900; color: #fdba74; margin-top: 2px; }
 
   /* Floating score */
@@ -1731,18 +1733,32 @@
     }
   }
 
+  // Combo display: the combo count keeps climbing, while the score multiplier stays capped at x5.
+  // From 6 combo on, every extra combo pays a streak bonus of +50 points (6 -> +50, 7 -> +100, ...).
+  const COMBO_MULT_CAP = 5;
+  const COMBO_STREAK_BONUS = 50;
+  function comboStreakBonus(combo) {
+    return combo > COMBO_MULT_CAP ? (combo - COMBO_MULT_CAP) * COMBO_STREAK_BONUS : 0;
+  }
+  function comboHudHtml(combo) {
+    const c = Math.max(1, combo);
+    if (c <= COMBO_MULT_CAP) return '🔥 COMBO x' + c;
+    return '🔥 COMBO ' + c + ' <span class="combo-mult">(x' + COMBO_MULT_CAP + ')</span>';
+  }
+
   function deliver() {
     state.deliveries++;
     state.combo++;
     state.maxCombo = Math.max(state.maxCombo, state.combo);
-    state.mult = Math.min(5, state.combo);
+    state.mult = Math.min(COMBO_MULT_CAP, state.combo);
     const centerBonus = Math.round(Math.max(0, 1 - Math.abs(state.ox) / SPILL_X) * 50);
-    const points = (100 + centerBonus) * state.mult;
+    const streakBonus = comboStreakBonus(state.combo);
+    const points = (100 + centerBonus) * state.mult + streakBonus;
     state.score += points;
 
     SFX.ding(); SFX.slurp();
     if (state.combo >= 2) SFX.comboUp(state.combo);
-    showCombo(`COMBO x${state.mult}!`, `+${points}`);
+    showCombo(state.combo, `+${points}`, streakBonus);
     haptic([12]);
 
     const from = new THREE.Vector3();
@@ -1916,7 +1932,8 @@
     $('pill-time').classList.toggle('low', state.mode === 'playing' && state.timeLeft <= 10);
     $('hud-score').textContent = Math.round(state.score).toLocaleString();
     $('hud-deliveries').textContent = state.deliveries;
-    $('hud-combo').textContent = '🔥 COMBO x' + Math.min(Math.max(state.combo, 1), 5);
+    const comboHtml = comboHudHtml(state.combo);
+    if (comboHtml !== lastComboHud) { lastComboHud = comboHtml; $('hud-combo').innerHTML = comboHtml; }
     $('hud-tilt').textContent = (state.roll >= 0 ? '+' : '-') + Math.round(Math.abs(state.roll) * 57.3) + '°';
     const prog = clamp(1 - state.distance / SEG_LEN, 0, 1);
     $('next-fill').style.width = (prog * 100).toFixed(1) + '%';
@@ -2040,9 +2057,27 @@
   // 13. COMBO POPUP, LANGUAGE, SHARE & PNG CARD
   // =========================================================================
   let comboPopTimer = null;
-  function showCombo(main, sub) {
+  let lastComboHud = '';
+  // Popup text: 1~5 -> "COMBO x3!", 6+ -> "COMBO 7! (x5 · +100)" (count keeps climbing, multiplier stays x5,
+  // and the streak bonus of (combo - 5) * 50 is shown next to the multiplier).
+  function showCombo(combo, sub, streakBonus) {
     const el = $('combo-pop');
-    el.innerHTML = `<div class="cp-main">${escapeHtml(main)}</div><div class="cp-sub">${escapeHtml(sub)}</div>`;
+    const c = Math.max(1, combo);
+    const main = document.createElement('div');
+    main.className = 'cp-main';
+    if (c <= COMBO_MULT_CAP) {
+      main.textContent = `COMBO x${c}!`;
+    } else {
+      main.textContent = `COMBO ${c}! `;
+      const mult = document.createElement('span');
+      mult.className = 'cp-mult';
+      mult.textContent = `(x${COMBO_MULT_CAP} · +${streakBonus || comboStreakBonus(c)})`;
+      main.appendChild(mult);
+    }
+    const subEl = document.createElement('div');
+    subEl.className = 'cp-sub';
+    subEl.textContent = sub;
+    el.replaceChildren(main, subEl);
     el.classList.remove('show');
     void el.offsetWidth;
     el.classList.add('show');
