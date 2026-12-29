@@ -24,7 +24,7 @@
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script defer src="/assets/notopened-leaderboard.js" data-endpoint="https://notopened-leaderboard.notopened.workers.dev"></script>
 <style>
-  :root { --no-kit-h: 50px; }
+  :root { --no-kit-h: 50px; --tilt-btn: 74px; }
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
@@ -138,19 +138,70 @@
     100% { opacity: 0; transform: translate(-50%, -160%) scale(0.95); }
   }
 
-  /* Drag hint */
+  /* One-line tilt guide (sits above the ◀ / ▶ touch buttons) */
   #drag-hint {
-    position: fixed; bottom: calc(var(--no-kit-h) + 18px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+    position: fixed; bottom: calc(var(--no-kit-h) + 12px + var(--tilt-btn) + 12px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
     z-index: 19; pointer-events: none;
-    background: rgba(20, 11, 7, 0.78);
+    background: rgba(20, 11, 7, 0.82);
     border: 1.5px solid rgba(255, 255, 255, 0.22);
     padding: 7px 16px; border-radius: 999px;
-    font-size: 12.5px; font-weight: 700; color: #f1f5f9;
+    font-size: 13px; font-weight: 800; color: #f1f5f9;
     display: none; align-items: center; gap: 8px;
-    white-space: nowrap; max-width: calc(100vw - 20px); overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; max-width: calc(100vw - 16px); overflow: hidden; text-overflow: ellipsis;
     animation: hintFade 2.4s ease-in-out infinite;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+  #drag-hint.warn {
+    color: #fff7ed; border-color: rgba(253, 224, 71, 0.85);
+    background: rgba(120, 53, 15, 0.9);
+    animation: hintWarn 0.7s ease-in-out infinite alternate;
   }
   @keyframes hintFade { 0%, 100% { opacity: 0.92; } 50% { opacity: 0.5; } }
+  @keyframes hintWarn { from { box-shadow: 0 0 4px rgba(253, 224, 71, 0.35); } to { box-shadow: 0 0 16px rgba(253, 224, 71, 0.85); } }
+
+  /* Big ◀ / ▶ touch tilt buttons (hold to tilt, sits 12px above the 50px dock) */
+  #tilt-controls { position: fixed; inset: 0; z-index: 21; pointer-events: none; }
+  #tilt-controls.hidden { display: none; }
+  .tilt-btn {
+    position: fixed; bottom: calc(var(--no-kit-h) + 12px + env(safe-area-inset-bottom));
+    width: var(--tilt-btn); height: var(--tilt-btn); border-radius: 50%;
+    border: 2px solid rgba(253, 186, 116, 0.6);
+    background: radial-gradient(circle at 35% 30%, rgba(104, 60, 30, 0.94), rgba(28, 15, 8, 0.94));
+    color: #ffedd5; font-size: 30px; font-weight: 900; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: auto; cursor: pointer; touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.12);
+    transition: transform 0.08s, box-shadow 0.12s, border-color 0.12s, background 0.12s;
+    font-family: inherit;
+  }
+  #btn-tilt-left { left: 14px; }
+  #btn-tilt-right { right: 14px; }
+  .tilt-btn.pressed {
+    transform: scale(0.92);
+    border-color: #fde047; color: #fff;
+    background: radial-gradient(circle at 35% 30%, rgba(245, 158, 11, 0.95), rgba(180, 83, 9, 0.95));
+    box-shadow: 0 0 22px rgba(251, 146, 60, 0.8), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+  }
+  .tilt-btn.glow {
+    border-color: #fde047; color: #fff;
+    animation: tiltGlow 0.55s ease-in-out infinite alternate;
+  }
+  @keyframes tiltGlow {
+    from { box-shadow: 0 0 6px rgba(253, 224, 71, 0.45), 0 6px 18px rgba(0, 0, 0, 0.45); transform: scale(1); }
+    to { box-shadow: 0 0 28px 9px rgba(253, 224, 71, 0.95), 0 6px 18px rgba(0, 0, 0, 0.45); transform: scale(1.08); }
+  }
+  @media (max-width: 400px) {
+    :root { --tilt-btn: 68px; }
+    .tilt-btn { font-size: 27px; }
+    #btn-tilt-left { left: 10px; }
+    #btn-tilt-right { right: 10px; }
+    #drag-hint { font-size: 12.5px; padding: 6px 12px; }
+  }
+  @media (max-height: 460px) {
+    :root { --tilt-btn: 54px; }
+    .tilt-btn { font-size: 22px; }
+  }
 
   /* Overlays */
   .overlay {
@@ -351,7 +402,11 @@
   </div>
 </div>
 
-<div id="drag-hint">👆 좌우로 드래그하거나 ←/→ 키로 쟁반을 기울이세요</div>
+<div id="drag-hint">그릇이 쏠리는 반대쪽을 누르세요!</div>
+<div id="tilt-controls">
+  <button class="tilt-btn" id="btn-tilt-left" type="button" aria-label="왼쪽으로 기울이기" title="왼쪽으로 기울이기">◀</button>
+  <button class="tilt-btn" id="btn-tilt-right" type="button" aria-label="오른쪽으로 기울이기" title="오른쪽으로 기울이기">▶</button>
+</div>
 
 <!-- START OVERLAY -->
 <div class="overlay" id="overlay-start">
@@ -439,9 +494,14 @@
       dockShare: '📤 공유', dockShareTitle: '링크 공유', shareLinkToast: '📋 공유 링크가 복사되었습니다!',
       shareDockText: '🎮 NotOpened 3D 아케이드에서 지금 무료로 플레이해 보세요!',
       soundTitle: '사운드 켜기/끄기', pauseBtnTitle: '일시정지',
-      dragHint: '👆 좌우로 드래그하거나 ←/→ 키로 쟁반을 기울이세요',
+      dragHint: '그릇이 쏠리는 반대쪽을 누르세요!',
+      guidePhrase: '그릇이 쏠리는 반대쪽으로 기울여 가운데 유지!',
+      hintNeutral: '그릇이 쏠리는 반대쪽을 누르세요!',
+      hintRight: '그릇이 오른쪽! ◀ 왼쪽 기울이기',
+      hintLeft: '그릇이 왼쪽! ▶ 오른쪽 기울이기',
+      tiltLeftTitle: '왼쪽으로 기울이기 (누르고 있기)', tiltRightTitle: '오른쪽으로 기울이기 (누르고 있기)',
       startSub: '흔들리는 3D 쟁반 위 라면 그릇의 균형을 잡고<br>손님 테이블까지 60초 동안 배달하세요!',
-      tip1: '<b>👆 기울여서 균형 잡기</b>좌우로 드래그(←/→, A/D)해 쟁반을 기울여 국물을 가운데로!',
+      tip1: '<b>👆 기울여서 균형 잡기</b>그릇이 쏠리는 반대쪽으로 기울여 가운데 유지! ◀ ▶ 버튼·드래그·←/→ 키',
       tip2: '<b>⚠️ 돌발 장애물</b>물웅덩이·뛰어드는 손님·돌발 바람이 쟁반을 흔듭니다. 즉시 반대로!',
       tip3: '<b>🍜 배달 & 콤보</b>손님 테이블에 닿으면 배달 완성! 연속 배달로 COMBO 배수가 올라갑니다.',
       tip4: '<b>⏱️ 60초 도전</b>국물이 쟁반 밖으로 넘치면 즉시 종료! 60초 안에 최대한 많이 배달하세요.',
@@ -455,7 +515,7 @@
       goTimeSub: '60초가 끝났습니다. 더 빠르게, 그리고 흔들림 없이 배달해 보세요!',
       goDeliveries: '배달 완료', goScore: '최종 점수', goMaxCombo: '최고 콤보',
       nickPlaceholder: '닉네임 입력 (명예의 전당 등록)', btnSaveRank: '기록 등록', btnRetry: '🔄 다시 출근',
-      pauseTitle: '⏸️ 일시정지', pauseSub: '숨을 고르고 다시 쟁반을 잡으세요.', btnResume: '▶️ 계속하기', btnRestartPause: '🔄 처음부터 다시',
+      pauseTitle: '⏸️ 일시정지', pauseSub: '그릇이 쏠리는 반대쪽으로 기울여 가운데 유지!', btnResume: '▶️ 계속하기', btnRestartPause: '🔄 처음부터 다시',
       defaultPlayer: '조리사',
       toastWind: '💨 돌발 바람! 반대로 기울여 버텨요!', toastBump: '💥 손님과 부딪힘!', toastSlip: '💧 물웅덩이에 미끄러졌다!',
       shareText: (sc, dl, mc, url) => `🍜 RAMEN RUSH 3D — ${sc}점!\n배달 ${dl}그릇 · 최고 콤보 x${mc}\n지금 바로 도전하세요!\n${url}`
@@ -466,9 +526,14 @@
       dockShare: '📤 Share', dockShareTitle: 'Share link', shareLinkToast: '📋 Share link copied to clipboard!',
       shareDockText: '🎮 Play free now at NotOpened 3D Arcade!',
       soundTitle: 'Toggle Sound', pauseBtnTitle: 'Pause',
-      dragHint: '👆 Drag left/right or use ←/→ keys to tilt the tray',
+      dragHint: "Press the side opposite to where the bowl leans!",
+      guidePhrase: "Tilt opposite to where the bowl leans to keep it centered!",
+      hintNeutral: "Press the side opposite to the bowl's lean!",
+      hintRight: "Bowl's on the right! ◀ Tilt left",
+      hintLeft: "Bowl's on the left! ▶ Tilt right",
+      tiltLeftTitle: 'Tilt left (hold)', tiltRightTitle: 'Tilt right (hold)',
       startSub: 'Balance a bowl of ramen on a wobbling 3D tray<br>and deliver to customer tables for 60 seconds!',
-      tip1: '<b>👆 Tilt to Balance</b>Drag left/right (←/→, A/D) to tilt the tray and keep the soup centered!',
+      tip1: '<b>👆 Tilt to Balance</b>Tilt opposite to where the bowl leans to keep it centered! ◀ ▶ buttons, drag, ←/→ keys',
       tip2: '<b>⚠️ Sudden Obstacles</b>Puddles, dashing customers and fan gusts jolt your tray. Counter-tilt right away!',
       tip3: '<b>🍜 Deliver & Combo</b>Reaching the customer table scores! Chain deliveries to raise the COMBO multiplier.',
       tip4: '<b>⏱️ 60-Second Run</b>Soup over the rim ends the run instantly. Deliver as many bowls as you can in 60 seconds!',
@@ -482,7 +547,7 @@
       goTimeSub: '60 seconds are up. Deliver faster and steadier next time!',
       goDeliveries: 'Delivered', goScore: 'Final Score', goMaxCombo: 'Best Combo',
       nickPlaceholder: 'Enter nickname (Hall of Fame)', btnSaveRank: 'Save Score', btnRetry: '🔄 Play Again',
-      pauseTitle: '⏸️ Paused', pauseSub: 'Take a breath and grab the tray again.', btnResume: '▶️ Resume', btnRestartPause: '🔄 Restart',
+      pauseTitle: '⏸️ Paused', pauseSub: 'Tilt opposite to where the bowl leans to keep it centered!', btnResume: '▶️ Resume', btnRestartPause: '🔄 Restart',
       defaultPlayer: 'Chef',
       toastWind: '💨 Sudden gust! Tilt against it!', toastBump: '💥 Bumped into a customer!', toastSlip: '💧 Slipped on a puddle!',
       shareText: (sc, dl, mc, url) => `🍜 RAMEN RUSH 3D — ${sc} pts!\n${dl} bowls delivered · Best combo x${mc}\nPlay free in your browser:\n${url}`
@@ -493,9 +558,14 @@
       dockShare: '📤 共有', dockShareTitle: 'リンクを共有', shareLinkToast: '📋 共有リンクをコピーしました！',
       shareDockText: '🎮 NotOpened 3Dアーケードで今すぐ無料プレイ！',
       soundTitle: 'サウンド切替', pauseBtnTitle: '一時停止',
-      dragHint: '👆 左右にドラッグ、または ←/→ キーで盆を傾ける',
+      dragHint: '丼が寄った逆側を押そう！',
+      guidePhrase: '丼が寄った逆側に傾けて中央をキープ！',
+      hintNeutral: '丼が寄った逆側を押そう！',
+      hintRight: '丼が右に寄った！◀ 左に傾けて',
+      hintLeft: '丼が左に寄った！▶ 右に傾けて',
+      tiltLeftTitle: '左に傾ける（長押し）', tiltRightTitle: '右に傾ける（長押し）',
       startSub: '揺れる3Dの盆の上でラーメン丼のバランスを取り、<br>60秒間お客さんのテーブルへ配達しよう！',
-      tip1: '<b>👆 傾けてバランス</b>左右にドラッグ（←/→・A/D）して盆を傾け、スープを真ん中に！',
+      tip1: '<b>👆 傾けてバランス</b>丼が寄った逆側に傾けて中央をキープ！◀ ▶ ボタン・ドラッグ・←/→ キー',
       tip2: '<b>⚠️ 急な障害物</b>水たまり・走ってくる客・突風が盆を揺らします。すぐ逆に傾けて耐えよう！',
       tip3: '<b>🍜 配達＆コンボ</b>お客さんのテーブルに届くと配達完了！連続配達でCOMBO倍率アップ。',
       tip4: '<b>⏱️ 60秒チャレンジ</b>スープが盆からこぼれたら即終了！60秒でできるだけ配達しよう。',
@@ -509,7 +579,7 @@
       goTimeSub: '60秒が経過しました。もっと速く、揺らさずに配達しよう！',
       goDeliveries: '配達数', goScore: '最終スコア', goMaxCombo: '最高コンボ',
       nickPlaceholder: 'ニックネーム入力（殿堂登録）', btnSaveRank: '記録を登録', btnRetry: '🔄 もう一度',
-      pauseTitle: '⏸️ 一時停止', pauseSub: '一息ついて、もう一度盆を握ろう。', btnResume: '▶️ 再開', btnRestartPause: '🔄 最初から',
+      pauseTitle: '⏸️ 一時停止', pauseSub: '丼が寄った逆側に傾けて中央をキープ！', btnResume: '▶️ 再開', btnRestartPause: '🔄 最初から',
       defaultPlayer: '店員',
       toastWind: '💨 突風！逆に傾けて耐えよう！', toastBump: '💥 お客さんにぶつかった！', toastSlip: '💧 水たまりですべった！',
       shareText: (sc, dl, mc, url) => `🍜 RAMEN RUSH 3D — ${sc}点！\n配達 ${dl}杯 · 最高コンボ x${mc}\n今すぐブラウザで挑戦！\n${url}`
@@ -520,9 +590,14 @@
       dockShare: '📤 分享', dockShareTitle: '分享連結', shareLinkToast: '📋 已複製分享連結！',
       shareDockText: '🎮 立即在 NotOpened 3D 街機免費暢玩！',
       soundTitle: '開關音效', pauseBtnTitle: '暫停',
-      dragHint: '👆 左右拖曳或按 ←/→ 鍵傾斜托盤',
+      dragHint: '按碗偏向的反方向那一側！',
+      guidePhrase: '往碗偏向的反方向傾斜，讓它保持在中央！',
+      hintNeutral: '按碗偏向的反方向那一側！',
+      hintRight: '碗偏右了！◀ 向左傾斜',
+      hintLeft: '碗偏左了！▶ 向右傾斜',
+      tiltLeftTitle: '向左傾斜（按住）', tiltRightTitle: '向右傾斜（按住）',
       startSub: '在搖晃的 3D 托盤上平衡一碗拉麵，<br>60 秒內送到客人餐桌！',
-      tip1: '<b>👆 傾斜平衡</b>左右拖曳（←/→、A/D）傾斜托盤，讓湯汁保持在中央！',
+      tip1: '<b>👆 傾斜平衡</b>往碗偏向的反方向傾斜，讓它保持在中央！◀ ▶ 按鈕・拖曳・←/→ 鍵',
       tip2: '<b>⚠️ 突發障礙</b>水坑、衝出來的客人和突風會晃動托盤，立刻反向傾斜穩住！',
       tip3: '<b>🍜 送餐＆連擊</b>碰到客人餐桌即完成送餐！連續送餐可提高 COMBO 倍率。',
       tip4: '<b>⏱️ 60 秒挑戰</b>湯汁溢出托盤即結束！60 秒內盡量多送幾碗。',
@@ -536,7 +611,7 @@
       goTimeSub: '60 秒結束了。下次更快更穩地送餐吧！',
       goDeliveries: '送餐數', goScore: '最終分數', goMaxCombo: '最高連擊',
       nickPlaceholder: '輸入暱稱（名人堂登記）', btnSaveRank: '登記紀錄', btnRetry: '🔄 再來一次',
-      pauseTitle: '⏸️ 暫停', pauseSub: '深呼吸，重新端起托盤。', btnResume: '▶️ 繼續', btnRestartPause: '🔄 重新開始',
+      pauseTitle: '⏸️ 暫停', pauseSub: '往碗偏向的反方向傾斜，讓它保持在中央！', btnResume: '▶️ 繼續', btnRestartPause: '🔄 重新開始',
       defaultPlayer: '店員',
       toastWind: '💨 突風！反向傾斜撐住！', toastBump: '💥 撞到客人了！', toastSlip: '💧 踩到水坑滑了一下！',
       shareText: (sc, dl, mc, url) => `🍜 RAMEN RUSH 3D — ${sc} 分！\n送餐 ${dl} 碗 · 最高連擊 x${mc}\n立即在瀏覽器免費挑戰！\n${url}`
@@ -1306,6 +1381,8 @@
   const SPEED_MAX = 5.4;
   const SEG_LEN = 14.0;
   const RUN_TIME = 60.0;
+  const DRIFT_HINT = 0.25;   // |ox| above this shows the real-time direction hint + glowing opposite button
+  const HINT_NEUTRAL_MS = 5000;
 
   const state = {
     mode: 'start', endReason: 'spill',
@@ -1313,6 +1390,7 @@
     score: 0, deliveries: 0, combo: 0, maxCombo: 0, mult: 1,
     speed: SPEED_BASE, distance: 7.2,
     tiltInput: 0, pointerActive: false, pointerTilt: 0,
+    btnLeft: false, btnRight: false,
     roll: 0, ox: 0, vx: 0,
     slipTimer: 0, windCur: 0, windTarget: 0,
     shakeT: 0, shakeMag: 0,
@@ -1386,11 +1464,12 @@
     state.speed = SPEED_BASE; state.distance = SEG_LEN;
     state.tiltInput = 0; state.pointerActive = false; state.pointerTilt = 0;
     keyState.left = false; keyState.right = false;
+    clearTiltButtons();
     state.roll = 0; state.ox = 0; state.vx = 0;
     state.slipTimer = 0; state.windCur = 0; state.windTarget = 0;
     state.shakeT = 0; state.shakeMag = 0;
     state.serve = null; state.spill = null;
-    state.rankSaved = false; state.hintUntil = performance.now() + 3400;
+    state.rankSaved = false; state.hintUntil = performance.now() + HINT_NEUTRAL_MS;
     state.bubbleTimer = 1.2;
     clearObstacles();
     // bowl back on tray
@@ -1421,8 +1500,10 @@
       state.mode = 'paused';
       state.pointerActive = false; state.pointerTilt = 0; ptrId = null;
       keyState.left = false; keyState.right = false;
+      clearTiltButtons();
       $('overlay-pause').classList.remove('hidden');
       SFX.click();
+      updateTiltGuide(performance.now());
     } else if (state.mode === 'paused') {
       state.mode = 'playing';
       $('overlay-pause').classList.add('hidden');
@@ -1470,6 +1551,8 @@
     renderRankList('go-rank-list');
     $('overlay-gameover').classList.remove('hidden');
     $('drag-hint').style.display = 'none';
+    clearTiltButtons();
+    updateTiltGuide(performance.now());
     const nt = $('no-toast');
     if (nt) nt.classList.remove('show');
   }
@@ -1736,6 +1819,8 @@
     state.spill.bowlRot = bowlGroup.rotation.z;
     state.serve = null;
     $('drag-hint').style.display = 'none';
+    clearTiltButtons();
+    updateTiltGuide(performance.now());
     updatePersonalBestIfBetter();
   }
 
@@ -1776,7 +1861,8 @@
 
     if (state.serve) { updateServe(dt, now); updateHud(); return; }
 
-    const targetTilt = state.pointerActive ? state.pointerTilt : ((keyState.right ? 1 : 0) - (keyState.left ? 1 : 0));
+    const keyDir = ((keyState.right || state.btnRight) ? 1 : 0) - ((keyState.left || state.btnLeft) ? 1 : 0);
+    const targetTilt = state.pointerActive ? state.pointerTilt : keyDir;
     state.tiltInput += (targetTilt - state.tiltInput) * Math.min(1, dt * 14);
     state.windCur += (state.windTarget - state.windCur) * Math.min(1, dt * 3.0);
 
@@ -1834,9 +1920,68 @@
     $('hud-tilt').textContent = (state.roll >= 0 ? '+' : '-') + Math.round(Math.abs(state.roll) * 57.3) + '°';
     const prog = clamp(1 - state.distance / SEG_LEN, 0, 1);
     $('next-fill').style.width = (prog * 100).toFixed(1) + '%';
+    updateTiltGuide(performance.now());
+  }
+
+  // One-line tilt guide + glowing ◀ / ▶ buttons.
+  // ox > 0 = bowl drifted RIGHT (+X) -> tilt LEFT (◀) to bring it back to center, and vice versa.
+  let guideMode = 'hidden', guideLang = '';
+  function updateTiltGuide(now) {
+    const playing = state.mode === 'playing';
+    let mode = 'hidden';
+    if (playing) {
+      if (state.ox > DRIFT_HINT) mode = 'right';
+      else if (state.ox < -DRIFT_HINT) mode = 'left';
+      else if (now < state.hintUntil) mode = 'neutral';
+    }
     const hint = $('drag-hint');
-    if (state.mode === 'playing' && performance.now() < state.hintUntil) hint.style.display = 'flex';
-    else if (hint.style.display !== 'none') hint.style.display = 'none';
+    const ctl = $('tilt-controls');
+    const bl = $('btn-tilt-left'), br = $('btn-tilt-right');
+    if (ctl) ctl.classList.toggle('hidden', !playing);
+    if (bl) bl.classList.toggle('glow', mode === 'right');
+    if (br) br.classList.toggle('glow', mode === 'left');
+    if (mode === 'hidden') {
+      guideMode = 'hidden'; guideLang = currentLang;
+      if (hint.style.display !== 'none') hint.style.display = 'none';
+      hint.classList.remove('warn');
+      return;
+    }
+    if (mode !== guideMode || currentLang !== guideLang) {
+      guideMode = mode; guideLang = currentLang;
+      const t = T();
+      hint.textContent = mode === 'right' ? t.hintRight : (mode === 'left' ? t.hintLeft : t.hintNeutral);
+      hint.classList.toggle('warn', mode !== 'neutral');
+      hint.style.display = 'flex';
+    }
+  }
+
+  function clearTiltButtons() {
+    state.btnLeft = false; state.btnRight = false;
+    const bl = $('btn-tilt-left'), br = $('btn-tilt-right');
+    if (bl) bl.classList.remove('pressed');
+    if (br) br.classList.remove('pressed');
+  }
+
+  function bindTiltButton(btn, side) {
+    if (!btn) return;
+    const setDown = down => {
+      if (side === 'left') state.btnLeft = down; else state.btnRight = down;
+      btn.classList.toggle('pressed', down);
+    };
+    btn.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      if (state.mode !== 'playing') return;
+      SFX.init();
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+      setDown(true);
+    });
+    const up = () => setDown(false);
+    btn.addEventListener('pointerup', up);
+    btn.addEventListener('pointercancel', up);
+    btn.addEventListener('lostpointercapture', up);
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+    btn.addEventListener('click', e => e.preventDefault());
   }
 
   function updateGauge() {
@@ -1934,7 +2079,12 @@
     setAttr('btn-pause', 'title', t.pauseBtnTitle);
     $('btn-sound').textContent = SFX.enabled ? '🔊' : '🔇';
 
-    setText('drag-hint', t.dragHint);
+    setText('drag-hint', t.hintNeutral);
+    setAttr('btn-tilt-left', 'aria-label', t.tiltLeftTitle);
+    setAttr('btn-tilt-left', 'title', t.tiltLeftTitle);
+    setAttr('btn-tilt-right', 'aria-label', t.tiltRightTitle);
+    setAttr('btn-tilt-right', 'title', t.tiltRightTitle);
+    guideLang = ''; // force guide text refresh on language switch
     setText('lbl-balance', t.lblBalance);
     setText('lbl-next', t.lblNext);
 
@@ -2132,6 +2282,8 @@
   $('btn-share-go').addEventListener('click', copyShareResult);
   $('btn-card-go').addEventListener('click', downloadShareCard);
   $('nick-input').addEventListener('keydown', e => { e.stopPropagation(); });
+  bindTiltButton($('btn-tilt-left'), 'left');
+  bindTiltButton($('btn-tilt-right'), 'right');
 
   // =========================================================================
   // 14. BOOT
@@ -2146,11 +2298,15 @@
 
   // debug/test hook (read-only state snapshot)
   window.__ramenState = function () {
+    const bl = $('btn-tilt-left'), br = $('btn-tilt-right'), hint = $('drag-hint');
     return {
       mode: state.mode, timeLeft: state.timeLeft, score: state.score, deliveries: state.deliveries,
       combo: state.combo, maxCombo: state.maxCombo, ox: state.ox, vx: state.vx, roll: state.roll,
       distance: state.distance, speed: state.speed, windCur: state.windCur, slipTimer: state.slipTimer,
-      serve: !!state.serve, spill: state.spill ? state.spill.t : null
+      serve: !!state.serve, spill: state.spill ? state.spill.t : null,
+      btnLeft: state.btnLeft, btnRight: state.btnRight, trayRotZ: trayGroup.rotation.z,
+      guide: guideMode, guideText: hint ? hint.textContent : '', guideVisible: hint ? hint.style.display !== 'none' : false,
+      glowLeft: bl ? bl.classList.contains('glow') : false, glowRight: br ? br.classList.contains('glow') : false
     };
   };
 })();
