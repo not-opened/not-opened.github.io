@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MART DASH 3D — 3D 편의점 1분 쓸어담기 | NotOpened</title>
+<meta name="description" content="3D 편의점 통로를 쇼핑 카트로 질주하며 오늘의 장보기 목록을 싹 쓸어담고 계산대까지 60초 안에 골인하는 무료 3D 아케이드 — NotOpened">
+<link rel="canonical" href="https://notopened.com/arcade/mart-dash/">
+<meta property="og:site_name" content="notopened">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MART DASH 3D — 3D 편의점 1분 쓸어담기 | NotOpened">
+<meta property="og:description" content="쇼핑 카트로 3D 편의점 통로를 질주하며 장보기 목록을 쓸어담고 계산대에서 삑! 스캔까지! 무료 3D 브라우저 아케이드.">
+<meta property="og:url" content="https://notopened.com/arcade/mart-dash/">
+<meta property="og:image" content="https://notopened.com/assets/og/arcade/mart-dash.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MART DASH 3D — 3D 편의점 1분 쓸어담기 | NotOpened">
+<meta name="twitter:description" content="쇼핑 카트로 3D 편의점 통로를 질주하며 장보기 목록을 쓸어담고 계산대에서 삑! 스캔까지! 무료 3D 브라우저 아케이드.">
+<meta name="twitter:image" content="https://notopened.com/assets/og/arcade/mart-dash.jpg">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script defer src="/assets/notopened-leaderboard.js" data-endpoint="https://notopened-leaderboard.notopened.workers.dev"></script>
+<style>
+  :root { --no-kit-h: 50px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #071a24;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: #fff;
+    touch-action: none;
+  }
+  #game-container { position: fixed; inset: 0; width: 100%; height: 100%; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  /* Red danger vignette on penalty / low time */
+  #danger-vignette {
+    position: fixed; inset: 0; z-index: 15; pointer-events: none; opacity: 0;
+    box-shadow: inset 0 0 110px 26px rgba(239, 68, 68, 0.85);
+    transition: opacity 0.08s linear;
+  }
+
+  /* HUD */
+  #hud {
+    position: fixed; top: 0; left: 0; right: 0;
+    pointer-events: none; z-index: 20;
+    padding: max(12px, env(safe-area-inset-top)) 14px 8px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .hud-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .hud-left { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    background: rgba(6, 24, 34, 0.78);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px; padding: 6px 12px;
+    font-size: 13px; font-weight: 800;
+    display: flex; align-items: center; gap: 5px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    white-space: nowrap; word-break: keep-all;
+  }
+  .pill.time { color: #fde047; border-color: rgba(250, 204, 21, 0.5); }
+  .pill.time.low { color: #fca5a5; border-color: rgba(239, 68, 68, 0.75); animation: timeLow 0.5s infinite alternate; }
+  @keyframes timeLow { from { box-shadow: 0 0 6px rgba(239,68,68,0.35); } to { box-shadow: 0 0 16px rgba(239,68,68,0.8); } }
+  .pill.gold { color: #fef08a; border-color: rgba(253, 224, 71, 0.45); }
+  .pill.items { color: #86efac; border-color: rgba(52, 211, 153, 0.5); }
+  .hud-btns { display: flex; gap: 6px; pointer-events: auto; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.26);
+    background: rgba(6, 24, 34, 0.8);
+    color: #fff; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform 0.12s, background 0.15s;
+  }
+  .icon-btn:active { transform: scale(0.9); }
+
+  /* Shopping list panel */
+  .list-box {
+    width: 100%; max-width: 520px; margin: 0 auto;
+    background: rgba(6, 24, 34, 0.84);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px; padding: 6px 10px 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  }
+  .gauge-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 800; color: #e2e8f0; gap: 8px; }
+  .gauge-head .g-left { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .combo-tag { color: #fde047; white-space: nowrap; }
+  .list-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px; padding: 3px 9px 3px 7px;
+    font-size: 12px; font-weight: 800; color: #f1f5f9;
+    white-space: nowrap; line-height: 1.25;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .chip .em { font-size: 14px; line-height: 1; }
+  .chip .ck { color: #052e16; background: #4ade80; border-radius: 50%; width: 15px; height: 15px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; }
+  .chip.done { background: rgba(34, 197, 94, 0.28); border-color: rgba(74, 222, 128, 0.85); color: #bbf7d0; }
+  .basket-row { display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+  .b-lbl { font-size: 10.5px; font-weight: 800; color: #cbd5e1; white-space: nowrap; }
+  .b-track { flex: 1; height: 7px; border-radius: 99px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.18); overflow: hidden; }
+  .b-fill { height: 100%; width: 0%; background: #34d399; border-radius: 99px; transition: width 0.15s, background 0.15s; }
+  .b-fill.warn { background: #f59e0b; }
+  .b-fill.danger { background: #ef4444; }
+  .b-num { font-size: 10.5px; font-weight: 900; color: #e2e8f0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Checkout progress */
+  .next-row { width: 100%; max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding: 0 2px; }
+  .next-lbl { font-size: 10.5px; font-weight: 800; color: #e2f4f0; white-space: nowrap; background: rgba(6, 24, 34, 0.84); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 2px 9px; }
+  .next-track { flex: 1; height: 6px; border-radius: 99px; background: rgba(6, 24, 34, 0.85); border: 1px solid rgba(255,255,255,0.18); overflow: hidden; }
+  .next-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #38bdf8); border-radius: 99px; }
+
+  /* Combo pop */
+  #combo-pop {
+    position: fixed; left: 50%; top: 34%; z-index: 26; pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.55); opacity: 0;
+    text-align: center; transition: opacity 0.14s ease, transform 0.24s cubic-bezier(0.2, 1.7, 0.4, 1);
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+    text-shadow: 0 3px 0 rgba(15, 40, 55, 0.5), 0 4px 16px rgba(0, 0, 0, 0.7);
+    white-space: nowrap;
+  }
+  #combo-pop.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  #combo-pop .cp-main { font-size: 32px; font-weight: 900; color: #fde047; letter-spacing: -0.5px; }
+  #combo-pop .cp-sub { font-size: 19px; font-weight: 900; color: #7dd3fc; margin-top: 2px; }
+
+  /* Floating score */
+  #float-layer { position: fixed; inset: 0; pointer-events: none; z-index: 22; overflow: hidden; }
+  .float-txt {
+    position: absolute; font-weight: 900; font-size: 24px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    transform: translate(-50%, -50%);
+    animation: floatUp 0.9s ease-out forwards;
+    white-space: nowrap;
+  }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+    20% { opacity: 1; transform: translate(-50%, -80%) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%, -160%) scale(0.95); }
+  }
+
+  /* Drag hint */
+  #drag-hint {
+    position: fixed; bottom: calc(var(--no-kit-h) + 18px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+    z-index: 19; pointer-events: none;
+    background: rgba(6, 24, 34, 0.8);
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    padding: 7px 16px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; color: #f1f5f9;
+    display: none; align-items: center; gap: 8px;
+    white-space: nowrap; max-width: calc(100vw - 20px); overflow: hidden; text-overflow: ellipsis;
+    animation: hintFade 2.4s ease-in-out infinite;
+  }
+  @keyframes hintFade { 0%, 100% { opacity: 0.92; } 50% { opacity: 0.5; } }
+
+  /* Overlays */
+  .overlay {
+    position: fixed; inset: 0; z-index: 40;
+    background: rgba(4, 16, 24, 0.72);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px 16px calc(var(--no-kit-h, 50px) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+  .overlay.hidden { display: none; }
+  .card {
+    width: 100%; max-width: 420px;
+    background: linear-gradient(165deg, rgba(14, 44, 56, 0.97), rgba(6, 22, 30, 0.98));
+    border: 2px solid rgba(52, 211, 153, 0.42);
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    max-height: calc(100vh - 28px - var(--no-kit-h, 50px));
+    max-height: calc(100dvh - 28px - var(--no-kit-h, 50px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+  }
+  .logo-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #10b981, #0ea5e9);
+    color: #fff; font-size: 11px; font-weight: 900; letter-spacing: 1px;
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .card h1 {
+    font-size: 29px; font-weight: 900; letter-spacing: -0.5px;
+    background: linear-gradient(180deg, #ffffff, #a7f3d0);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+  .card h2 { font-size: 22px; font-weight: 900; margin-bottom: 6px; color: #d1fae5; }
+  .sub { font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 13px; }
+  .tip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 14px; text-align: left; }
+  .tip-box {
+    background: rgba(12, 48, 60, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px; padding: 8px 9px;
+    font-size: 11.5px; color: #d7ebe6; line-height: 1.38;
+  }
+  .tip-box b { display: block; color: #fff; font-size: 12px; margin-bottom: 2px; }
+
+  .btn {
+    width: 100%; border: none; border-radius: 14px;
+    padding: 13px 16px; font-size: 16px; font-weight: 900;
+    cursor: pointer; color: #fff;
+    transition: transform 0.12s, filter 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #0ea5e9);
+    box-shadow: 0 8px 22px rgba(14, 165, 233, 0.45);
+  }
+  .btn-secondary {
+    background: rgba(16, 52, 66, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 14px; padding: 10px 14px;
+  }
+
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .stat-box {
+    background: rgba(12, 48, 60, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px; padding: 9px 6px;
+  }
+  .stat-box .v { font-size: 19px; font-weight: 900; color: #34d399; }
+  .stat-box .l { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+
+  .rank-box {
+    margin-top: 12px; text-align: left;
+    background: rgba(4, 18, 26, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  .rank-title { font-size: 12px; font-weight: 900; color: #a7f3d0; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+  .rank-item {
+    display: flex; flex-direction: column; gap: 1px; font-size: 12px;
+    padding: 5px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    color: #e2e8f0; text-align: left;
+  }
+  .rank-item:last-child { border-bottom: none; }
+  .rank-empty { color: #94a3b8; font-size: 12px; text-align: center; padding: 8px 0; line-height: 1.4; }
+  .rank-row-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .rank-who { display: inline-flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; }
+  .rank-who b { overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+  .rank-score { color: #fde047; font-weight: 800; white-space: nowrap; }
+  .rank-row-sub { font-size: 10.5px; color: #94a3b8; }
+  .nick-row { display: flex; gap: 6px; margin-top: 10px; }
+  .nick-input {
+    flex: 1; min-width: 0; background: rgba(4, 18, 26, 0.9);
+    border: 1.5px solid rgba(52, 211, 153, 0.45);
+    border-radius: 10px; padding: 9px 11px;
+    color: #fff; font-size: 13px; font-weight: 700; outline: none;
+    user-select: text; -webkit-user-select: text;
+  }
+  .nick-save {
+    border: none; border-radius: 10px; padding: 9px 14px;
+    background: #10b981; color: #04241a; font-weight: 900; font-size: 13px; cursor: pointer; white-space: nowrap;
+  }
+  .nick-save:disabled { background: #4b5563; color: #d1d5db; cursor: default; }
+
+  /* NotOpened Bottom Dedicated Dock (--no-kit-h: 50px) */
+  #no-dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    height: calc(var(--no-kit-h) + env(safe-area-inset-bottom));
+    padding: 0 12px env(safe-area-inset-bottom);
+    background: rgba(4, 18, 26, 0.9);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .dock-group { display: flex; align-items: center; gap: 8px; }
+  .dock-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    height: 34px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(14, 48, 60, 0.82); color: #f1f5f9;
+    font-size: 12.5px; font-weight: 800; text-decoration: none;
+    cursor: pointer; white-space: nowrap; word-break: keep-all;
+    transition: transform 0.12s, background 0.15s;
+  }
+  .dock-btn:active { transform: scale(0.95); }
+  .dock-btn.dock-card { background: linear-gradient(135deg, rgba(16,185,129,0.35), rgba(14,165,233,0.45)); border-color: rgba(125,211,252,0.5); color: #e0f2fe; }
+  .dock-btn.dock-share { background: linear-gradient(135deg, rgba(16,185,129,0.32), rgba(5,150,105,0.42)); border-color: rgba(52,211,153,0.5); color: #d1fae5; }
+  @media (max-width: 400px) {
+    #no-dock { padding: 0 8px; gap: 5px; }
+    .dock-group { gap: 5px; }
+    .dock-btn { padding: 0 8px; font-size: 11.5px; gap: 4px; }
+  }
+  #no-toast {
+    position: fixed; left: 50%; bottom: calc(var(--no-kit-h) + 58px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(12px);
+    z-index: 60; pointer-events: none; opacity: 0;
+    background: rgba(6, 26, 36, 0.95); color: #ecfeff;
+    border: 1px solid rgba(52, 211, 153, 0.6); border-radius: 999px;
+    padding: 8px 16px; font-size: 13px; font-weight: 800; white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: opacity 0.2s, transform 0.2s;
+    max-width: calc(100vw - 20px); overflow: hidden; text-overflow: ellipsis;
+  }
+  #no-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .share-row { display: flex; gap: 8px; margin-top: 10px; }
+  .btn-share {
+    flex: 1; border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 12px;
+    padding: 10px 12px; font-size: 13px; font-weight: 800; cursor: pointer;
+    background: rgba(16, 185, 129, 0.18); color: #a7f3d0;
+    white-space: nowrap; word-break: keep-all;
+  }
+  .btn-share:active { transform: scale(0.97); }
+  #btn-retry { margin-top: 10px; }
+  @media (max-width: 400px) {
+    #hud { padding: max(10px, env(safe-area-inset-top)) 10px 6px; gap: 5px; }
+    .pill { padding: 5px 9px; font-size: 11.5px; gap: 4px; }
+    .icon-btn { width: 32px; height: 32px; font-size: 14px; }
+    .list-box { padding: 5px 8px 7px; }
+    .chip { font-size: 11px; padding: 2px 7px 2px 6px; gap: 3px; }
+    .chip .em { font-size: 13px; }
+    .card { padding: 16px 14px; }
+    .card h1 { font-size: 25px; }
+    .tip-box { font-size: 11px; padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+<div id="game-container"></div>
+<div id="danger-vignette"></div>
+<div id="float-layer"></div>
+<div id="combo-pop"></div>
+
+<!-- HUD -->
+<div id="hud">
+  <div class="hud-top">
+    <div class="hud-left">
+      <div class="pill time" id="pill-time">⏱ <span id="hud-time">60.0</span>s</div>
+      <div class="pill gold">⭐ <span id="hud-score">0</span></div>
+      <div class="pill items">🧺 <span id="hud-items">0</span></div>
+    </div>
+    <div class="hud-btns">
+      <button class="icon-btn" id="btn-sound" type="button" title="사운드 켜기/끄기">🔊</button>
+      <button class="icon-btn" id="btn-pause" type="button" title="일시정지">⏸️</button>
+    </div>
+  </div>
+  <div class="list-box">
+    <div class="gauge-head">
+      <span class="g-left"><span id="lbl-list">🛒 오늘의 장보기</span></span>
+      <span class="combo-tag" id="hud-combo">🔥 COMBO x1</span>
+    </div>
+    <div class="list-chips" id="list-chips"></div>
+    <div class="basket-row">
+      <span class="b-lbl" id="lbl-basket">🧺 장바구니</span>
+      <div class="b-track"><div class="b-fill" id="basket-fill"></div></div>
+      <span class="b-num" id="hud-basket">0/8</span>
+    </div>
+  </div>
+  <div class="next-row">
+    <span class="next-lbl" id="lbl-checkout">계산대</span>
+    <div class="next-track"><div class="next-fill" id="next-fill"></div></div>
+  </div>
+</div>
+
+<div id="drag-hint">👆 좌우로 드래그 · 탭/Space 점프</div>
+
+<!-- START OVERLAY -->
+<div class="overlay" id="overlay-start">
+  <div class="card">
+    <div class="logo-badge">NOTOPENED 3D ARCADE</div>
+    <h1>🏪 MART DASH 3D</h1>
+    <p class="sub" id="start-sub"></p>
+    <div class="tip-grid">
+      <div class="tip-box" id="tip-1"></div>
+      <div class="tip-box" id="tip-2"></div>
+      <div class="tip-box" id="tip-3"></div>
+      <div class="tip-box" id="tip-4"></div>
+    </div>
+    <button class="btn btn-primary" id="btn-start" type="button">🛒 쇼핑 시작 (60초)</button>
+    <div class="rank-box" id="start-rank-box">
+      <div class="rank-title"><span id="start-rank-heading">🏆 명예의 전당 TOP 5</span><span id="best-summary">기록 없음</span></div>
+      <div id="start-rank-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME OVER OVERLAY -->
+<div class="overlay hidden" id="overlay-gameover">
+  <div class="card">
+    <h2 id="go-title">⏰ 영업 종료!</h2>
+    <p class="sub" id="go-sub"></p>
+    <div class="stat-row">
+      <div class="stat-box"><div class="v" id="go-items">0</div><div class="l" id="lbl-go-items">쓸어담은 상품</div></div>
+      <div class="stat-box"><div class="v" id="go-score">0</div><div class="l" id="lbl-go-score">최종 점수</div></div>
+      <div class="stat-box"><div class="v" id="go-maxcombo">x1</div><div class="l" id="lbl-go-maxcombo">최고 콤보</div></div>
+    </div>
+    <div class="nick-row" id="nick-row">
+      <input class="nick-input" id="nick-input" type="text" maxlength="12" placeholder="닉네임 입력 (명예의 전당 등록)">
+      <button class="nick-save" id="btn-save-rank" type="button">기록 등록</button>
+    </div>
+    <div class="rank-box">
+      <div class="rank-title"><span id="go-rank-heading">🏆 명예의 전당 TOP 5</span><span id="go-rank-status">로컬 TOP 5</span></div>
+      <div id="go-rank-list"></div>
+    </div>
+    <div class="share-row">
+      <button class="btn-share" id="btn-share-go" type="button">📋 결과 복사</button>
+      <button class="btn-share" id="btn-card-go" type="button">📸 카드 저장</button>
+    </div>
+    <button class="btn btn-primary" id="btn-retry" type="button">🔄 다시 쇼핑</button>
+  </div>
+</div>
+
+<!-- PAUSE OVERLAY -->
+<div class="overlay hidden" id="overlay-pause">
+  <div class="card">
+    <h2 id="pause-title">⏸️ 일시정지</h2>
+    <p class="sub" id="pause-sub">숨을 고르고 다시 카트를 잡으세요.</p>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button class="btn btn-primary" id="btn-resume" type="button">▶️ 계속하기</button>
+      <button class="btn btn-secondary" id="btn-restart-pause" type="button">🔄 처음부터 다시</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM DEDICATED DOCK (--no-kit-h: 50px) -->
+<nav id="no-dock" aria-label="Arcade Navigation">
+  <a class="dock-btn" id="dock-back" href="/arcade/">← 아케이드</a>
+  <div class="dock-group">
+    <button class="dock-btn" id="dock-lang" type="button" title="언어 변경">🌐 KO</button>
+    <button class="dock-btn dock-share" id="dock-share" type="button" title="링크 공유">📤 공유</button>
+    <button class="dock-btn dock-card" id="dock-card" type="button" title="PNG 결과 카드 저장">📸 카드</button>
+  </div>
+</nav>
+<div id="no-toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // =========================================================================
+  // 0. 4-LANGUAGE I18N (KO default, saved in notopened_lang — KO default always)
+  // =========================================================================
+  const LANG_LIST = ['ko', 'en', 'ja', 'zh'];
+  const LANG_LABELS = { ko: '🌐 KO', en: '🌐 EN', ja: '🌐 日本語', zh: '🌐 繁中' };
+  const ITEM_TYPES = ['samgak', 'ramen', 'milk', 'banana', 'snack', 'soda'];
+  const ITEM_EMOJI = { samgak: '🍙', ramen: '🍜', milk: '🥛', banana: '🍌', snack: '🍪', soda: '🥤' };
+  const ITEM_COLORS = { samgak: 0xf8fafc, ramen: 0xef4444, milk: 0x60a5fa, banana: 0xfacc15, snack: 0xf97316, soda: 0x22c55e, golden: 0xfbbf24 };
+  const I18N = {
+    ko: {
+      pageTitle: 'MART DASH 3D — 3D 편의점 1분 쓸어담기 | NotOpened',
+      dockBack: '← 아케이드', dockCard: '📸 카드', dockLangTitle: '언어 변경', dockCardTitle: 'PNG 결과 카드 저장',
+      dockShare: '📤 공유', dockShareTitle: '링크 공유', shareLinkToast: '📋 공유 링크가 복사되었습니다!',
+      shareDockText: '🎮 NotOpened 3D 아케이드에서 지금 무료로 플레이해 보세요!',
+      soundTitle: '사운드 켜기/끄기', pauseBtnTitle: '일시정지',
+      dragHint: '👆 좌우로 드래그 · 탭/Space 점프',
+      startSub: '3D 편의점 통로를 쇼핑 카트로 질주하며<br>오늘의 장보기 목록을 싹 쓸어담고 계산대까지 60초 골인!',
+      tip1: '<b>👆 카트 조종</b>좌우로 드래그(←/→, A/D)해서 카트를 몰고, 탭·Space로 장애물 박스를 점프!',
+      tip2: '<b>🛒 오늘의 장보기</b>목록과 똑같은 상품만 쓸어담으세요. 목록에 없는 상품은 장바구니가 차고 -1.5초!',
+      tip3: '<b>🚀 부스트 & ✨ 1+1</b>파란 부스트 패드를 밟으면 질주! 반짝이는 1+1 골든 아이템은 +2초 보너스.',
+      tip4: '<b>⚠️ 진열대 충돌 주의</b>진열대에 박으면 박스·캔이 와르르! 목록을 다 담아 계산대에서 "삑!" 스캔을 완료하세요.',
+      btnStart: '🛒 쇼핑 시작 (60초)',
+      rankHeading: '🏆 명예의 전당 TOP 5', rankEmpty: '아직 등록된 기록이 없습니다. 첫 1위에 도전하세요!',
+      noRecord: '기록 없음', bestFmt: s => `최고 ${s}점`, scoreUnit: '점', rankGlobal: '글로벌 TOP 5', rankLocal: '로컬 TOP 5', rankSaved: '등록 완료!',
+      lblList: '🛒 오늘의 장보기', lblBasket: '🧺 장바구니', lblCheckout: '계산대',
+      btnCopy: '📋 결과 복사', btnCardSave: '📸 카드 저장', copiedToast: '📋 결과가 클립보드에 복사되었습니다!', cardSavedToast: '📸 결과 카드 PNG가 저장되었습니다!',
+      goTitle: '⏰ 영업 종료!', goSub: '60초가 끝났습니다. 다음엔 목록을 싹 쓸어담고 빠르게 계산대까지!',
+      goItems: '쓸어담은 상품', goScore: '최종 점수', goMaxCombo: '최고 콤보',
+      nickPlaceholder: '닉네임 입력 (명예의 전당 등록)', btnSaveRank: '기록 등록', btnRetry: '🔄 다시 쇼핑',
+      pauseTitle: '⏸️ 일시정지', pauseSub: '숨을 고르고 다시 카트를 잡으세요.', btnResume: '▶️ 계속하기', btnRestartPause: '🔄 처음부터 다시',
+      defaultPlayer: '쇼핑왕',
+      items: { samgak: '삼각김밥', ramen: '컵라면', milk: '우유', banana: '바나나', snack: '과자', soda: '음료' },
+      toastWrong: name => `❌ 목록에 없는 상품(${name})! -1.5초`, toastOverflow: '🛒 장바구니가 넘쳤다! -3초',
+      toastCrate: '📦 박스에 부딪혔다! -1초', toastShelf: '💥 진열대 충돌! -2초', toastBoost: '🚀 스피드 부스트!',
+      toastListDone: '✅ 장보기 완료! 계산대로!', toastIncomplete: '아쉽다! 목록을 다 담지 못했어요',
+      scanBeep: '삑!', goldenPop: '골든!', boostPop: '부스트!', perfectPop: '🎉 퍼펙트!', overflowPop: '🧺 장바구니 넘침!',
+      shareText: (sc, it, mc, url) => `🏪 MART DASH 3D — ${sc}점!\n상품 ${it}개 쓸어담기 · 최고 콤보 x${mc}\n지금 바로 도전하세요!\n${url}`
+    },
+    en: {
+      pageTitle: 'MART DASH 3D — 60s Convenience Store Sweep | NotOpened',
+      dockBack: '← Arcade', dockCard: '📸 Card', dockLangTitle: 'Switch Language', dockCardTitle: 'Save PNG Share Card',
+      dockShare: '📤 Share', dockShareTitle: 'Share link', shareLinkToast: '📋 Share link copied to clipboard!',
+      shareDockText: '🎮 Play free now at NotOpened 3D Arcade!',
+      soundTitle: 'Toggle Sound', pauseBtnTitle: 'Pause',
+      dragHint: '👆 Drag left/right · tap/Space to jump',
+      startSub: 'Dash down a 3D convenience store aisle with a shopping cart —<br>sweep up your shopping list and reach the checkout in 60 seconds!',
+      tip1: '<b>👆 Steer the Cart</b>Drag left/right (←/→, A/D) to steer and tap or press Space to jump over crates!',
+      tip2: '<b>🛒 Today\'s List</b>Grab only the items on your list. Off-list items fill your basket and cost -1.5s!',
+      tip3: '<b>🚀 Boost & ✨ 1+1</b>Hit blue boost pads to sprint! Glowing 1+1 golden items give +2s.',
+      tip4: '<b>⚠️ Watch the Shelves</b>Crash and boxes & cans scatter! Grab the whole list and scan out at the checkout.',
+      btnStart: '🛒 Start Shopping (60s)',
+      rankHeading: '🏆 Hall of Fame TOP 5', rankEmpty: 'No records yet. Be the first champion!',
+      noRecord: 'No record', bestFmt: s => `Best ${s} pts`, scoreUnit: ' pts', rankGlobal: 'Global TOP 5', rankLocal: 'Local TOP 5', rankSaved: 'Saved!',
+      lblList: '🛒 Today\'s List', lblBasket: '🧺 Basket', lblCheckout: 'Checkout',
+      btnCopy: '📋 Copy Result', btnCardSave: '📸 Save Card', copiedToast: '📋 Result copied to clipboard!', cardSavedToast: '📸 Share card PNG saved!',
+      goTitle: '⏰ Store Closed!', goSub: '60 seconds are up. Sweep the whole list and dash to checkout faster next time!',
+      goItems: 'Items Swept', goScore: 'Final Score', goMaxCombo: 'Best Combo',
+      nickPlaceholder: 'Enter nickname (Hall of Fame)', btnSaveRank: 'Save Score', btnRetry: '🔄 Shop Again',
+      pauseTitle: '⏸️ Paused', pauseSub: 'Take a breath and grab the cart again.', btnResume: '▶️ Resume', btnRestartPause: '🔄 Restart',
+      defaultPlayer: 'Shopper',
+      items: { samgak: 'Kimbap', ramen: 'Ramen', milk: 'Milk', banana: 'Banana', snack: 'Snack', soda: 'Soda' },
+      toastWrong: name => `❌ Not on the list (${name})! -1.5s`, toastOverflow: '🛒 Basket overflow! -3s',
+      toastCrate: '📦 Bumped a crate! -1s', toastShelf: '💥 Shelf crash! -2s', toastBoost: '🚀 Speed boost!',
+      toastListDone: '✅ List complete! Head to checkout!', toastIncomplete: 'So close! You missed part of the list',
+      scanBeep: 'Beep!', goldenPop: 'Golden!', boostPop: 'Boost!', perfectPop: '🎉 PERFECT!', overflowPop: '🧺 Basket Overflow!',
+      shareText: (sc, it, mc, url) => `🏪 MART DASH 3D — ${sc} pts!\n${it} items swept · Best combo x${mc}\nPlay free in your browser:\n${url}`
+    },
+    ja: {
+      pageTitle: 'MART DASH 3D — 3Dコンビニ1分間スイープ | NotOpened',
+      dockBack: '← アーケード', dockCard: '📸 カード', dockLangTitle: '言語切替', dockCardTitle: 'PNG結果カードを保存',
+      dockShare: '📤 共有', dockShareTitle: 'リンクを共有', shareLinkToast: '📋 共有リンクをコピーしました！',
+      shareDockText: '🎮 NotOpened 3Dアーケードで今すぐ無料プレイ！',
+      soundTitle: 'サウンド切替', pauseBtnTitle: '一時停止',
+      dragHint: '👆 左右にドラッグ · タップ/Spaceでジャンプ',
+      startSub: '3Dコンビニの通路をショッピングカートで疾走！<br>今日の買い物リストを全部すくい集めて、60秒でレジまでゴール！',
+      tip1: '<b>👆 カート操作</b>左右にドラッグ（←/→・A/D）で操縦、タップ・Spaceで障害物の箱をジャンプ！',
+      tip2: '<b>🛒 今日の買い物リスト</b>リストと同じ商品だけすくい集めよう。リストにない商品はカゴが埋まり -1.5秒！',
+      tip3: '<b>🚀 ブースト＆✨ 1+1</b>青いブーストパッドでダッシュ！光る1+1ゴールデンアイテムは +2秒。',
+      tip4: '<b>⚠️ 棚に注意</b>棚にぶつかると箱や缶が散乱！リストを全部集めてレジで「ピッ！」とスキャン完了しよう。',
+      btnStart: '🛒 買い物スタート（60秒）',
+      rankHeading: '🏆 殿堂 TOP 5', rankEmpty: 'まだ記録がありません。最初の1位に挑戦しよう！',
+      noRecord: '記録なし', bestFmt: s => `最高 ${s}点`, scoreUnit: '点', rankGlobal: '世界 TOP 5', rankLocal: 'ローカル TOP 5', rankSaved: '登録完了！',
+      lblList: '🛒 今日の買い物', lblBasket: '🧺 カゴ', lblCheckout: 'レジ',
+      btnCopy: '📋 結果をコピー', btnCardSave: '📸 カード保存', copiedToast: '📋 結果をクリップボードにコピーしました！', cardSavedToast: '📸 結果カードPNGを保存しました！',
+      goTitle: '⏰ 閉店！', goSub: '60秒が経過しました。次はリストを全部集めてレジまで素早く！',
+      goItems: '集めた商品', goScore: '最終スコア', goMaxCombo: '最高コンボ',
+      nickPlaceholder: 'ニックネーム入力（殿堂登録）', btnSaveRank: '記録を登録', btnRetry: '🔄 もう一度',
+      pauseTitle: '⏸️ 一時停止', pauseSub: '一息ついて、もう一度カートを握ろう。', btnResume: '▶️ 再開', btnRestartPause: '🔄 最初から',
+      defaultPlayer: '店員',
+      items: { samgak: 'おにぎり', ramen: 'カップ麺', milk: '牛乳', banana: 'バナナ', snack: 'お菓子', soda: 'ドリンク' },
+      toastWrong: name => `❌ リストにない商品（${name}）！-1.5秒`, toastOverflow: '🛒 カゴがあふれた！-3秒',
+      toastCrate: '📦 箱にぶつかった！-1秒', toastShelf: '💥 棚に衝突！-2秒', toastBoost: '🚀 スピードブースト！',
+      toastListDone: '✅ 買い物完了！レジへ！', toastIncomplete: 'おしい！リストを全部集められなかった',
+      scanBeep: 'ピッ！', goldenPop: 'ゴールデン！', boostPop: 'ブースト！', perfectPop: '🎉 パーフェクト！', overflowPop: '🧺 カゴがあふれた！',
+      shareText: (sc, it, mc, url) => `🏪 MART DASH 3D — ${sc}点！\n商品 ${it}個すくい集め · 最高コンボ x${mc}\n今すぐブラウザで挑戦！\n${url}`
+    },
+    zh: {
+      pageTitle: 'MART DASH 3D — 3D 便利商店 1 分鐘掃貨 | NotOpened',
+      dockBack: '← 街機大廳', dockCard: '📸 戰績卡', dockLangTitle: '切換語言', dockCardTitle: '儲存 PNG 戰績卡',
+      dockShare: '📤 分享', dockShareTitle: '分享連結', shareLinkToast: '📋 已複製分享連結！',
+      shareDockText: '🎮 立即在 NotOpened 3D 街機免費暢玩！',
+      soundTitle: '開關音效', pauseBtnTitle: '暫停',
+      dragHint: '👆 左右拖曳 · 點擊/Space 跳躍',
+      startSub: '推著購物車在 3D 便利商店走道疾馳，<br>把今日購物清單一掃而空，60 秒內衝到收銀台！',
+      tip1: '<b>👆 操控購物車</b>左右拖曳（←/→、A/D）操控，點擊或 Space 跳過障礙箱！',
+      tip2: '<b>🛒 今日購物清單</b>只掃清單上的商品！清單外的商品會塞滿購物籃並 -1.5 秒！',
+      tip3: '<b>🚀 加速＆✨ 1+1</b>踩到藍色加速帶就衝刺！閃亮的 1+1 黃金商品 +2 秒。',
+      tip4: '<b>⚠️ 小心貨架</b>撞到貨架箱罐會散落！集齊清單後在收銀台「嗶！」完成掃碼。',
+      btnStart: '🛒 開始購物（60 秒）',
+      rankHeading: '🏆 名人堂 TOP 5', rankEmpty: '尚無紀錄，成為第一位冠軍吧！',
+      noRecord: '無紀錄', bestFmt: s => `最高 ${s} 分`, scoreUnit: '分', rankGlobal: '全球 TOP 5', rankLocal: '本地 TOP 5', rankSaved: '已登記！',
+      lblList: '🛒 今日購物清單', lblBasket: '🧺 購物籃', lblCheckout: '收銀台',
+      btnCopy: '📋 複製結果', btnCardSave: '📸 儲存卡片', copiedToast: '📋 已複製結果到剪貼簿！', cardSavedToast: '📸 已儲存結果卡片 PNG！',
+      goTitle: '⏰ 營業結束！', goSub: '60 秒結束了。下次更快把所有清單掃光衝到收銀台！',
+      goItems: '掃到商品', goScore: '最終分數', goMaxCombo: '最高連擊',
+      nickPlaceholder: '輸入暱稱（名人堂登記）', btnSaveRank: '登記紀錄', btnRetry: '🔄 再逛一次',
+      pauseTitle: '⏸️ 暫停', pauseSub: '深呼吸，重新握住購物車。', btnResume: '▶️ 繼續', btnRestartPause: '🔄 重新開始',
+      defaultPlayer: '店員',
+      items: { samgak: '飯糰', ramen: '杯麵', milk: '牛奶', banana: '香蕉', snack: '餅乾', soda: '飲料' },
+      toastWrong: name => `❌ 不在清單上（${name}）！-1.5秒`, toastOverflow: '🛒 購物籃滿出來啦！-3秒',
+      toastCrate: '📦 撞到箱子！-1秒', toastShelf: '💥 撞到貨架！-2秒', toastBoost: '🚀 速度加速！',
+      toastListDone: '✅ 買齊了！衝向收銀台！', toastIncomplete: '可惜！清單沒買齊',
+      scanBeep: '嗶！', goldenPop: '黃金！', boostPop: '加速！', perfectPop: '🎉 完美！', overflowPop: '🧺 購物籃爆滿！',
+      shareText: (sc, it, mc, url) => `🏪 MART DASH 3D — ${sc} 分！\n掃到 ${it} 件商品 · 最高連擊 x${mc}\n立即在瀏覽器免費挑戰！\n${url}`
+    }
+  };
+
+  function savedLang() {
+    try {
+      const v = localStorage.getItem('notopened_lang');
+      if (v && LANG_LIST.includes(v)) return v;
+    } catch (e) {}
+    return 'ko';
+  }
+  let currentLang = savedLang();
+  function T() { return I18N[currentLang] || I18N.ko; }
+
+  const $ = id => document.getElementById(id);
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('no-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  function getShareUrl() {
+    return location.protocol.startsWith('http')
+      ? (location.origin + location.pathname)
+      : 'https://notopened.com/arcade/mart-dash/';
+  }
+
+  // ----- Daily play stamp (same shape as other arcade games) -----
+  const GID = 'mart';
+  function recordDailyPlay() {
+    try {
+      const key = 'notopened_daily_v1';
+      const now = new Date();
+      const today = new Date(now.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+      const yest = new Date(now.getTime() + 9 * 3600 * 1000 - 86400000).toISOString().slice(0, 10);
+      const st = JSON.parse(localStorage.getItem(key) || '{}') || {};
+      if (st.date !== today) {
+        st.streak = (st.date === yest) ? (st.streak || 0) + 1 : 1;
+        st.bestStreak = Math.max(st.bestStreak || 0, st.streak);
+        st.date = today;
+        st.played = [];
+      }
+      if (!Array.isArray(st.played)) st.played = [];
+      if (!st.played.includes(GID)) st.played.push(GID);
+      localStorage.setItem(key, JSON.stringify(st));
+    } catch (e) {}
+  }
+
+  // =========================================================================
+  // 1. AUDIO ENGINE (Web Audio API synth — zero external files)
+  // =========================================================================
+  const SFX = {
+    ctx: null, master: null, enabled: true,
+    init() {
+      if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return; }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      try {
+        this.ctx = new AC();
+        this.master = this.ctx.createGain();
+        this.master.gain.value = 0.55;
+        this.master.connect(this.ctx.destination);
+      } catch (e) {}
+    },
+    ok() { return this.enabled && this.ctx && this.master; },
+    tone(freq, dur, type, vol, when, slideTo) {
+      if (!this.ok()) return;
+      const t0 = this.ctx.currentTime + (when || 0);
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(Math.max(20, freq), t0);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol || 0.12), t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(this.master);
+      o.start(t0); o.stop(t0 + dur + 0.03);
+    },
+    noise(dur, vol, f0, f1, q, when) {
+      if (!this.ok()) return;
+      const t0 = this.ctx.currentTime + (when || 0);
+      const len = Math.max(1, Math.floor(this.ctx.sampleRate * dur));
+      const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      const src = this.ctx.createBufferSource(); src.buffer = buf;
+      const flt = this.ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.Q.value = q || 1;
+      flt.frequency.setValueAtTime(f0, t0);
+      if (f1) flt.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t0 + dur);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(vol || 0.15, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(flt); flt.connect(g); g.connect(this.master);
+      src.start(t0); src.stop(t0 + dur + 0.02);
+    },
+    click() { this.tone(660, 0.06, 'triangle', 0.08); },
+    jump() { this.tone(300, 0.15, 'triangle', 0.11, 0, 640); },
+    land() { this.tone(120, 0.08, 'sine', 0.1, 0, 70); },
+    pick(n) {
+      const k = Math.min(n, 8);
+      this.tone(600 + k * 45, 0.07, 'triangle', 0.11);
+      this.tone(900 + k * 60, 0.1, 'triangle', 0.1, 0.055);
+    },
+    beep(i) { this.tone(1700 + i * 90, 0.075, 'square', 0.075, 0, 2100 + i * 90); },
+    wrong() { this.tone(150, 0.22, 'sawtooth', 0.12, 0, 90); this.tone(110, 0.18, 'square', 0.055, 0.02, 80); },
+    golden() {
+      const fs = [880, 1174.7, 1318.5, 1760, 2217.5];
+      for (let i = 0; i < fs.length; i++) this.tone(fs[i], 0.13, 'triangle', 0.09, i * 0.06);
+    },
+    boost() { this.noise(0.5, 0.16, 420, 1500, 1.4); this.tone(280, 0.45, 'sawtooth', 0.07, 0, 1200); },
+    comboUp(n) {
+      const base = 440 * Math.pow(2, Math.min(n, 6) / 12);
+      this.tone(base, 0.1, 'triangle', 0.1, 0.05);
+      this.tone(base * 1.26, 0.1, 'triangle', 0.1, 0.13);
+      this.tone(base * 1.5, 0.16, 'triangle', 0.11, 0.21);
+    },
+    thud() { this.tone(95, 0.22, 'sine', 0.24, 0, 45); this.noise(0.12, 0.16, 320, 150, 0.8); },
+    crash() {
+      this.noise(0.55, 0.3, 700, 120, 0.7);
+      this.tone(190, 0.42, 'sawtooth', 0.12, 0, 60);
+      for (let i = 0; i < 6; i++) this.tone(1500 + Math.random() * 1300, 0.06, 'triangle', 0.05, 0.04 + i * 0.05 + Math.random() * 0.04);
+    },
+    checkout() {
+      this.tone(1046.5, 0.09, 'square', 0.08);
+      this.noise(0.1, 0.07, 3200, 6200, 2, 0.02);
+      this.tone(1568, 0.24, 'triangle', 0.12, 0.1);
+      this.tone(2093, 0.3, 'sine', 0.07, 0.16);
+    },
+    overflow() { this.tone(520, 0.5, 'sawtooth', 0.12, 0, 110); this.noise(0.4, 0.12, 300, 120, 1); },
+    listReady() { this.tone(783.99, 0.1, 'triangle', 0.1); this.tone(1046.5, 0.16, 'triangle', 0.11, 0.09); },
+    startJingle() { this.tone(523.25, 0.1, 'triangle', 0.1); this.tone(659.25, 0.1, 'triangle', 0.1, 0.09); this.tone(783.99, 0.1, 'triangle', 0.11, 0.18); this.tone(1046.5, 0.2, 'triangle', 0.12, 0.27); },
+    timeup() { this.tone(880, 0.18, 'triangle', 0.12); this.tone(659.25, 0.18, 'triangle', 0.12, 0.18); this.tone(440, 0.42, 'triangle', 0.14, 0.36); }
+  };
+  try { SFX.enabled = localStorage.getItem('notopened_mart_sound') !== '0'; } catch (e) {}
+  let haptic = function () {};
+
+  // =========================================================================
+  // 2. STORAGE & LEADERBOARD (notopened_3d_mart_dash_v1 + NotOpenedLB hook)
+  // =========================================================================
+  const LB_KEY = 'notopened_3d_mart_dash_v1';
+  const LB_GAME = 'mart-dash';
+  const LB_BOARD = 'score';
+  let lbCache = { mode: 'local', rows: [] };
+  let lastSubmitNote = null;
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(LB_KEY);
+      if (raw) {
+        const obj = JSON.parse(raw);
+        if (obj && typeof obj === 'object') {
+          return {
+            bestScore: Number(obj.bestScore) || 0,
+            bestItems: Number(obj.bestItems) || 0,
+            bestCombo: Number(obj.bestCombo) || 0,
+            nick: typeof obj.nick === 'string' ? obj.nick : '',
+            ranks: Array.isArray(obj.ranks) ? obj.ranks : []
+          };
+        }
+      }
+    } catch (e) {}
+    return { bestScore: 0, bestItems: 0, bestCombo: 0, nick: '', ranks: [] };
+  }
+  function saveStore(store) { try { localStorage.setItem(LB_KEY, JSON.stringify(store)); } catch (e) {} }
+
+  function parseGlobalRows(top) {
+    return (Array.isArray(top) ? top : []).slice(0, 5).map(r => {
+      const meta = String(r.meta || '');
+      const m = /I(\d+)\s+C(\d+)/i.exec(meta);
+      return {
+        name: r.nick || r.nickname || r.name || T().defaultPlayer,
+        score: Number(r.score) || 0,
+        items: m ? Number(m[1]) : 0,
+        maxCombo: m ? Number(m[2]) : 0
+      };
+    });
+  }
+  function localRows() {
+    return loadStore().ranks.map(r => ({
+      name: r.name || T().defaultPlayer,
+      score: Number(r.score) || 0,
+      items: Number(r.items) || 0,
+      maxCombo: Number(r.maxCombo) || 0
+    })).sort((a, b) => b.score - a.score || b.items - a.items).slice(0, 5);
+  }
+  function currentRows() {
+    return (lbCache.rows && lbCache.rows.length) ? lbCache.rows : localRows();
+  }
+  function currentModeLabel() {
+    const t = T();
+    if (state.rankSaved && lastSubmitNote) return lastSubmitNote;
+    return (lbCache.mode === 'global' && lbCache.rows && lbCache.rows.length) ? t.rankGlobal : t.rankLocal;
+  }
+
+  function renderRankList(containerId) {
+    const el = $(containerId);
+    if (!el) return;
+    const t = T();
+    const list = currentRows();
+    if (!list.length) {
+      el.innerHTML = `<div class="rank-empty">${escapeHtml(t.rankEmpty)}</div>`;
+    } else {
+      const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+      el.innerHTML = list.map((r, i) =>
+        `<div class="rank-item">` +
+          `<div class="rank-row-top"><span class="rank-who">${medals[i] || (i + 1)} <b>${escapeHtml(r.name)}</b></span>` +
+          `<span class="rank-score">${Math.round(r.score).toLocaleString()}${escapeHtml(t.scoreUnit)}</span></div>` +
+          `<div class="rank-row-sub">🧺 ${r.items} · 🔥 x${Math.max(1, r.maxCombo)}</div></div>`
+      ).join('');
+    }
+    const st = $('go-rank-status');
+    if (st) st.textContent = currentModeLabel();
+  }
+
+  function updateBestSummary() {
+    const t = T();
+    const store = loadStore();
+    const bs = $('best-summary');
+    if (bs) bs.textContent = store.bestScore > 0 ? t.bestFmt(Math.round(store.bestScore).toLocaleString()) : t.noRecord;
+  }
+
+  function fetchGlobalRanks() {
+    if (!window.NotOpenedLB || typeof window.NotOpenedLB.fetchTop !== 'function') return;
+    try {
+      Promise.resolve(window.NotOpenedLB.fetchTop({ game: LB_GAME, board: LB_BOARD, order: 'desc', limit: 5 })).then(res => {
+        lbCache = { mode: res && res.mode === 'global' ? 'global' : 'local', rows: parseGlobalRows(res && res.top) };
+        renderRankList('start-rank-list');
+        renderRankList('go-rank-list');
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function updatePersonalBest() {
+    const store = loadStore();
+    if (state.score > store.bestScore) store.bestScore = Math.round(state.score);
+    if (state.items > store.bestItems) store.bestItems = state.items;
+    if (state.maxCombo > store.bestCombo) store.bestCombo = state.maxCombo;
+    saveStore(store);
+    updateBestSummary();
+  }
+
+  function saveRank(entry) {
+    const store = loadStore();
+    const list = Array.isArray(store.ranks) ? store.ranks.slice() : [];
+    list.push({ name: entry.name, score: entry.score, items: entry.items, maxCombo: entry.maxCombo, ts: Date.now() });
+    list.sort((a, b) => b.score - a.score || b.items - a.items);
+    store.ranks = list.slice(0, 5);
+    store.nick = entry.name;
+    if (entry.score > store.bestScore) store.bestScore = entry.score;
+    if (entry.items > store.bestItems) store.bestItems = entry.items;
+    if (entry.maxCombo > store.bestCombo) store.bestCombo = entry.maxCombo;
+    saveStore(store);
+
+    const score = Math.min(10000000, Math.max(1, Math.round(Number(entry.score) || 0)));
+    if (window.NotOpenedLB && typeof window.NotOpenedLB.submitScore === 'function') {
+      try {
+        Promise.resolve(window.NotOpenedLB.submitScore({
+          game: LB_GAME, board: LB_BOARD, nick: entry.name, score, order: 'desc',
+          meta: `I${entry.items} C${entry.maxCombo}`
+        })).then(res => {
+          if (res && res.ok) {
+            lbCache = { mode: res.mode === 'global' ? 'global' : 'local', rows: parseGlobalRows(res.top) };
+            if (res.mode === 'global' && res.rank && res.total) lastSubmitNote = `${T().rankSaved} 🌍 #${res.rank}/${res.total}`;
+            renderRankList('start-rank-list');
+            renderRankList('go-rank-list');
+          }
+        }).catch(() => {});
+      } catch (e) {}
+    }
+    return store;
+  }
+
+  // =========================================================================
+  // 3. THREE.JS SCENE SETUP
+  // =========================================================================
+  const container = $('game-container');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  container.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xdcefff);
+  scene.fog = new THREE.Fog(0xdcefff, 32, 82);
+
+  const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 220);
+  const camBase = new THREE.Vector3(0, 3.55, 5.9);
+  const CAM_TARGET = new THREE.Vector3(0, 1.15, -7.5);
+  let baseFov = 58;
+
+  function onResize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    const portrait = camera.aspect < 0.85;
+    baseFov = portrait ? 72 : 58;
+    camBase.set(0, portrait ? 4.05 : 3.55, portrait ? 6.9 : 5.9);
+    camera.fov = baseFov;
+    camera.position.copy(camBase);
+    camera.lookAt(CAM_TARGET);
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', onResize);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9d6e6, 0.95));
+  const dirLight = new THREE.DirectionalLight(0xffffff, 0.72);
+  dirLight.position.set(4, 10, 6);
+  scene.add(dirLight);
+  const dirLight2 = new THREE.DirectionalLight(0xbfe9ff, 0.32);
+  dirLight2.position.set(-4, 6, -4);
+  scene.add(dirLight2);
+
+  // =========================================================================
+  // 4. TEXTURES & STORE WORLD
+  // =========================================================================
+  function makeCanvasTex(w, h, fn) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); fn(g, w, h);
+    const t = new THREE.CanvasTexture(c);
+    t.encoding = THREE.sRGBEncoding;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 4;
+    return t;
+  }
+  const EMOJI_FONT = '"Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+
+  const floorTex = makeCanvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#eaf4f9'; g.fillRect(0, 0, w, h);
+    const n = 2, s = w / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      g.fillStyle = (i + j) % 2 ? '#dfeef6' : '#f8fdff';
+      g.fillRect(i * s, j * s, s, s);
+    }
+    g.strokeStyle = '#a9c6d8'; g.lineWidth = 5;
+    for (let i = 0; i <= n; i++) {
+      g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, h); g.stroke();
+      g.beginPath(); g.moveTo(0, i * s); g.lineTo(w, i * s); g.stroke();
+    }
+  });
+  floorTex.repeat.set(3, 46);
+
+  function makeWallTex() {
+    const t = makeCanvasTex(256, 256, (g, w, h) => {
+      g.fillStyle = '#e6f4f8'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#cdeee3'; g.fillRect(0, h * 0.62, w, 26);
+      g.fillStyle = '#bfe3ef'; g.fillRect(0, 0, w, 18);
+      g.fillStyle = '#fca5a5'; g.fillRect(30, 70, 54, 70);
+      g.fillStyle = '#fde68a'; g.fillRect(120, 84, 46, 56);
+      g.fillStyle = '#93c5fd'; g.fillRect(196, 62, 40, 78);
+      g.strokeStyle = '#94a3b8'; g.lineWidth = 4; g.strokeRect(0, 0, w, h);
+    });
+    t.repeat.set(30, 1);
+    return t;
+  }
+  const wallTexL = makeWallTex();
+  const wallTexR = makeWallTex();
+
+  function makeShelfFaceTex(variant) {
+    const pal = [
+      ['#ef4444', '#f97316', '#facc15', '#22c55e', '#0ea5e9', '#8b5cf6', '#ec4899', '#14b8a6'],
+      ['#f59e0b', '#10b981', '#3b82f6', '#f43f5e', '#a855f7', '#fbbf24', '#06b6d4', '#84cc16'],
+      ['#e11d48', '#0284c7', '#16a34a', '#d97706', '#7c3aed', '#db2777', '#0891b2', '#ca8a04']
+    ][variant % 3];
+    const t = makeCanvasTex(512, 256, (g, w, h) => {
+      g.fillStyle = '#f1f5f9'; g.fillRect(0, 0, w, h);
+      const rows = 5, rh = h / rows;
+      for (let r = 0; r < rows; r++) {
+        const y0 = r * rh;
+        g.fillStyle = r % 2 ? '#e2e8f0' : '#dbe4ee'; g.fillRect(0, y0 + 4, w, rh - 12);
+        let x = 6, k = 0;
+        while (x < w - 20) {
+          const pw = 14 + Math.floor(Math.random() * 16);
+          const ph = rh - 20 - Math.floor(Math.random() * 6);
+          const col = pal[(k * 3 + r * 5 + variant) % pal.length];
+          const top = y0 + rh - 10 - ph;
+          g.fillStyle = col;
+          if ((k + r) % 3 === 0) {
+            g.beginPath(); g.roundRect(x, top + 6, pw, ph - 6, 4); g.fill();
+            g.fillRect(x + pw / 2 - 3, top - 2, 6, 8);
+          } else if ((k + r) % 3 === 1) {
+            g.fillRect(x, top, pw, ph);
+            g.fillStyle = 'rgba(255,255,255,0.75)'; g.fillRect(x + 2, top + ph * 0.3, pw - 4, 4);
+          } else {
+            g.beginPath(); g.roundRect(x + 2, top + 4, pw - 4, ph - 4, 3); g.fill();
+            g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(x + 4, top + 8, pw - 8, 3);
+          }
+          g.fillStyle = '#fde047'; g.fillRect(x + 1, y0 + rh - 9, Math.min(pw - 2, 14), 5);
+          x += pw + 3 + Math.floor(Math.random() * 5);
+          k++;
+        }
+        g.fillStyle = '#cbd5e1'; g.fillRect(0, y0 + rh - 4, w, 4);
+      }
+      g.strokeStyle = '#94a3b8'; g.lineWidth = 4; g.strokeRect(0, 0, w, h);
+    });
+    t.repeat.set(2, 1);
+    return t;
+  }
+  const shelfFaceMats = [0, 1, 2].map(v => new THREE.MeshLambertMaterial({ map: makeShelfFaceTex(v) }));
+  const shelfFrameMat = new THREE.MeshLambertMaterial({ color: 0xe6edf3 });
+  const shelfTopMat = new THREE.MeshLambertMaterial({ color: 0xbcd0dd });
+
+  function makeSignTex(emoji) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 96;
+    const g = c.getContext('2d');
+    g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(4, 4, 248, 88, 22); g.fill();
+    g.strokeStyle = '#0ea5e9'; g.lineWidth = 8; g.stroke();
+    g.font = '62px ' + EMOJI_FONT;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(emoji, 128, 54);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+    return t;
+  }
+  const signMats = ITEM_TYPES.map(tp => new THREE.MeshBasicMaterial({ map: makeSignTex(ITEM_EMOJI[tp]), transparent: true }));
+
+  function makeBubbleTex(emoji, ring) {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+    const g = c.getContext('2d');
+    g.beginPath(); g.arc(64, 64, 52, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(255,255,255,0.95)'; g.fill();
+    g.lineWidth = 8; g.strokeStyle = ring || '#38bdf8'; g.stroke();
+    g.font = '66px ' + EMOJI_FONT;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(emoji, 64, 68);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+    return t;
+  }
+  const BUBBLE_RING = { samgak: '#334155', ramen: '#ef4444', milk: '#3b82f6', banana: '#eab308', snack: '#f97316', soda: '#22c55e', golden: '#f59e0b' };
+  const bubbleMats = {};
+  for (const tp of ITEM_TYPES) bubbleMats[tp] = new THREE.SpriteMaterial({ map: makeBubbleTex(ITEM_EMOJI[tp], BUBBLE_RING[tp]), transparent: true, depthWrite: false });
+  bubbleMats.golden = new THREE.SpriteMaterial({ map: makeBubbleTex('✨', BUBBLE_RING.golden), transparent: true, depthWrite: false });
+
+  const glowTex = makeCanvasTex(64, 64, (g, w, h) => {
+    const gr = g.createRadialGradient(32, 32, 2, 32, 32, 30);
+    gr.addColorStop(0, 'rgba(255,255,255,0.95)');
+    gr.addColorStop(0.45, 'rgba(190,240,255,0.45)');
+    gr.addColorStop(1, 'rgba(150,220,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
+  const glowMatPickup = new THREE.SpriteMaterial({ map: glowTex, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending });
+  const glowMatGold = new THREE.SpriteMaterial({ map: glowTex, color: 0xfde047, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending });
+  const glowMatScan = new THREE.SpriteMaterial({ map: glowTex, color: 0x6ee7b7, transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending });
+
+  const goldenTex = makeCanvasTex(128, 128, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, w, h);
+    gr.addColorStop(0, '#fef3c7'); gr.addColorStop(0.5, '#fbbf24'); gr.addColorStop(1, '#f59e0b');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#b45309'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);
+    g.fillStyle = '#7c2d12'; g.font = '900 46px -apple-system, "Segoe UI", sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('1+1', 64, 68);
+  });
+  const goldenMat = new THREE.MeshLambertMaterial({ map: goldenTex });
+
+  const boostTex = makeCanvasTex(128, 192, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    g.lineWidth = 16; g.lineJoin = 'round'; g.lineCap = 'round';
+    const cols = ['rgba(14,165,233,0.95)', 'rgba(56,189,248,0.95)', 'rgba(186,230,253,0.95)'];
+    for (let k = 0; k < 3; k++) {
+      g.strokeStyle = cols[k];
+      const y = 158 - k * 50;
+      g.beginPath(); g.moveTo(22, y); g.lineTo(64, y - 42); g.lineTo(106, y); g.stroke();
+    }
+  });
+  const boostMat = new THREE.MeshBasicMaterial({ map: boostTex, transparent: true, opacity: 0.95, depthWrite: false });
+
+  const checkoutSignTex = makeCanvasTex(256, 80, (g, w, h) => {
+    g.fillStyle = '#0f766e'; g.beginPath(); g.roundRect(4, 4, 248, 72, 18); g.fill();
+    g.strokeStyle = '#ffffff'; g.lineWidth = 5; g.stroke();
+    g.fillStyle = '#ffffff'; g.font = '900 32px -apple-system, "Segoe UI", sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('🧾 CHECKOUT', 128, 43);
+  });
+
+  const world = new THREE.Group();
+  scene.add(world);
+
+  // Floor + side walls + ceiling
+  const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(11.5, 190), new THREE.MeshLambertMaterial({ map: floorTex }));
+  floorMesh.rotation.x = -Math.PI / 2; floorMesh.position.set(0, 0, -84);
+  world.add(floorMesh);
+
+  const wallL = new THREE.Mesh(new THREE.PlaneGeometry(190, 5.2), new THREE.MeshLambertMaterial({ map: wallTexL }));
+  wallL.rotation.y = Math.PI / 2; wallL.position.set(-4.95, 2.6, -84);
+  world.add(wallL);
+  const wallR = new THREE.Mesh(new THREE.PlaneGeometry(190, 5.2), new THREE.MeshLambertMaterial({ map: wallTexR }));
+  wallR.rotation.y = -Math.PI / 2; wallR.position.set(4.95, 2.6, -84);
+  world.add(wallR);
+  const ceilMesh = new THREE.Mesh(new THREE.PlaneGeometry(11.5, 190), new THREE.MeshLambertMaterial({ color: 0xf3fbff }));
+  ceilMesh.rotation.x = Math.PI / 2; ceilMesh.position.set(0, 4.9, -84);
+  world.add(ceilMesh);
+
+  // Side shelf units (pooled, recycled toward the camera) + hanging aisle signs
+  const shelfUnits = [];
+  (function buildShelves() {
+    const PAIRS = 9, SPACING = 7.9, SPAN = PAIRS * SPACING;
+    for (let i = 0; i < PAIRS; i++) {
+      for (const side of [-1, 1]) {
+        const g = new THREE.Group();
+        const faceMat = shelfFaceMats[(i + (side > 0 ? 1 : 0)) % 3];
+        const mats = [shelfFrameMat, shelfFrameMat, shelfTopMat, shelfTopMat, shelfFrameMat, shelfFrameMat];
+        mats[side < 0 ? 0 : 1] = faceMat; // inner face (+x for left shelf, -x for right shelf)
+        const body = new THREE.Mesh(new THREE.BoxGeometry(1.15, 2.3, 7.55), mats);
+        body.position.y = 1.15; g.add(body);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.1, 7.6), shelfTopMat);
+        cap.position.y = 2.34; g.add(cap);
+        const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.64), signMats[(i * 2 + (side > 0 ? 3 : 0)) % ITEM_TYPES.length]);
+        sign.position.set(side * 3.46, 2.86, 0);
+        sign.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+        g.add(sign);
+        g.position.set(side * 4.3, 0, 2 - i * SPACING);
+        world.add(g);
+        shelfUnits.push({ g, span: SPAN });
+      }
+    }
+  })();
+
+  // Ceiling light panels (pooled)
+  const ceilLights = [];
+  (function buildLights() {
+    const lightMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    for (let i = 0; i < 11; i++) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.05, 0.55), lightMat);
+      m.position.set(i % 2 ? 1.7 : -1.7, 4.55, 3 - i * 6.3);
+      world.add(m);
+      ceilLights.push(m);
+    }
+  })();
+
+  // =========================================================================
+  // 5. SHOPPING CART (player)
+  // =========================================================================
+  const cart = new THREE.Group();
+  scene.add(cart);
+  const cartTilt = new THREE.Group();
+  cart.add(cartTilt);
+  (function buildCart() {
+    const frameMat = new THREE.MeshLambertMaterial({ color: 0x9aa7b4 });
+    const panelMat = new THREE.MeshLambertMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.26, depthWrite: false });
+    const redMat = new THREE.MeshLambertMaterial({ color: 0xef4444 });
+    const darkMat = new THREE.MeshLambertMaterial({ color: 0x1f2937 });
+    const bottom = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.04, 1.1), frameMat); bottom.position.y = 0.43; cartTilt.add(bottom);
+    const panels = [
+      [0.86, 0.46, 0.03, 0, 0.67, -0.55], [0.86, 0.46, 0.03, 0, 0.67, 0.55],
+      [0.03, 0.46, 1.1, -0.43, 0.67, 0], [0.03, 0.46, 1.1, 0.43, 0.67, 0]
+    ];
+    for (const p of panels) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(p[0], p[1], p[2]), panelMat);
+      m.position.set(p[3], p[4], p[5]); cartTilt.add(m);
+    }
+    // rims
+    for (const y of [0.44, 0.92]) {
+      const f = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.05, 0.05), frameMat); f.position.set(0, y, -0.57); cartTilt.add(f);
+      const b = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.05, 0.05), frameMat); b.position.set(0, y, 0.57); cartTilt.add(b);
+      const l = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 1.18), frameMat); l.position.set(-0.45, y, 0); cartTilt.add(l);
+      const r = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 1.18), frameMat); r.position.set(0.45, y, 0); cartTilt.add(r);
+    }
+    for (const sx of [-0.43, 0.43]) for (const sz of [-0.55, 0.55]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.5, 0.05), frameMat);
+      post.position.set(sx, 0.67, sz); cartTilt.add(post);
+    }
+    // handle
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.9, 10), redMat);
+    handle.rotation.z = Math.PI / 2; handle.position.set(0, 1.04, 0.66); cartTilt.add(handle);
+    for (const sx of [-0.43, 0.43]) {
+      const sup = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.16, 0.05), frameMat);
+      sup.position.set(sx, 0.98, 0.61); cartTilt.add(sup);
+    }
+    // wheels + legs
+    for (const sx of [-0.38, 0.38]) for (const sz of [-0.44, 0.44]) {
+      const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 12), darkMat);
+      wh.rotation.z = Math.PI / 2; wh.position.set(sx, 0.08, sz); cartTilt.add(wh);
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.32, 0.05), frameMat);
+      leg.position.set(sx, 0.26, sz); cartTilt.add(leg);
+    }
+  })();
+  const basketVis = new THREE.Group();
+  basketVis.position.set(0, 0.45, 0);
+  cartTilt.add(basketVis);
+  const cartShadow = new THREE.Mesh(new THREE.CircleGeometry(0.8, 24), new THREE.MeshBasicMaterial({ color: 0x0b2535, transparent: true, opacity: 0.22, depthWrite: false }));
+  cartShadow.rotation.x = -Math.PI / 2; cartShadow.position.y = 0.02;
+  scene.add(cartShadow);
+
+  // =========================================================================
+  // 6. PICKUP ITEMS, GOLDEN 1+1, BOOST PADS, CRATES, SCATTER PHYSICS
+  // =========================================================================
+  function buildItemModel(type) {
+    const g = new THREE.Group();
+    if (type === 'samgak') {
+      const rice = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.36, 14), new THREE.MeshLambertMaterial({ color: 0xfefce8 }));
+      rice.position.y = 0.02; g.add(rice);
+      const nori = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.24, 0.05), new THREE.MeshLambertMaterial({ color: 0x1f2937 }));
+      nori.position.set(0, -0.04, 0.19); g.add(nori);
+    } else if (type === 'ramen') {
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.14, 0.34, 16), new THREE.MeshLambertMaterial({ color: 0xfef2f2 }));
+      g.add(cup);
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.18, 0.14, 16, 1, true), new THREE.MeshLambertMaterial({ color: 0xdc2626 }));
+      band.position.y = 0.03; g.add(band);
+      const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 16), new THREE.MeshLambertMaterial({ color: 0xfca5a5 }));
+      lid.position.y = 0.18; g.add(lid);
+    } else if (type === 'milk') {
+      const box = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.4, 0.28), new THREE.MeshLambertMaterial({ color: 0xf8fafc }));
+      g.add(box);
+      const band = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.12, 0.29), new THREE.MeshLambertMaterial({ color: 0x3b82f6 }));
+      band.position.y = 0.02; g.add(band);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.07, 10), new THREE.MeshLambertMaterial({ color: 0x1d4ed8 }));
+      cap.position.y = 0.235; g.add(cap);
+    } else if (type === 'banana') {
+      const ban = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.065, 8, 14, Math.PI * 1.05), new THREE.MeshLambertMaterial({ color: 0xfacc15 }));
+      ban.rotation.z = Math.PI * 0.45; ban.position.y = 0.02; g.add(ban);
+    } else if (type === 'snack') {
+      const bag = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.44, 0.14), new THREE.MeshLambertMaterial({ color: 0xf97316 }));
+      g.add(bag);
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.14, 0.15), new THREE.MeshLambertMaterial({ color: 0xfde047 }));
+      stripe.position.y = 0.04; g.add(stripe);
+    } else {
+      const bot = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.34, 14), new THREE.MeshLambertMaterial({ color: 0x34d399 }));
+      g.add(bot);
+      const lbl = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.11, 0.12, 14, 1, true), new THREE.MeshLambertMaterial({ color: 0xf8fafc }));
+      g.add(lbl);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.06, 10), new THREE.MeshLambertMaterial({ color: 0xef4444 }));
+      cap.position.y = 0.2; g.add(cap);
+    }
+    return g;
+  }
+
+  const pickups = [];
+  for (let i = 0; i < 40; i++) {
+    const group = new THREE.Group();
+    const models = {};
+    for (const tp of ITEM_TYPES) { const m = buildItemModel(tp); m.visible = false; group.add(m); models[tp] = m; }
+    const bubble = new THREE.Sprite(bubbleMats.samgak);
+    bubble.scale.set(0.66, 0.66, 1); bubble.position.y = 0.64; group.add(bubble);
+    const glow = new THREE.Sprite(glowMatPickup);
+    glow.scale.set(1.3, 1.3, 1); glow.position.y = -0.72; group.add(glow);
+    group.visible = false;
+    scene.add(group);
+    pickups.push({ group, models, bubble, glow, active: false, kind: 'list', type: 'samgak', x: 0, z: 0, baseY: 0.95, seed: i * 0.7, taken: false, fly: null });
+  }
+  function activatePickup(type, kind, x, z) {
+    let p = null;
+    for (const q of pickups) { if (!q.active) { p = q; break; } }
+    if (!p) p = pickups[0];
+    p.active = true; p.kind = kind; p.type = type; p.x = x; p.z = z; p.taken = false; p.fly = null;
+    p.baseY = 0.95; p.seed = Math.random() * 6.28;
+    p.group.visible = true; p.group.scale.setScalar(1);
+    p.group.position.set(x, p.baseY, z);
+    p.group.rotation.set(0, Math.random() * 6.28, 0);
+    for (const tp of ITEM_TYPES) p.models[tp].visible = (tp === type);
+    p.bubble.material = bubbleMats[type];
+    return p;
+  }
+  function deactivatePickup(p) { p.active = false; p.fly = null; p.taken = false; p.group.visible = false; }
+  function deactivateAllPickups() { for (const p of pickups) if (p.kind !== 'deco' || state.mode !== 'start') deactivatePickup(p); }
+
+  // Golden 1+1 bonus items
+  const goldens = [];
+  for (let i = 0; i < 3; i++) {
+    const group = new THREE.Group();
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.44, 0.44), goldenMat);
+    group.add(box);
+    const spr = new THREE.Sprite(glowMatGold); spr.scale.set(2.0, 2.0, 1); group.add(spr);
+    const bub = new THREE.Sprite(bubbleMats.golden); bub.scale.set(0.6, 0.6, 1); bub.position.y = 0.62; group.add(bub);
+    group.visible = false; scene.add(group);
+    goldens.push({ group, active: false, x: 0, z: 0, seed: i * 2.1 });
+  }
+  function activateGolden(x, z) {
+    const g = goldens.find(q => !q.active) || goldens[0];
+    g.active = true; g.x = x; g.z = z; g.seed = Math.random() * 6.28;
+    g.group.visible = true; g.group.position.set(x, 1.05, z);
+  }
+  function deactivateAllGoldens() { for (const g of goldens) { g.active = false; g.group.visible = false; } }
+
+  // Boost pads
+  const pads = [];
+  for (let i = 0; i < 4; i++) {
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.6), boostMat);
+    mesh.rotation.x = -Math.PI / 2; mesh.position.y = 0.03; mesh.visible = false;
+    scene.add(mesh);
+    pads.push({ mesh, active: false, used: false, x: 0, z: 0 });
+  }
+  function activatePad(x, z) {
+    const p = pads.find(q => !q.active) || pads[0];
+    p.active = true; p.used = false; p.x = x; p.z = z;
+    p.mesh.position.set(x, 0.03, z); p.mesh.visible = true;
+  }
+  function deactivateAllPads() { for (const p of pads) { p.active = false; p.mesh.visible = false; } }
+
+  // Crates (jump obstacles)
+  function buildCrate() {
+    const g = new THREE.Group();
+    const main = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.72, 0.86), new THREE.MeshLambertMaterial({ color: 0xc99a5b }));
+    main.position.y = 0.36; g.add(main);
+    const tape = new THREE.Mesh(new THREE.BoxGeometry(0.87, 0.05, 0.2), new THREE.MeshLambertMaterial({ color: 0x8b5e34 }));
+    tape.position.y = 0.725; g.add(tape);
+    const label = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.02), new THREE.MeshLambertMaterial({ color: 0xfef3c7 }));
+    label.position.set(0, 0.42, 0.44); g.add(label);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.28, 0.5), new THREE.MeshLambertMaterial({ color: 0xd7b07a }));
+    top.position.y = 0.86; g.add(top);
+    return g;
+  }
+  const crates = [];
+  for (let i = 0; i < 5; i++) {
+    const group = buildCrate(); group.visible = false; scene.add(group);
+    crates.push({ group, active: false, hit: false, knocked: false, x: 0, z: 0, t: 0, vx: 0, vy: 0, vz: 0, spin: 0 });
+  }
+  function activateCrate(x, z) {
+    const c = crates.find(q => !q.active) || crates[0];
+    c.active = true; c.hit = false; c.knocked = false; c.x = x; c.z = z; c.t = 0;
+    c.group.visible = true; c.group.position.set(x, 0, z); c.group.rotation.set(0, 0, 0);
+  }
+  function deactivateAllCrates() { for (const c of crates) { c.active = false; c.group.visible = false; } }
+
+  // Shelf-crash scatter particles (cans + small boxes with gravity physics)
+  const scatterPool = [];
+  (function buildScatter() {
+    const canGeo = new THREE.CylinderGeometry(0.07, 0.07, 0.17, 8);
+    const boxGeo = new THREE.BoxGeometry(0.17, 0.21, 0.13);
+    const cols = [0xef4444, 0x3b82f6, 0x22c55e, 0xfacc15, 0xe2e8f0, 0xf97316, 0xf472b6, 0x38bdf8];
+    const mats = cols.map(c => new THREE.MeshLambertMaterial({ color: c }));
+    for (let i = 0; i < 80; i++) {
+      const m = new THREE.Mesh(i % 2 ? canGeo : boxGeo, mats[i % mats.length]);
+      m.visible = false; scene.add(m);
+      scatterPool.push({ m, active: false, vx: 0, vy: 0, vz: 0, life: 0, max: 1, s: 1, rx: 0, rz: 0 });
+    }
+  })();
+  function spawnShelfBurst(side, z) {
+    let n = 0;
+    for (const p of scatterPool) {
+      if (n >= 36) break;
+      p.m.position.set(side * (3.4 + Math.random() * 0.35), 0.5 + Math.random() * 1.7, z + (Math.random() - 0.5) * 2.4);
+      p.vx = -side * (0.9 + Math.random() * 3.4);
+      p.vy = 1.4 + Math.random() * 4.2;
+      p.vz = (Math.random() - 0.5) * 2.6;
+      p.s = 0.75 + Math.random() * 0.9;
+      p.rx = (Math.random() - 0.5) * 12; p.rz = (Math.random() - 0.5) * 12;
+      p.m.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+      p.m.scale.setScalar(p.s);
+      p.life = 0; p.max = 1.1 + Math.random() * 0.8; p.active = true; p.m.visible = true;
+      n++;
+    }
+  }
+  function updateScatter(dt) {
+    for (const p of scatterPool) {
+      if (!p.active) continue;
+      p.life += dt;
+      p.vy -= 16 * dt;
+      p.m.position.x += p.vx * dt; p.m.position.y += p.vy * dt; p.m.position.z += p.vz * dt;
+      p.m.rotation.x += p.rx * dt; p.m.rotation.z += p.rz * dt;
+      if (p.m.position.y < 0.09) { p.m.position.y = 0.09; p.vy *= -0.3; p.vx *= 0.55; p.vz *= 0.55; p.rx *= 0.5; p.rz *= 0.5; }
+      if (p.life > p.max) { p.active = false; p.m.visible = false; }
+      else { p.m.scale.setScalar(p.s * (1 - Math.pow(p.life / p.max, 3) * 0.5)); }
+    }
+  }
+
+  // =========================================================================
+  // 7. CHECKOUT COUNTER (goal)
+  // =========================================================================
+  function buildPerson(bodyColor, skinColor) {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.27, 0.72, 12), new THREE.MeshLambertMaterial({ color: bodyColor }));
+    body.position.y = 0.42; g.add(body);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.185, 16, 12), new THREE.MeshLambertMaterial({ color: skinColor }));
+    head.position.y = 0.98; g.add(head);
+    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.196, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), new THREE.MeshLambertMaterial({ color: 0x1f2937 }));
+    hair.position.y = 1.0; g.add(hair);
+    const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.42, 8), new THREE.MeshLambertMaterial({ color: bodyColor }));
+    armL.position.set(-0.26, 0.62, 0.06); armL.rotation.z = 0.55; g.add(armL);
+    const armR = armL.clone(); armR.position.x = 0.26; armR.rotation.z = -0.55; g.add(armR);
+    return g;
+  }
+  const checkout = new THREE.Group();
+  scene.add(checkout);
+  let ringMat, ringMesh, scanGlow, registerScreen, cashier;
+  (function buildCheckout() {
+    const bodyMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
+    const stripeMat = new THREE.MeshLambertMaterial({ color: 0x14b8a6 });
+    const topMat = new THREE.MeshLambertMaterial({ color: 0xfde68a });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(3.0, 1.0, 0.8), bodyMat); body.position.y = 0.5; checkout.add(body);
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.02, 0.22, 0.04), stripeMat); stripe.position.set(0, 0.62, 0.42); checkout.add(stripe);
+    const counterTop = new THREE.Mesh(new THREE.BoxGeometry(3.12, 0.09, 0.92), topMat); counterTop.position.y = 1.04; checkout.add(counterTop);
+    const conveyor = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.05, 0.5), new THREE.MeshLambertMaterial({ color: 0x475569 }));
+    conveyor.position.set(0.5, 1.11, 0.05); checkout.add(conveyor);
+    const reg = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.36, 0.45), new THREE.MeshLambertMaterial({ color: 0x334155 }));
+    reg.position.set(-1.0, 1.26, 0); checkout.add(reg);
+    registerScreen = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.22, 0.03), new THREE.MeshBasicMaterial({ color: 0x4ade80 }));
+    registerScreen.position.set(-1.0, 1.5, 0.12); registerScreen.rotation.x = -0.35; checkout.add(registerScreen);
+    const scanner = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.1, 0.3), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+    scanner.position.set(1.25, 1.15, 0.22); checkout.add(scanner);
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 0.84), new THREE.MeshBasicMaterial({ map: checkoutSignTex, transparent: true }));
+    sign.position.set(0, 2.55, -0.5); checkout.add(sign);
+    cashier = buildPerson(0x14b8a6, 0xf2c18d);
+    cashier.scale.setScalar(1.32);
+    cashier.position.set(-0.35, 0.12, -1.15);
+    checkout.add(cashier);
+    ringMat = new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.75, side: THREE.DoubleSide });
+    ringMesh = new THREE.Mesh(new THREE.RingGeometry(2.05, 2.38, 44), ringMat);
+    ringMesh.rotation.x = -Math.PI / 2; ringMesh.position.y = 0.04; checkout.add(ringMesh);
+    scanGlow = new THREE.Sprite(glowMatScan); scanGlow.scale.set(5.5, 5.5, 1); scanGlow.position.set(0, 1.4, 0.4); checkout.add(scanGlow);
+  })();
+
+  // =========================================================================
+  // 8. GAME STATE & CONSTANTS
+  // =========================================================================
+  const RUN_TIME = 60.0;
+  const SPEED_BASE = 9.2;
+  const SPEED_MAX = 13.6;
+  const LATERAL_SPEED = 8.4;
+  const SHELF_X = 2.95;
+  const CHECK_TRIG = 3.4;
+  const BASKET_MAX = 8;
+  const GRAV = 26.0;
+  const JUMP_V = 8.6;
+  const BOOST_MULT = 1.45;
+  const SLOW_MULT = 0.55;
+
+  const state = {
+    mode: 'start',
+    timeLeft: RUN_TIME,
+    score: 0, items: 0, combo: 0, maxCombo: 0, mult: 1, checkouts: 0,
+    speed: SPEED_BASE, segLen: Math.round(SPEED_BASE * 8.0), distance: Math.round(SPEED_BASE * 8.0),
+    x: 0, y: 0, vy: 0, vx: 0, grounded: true, steer: 0,
+    pointerActive: false, pointerSteer: 0,
+    boostT: 0, boostView: 0, slowT: 0, crashCd: 0, wrongFlash: 0,
+    basket: 0,
+    list: ['samgak', 'milk', 'banana'], got: {},
+    scan: null,
+    shakeT: 0, shakeMag: 0,
+    rankSaved: false, hintUntil: 0
+  };
+  const keyState = { left: false, right: false };
+  let ptrId = null, ptrStartX = 0, ptrDownT = 0, ptrMoved = 0;
+
+  function shake(dur, mag) { state.shakeT = Math.max(state.shakeT, dur); state.shakeMag = Math.max(state.shakeMag, mag); }
+
+  // =========================================================================
+  // 9. INPUT
+  // =========================================================================
+  function doJump() {
+    if (state.mode !== 'playing' || state.scan || !state.grounded) return;
+    state.vy = JUMP_V; state.grounded = false;
+    SFX.jump(); haptic([8]);
+  }
+  function onPointerDown(e) {
+    if (state.mode !== 'playing') return;
+    if (e.target && e.target.closest && e.target.closest('button, a, .overlay, #no-dock, input, textarea')) return;
+    SFX.init();
+    ptrId = e.pointerId; ptrStartX = e.clientX; ptrDownT = performance.now(); ptrMoved = 0;
+    state.pointerActive = true; state.pointerSteer = 0;
+    try { container.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  }
+  function onPointerMove(e) {
+    if (!state.pointerActive || e.pointerId !== ptrId) return;
+    const range = Math.min(90, Math.max(40, window.innerWidth * 0.13));
+    const dx = e.clientX - ptrStartX;
+    ptrMoved = Math.max(ptrMoved, Math.abs(dx));
+    state.pointerSteer = clamp(dx / range, -1, 1);
+  }
+  function onPointerUp(e) {
+    if (e.pointerId !== ptrId) return;
+    const held = performance.now() - ptrDownT;
+    if (held < 230 && ptrMoved < 14 && state.mode === 'playing' && !state.scan) doJump();
+    state.pointerActive = false; state.pointerSteer = 0; ptrId = null;
+  }
+  container.addEventListener('pointerdown', onPointerDown);
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('pointerup', onPointerUp);
+  window.addEventListener('pointercancel', onPointerUp);
+
+  window.addEventListener('keydown', e => {
+    const k = e.key;
+    if (k === 'ArrowLeft' || k === 'a' || k === 'A') { keyState.left = true; if (state.mode === 'playing') e.preventDefault(); }
+    else if (k === 'ArrowRight' || k === 'd' || k === 'D') { keyState.right = true; if (state.mode === 'playing') e.preventDefault(); }
+    else if (k === ' ' || k === 'ArrowUp' || k === 'w' || k === 'W') {
+      if (state.mode === 'playing') { e.preventDefault(); if (!e.repeat) doJump(); }
+    }
+    else if (k === 'Enter' && state.mode === 'playing') { e.preventDefault(); }
+    else if (k === 'Escape' || k === 'p' || k === 'P') { togglePause(); }
+  });
+  window.addEventListener('keyup', e => {
+    const k = e.key;
+    if (k === 'ArrowLeft' || k === 'a' || k === 'A') keyState.left = false;
+    else if (k === 'ArrowRight' || k === 'd' || k === 'D') keyState.right = false;
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state.mode === 'playing') togglePause();
+  });
+
+  // =========================================================================
+  // 10. FLOW: reset / start / pause / game over
+  // =========================================================================
+  function clearBasketVis() {
+    while (basketVis.children.length) {
+      const c = basketVis.children.pop();
+      if (c.geometry) c.geometry.dispose();
+      if (c.material) c.material.dispose();
+    }
+  }
+  function addBasketVis(type) {
+    if (basketVis.children.length >= 6) return;
+    const k = basketVis.children.length;
+    const col = ITEM_COLORS[type] || 0xfbbf24;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.19, 0.17), new THREE.MeshLambertMaterial({ color: col }));
+    m.position.set(-0.24 + (k % 3) * 0.24, 0.1 + (k % 2) * 0.03, -0.3 + Math.floor(k / 3) * 0.42 + (k % 3 === 1 ? 0.08 : 0));
+    m.rotation.y = Math.random() * 0.9;
+    basketVis.add(m);
+  }
+
+  let lastChipSig = '';
+  function renderListChips() {
+    const t = T();
+    const el = $('list-chips');
+    if (!el) return;
+    el.innerHTML = state.list.map(type => {
+      const got = !!state.got[type];
+      return `<span class="chip${got ? ' done' : ''}"><span class="em">${ITEM_EMOJI[type]}</span>${escapeHtml(t.items[type])}${got ? '<span class="ck">✓</span>' : ''}</span>`;
+    }).join('');
+    lastChipSig = state.list.join(',') + '|' + state.list.map(tp => state.got[tp] ? 1 : 0).join('');
+  }
+
+  function newList() {
+    const size = state.checkouts < 2 ? 3 : 4;
+    const pool = ITEM_TYPES.slice();
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    state.list = pool.slice(0, size);
+    state.got = {};
+    renderListChips();
+  }
+
+  function spawnSegment() {
+    deactivateAllPickups(); deactivateAllGoldens(); deactivateAllPads(); deactivateAllCrates();
+    const L = state.segLen;
+    const entries = [];
+    for (const tp of state.list) { entries.push({ type: tp, kind: 'list' }); entries.push({ type: tp, kind: 'list' }); }
+    const others = ITEM_TYPES.filter(tp => !state.list.includes(tp));
+    const nWrong = state.list.length === 3 ? 6 : 8;
+    for (let i = 0; i < nWrong; i++) entries.push({ type: others[Math.floor(Math.random() * others.length)], kind: 'wrong' });
+    for (let i = entries.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = entries[i]; entries[i] = entries[j]; entries[j] = tmp;
+    }
+    const zStart = 13, zEnd = L - 9;
+    const span = zEnd - zStart;
+    const N = entries.length;
+    let prevX = 0;
+    for (let k = 0; k < N; k++) {
+      const z = -(zStart + (k + 0.5) * span / N + (Math.random() - 0.5) * (span / N) * 0.3);
+      let x = clamp(prevX + (Math.random() * 2 - 1) * 2.3, -2.25, 2.25);
+      if (k > 0 && Math.abs(x - prevX) < 0.7) x = clamp(prevX + (x >= prevX ? 1 : -1) * (0.9 + Math.random() * 0.8), -2.25, 2.25);
+      prevX = x;
+      activatePickup(entries[k].type, entries[k].kind, x, z);
+    }
+    const nGold = 1 + (Math.random() < 0.45 ? 1 : 0);
+    for (let i = 0; i < nGold; i++) activateGolden((Math.random() * 2 - 1) * 2.1, -(zStart + 3 + Math.random() * (span - 8)));
+    const nPad = 1 + (Math.random() < 0.5 ? 1 : 0);
+    for (let i = 0; i < nPad; i++) activatePad((Math.random() * 2 - 1) * 1.9, -(zStart + 5 + Math.random() * (span - 12)));
+    const nCrate = 2 + Math.min(2, Math.floor(state.checkouts / 2));
+    for (let i = 0; i < nCrate; i++) activateCrate((Math.random() * 2 - 1) * 2.4, -(zStart + 2 + Math.random() * (span - 4)));
+  }
+
+  function resetRun() {
+    state.timeLeft = RUN_TIME;
+    state.score = 0; state.items = 0; state.combo = 0; state.maxCombo = 0; state.mult = 1; state.checkouts = 0;
+    state.speed = SPEED_BASE; state.segLen = Math.round(SPEED_BASE * 8.0); state.distance = state.segLen;
+    state.x = 0; state.y = 0; state.vy = 0; state.vx = 0; state.grounded = true; state.steer = 0;
+    state.pointerActive = false; state.pointerSteer = 0; ptrId = null;
+    keyState.left = false; keyState.right = false;
+    state.boostT = 0; state.boostView = 0; state.slowT = 0; state.crashCd = 0; state.wrongFlash = 0;
+    state.basket = 0; state.scan = null; state.rankSaved = false;
+    state.hintUntil = performance.now() + 3600;
+    state.shakeT = 0; state.shakeMag = 0;
+    scanGlow.material.opacity = 0;
+    registerScreen.material.color.setHex(0x4ade80);
+    clearBasketVis();
+    clearScatter();
+    newList();
+    spawnSegment();
+    updateHud(); updateVignette(0);
+  }
+  function clearScatter() { for (const p of scatterPool) { p.active = false; p.m.visible = false; } }
+
+  function startGame() {
+    if (state.mode === 'playing') return;
+    SFX.init(); SFX.click(); SFX.startJingle();
+    resetRun();
+    $('overlay-start').classList.add('hidden');
+    $('overlay-gameover').classList.add('hidden');
+    $('overlay-pause').classList.add('hidden');
+    state.mode = 'playing';
+    recordDailyPlay();
+    lastT = performance.now();
+  }
+  function togglePause() {
+    if (state.mode === 'playing') {
+      state.mode = 'paused';
+      state.pointerActive = false; state.pointerSteer = 0; ptrId = null;
+      keyState.left = false; keyState.right = false;
+      $('overlay-pause').classList.remove('hidden');
+      SFX.click();
+    } else if (state.mode === 'paused') {
+      state.mode = 'playing';
+      $('overlay-pause').classList.add('hidden');
+      SFX.click();
+      lastT = performance.now();
+    }
+  }
+  function restartFromPause() {
+    if (state.mode !== 'paused') return;
+    $('overlay-pause').classList.add('hidden');
+    state.mode = 'over';
+    startGame();
+  }
+  function endGame() {
+    if (state.mode === 'over') return;
+    SFX.timeup();
+    updatePersonalBest();
+    showGameOver();
+  }
+  function showGameOver() {
+    state.mode = 'over';
+    const t = T();
+    $('go-title').textContent = t.goTitle;
+    $('go-sub').textContent = t.goSub;
+    $('go-items').textContent = state.items;
+    $('go-score').textContent = Math.round(state.score).toLocaleString();
+    $('go-maxcombo').textContent = 'x' + Math.max(1, state.maxCombo);
+    const ni = $('nick-input');
+    if (!ni.value) {
+      let n = '';
+      try { n = (window.NotOpenedLB && window.NotOpenedLB.getSavedNick && window.NotOpenedLB.getSavedNick()) || ''; } catch (e) {}
+      ni.value = n || loadStore().nick || '';
+    }
+    const bsr = $('btn-save-rank');
+    bsr.disabled = false;
+    bsr.textContent = t.btnSaveRank;
+    renderRankList('go-rank-list');
+    $('overlay-gameover').classList.remove('hidden');
+    $('drag-hint').style.display = 'none';
+    const nt = $('no-toast');
+    if (nt) nt.classList.remove('show');
+  }
+
+  // =========================================================================
+  // 11. GAMEPLAY: pickups, penalties, scan, world updates
+  // =========================================================================
+  function collectItem(p) {
+    p.taken = true; p.kind = 'gone';
+    p.fly = { t: 0, fromX: p.group.position.x, fromY: p.group.position.y, fromZ: p.group.position.z };
+    state.got[p.type] = true; state.items++;
+    state.combo++; state.maxCombo = Math.max(state.maxCombo, state.combo);
+    state.mult = Math.min(5, state.combo);
+    const pts = 100 * state.mult;
+    state.score += pts;
+    SFX.pick(state.combo);
+    if (state.combo >= 2) SFX.comboUp(state.combo);
+    floatAt(new THREE.Vector3(p.x, p.baseY + 0.55, p.z), '+' + pts, '#fde047');
+    if (state.combo >= 2) showCombo(`COMBO x${state.mult}!`, '+' + pts);
+    addBasketVis(p.type);
+    haptic([10]);
+    renderListChips();
+    if (state.list.every(tp => state.got[tp])) { SFX.listReady(); showToast(T().toastListDone); }
+  }
+  function wrongItem(p) {
+    p.taken = true; p.kind = 'gone'; deactivatePickup(p);
+    state.basket++; state.combo = 0; state.mult = 1;
+    state.timeLeft = Math.max(0, state.timeLeft - 1.5);
+    state.slowT = Math.max(state.slowT, 0.45);
+    state.wrongFlash = 0.55;
+    SFX.wrong(); shake(0.2, 0.05); haptic([25, 35, 25]);
+    showToast(T().toastWrong(T().items[p.type]));
+    floatAt(new THREE.Vector3(p.x, p.baseY + 0.55, p.z), '-1.5s', '#fca5a5');
+    if (state.basket >= BASKET_MAX) basketOverflow();
+  }
+  function basketOverflow() {
+    state.basket = 0;
+    state.timeLeft = Math.max(0, state.timeLeft - 3);
+    state.combo = 0; state.mult = 1;
+    state.wrongFlash = 1.0;
+    SFX.overflow(); shake(0.4, 0.1); haptic([40, 30, 60]);
+    showCombo(T().overflowPop, '-3s');
+    showToast(T().toastOverflow);
+    clearBasketVis();
+  }
+  function collectGolden(g) {
+    g.active = false; g.group.visible = false;
+    state.combo++; state.maxCombo = Math.max(state.maxCombo, state.combo);
+    state.mult = Math.min(5, state.combo);
+    state.items++;
+    const pts = 200 * state.mult;
+    state.score += pts;
+    state.timeLeft = Math.min(RUN_TIME, state.timeLeft + 2);
+    SFX.golden(); haptic([15, 20, 15]);
+    showCombo('✨ 1+1 ' + T().goldenPop, '+' + pts + ' · +2s');
+    floatAt(new THREE.Vector3(g.x, 1.7, g.z), '+2s', '#fde047');
+    addBasketVis('golden');
+  }
+  function crateHit(c) {
+    c.hit = true; c.knocked = true; c.t = 0;
+    c.vx = (c.x - state.x) * 2 + (Math.random() - 0.5) * 1.6;
+    c.vy = 5.5; c.vz = 2.4; c.spin = (Math.random() - 0.5) * 12;
+    state.slowT = Math.max(state.slowT, 1.0);
+    state.timeLeft = Math.max(0, state.timeLeft - 1.0);
+    state.combo = 0; state.mult = 1;
+    state.wrongFlash = Math.max(state.wrongFlash, 0.4);
+    SFX.thud(); SFX.wrong(); shake(0.32, 0.1); haptic([30, 25, 40]);
+    showToast(T().toastCrate);
+    floatAt(new THREE.Vector3(c.x, 1.2, c.z), '-1s', '#fca5a5');
+  }
+  function shelfCrash(side) {
+    state.crashCd = 0.75;
+    state.x = side * 2.45; state.vx = -side * 3.4;
+    state.slowT = Math.max(state.slowT, 1.0);
+    state.timeLeft = Math.max(0, state.timeLeft - 2.0);
+    state.combo = 0; state.mult = 1;
+    state.wrongFlash = 0.9;
+    SFX.crash(); shake(0.46, 0.15); haptic([40, 30, 90]);
+    showToast(T().toastShelf);
+    floatAt(new THREE.Vector3(side * 3.0, 1.5, -0.6), '-2s', '#fca5a5');
+    spawnShelfBurst(side, -1.2);
+  }
+
+  function startScan() {
+    const total = state.list.length;
+    const gotCount = state.list.filter(tp => state.got[tp]).length;
+    const perfect = gotCount === total;
+    state.distance = CHECK_TRIG;
+    state.scan = { t: 0, dur: 1.0, perfect, gotCount, beeps: 0, done: false, bonus: 0 };
+    deactivateAllPickups(); deactivateAllGoldens(); deactivateAllPads(); deactivateAllCrates();
+    state.boostT = 0;
+    if (perfect) {
+      state.combo++; state.maxCombo = Math.max(state.maxCombo, state.combo);
+      state.mult = Math.min(5, state.combo);
+      state.scan.bonus = 300 * state.mult;
+      state.score += state.scan.bonus;
+    }
+    registerScreen.material.color.setHex(0xfde047);
+    ringMat.color.setHex(perfect ? 0x22c55e : 0xf59e0b);
+  }
+  function nextCheckout() {
+    state.checkouts++;
+    state.speed = Math.min(SPEED_MAX, SPEED_BASE + state.checkouts * 0.42);
+    state.segLen = Math.max(70, Math.round(state.speed * 8.0));
+    state.distance = state.segLen;
+    state.scan = null; state.slowT = 0; state.basket = 0;
+    scanGlow.material.opacity = 0;
+    registerScreen.material.color.setHex(0x4ade80);
+    ringMat.color.setHex(0xfde047);
+    clearBasketVis();
+    newList();
+    spawnSegment();
+    updateHud();
+  }
+
+  function floatAt(worldPos, text, color) {
+    try {
+      const v = worldPos.clone().project(camera);
+      if (v.z > 1) return;
+      const x = (v.x * 0.5 + 0.5) * 100, y = (-v.y * 0.5 + 0.5) * 100;
+      const fl = $('float-layer');
+      const div = document.createElement('div');
+      div.className = 'float-txt';
+      div.textContent = text;
+      div.style.color = color || '#fde047';
+      div.style.left = clamp(x, 10, 90) + '%';
+      div.style.top = clamp(y, 14, 86) + '%';
+      fl.appendChild(div);
+      setTimeout(() => div.remove(), 950);
+    } catch (e) {}
+  }
+
+  function updateWorld(dist, dt, now, checkoutZ) {
+    floorTex.offset.y += dist * (46 / 190);
+    wallTexL.offset.x += dist * (30 / 190);
+    wallTexR.offset.x -= dist * (30 / 190);
+    for (const u of shelfUnits) {
+      u.g.position.z += dist;
+      if (u.g.position.z > 11) u.g.position.z -= u.span;
+    }
+    for (const m of ceilLights) {
+      m.position.z += dist;
+      if (m.position.z > 9) m.position.z -= 69.3;
+    }
+    checkout.position.z = checkoutZ;
+    const pulse = 1 + 0.06 * Math.sin(now * 0.006);
+    ringMesh.scale.set(pulse, pulse, 1);
+    ringMat.opacity = 0.55 + 0.3 * Math.sin(now * 0.007);
+    cashier.position.y = 0.12 + Math.sin(now * 0.003) * 0.02;
+  }
+
+  function updatePickups(dist, dt, now) {
+    for (const p of pickups) {
+      if (!p.active) continue;
+      if (p.fly) {
+        p.fly.t += dt;
+        const k = Math.min(1, p.fly.t / 0.2);
+        p.group.position.x = lerp(p.fly.fromX, state.x, k);
+        p.group.position.y = lerp(p.fly.fromY, 0.78 + state.y, k);
+        p.group.position.z = lerp(p.fly.fromZ, 0.12, k);
+        p.group.scale.setScalar(1 - k * 0.65);
+        if (k >= 1) deactivatePickup(p);
+        continue;
+      }
+      p.z += dist;
+      if (p.z > 7.5) {
+        if (p.kind === 'deco') { recycleDeco(p); continue; }
+        deactivatePickup(p); continue;
+      }
+      p.group.position.set(p.x, p.baseY + Math.sin(now * 0.004 + p.seed) * 0.07, p.z);
+      p.group.rotation.y += dt * 1.4;
+      if (p.kind !== 'deco' && !p.taken && Math.abs(p.z) < 0.95 && Math.abs(p.x - state.x) < 0.98) {
+        if (p.kind === 'list') {
+          if (!state.got[p.type]) collectItem(p);
+        } else if (p.kind === 'wrong') {
+          wrongItem(p);
+        }
+      }
+    }
+  }
+  function updateGoldens(dist, dt, now) {
+    for (const g of goldens) {
+      if (!g.active) continue;
+      g.z += dist;
+      if (g.z > 7.5) { g.active = false; g.group.visible = false; continue; }
+      g.group.position.set(g.x, 1.05 + Math.sin(now * 0.005 + g.seed) * 0.09, g.z);
+      g.group.rotation.y += dt * 2.6;
+      g.group.rotation.x = Math.sin(now * 0.002 + g.seed) * 0.25;
+      if (state.mode === 'playing' && Math.abs(g.z) < 0.95 && Math.abs(g.x - state.x) < 1.05) collectGolden(g);
+    }
+  }
+  function updatePads(dist, dt, now) {
+    for (const p of pads) {
+      if (!p.active) continue;
+      p.z += dist;
+      if (p.z > 7.5) { p.active = false; p.mesh.visible = false; continue; }
+      p.mesh.position.z = p.z;
+      if (state.mode === 'playing' && !p.used && Math.abs(p.z) < 1.05 && Math.abs(p.x - state.x) < 1.0) {
+        p.used = true;
+        state.boostT = 1.9;
+        SFX.boost(); haptic([15, 20, 15]);
+        showToast(T().toastBoost);
+        floatAt(new THREE.Vector3(p.x, 0.9, p.z), '🚀 ' + T().boostPop, '#7dd3fc');
+        showCombo('🚀 ' + T().boostPop, 'SPEED UP!');
+      }
+    }
+  }
+  function updateCrates(dist, dt, now) {
+    for (const c of crates) {
+      if (!c.active) continue;
+      if (c.knocked) {
+        c.t += dt;
+        c.vy -= 22 * dt;
+        c.group.position.x += c.vx * dt;
+        c.group.position.y += c.vy * dt;
+        c.group.position.z += (c.vz + dist / Math.max(dt, 0.0001) * 0.4) * dt;
+        c.group.rotation.x += c.spin * dt;
+        c.group.rotation.z += c.spin * 0.7 * dt;
+        if (c.group.position.y < 0.05) { c.group.position.y = 0.05; c.vy *= -0.32; c.vx *= 0.6; c.spin *= 0.5; }
+        if (c.t > 1.5 || c.group.position.z > 9 || Math.abs(c.group.position.x) > 5) {
+          c.active = false; c.knocked = false; c.group.visible = false;
+        }
+        continue;
+      }
+      c.z += dist;
+      c.group.position.z = c.z;
+      if (c.z > 7.5) { c.active = false; c.group.visible = false; continue; }
+      c.group.rotation.y = Math.sin(now * 0.002 + c.x) * 0.05;
+      if (state.mode === 'playing' && !c.hit && Math.abs(c.z) < 0.55 && Math.abs(c.x - state.x) < 0.93 && state.y < 0.52) crateHit(c);
+    }
+  }
+
+  function applyCart(now, dt) {
+    cart.position.set(state.x, state.y, 0);
+    cartTilt.rotation.z = -state.vx * 0.038;
+    cartTilt.rotation.x = state.grounded ? Math.sin(now * 0.01) * 0.006 : -state.vy * 0.012;
+    cartShadow.position.set(state.x, 0.02, 0);
+    const sh = clamp(1 - state.y * 0.22, 0.55, 1);
+    cartShadow.scale.set(sh, sh, 1);
+    cartShadow.material.opacity = 0.22 * sh;
+  }
+
+  function updateVignette(now) {
+    const v = $('danger-vignette');
+    let op = 0;
+    if (state.wrongFlash > 0) op = Math.max(op, Math.min(1, state.wrongFlash) * 0.85);
+    if (state.mode === 'playing' && state.timeLeft <= 10) op = Math.max(op, 0.16 + 0.13 * Math.sin(now * 0.012));
+    v.style.opacity = String(op);
+  }
+
+  function updateHud() {
+    $('hud-time').textContent = Math.max(0, state.timeLeft).toFixed(1);
+    $('pill-time').classList.toggle('low', state.mode === 'playing' && state.timeLeft <= 10);
+    $('hud-score').textContent = Math.round(state.score).toLocaleString();
+    $('hud-items').textContent = state.items;
+    $('hud-combo').textContent = '🔥 COMBO x' + Math.min(Math.max(state.combo, 1), 5);
+    $('hud-basket').textContent = state.basket + '/' + BASKET_MAX;
+    const bf = $('basket-fill');
+    bf.style.width = (state.basket / BASKET_MAX * 100).toFixed(1) + '%';
+    bf.classList.toggle('warn', state.basket >= 4 && state.basket < 6);
+    bf.classList.toggle('danger', state.basket >= 6);
+    const prog = state.scan ? 1 : clamp((state.segLen - state.distance) / Math.max(1, state.segLen - CHECK_TRIG), 0, 1);
+    $('next-fill').style.width = (prog * 100).toFixed(1) + '%';
+    const hint = $('drag-hint');
+    if (state.mode === 'playing' && !state.scan && performance.now() < state.hintUntil) hint.style.display = 'flex';
+    else if (hint.style.display !== 'none') hint.style.display = 'none';
+    const sig = state.list.join(',') + '|' + state.list.map(tp => state.got[tp] ? 1 : 0).join('');
+    if (sig !== lastChipSig) renderListChips();
+  }
+
+  function updateScan(dt, now) {
+    const s = state.scan;
+    s.t += dt;
+    state.x += (0 - state.x) * Math.min(1, dt * 12);
+    state.vx = 0;
+    while (s.beeps < s.gotCount && s.t >= 0.10 + s.beeps * 0.105) {
+      SFX.beep(s.beeps); s.beeps++;
+      floatAt(new THREE.Vector3(0.2 + (s.beeps % 2 ? 0.4 : -0.4), 1.9, -1.2), T().scanBeep, '#6ee7b7');
+    }
+    scanGlow.material.opacity = 0.3 + 0.25 * Math.sin(s.t * 22);
+    if (s.t >= 0.58 && !s.done) {
+      s.done = true;
+      if (s.perfect) {
+        SFX.checkout(); haptic([15, 25, 15]);
+        showCombo(T().perfectPop, '+' + s.bonus);
+        floatAt(new THREE.Vector3(0, 2.3, -2.0), '✓ ' + s.gotCount + '/' + state.list.length, '#a7f3d0');
+      } else {
+        SFX.wrong();
+        showToast(T().toastIncomplete);
+      }
+    }
+    updateWorld(0, dt, now, -state.distance);
+    applyCart(now, dt);
+    updateVignette(now);
+    updateHud();
+    if (s.t >= s.dur) nextCheckout();
+  }
+
+  function updatePlaying(dt, now) {
+    if (state.scan) { updateScan(dt, now); return; }
+    state.timeLeft -= dt;
+    if (state.timeLeft <= 0) { state.timeLeft = 0; endGame(); return; }
+
+    const targetSteer = state.pointerActive ? state.pointerSteer : ((keyState.right ? 1 : 0) - (keyState.left ? 1 : 0));
+    state.steer += (targetSteer - state.steer) * Math.min(1, dt * 14);
+    state.vx = state.steer * LATERAL_SPEED;
+    state.x = clamp(state.x + state.vx * dt, -3.2, 3.2);
+    if (state.crashCd > 0) state.crashCd -= dt;
+    if (Math.abs(state.x) >= SHELF_X && state.crashCd <= 0) shelfCrash(state.x > 0 ? 1 : -1);
+
+    if (!state.grounded) {
+      state.vy -= GRAV * dt;
+      state.y += state.vy * dt;
+      if (state.y <= 0) { state.y = 0; state.vy = 0; state.grounded = true; SFX.land(); }
+    }
+    if (state.boostT > 0) state.boostT -= dt;
+    if (state.slowT > 0) state.slowT -= dt;
+    if (state.wrongFlash > 0) state.wrongFlash -= dt * 1.8;
+    state.boostView += ((state.boostT > 0 ? 1 : 0) - state.boostView) * Math.min(1, dt * 6);
+
+    const sp = state.speed * (state.boostT > 0 ? BOOST_MULT : 1) * (state.slowT > 0 ? SLOW_MULT : 1);
+    const dist = sp * dt;
+    state.distance -= dist;
+
+    updateWorld(dist, dt, now, -state.distance);
+    updatePickups(dist, dt, now);
+    updateGoldens(dist, dt, now);
+    updatePads(dist, dt, now);
+    updateCrates(dist, dt, now);
+    applyCart(now, dt);
+    updateVignette(now);
+    updateHud();
+
+    if (state.distance <= CHECK_TRIG) startScan();
+  }
+
+  function recycleDeco(p) {
+    p.z = -(26 + Math.random() * 12);
+    p.x = (Math.random() * 2 - 1) * 2.2;
+    const tp = ITEM_TYPES[Math.floor(Math.random() * ITEM_TYPES.length)];
+    p.type = tp;
+    for (const t2 of ITEM_TYPES) p.models[t2].visible = (t2 === tp);
+    p.bubble.material = bubbleMats[tp];
+    p.group.position.set(p.x, p.baseY, p.z);
+  }
+  function spawnDecoPickups() {
+    for (let i = 0; i < 7; i++) {
+      const p = activatePickup(ITEM_TYPES[i % ITEM_TYPES.length], 'deco', (Math.random() * 2 - 1) * 2.2, -(6 + i * 5.2 + Math.random() * 2));
+    }
+  }
+  function updateIdle(dt, now) {
+    const dist = 2.4 * dt;
+    state.x = Math.sin(now * 0.0009) * 0.55;
+    state.vx = Math.cos(now * 0.0009) * 0.55 * 0.0009 * 1000;
+    state.boostView += (0 - state.boostView) * Math.min(1, dt * 5);
+    updateWorld(dist, dt, now, -9.5);
+    for (const p of pickups) {
+      if (!p.active) continue;
+      p.z += dist;
+      if (p.z > 7.5) { recycleDeco(p); continue; }
+      p.group.position.set(p.x, p.baseY + Math.sin(now * 0.004 + p.seed) * 0.07, p.z);
+      p.group.rotation.y += dt * 1.4;
+    }
+    applyCart(now, dt);
+  }
+
+  // =========================================================================
+  // 12. MAIN LOOP
+  // =========================================================================
+  let lastT = performance.now();
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, Math.max(0.0001, (now - lastT) / 1000));
+    lastT = now;
+
+    if (state.mode === 'playing') updatePlaying(dt, now);
+    else if (state.mode === 'start') updateIdle(dt, now);
+
+    updateScatter(dt);
+
+    let sx = 0, sy = 0;
+    if (state.shakeT > 0) {
+      state.shakeT -= dt;
+      const m = state.shakeMag * Math.max(0, state.shakeT) * 4;
+      sx = (Math.random() - 0.5) * m; sy = (Math.random() - 0.5) * m;
+      if (state.shakeT <= 0) state.shakeMag = 0;
+    }
+    const bv = state.boostView || 0;
+    const camFollowX = state.x * 0.22;
+    camera.position.set(camBase.x + sx + camFollowX, camBase.y + sy, camBase.z + bv * 0.85);
+    camera.lookAt(camFollowX * 0.85, CAM_TARGET.y, CAM_TARGET.z);
+    const nfov = baseFov + bv * 6.5;
+    if (Math.abs(camera.fov - nfov) > 0.01) { camera.fov = nfov; camera.updateProjectionMatrix(); }
+    renderer.render(scene, camera);
+  }
+
+  // =========================================================================
+  // 13. COMBO POPUP, LANGUAGE, SHARE & PNG CARD
+  // =========================================================================
+  let comboPopTimer = null;
+  function showCombo(main, sub) {
+    const el = $('combo-pop');
+    el.innerHTML = `<div class="cp-main">${escapeHtml(main)}</div><div class="cp-sub">${escapeHtml(sub)}</div>`;
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    if (comboPopTimer) clearTimeout(comboPopTimer);
+    comboPopTimer = setTimeout(() => el.classList.remove('show'), 850);
+  }
+
+  function applyLang() {
+    const t = T();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : currentLang;
+    document.title = t.pageTitle;
+
+    const setText = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+    const setHtml = (id, v) => { const el = $(id); if (el) el.innerHTML = v; };
+    const setAttr = (id, attr, v) => { const el = $(id); if (el) el.setAttribute(attr, v); };
+
+    setText('dock-back', t.dockBack);
+    setText('dock-lang', LANG_LABELS[currentLang] || '🌐 KO');
+    setText('dock-card', t.dockCard);
+    setAttr('dock-lang', 'title', t.dockLangTitle);
+    setAttr('dock-card', 'title', t.dockCardTitle);
+    setText('dock-share', t.dockShare);
+    setAttr('dock-share', 'title', t.dockShareTitle);
+    setAttr('btn-sound', 'title', t.soundTitle);
+    setAttr('btn-pause', 'title', t.pauseBtnTitle);
+    $('btn-sound').textContent = SFX.enabled ? '🔊' : '🔇';
+
+    setText('drag-hint', t.dragHint);
+    setText('lbl-list', t.lblList);
+    setText('lbl-basket', t.lblBasket);
+    setText('lbl-checkout', t.lblCheckout);
+
+    setHtml('start-sub', t.startSub);
+    setHtml('tip-1', t.tip1);
+    setHtml('tip-2', t.tip2);
+    setHtml('tip-3', t.tip3);
+    setHtml('tip-4', t.tip4);
+    setText('btn-start', t.btnStart);
+    setText('start-rank-heading', t.rankHeading);
+
+    setText('lbl-go-items', t.goItems);
+    setText('lbl-go-score', t.goScore);
+    setText('lbl-go-maxcombo', t.goMaxCombo);
+    setText('go-title', t.goTitle);
+    setText('go-sub', t.goSub);
+    setAttr('nick-input', 'placeholder', t.nickPlaceholder);
+    setText('btn-save-rank', t.btnSaveRank);
+    setText('go-rank-heading', t.rankHeading);
+    setText('btn-retry', t.btnRetry);
+    setText('btn-share-go', t.btnCopy);
+    setText('btn-card-go', t.btnCardSave);
+    setText('go-rank-status', currentModeLabel());
+
+    setText('pause-title', t.pauseTitle);
+    setText('pause-sub', t.pauseSub);
+    setText('btn-resume', t.btnResume);
+    setText('btn-restart-pause', t.btnRestartPause);
+
+    updateBestSummary();
+    renderRankList('start-rank-list');
+    renderRankList('go-rank-list');
+    renderListChips();
+    updateHud();
+  }
+
+  function copyShareResult() {
+    const t = T();
+    const store = loadStore();
+    const sc = state.mode === 'start' || state.mode === 'over' ? Math.max(Math.round(state.score), store.bestScore) : Math.round(state.score);
+    const it = Math.max(state.items, store.bestItems);
+    const mc = Math.max(state.maxCombo, store.bestCombo);
+    const txt = t.shareText(sc.toLocaleString(), it, Math.max(1, mc), getShareUrl());
+    webShareText(txt, t.copiedToast, getShareUrl());
+  }
+
+  function webShareText(fullText, toastMsg, urlOverride) {
+    const url = urlOverride || getShareUrl();
+    const title = document.title;
+    let text = String(fullText || title).replace(/\s+$/, '');
+    const lines = text.split('\n');
+    if (lines.length > 1 && /^https?:\/\//.test(lines[lines.length - 1].trim())) { lines.pop(); text = lines.join('\n'); }
+    const copyFallback = () => {
+      const full = text + '\n' + url;
+      const done = () => showToast(toastMsg);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(done).catch(() => fallbackCopy(full, toastMsg));
+      else fallbackCopy(full, toastMsg);
+    };
+    if (navigator.share) {
+      try {
+        const p = navigator.share({ title, text, url });
+        if (p && typeof p.catch === 'function') p.catch(err => { if (err && err.name === 'AbortError') return; copyFallback(); });
+        return;
+      } catch (err) { if (err && err.name === 'AbortError') return; }
+    }
+    copyFallback();
+  }
+
+  function fallbackCopy(txt, toastMsg) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) showToast(toastMsg || T().copiedToast);
+    } catch (e) {}
+  }
+
+  function downloadShareCard() {
+    try {
+      renderer.render(scene, camera);
+      const cw = 1200, ch = 675;
+      const c = document.createElement('canvas');
+      c.width = cw; c.height = ch;
+      const ctx = c.getContext('2d');
+
+      const src = renderer.domElement;
+      const sr = src.width / Math.max(1, src.height);
+      const dr = cw / ch;
+      let sx = 0, sy = 0, sw = src.width, sh = src.height;
+      if (sr > dr) { sw = src.height * dr; sx = (src.width - sw) / 2; }
+      else { sh = src.width / dr; sy = (src.height - sh) / 2; }
+      ctx.drawImage(src, sx, sy, sw, sh, 0, 0, cw, ch);
+
+      const grad = ctx.createLinearGradient(0, 0, 0, ch);
+      grad.addColorStop(0, 'rgba(4, 20, 30, 0.55)');
+      grad.addColorStop(0.45, 'rgba(4, 20, 30, 0.25)');
+      grad.addColorStop(1, 'rgba(4, 20, 30, 0.92)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.75)';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(18, 18, cw - 36, ch - 36);
+
+      const store = loadStore();
+      const sc = state.mode === 'start' ? store.bestScore : Math.round(state.score);
+      const it = state.mode === 'start' ? store.bestItems : state.items;
+      const mc = state.mode === 'start' ? store.bestCombo : state.maxCombo;
+
+      ctx.fillStyle = '#a7f3d0';
+      ctx.font = '900 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText('NOTOPENED 3D ARCADE · MART DASH 3D', 54, 78);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 64px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText('🏪 MART DASH 3D', 52, 150);
+
+      const t = T();
+      const stats = [
+        { lbl: t.goItems, val: '🧺 ' + it, col: '#6ee7b7' },
+        { lbl: t.goScore, val: sc.toLocaleString(), col: '#fde047' },
+        { lbl: t.goMaxCombo, val: '🔥 x' + Math.max(1, mc), col: '#7dd3fc' }
+      ];
+      stats.forEach((item, idx) => {
+        const bx = 54 + idx * 370, by = 470;
+        ctx.fillStyle = 'rgba(6, 26, 36, 0.86)';
+        ctx.fillRect(bx, by, 344, 120);
+        ctx.strokeStyle = 'rgba(190, 242, 230, 0.24)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, 344, 120);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(String(item.lbl), bx + 22, by + 40);
+        ctx.fillStyle = item.col;
+        ctx.font = '900 42px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(String(item.val), bx + 22, by + 96);
+      });
+
+      ctx.fillStyle = '#d7ebe6';
+      ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText(getShareUrl().replace(/^https?:\/\//, ''), 54, 636);
+
+      const a = document.createElement('a');
+      a.download = `mart-dash-sc${sc}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
+      showToast(t.cardSavedToast);
+    } catch (e) {}
+  }
+
+  // ----- Button wiring -----
+  $('btn-start').addEventListener('click', startGame);
+  $('btn-retry').addEventListener('click', startGame);
+  $('btn-pause').addEventListener('click', togglePause);
+  $('btn-resume').addEventListener('click', togglePause);
+  $('btn-restart-pause').addEventListener('click', restartFromPause);
+  $('btn-sound').addEventListener('click', () => {
+    SFX.init();
+    SFX.enabled = !SFX.enabled;
+    try { localStorage.setItem('notopened_mart_sound', SFX.enabled ? '1' : '0'); } catch (e) {}
+    $('btn-sound').textContent = SFX.enabled ? '🔊' : '🔇';
+    if (SFX.enabled) SFX.click();
+  });
+  $('btn-save-rank').addEventListener('click', () => {
+    if (state.rankSaved) return;
+    const t = T();
+    const ni = $('nick-input');
+    let nick = String(ni.value || '').trim().slice(0, 10);
+    if (!nick) {
+      try { nick = (window.NotOpenedLB && window.NotOpenedLB.getSavedNick && window.NotOpenedLB.getSavedNick()) || ''; } catch (e) {}
+    }
+    if (!nick) nick = t.defaultPlayer;
+    ni.value = nick;
+    state.rankSaved = true;
+    lastSubmitNote = null;
+    $('btn-save-rank').disabled = true;
+    $('btn-save-rank').textContent = t.rankSaved;
+    saveRank({ name: nick, score: Math.max(1, Math.round(state.score)), items: state.items, maxCombo: Math.max(1, state.maxCombo) });
+    renderRankList('go-rank-list');
+    renderRankList('start-rank-list');
+    SFX.click();
+  });
+  $('dock-lang').addEventListener('click', () => {
+    const idx = LANG_LIST.indexOf(currentLang);
+    currentLang = LANG_LIST[(idx + 1) % LANG_LIST.length];
+    try { localStorage.setItem('notopened_lang', currentLang); } catch (e) {}
+    applyLang();
+  });
+  $('dock-share').addEventListener('click', () => { const t = T(); webShareText(t.shareDockText, t.shareLinkToast); });
+  $('dock-card').addEventListener('click', downloadShareCard);
+  $('btn-share-go').addEventListener('click', copyShareResult);
+  $('btn-card-go').addEventListener('click', downloadShareCard);
+  $('nick-input').addEventListener('keydown', e => { e.stopPropagation(); });
+
+  // =========================================================================
+  // 14. BOOT
+  // =========================================================================
+  haptic = function (pat) { try { if (window.__noHaptic) window.__noHaptic(pat); else if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(pat); } catch (e) {} };
+
+  onResize();
+  spawnDecoPickups();
+  applyLang();
+  requestAnimationFrame(animate);
+  window.addEventListener('load', () => fetchGlobalRanks());
+
+  // debug/test hooks (read-only state snapshots)
+  window.__martState = function () {
+    return {
+      mode: state.mode, timeLeft: state.timeLeft, score: state.score, items: state.items,
+      combo: state.combo, maxCombo: state.maxCombo, mult: state.mult, checkouts: state.checkouts,
+      x: state.x, y: state.y, grounded: state.grounded, distance: state.distance, segLen: state.segLen,
+      speed: state.speed, boostT: state.boostT, slowT: state.slowT, basket: state.basket,
+      list: state.list.slice(), got: Object.assign({}, state.got), scan: state.scan ? { t: state.scan.t, perfect: state.scan.perfect, bonus: state.scan.bonus, done: state.scan.done } : null
+    };
+  };
+  window.__martPickups = function () {
+    const out = [];
+    for (const p of pickups) if (p.active && (p.kind === 'list' || p.kind === 'wrong') && !p.taken) out.push({ x: p.x, z: p.z, kind: p.kind, type: p.type });
+    for (const g of goldens) if (g.active) out.push({ x: g.x, z: g.z, kind: 'golden', type: 'golden' });
+    for (const c of crates) if (c.active && !c.hit) out.push({ x: c.x, z: c.z, kind: 'crate', type: 'crate' });
+    for (const pd of pads) if (pd.active && !pd.used) out.push({ x: pd.x, z: pd.z, kind: 'pad', type: 'pad' });
+    out.sort((a, b) => b.z - a.z);
+    return out;
+  };
+})();
+</script>
+<script id="no-next-game-chip">
+(function () {
+  if (window.__noNextGameInit) return;
+  window.__noNextGameInit = true;
+  const CUR_ID = 'mart';
+  const PREFIX = '../';
+  const MODAL_ID = 'overlay-gameover';
+  const GAMES = [
+    { id: 'mart',     icon: '🏪', path: 'mart-dash/',                       ko: 'MART DASH 3D',     en: 'MART DASH 3D',     ja: 'MART DASH 3D',     zh: 'MART DASH 3D' },
+    { id: 'ramen',    icon: '🍜', path: 'ramen-rush/',                      ko: 'RAMEN RUSH 3D',    en: 'RAMEN RUSH 3D',    ja: 'RAMEN RUSH 3D',    zh: 'RAMEN RUSH 3D' },
+    { id: 'bridge',   icon: '🌉', path: 'last-bridge-3d/',                  ko: 'LAST BRIDGE 3D',   en: 'LAST BRIDGE 3D',   ja: 'LAST BRIDGE 3D',   zh: 'LAST BRIDGE 3D' },
+    { id: 'stack',    icon: '🧱', path: 'notopened-3d-stack.html',          ko: '3D 스택 디럭스',    en: '3D Stack Deluxe',  ja: '3Dスタック',       zh: '3D 堆疊豪華版' },
+    { id: 'suika',    icon: '🍉', path: 'notopened-3d-suika.html',          ko: '3D 수박게임',       en: '3D Suika Deluxe',  ja: '3Dスイカゲーム',   zh: '3D 西瓜遊戲' },
+    { id: 'neon',     icon: '⚡', path: 'neon-slope-3d/',                   ko: 'NEON SLOPE 3D',    en: 'NEON SLOPE 3D',    ja: 'NEON SLOPE 3D',    zh: 'NEON SLOPE 3D' },
+    { id: 'voxel',    icon: '🚙', path: 'voxel-offroad-3d/',                ko: 'VOXEL OFFROAD 3D', en: 'VOXEL OFFROAD 3D', ja: 'VOXEL OFFROAD 3D', zh: 'VOXEL OFFROAD 3D' },
+    { id: 'racing',   icon: '🏎️', path: 'notopened-3d-racing.html',         ko: '3D 아케이드 레이싱', en: '3D Arcade Racing', ja: '3Dレーシング',     zh: '3D 街機賽車' },
+    { id: 'golf',     icon: '⛳', path: 'notopened-3d-mini-golf.html',      ko: '3D 미니골프',       en: '3D Mini Golf',     ja: '3Dミニゴルフ',     zh: '3D 迷你高爾夫' },
+    { id: 'monument', icon: '🏛️', path: 'notopened-3d-isometric-puzzle.html', ko: '3D 착시 퍼즐',    en: '3D Illusion Puzzle', ja: '3D錯視パズル',   zh: '3D 錯覺解謎' },
+    { id: 'zen',      icon: '🌅', path: 'notopened-3d-zen-drive.html',      ko: '3D 젠 드라이브',    en: '3D Zen Drive',     ja: '3Dゼンドライブ',   zh: '3D 禪意兜風' }
+  ];
+  const LABEL = {
+    ko: '다음 추천 3D 게임',
+    en: 'Try Next 3D Game',
+    ja: '次のおすすめ3Dゲーム',
+    zh: '下一個推薦 3D 遊戲'
+  };
+  const getL = () => {
+    try { const s = localStorage.getItem('notopened_lang'); if (['ko', 'en', 'ja', 'zh'].includes(s)) return s; } catch (e) {}
+    return 'ko';
+  };
+  const pool = GAMES.filter(g => g.id !== CUR_ID);
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+
+  function mountChip() {
+    const modal = document.getElementById(MODAL_ID);
+    if (!modal || document.getElementById('no-next-game-link')) return;
+    const host = modal.querySelector('.modal, .card, .panel, .dialog, .modal-card, .box, .overlay-card') || modal;
+    const a = document.createElement('a');
+    a.id = 'no-next-game-link';
+    a.href = PREFIX + pick.path;
+    a.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.18);background:linear-gradient(135deg,rgba(16,185,129,0.26),rgba(14,165,233,0.22));color:#fff;text-decoration:none;font-family:system-ui,sans-serif;font-size:12px;font-weight:800;line-height:1.25;transition:transform 0.12s;';
+    const syncText = () => {
+      const l = getL();
+      a.innerHTML = `<span style="opacity:.82;font-size:11px;white-space:nowrap;">🎮 ${LABEL[l] || LABEL.ko}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pick.icon} ${pick[l] || pick.ko} →</span>`;
+    };
+    syncText();
+    window.addEventListener('click', (ev) => {
+      if (ev.target && ev.target.closest && (ev.target.closest('#no-kit-bar') || ev.target.closest('#no-dock'))) setTimeout(syncText, 40);
+    });
+    host.appendChild(a);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountChip);
+  else mountChip();
+})();
+</script>
+<script id="no-haptic-kit">
+(function () {
+  if (window.__noHapticInit) return;
+  window.__noHapticInit = true;
+  window.__noHaptic = function (pat) {
+    try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(pat); } catch (e) {}
+  };
+  let lastPulse = 0;
+  function pulse(pat, gapMs) {
+    const now = Date.now();
+    if (now - lastPulse < (gapMs || 60)) return;
+    lastPulse = now;
+    window.__noHaptic(pat);
+  }
+  document.addEventListener('pointerdown', (e) => {
+    const btn = e.target && e.target.closest && e.target.closest('button, .btn, .icon-btn, a#no-next-game-link');
+    if (btn) pulse(10, 50);
+  }, { passive: true });
+  function watchModal(id, pat) {
+    if (!id || typeof MutationObserver === 'undefined') return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    let wasVis = false;
+    const check = () => {
+      const cs = getComputedStyle(el);
+      const vis = cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.05;
+      if (vis && !wasVis) pulse(pat, 500);
+      wasVis = vis;
+    };
+    new MutationObserver(check).observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+  }
+  const boot = () => {
+    watchModal('overlay-gameover', [35, 30, 55]);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
