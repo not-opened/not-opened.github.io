@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NotOpened 3D Arcade — 11 Free 3D Web Games</title>
-<meta name="description" content="Play 11 instant, zero-install 3D web games in your browser: Mini Golf, Zen Drive, 3D Stack, Time Attack Racing, 3D Suika Game, Monument Puzzle, Neon Slope 3D, Voxel Offroad 3D, Last Bridge 3D, Ramen Rush 3D, and Mart Dash 3D — NotOpened." />
-<meta property="og:title" content="NotOpened 3D Arcade — 11 Free 3D Web Games" />
+<title>NotOpened 3D Arcade — 12 Free 3D Web Games</title>
+<meta name="description" content="Play 12 instant, zero-install 3D web games in your browser: Mini Golf, Zen Drive, 3D Stack, Time Attack Racing, 3D Suika Game, Monument Puzzle, Neon Slope 3D, Voxel Offroad 3D, Last Bridge 3D, Ramen Rush 3D, Mart Dash 3D, and Last Train 3D — NotOpened." />
+<meta property="og:title" content="NotOpened 3D Arcade — 12 Free 3D Web Games" />
 <meta property="og:description" content="Zero login, zero install, 4 languages, daily missions, and PNG share cards — NotOpened 3D Arcade." />
 <meta property="og:type" content="website" />
 <link rel="canonical" href="https://notopened.com/arcade/" />
@@ -15,9 +15,9 @@
 <meta property="og:image" content="https://notopened.com/assets/og/arcade/hub.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="NotOpened 3D 아케이드 — 무료 3D 웹게임 11종" />
+<meta property="og:image:alt" content="NotOpened 3D 아케이드 — 무료 3D 웹게임 12종" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="NotOpened 3D Arcade — 11 Free 3D Web Games" />
+<meta name="twitter:title" content="NotOpened 3D Arcade — 12 Free 3D Web Games" />
 <meta name="twitter:description" content="Zero login, zero install, 4 languages, daily missions, and PNG share cards — NotOpened 3D Arcade." />
 <meta name="twitter:image" content="https://notopened.com/assets/og/arcade/hub.jpg" />
 <meta name="theme-color" content="#6366f1" />
@@ -246,7 +246,7 @@
       <div class="panel-head">
         <h2 class="panel-title">🏆 <span id="ui-trophy-title">내 트로피 대시보드</span></h2>
         <div class="head-pills">
-          <span class="played-pill" id="ui-played">🎮 플레이한 게임 0 / 11</span>
+          <span class="played-pill" id="ui-played">🎮 플레이한 게임 0 / 12</span>
           <span class="streak-pill" id="ui-streak">🔥 1일 연속 출석</span>
         </div>
       </div>
@@ -264,7 +264,7 @@
   </section>
 
   <div class="tabs" id="tabs">
-    <button class="tab active" data-cat="all" id="tab-all">전체 11종</button>
+    <button class="tab active" data-cat="all" id="tab-all">전체 12종</button>
     <button class="tab" data-cat="arcade" id="tab-arcade">⚡ 아케이드·레이싱</button>
     <button class="tab" data-cat="chill" id="tab-chill">🌿 힐링·퍼즐</button>
   </div>
@@ -285,19 +285,19 @@
   const I18N = {
     ko: {
       brand: 'NotOpened 3D 아케이드',
-      tagline: '로그인 X · 설치 X · 4개 국어 · 브라우저 초고속 3D 웹게임 11종',
+      tagline: '로그인 X · 설치 X · 4개 국어 · 브라우저 초고속 3D 웹게임 12종',
       cardBtn: '트로피 카드',
       shareBtn: '공유',
-      shareHubText: (played, streak) => `🎮 NotOpened 3D 아케이드에서 11종 무료 3D 웹게임 도전 중! (${played}/11 플레이 · 🔥${streak}일 연속)`,
+      shareHubText: (played, streak) => `🎮 NotOpened 3D 아케이드에서 12종 무료 3D 웹게임 도전 중! (${played}/12 플레이 · 🔥${streak}일 연속)`,
       sharedToast: '📋 아케이드 공유 링크가 복사되었습니다!',
       trophyTitle: '내 트로피 대시보드',
       missionTitle: '오늘의 아케이드 미션',
       streak: n => `🔥 ${n}일 연속 출석`,
-      tabAll: '전체 11종', tabArcade: '⚡ 아케이드·레이싱', tabChill: '🌿 힐링·퍼즐',
+      tabAll: '전체 12종', tabArcade: '⚡ 아케이드·레이싱', tabChill: '🌿 힐링·퍼즐',
       playNow: '바로 플레이', done: '✅ 완료', todo: '도전 중',
       savedCard: '📸 내 3D 아케이드 트로피 카드 PNG를 저장했습니다!',
       previewNote: name => `ZIP 압축 해제 후 index.html에서 [${name}]를 바로 실행할 수 있습니다!`,
-      stats: { played: '플레이한 게임', stars: '모뉴먼트 별점', suika: '수박 최고점', stack: '스태킹 최고층', zen: '드라이브 최장', race: '레이싱 서킷', golf: '미니골프 홀', neon: 'NEON SLOPE 3D 최고 거리', voxel: 'VOXEL OFFROAD 3D 별', bridge: 'LAST BRIDGE 3D 최고점', ramen: 'RAMEN RUSH 3D 최고점', mart: 'MART DASH 3D 최고점' },
+      stats: { played: '플레이한 게임', stars: '모뉴먼트 별점', suika: '수박 최고점', stack: '스태킹 최고층', zen: '드라이브 최장', race: '레이싱 서킷', golf: '미니골프 홀', neon: 'NEON SLOPE 3D 최고 거리', voxel: 'VOXEL OFFROAD 3D 별', bridge: 'LAST BRIDGE 3D 최고점', ramen: 'RAMEN RUSH 3D 최고점', mart: 'MART DASH 3D 최고점', train: 'LAST TRAIN 3D 최고점' },
       games: {
         golf: { t: '3D 파스텔 미니골프', d: '매일 새로 생성되는 데일리 5-깃발 섬 + 포털·얼음·스피너가 담긴 30홀 월드 투어 — 데일리·홀별 글로벌 순위.', tags: ['데일리 5홀', '30홀 투어', '글로벌 랭킹'] },
         zen: { t: '3D 힐링 드라이브', d: '해안·설산·네온 무한 도로, 등대·풍차·AI 차량과 로파이·빗소리·시티팝 3채널 라디오.', tags: ['3채널 라디오', '오토 드라이브', '3종 바이옴'] },
@@ -309,7 +309,8 @@
         voxel: { t: 'VOXEL OFFROAD 3D', d: '100스테이지 복셀 오프로드 — 저중력·화산·화물 원정, 무한 연료 모드, 오늘의 험로와 고스트 대전.', tags: ['100스테이지', '무한 원정', '고스트 대전'] },
         bridge: { t: 'LAST BRIDGE 3D', d: '빨간 문을 쏴서 파란 +문으로 뒤집고 부대를 불려 타이탄 보스를 격파하는 3D 게이트 증식 좀비 슈터 — 노멀·하드·헬 난이도와 글로벌 순위.', tags: ['게이트 증식', '오버드라이브', '글로벌 랭킹'] },
         ramen: { t: 'RAMEN RUSH 3D', d: '흔들리는 3D 쟁반 위 라면 그릇의 균형을 잡아 손님 테이블까지 60초 배달 — 물웅덩이·뛰어드는 손님·돌발 바람, 연속 배달 콤보와 글로벌 순위.', tags: ['쟁반 밸런스', '60초 배달', '글로벌 랭킹'] },
-        mart: { t: 'MART DASH 3D', d: '3D 편의점 통로를 쇼핑 카트로 질주하며 오늘의 장보기 목록을 싹 쓸어담고 계산대까지 60초 골인 — 진열대 충돌 와르르, 1+1 골든·스피드 부스트와 글로벌 순위.', tags: ['장보기 쓸어담기', '60초 질주', '글로벌 랭킹'] }
+        mart: { t: 'MART DASH 3D', d: '3D 편의점 통로를 쇼핑 카트로 질주하며 오늘의 장보기 목록을 싹 쓸어담고 계산대까지 60초 골인 — 진열대 충돌 와르르, 1+1 골든·스피드 부스트와 글로벌 순위.', tags: ['장보기 쓸어담기', '60초 질주', '글로벌 랭킹'] },
+        train: { t: 'LAST TRAIN 3D', d: '밤의 지하철 플랫폼 3레인을 질주해 3… 2… 1… 딩동댕! 문이 닫히기 전에 막차로 다이빙 — 캐리어·안내표지·바리케이드·서두르는 승객, 코인·커피 부스트·시간 연장과 연속 탑승 콤보.', tags: ['막차 탑승', '60초 질주', '글로벌 랭킹'] }
       },
       missions: {
         play2: '🎮 오늘 3D 게임 2종 이상 플레이',
@@ -322,24 +323,25 @@
         voxel3: '🚙 VOXEL OFFROAD 3D 별 3개 이상 획득',
         bridge1: '🌉 LAST BRIDGE 3D 스테이지 1 돌파',
         ramen1: '🍜 RAMEN RUSH 3D 300점 돌파',
-        mart1: '🏪 MART DASH 3D 3,000점 돌파'
+        mart1: '🏪 MART DASH 3D 3,000점 돌파',
+        train1: '🚇 LAST TRAIN 3D 3,000점 돌파'
       }
     },
     en: {
       brand: 'NotOpened 3D Arcade',
-      tagline: 'No Login · No Install · 4 Languages · 11 Instant 3D Web Games',
+      tagline: 'No Login · No Install · 4 Languages · 12 Instant 3D Web Games',
       cardBtn: 'Trophy Card',
       shareBtn: 'Share',
-      shareHubText: (played, streak) => `🎮 Playing 11 free 3D web games on NotOpened 3D Arcade! (${played}/11 played · 🔥${streak}-day streak)`,
+      shareHubText: (played, streak) => `🎮 Playing 12 free 3D web games on NotOpened 3D Arcade! (${played}/12 played · 🔥${streak}-day streak)`,
       sharedToast: '📋 Arcade share link copied!',
       trophyTitle: 'My Trophy Dashboard',
       missionTitle: "Today's 3D Missions",
       streak: n => `🔥 ${n}-Day Streak`,
-      tabAll: 'All 11 Games', tabArcade: '⚡ Arcade & Racing', tabChill: '🌿 Chill & Puzzle',
+      tabAll: 'All 12 Games', tabArcade: '⚡ Arcade & Racing', tabChill: '🌿 Chill & Puzzle',
       playNow: 'Play Now', done: '✅ Done', todo: 'In Progress',
       savedCard: '📸 Saved your 3D Arcade Trophy Card PNG!',
-      previewNote: name => `Unzip the 11-pack and open index.html to launch [${name}] directly!`,
-      stats: { played: 'Games Played', stars: 'Monument Stars', suika: 'Suika Best', stack: 'Stack Best', zen: 'Longest Drive', race: 'Circuits Cleared', golf: 'Mini Golf Holes', neon: 'Neon Slope 3D Best', voxel: 'Voxel Offroad 3D Stars', bridge: 'Last Bridge 3D Best', ramen: 'Ramen Rush 3D Best', mart: 'Mart Dash 3D Best' },
+      previewNote: name => `Unzip the 12-pack and open index.html to launch [${name}] directly!`,
+      stats: { played: 'Games Played', stars: 'Monument Stars', suika: 'Suika Best', stack: 'Stack Best', zen: 'Longest Drive', race: 'Circuits Cleared', golf: 'Mini Golf Holes', neon: 'Neon Slope 3D Best', voxel: 'Voxel Offroad 3D Stars', bridge: 'Last Bridge 3D Best', ramen: 'Ramen Rush 3D Best', mart: 'Mart Dash 3D Best', train: 'Last Train 3D Best' },
       games: {
         golf: { t: '3D Pastel Mini Golf', d: 'Daily 5-Flag procedural island plus a 30-hole World Tour with portals, ice, boosts & spinners — daily & per-hole global rankings.', tags: ['Daily 5-Hole', '30-Hole Tour', 'Global Ranking'] },
         zen: { t: '3D Zen Drive', d: 'Endless coastal, alpine & neon roads with lighthouses, windmills, AI traffic & 3-channel radio.', tags: ['3-Ch Radio', 'Autopilot', '3 Biomes'] },
@@ -351,7 +353,8 @@
         voxel: { t: 'VOXEL OFFROAD 3D', d: '100 voxel offroad stages — low gravity, volcano and cargo runs, an endless fuel expedition, daily tracks and ghost duels.', tags: ['100 Stages', 'Endless Expedition', 'Ghost Duel'] },
         bridge: { t: 'LAST BRIDGE 3D', d: 'A 3D gate-multiplier zombie shooter — shoot red gates to flip them into blue +gates, grow your squad and topple the Titan boss across Normal, Hard and Hell with a global leaderboard.', tags: ['Gate Multiplier', 'Overdrive', 'Global Ranking'] },
         ramen: { t: 'RAMEN RUSH 3D', d: 'Balance a steaming bowl of ramen on a wobbling 3D tray and deliver to customers in 60 seconds — puddles, dashing customers, fan gusts and combo bonuses with a global leaderboard.', tags: ['Tray Balance', '60s Delivery', 'Global Ranking'] },
-        mart: { t: 'MART DASH 3D', d: 'Dash down a 3D convenience store aisle with a shopping cart, sweep up today\'s shopping list and reach the checkout in 60 seconds — shelf crashes with scattering cans, 1+1 golden items and speed boosts.', tags: ['List Sweep', '60s Dash', 'Global Ranking'] }
+        mart: { t: 'MART DASH 3D', d: 'Dash down a 3D convenience store aisle with a shopping cart, sweep up today\'s shopping list and reach the checkout in 60 seconds — shelf crashes with scattering cans, 1+1 golden items and speed boosts.', tags: ['List Sweep', '60s Dash', 'Global Ranking'] },
+        train: { t: 'LAST TRAIN 3D', d: 'Sprint down a 3-lane night subway platform and dive through the last train door before 3… 2… 1… ding-dong — suitcases, signboards, barricades and hurrying passengers, with coins, coffee boosts, clocks and boarding combos.', tags: ['Catch the Train', '60s Dash', 'Global Ranking'] }
       },
       missions: {
         play2: '🎮 Play 2+ different 3D games today',
@@ -364,24 +367,25 @@
         voxel3: '🚙 Earn 3+ Stars in VOXEL OFFROAD 3D',
         bridge1: '🌉 Clear Stage 1 in LAST BRIDGE 3D',
         ramen1: '🍜 Score 300+ in RAMEN RUSH 3D',
-        mart1: '🏪 Score 3,000+ in MART DASH 3D'
+        mart1: '🏪 Score 3,000+ in MART DASH 3D',
+        train1: '🚇 Score 3,000+ in LAST TRAIN 3D'
       }
     },
     ja: {
       brand: 'NotOpened 3D アーケード',
-      tagline: 'ログイン不要・インストール不要・4言語対応・ブラウザ3Dゲーム11種',
+      tagline: 'ログイン不要・インストール不要・4言語対応・ブラウザ3Dゲーム12種',
       cardBtn: 'トロフィーカード',
       shareBtn: '共有',
-      shareHubText: (played, streak) => `🎮 NotOpened 3Dアーケードで無料3Dゲーム11種に挑戦中！（${played}/11プレイ・🔥${streak}日連続）`,
+      shareHubText: (played, streak) => `🎮 NotOpened 3Dアーケードで無料3Dゲーム12種に挑戦中！（${played}/12プレイ・🔥${streak}日連続）`,
       sharedToast: '📋 アーケード共有リンクをコピーしました！',
       trophyTitle: 'マイ・トロフィー',
       missionTitle: '本日の3Dミッション',
       streak: n => `🔥 ${n}日連続プレイ`,
-      tabAll: '全11種', tabArcade: '⚡ アーケード・レース', tabChill: '🌿 癒やし・パズル',
+      tabAll: '全12種', tabArcade: '⚡ アーケード・レース', tabChill: '🌿 癒やし・パズル',
       playNow: '今すぐプレイ', done: '✅ 達成', todo: '挑戦中',
       savedCard: '📸 トロフィーカードPNGを保存しました！',
       previewNote: name => `ZIPを解凍して index.html から「${name}」を直接プレイできます！`,
-      stats: { played: 'プレイ済み', stars: 'モニュメント星', suika: 'スイカ最高点', stack: 'スタッキング最高', zen: '最長ドライブ', race: '完走サーキット', golf: 'ミニゴルフ ホール', neon: 'NEON SLOPE 3D 最長', voxel: 'VOXEL OFFROAD 3D 星', bridge: 'LAST BRIDGE 3D 最高点', ramen: 'RAMEN RUSH 3D 最高点', mart: 'MART DASH 3D 最高点' },
+      stats: { played: 'プレイ済み', stars: 'モニュメント星', suika: 'スイカ最高点', stack: 'スタッキング最高', zen: '最長ドライブ', race: '完走サーキット', golf: 'ミニゴルフ ホール', neon: 'NEON SLOPE 3D 最長', voxel: 'VOXEL OFFROAD 3D 星', bridge: 'LAST BRIDGE 3D 最高点', ramen: 'RAMEN RUSH 3D 最高点', mart: 'MART DASH 3D 最高点', train: 'LAST TRAIN 3D 最高点' },
       games: {
         golf: { t: '3D パステルミニゴルフ', d: '毎日変わるデイリー5フラッグ島＋ポータル・氷・ギミック満載の30ホールツアー — デイリー・ホール別世界ランキング。', tags: ['デイリー5H', '30Hツアー', '世界ランキング'] },
         zen: { t: '3D ヒーリングドライブ', d: '海・雪山・ネオンの無限ロード。灯台・風車・AI車と3チャンネルラジオで癒やし走行。', tags: ['3chラジオ', 'オート運転', '3バイオーム'] },
@@ -393,7 +397,8 @@
         voxel: { t: 'VOXEL OFFROAD 3D', d: '全100面のボクセルオフロード — 低重力・火山・貨物、無限燃料遠征、今日の難所とゴースト対決。', tags: ['100ステージ', '無限遠征', 'ゴースト対戦'] },
         bridge: { t: 'LAST BRIDGE 3D', d: '赤いゲートを撃って青い＋ゲートに反転させ、部隊を増やしてタイタンボスを撃破する3Dゲート増殖ゾンビシューター — ノーマル・ハード・ヘルと世界ランキング。', tags: ['ゲート増殖', 'オーバードライブ', '世界ランキング'] },
         ramen: { t: 'RAMEN RUSH 3D', d: '揺れる3Dの盆でラーメン丼のバランスを取り、60秒でお客さんへ配達 — 水たまり・走る客・突風、連続配達コンボと世界ランキング。', tags: ['盆バランス', '60秒配達', '世界ランキング'] },
-        mart: { t: 'MART DASH 3D', d: '3Dコンビニの通路をショッピングカートで疾走し、今日の買い物リストをすくい集めて60秒でレジへ — 棚にぶつかると箱や缶が散乱、1+1ゴールデンとブースト付き。', tags: ['リスト回収', '60秒ダッシュ', '世界ランキング'] }
+        mart: { t: 'MART DASH 3D', d: '3Dコンビニの通路をショッピングカートで疾走し、今日の買い物リストをすくい集めて60秒でレジへ — 棚にぶつかると箱や缶が散乱、1+1ゴールデンとブースト付き。', tags: ['リスト回収', '60秒ダッシュ', '世界ランキング'] },
+        train: { t: 'LAST TRAIN 3D', d: '夜の地下鉄ホーム3レーンを駆け抜け、3…2…1…の合図でドアが閉まる前に終電へ飛び込め — スーツケース・看板・バリケード・急ぐ乗客、コイン・コーヒーブースト・時間延長と連続乗車コンボ。', tags: ['終電乗車', '60秒ダッシュ', '世界ランキング'] }
       },
       missions: {
         play2: '🎮 本日3Dゲームを2種以上プレイ',
@@ -406,24 +411,25 @@
         voxel3: '🚙 VOXEL OFFROAD 3Dで★3以上獲得',
         bridge1: '🌉 LAST BRIDGE 3Dでステージ1突破',
         ramen1: '🍜 RAMEN RUSH 3Dで300点突破',
-        mart1: '🏪 MART DASH 3Dで3,000点突破'
+        mart1: '🏪 MART DASH 3Dで3,000点突破',
+        train1: '🚇 LAST TRAIN 3Dで3,000点突破'
       }
     },
     zh: {
       brand: 'NotOpened 3D 街機大廳',
-      tagline: '免登入・免安裝・4國語言・瀏覽器即開即玩 11 款 3D 網頁遊戲',
+      tagline: '免登入・免安裝・4國語言・瀏覽器即開即玩 12 款 3D 網頁遊戲',
       cardBtn: '獎盃卡片',
       shareBtn: '分享',
-      shareHubText: (played, streak) => `🎮 正在 NotOpened 3D 街機挑戰 11 款免費 3D 網頁遊戲！（已玩 ${played}/11 · 🔥連續 ${streak} 天）`,
+      shareHubText: (played, streak) => `🎮 正在 NotOpened 3D 街機挑戰 12 款免費 3D 網頁遊戲！（已玩 ${played}/12 · 🔥連續 ${streak} 天）`,
       sharedToast: '📋 已複製街機分享連結！',
       trophyTitle: '我的獎盃儀表板',
       missionTitle: '今日 3D 街機任務',
       streak: n => `🔥 連續遊玩 ${n} 天`,
-      tabAll: '全部 11 款', tabArcade: '⚡ 街機・競速', tabChill: '🌿 療癒・解謎',
+      tabAll: '全部 12 款', tabArcade: '⚡ 街機・競速', tabChill: '🌿 療癒・解謎',
       playNow: '立即遊玩', done: '✅ 完成', todo: '挑戰中',
       savedCard: '📸 已儲存您的 3D 街機獎盃卡片 PNG！',
       previewNote: name => `解壓縮 ZIP 後開啟 index.html 即可直接遊玩「${name}」！`,
-      stats: { played: '已玩遊戲', stars: '紀念碑星數', suika: '西瓜最高分', stack: '堆疊最高層', zen: '最長駕駛', race: '完成賽道', golf: '迷你高爾夫 洞數', neon: 'NEON SLOPE 3D 最遠', voxel: 'VOXEL OFFROAD 3D 星數', bridge: 'LAST BRIDGE 3D 最高分', ramen: 'RAMEN RUSH 3D 最高分', mart: 'MART DASH 3D 最高分' },
+      stats: { played: '已玩遊戲', stars: '紀念碑星數', suika: '西瓜最高分', stack: '堆疊最高層', zen: '最長駕駛', race: '完成賽道', golf: '迷你高爾夫 洞數', neon: 'NEON SLOPE 3D 最遠', voxel: 'VOXEL OFFROAD 3D 星數', bridge: 'LAST BRIDGE 3D 最高分', ramen: 'RAMEN RUSH 3D 最高分', mart: 'MART DASH 3D 最高分', train: 'LAST TRAIN 3D 最高分' },
       games: {
         golf: { t: '3D 粉彩迷你高爾夫', d: '每日隨機 5 旗島嶼＋傳送門、冰面、加速帶等 30 洞世界巡迴賽 — 每日與各洞全球排行。', tags: ['每日5洞', '30洞巡迴', '全球排行'] },
         zen: { t: '3D 療癒公路駕駛', d: '無盡海岸・雪山・霓虹公路，搭配燈塔、風車、AI 車流與 3 頻道療癒電台。', tags: ['3頻道電台', '自動駕駛', '3大場景'] },
@@ -435,7 +441,8 @@
         voxel: { t: 'VOXEL OFFROAD 3D', d: '100 關卡方塊越野 — 低重力、火山與貨運挑戰，無盡燃料遠征、每日險道與幽靈對決。', tags: ['100關卡', '無盡遠征', '幽靈對戰'] },
         bridge: { t: 'LAST BRIDGE 3D', d: '射擊紅色閘門將其翻轉為藍色加分閘門，壯大部隊並擊破泰坦首領的 3D 閘門增殖殭屍射擊遊戲 — 普通・困難・地獄難度與全球排行榜。', tags: ['閘門增殖', '超載射擊', '全球排行'] },
         ramen: { t: 'RAMEN RUSH 3D', d: '在搖晃的 3D 托盤上平衡一碗熱騰騰的拉麵，60 秒內送達客人餐桌——水坑、衝出的客人、突風與連續送餐連擊，全球排行榜。', tags: ['托盤平衡', '60秒送餐', '全球排行'] },
-        mart: { t: 'MART DASH 3D', d: '推著購物車在 3D 便利商店走道疾馳，把今日購物清單一掃而空並在 60 秒內衝到收銀台——撞到貨架箱罐散落、1+1 黃金商品與加速帶。', tags: ['清單掃貨', '60秒疾馳', '全球排行'] }
+        mart: { t: 'MART DASH 3D', d: '推著購物車在 3D 便利商店走道疾馳，把今日購物清單一掃而空並在 60 秒內衝到收銀台——撞到貨架箱罐散落、1+1 黃金商品與加速帶。', tags: ['清單掃貨', '60秒疾馳', '全球排行'] },
+        train: { t: 'LAST TRAIN 3D', d: '在夜晚的地鐵月台 3 線道全力衝刺，3…2…1… 車門關上前撲進末班車——行李箱、告示牌、施工護欄與趕路乘客，搭配金幣、咖啡加速、時間延長與連搭連擊。', tags: ['趕上末班車', '60秒衝刺', '全球排行'] }
       },
       missions: {
         play2: '🎮 今日遊玩 2 款以上 3D 遊戲',
@@ -448,7 +455,8 @@
         voxel3: '🚙 VOXEL OFFROAD 3D 獲得 3 顆星以上',
         bridge1: '🌉 LAST BRIDGE 3D 突破第 1 關',
         ramen1: '🍜 RAMEN RUSH 3D 突破 300 分',
-        mart1: '🏪 MART DASH 3D 突破 3,000 分'
+        mart1: '🏪 MART DASH 3D 突破 3,000 分',
+        train1: '🚇 LAST TRAIN 3D 突破 3,000 分'
       }
     }
   };
@@ -476,6 +484,7 @@
   const bridgeData = readJSON('notopened_3d_last_bridge_v1', {});
   const ramenData = readJSON('notopened_3d_ramen_rush_v1', {});
   const martData = readJSON('notopened_3d_mart_dash_v1', {});
+  const trainData = readJSON('notopened_3d_last_train_v1', {});
 
   const monStars = Object.values(monData).reduce((a, b) => a + (Number(b) || 0), 0);
   const raceTracksDone = Object.keys((raceData && (raceData.bestTimes || raceData.best)) || {}).length;
@@ -502,6 +511,7 @@
 
   const ramenBest = Number((ramenData && ramenData.bestScore) || 0);
   const martBest = Number((martData && martData.bestScore) || 0);
+  const trainBest = Number((trainData && trainData.bestScore) || 0);
 
   let playedCount = 0;
   if (golfCleared > 0 || golfDailyCount > 0) playedCount++;
@@ -515,6 +525,7 @@
   if (bridgeHasRecord) playedCount++;
   if (ramenBest > 0) playedCount++;
   if (martBest > 0) playedCount++;
+  if (trainBest > 0) playedCount++;
 
   // Deterministic Daily 3 Missions based on YYYY-MM-DD
   const MISSION_POOL = [
@@ -528,7 +539,8 @@
     { id: 'voxel3',   done: voxelStars >= 3 },
     { id: 'bridge1',  done: bridgeBestStage >= 2 || bridgeBest >= 5000 },
     { id: 'ramen1',   done: ramenBest >= 300 },
-    { id: 'mart1',    done: martBest >= 3000 }
+    { id: 'mart1',    done: martBest >= 3000 },
+    { id: 'train1',   done: trainBest >= 3000 }
   ];
   const dNow = new Date();
   const seed = dNow.getFullYear() * 10000 + (dNow.getMonth() + 1) * 100 + dNow.getDate();
@@ -545,7 +557,8 @@
     { id: 'monument', file: './notopened-3d-isometric-puzzle.html',  og: 'isometric-puzzle.jpg', cat: 'chill',  icon: '🏛️', tier: 'ULTIMATE', grad: 'linear-gradient(135deg, #7c3aed, #06b6d4)', rec: `★ ${monStars}/36` },
     { id: 'bridge',   file: './last-bridge-3d/',                     og: 'last-bridge-3d.jpg',   cat: 'arcade', icon: '🌉', tier: 'NEW',      grad: 'linear-gradient(135deg, #0ea5e9, #dc2626)', rec: bridgeBest > 0 ? Math.round(bridgeBest).toLocaleString() : 'ST.0' },
     { id: 'ramen',    file: './ramen-rush/',                         og: 'ramen-rush.jpg',       cat: 'arcade', icon: '🍜', tier: 'NEW',      grad: 'linear-gradient(135deg, #f59e0b, #dc2626)', rec: ramenBest > 0 ? Math.round(ramenBest).toLocaleString() : '0' },
-    { id: 'mart',     file: './mart-dash/',                          og: 'mart-dash.jpg',        cat: 'arcade', icon: '🏪', tier: 'NEW',      grad: 'linear-gradient(135deg, #10b981, #0ea5e9)', rec: martBest > 0 ? Math.round(martBest).toLocaleString() : '0' }
+    { id: 'mart',     file: './mart-dash/',                          og: 'mart-dash.jpg',        cat: 'arcade', icon: '🏪', tier: 'NEW',      grad: 'linear-gradient(135deg, #10b981, #0ea5e9)', rec: martBest > 0 ? Math.round(martBest).toLocaleString() : '0' },
+    { id: 'train',    file: './last-train/',                         og: 'last-train.jpg',       cat: 'arcade', icon: '🚇', tier: 'NEW',      grad: 'linear-gradient(135deg, #f59e0b, #0ea5e9)', rec: trainBest > 0 ? Math.round(trainBest).toLocaleString() : '0' }
   ];
 
   function showToast(msg) {
@@ -563,7 +576,7 @@
     document.getElementById('ui-trophy-title').textContent = L.trophyTitle;
     document.getElementById('ui-mission-title').textContent = L.missionTitle;
     document.getElementById('ui-streak').textContent = L.streak(streak);
-    document.getElementById('ui-played').textContent = `🎮 ${L.stats.played} ${playedCount} / 11`;
+    document.getElementById('ui-played').textContent = `🎮 ${L.stats.played} ${playedCount} / 12`;
     document.getElementById('tab-all').textContent = L.tabAll;
     document.getElementById('tab-arcade').textContent = L.tabArcade;
     document.getElementById('tab-chill').textContent = L.tabChill;
@@ -582,7 +595,8 @@
       [L.stats.voxel,  `★ ${voxelStars} / 300`],
       [L.stats.bridge, `${Math.round(bridgeBest).toLocaleString()}`],
       [L.stats.ramen,  `${Math.round(ramenBest).toLocaleString()}`],
-      [L.stats.mart,   `${Math.round(martBest).toLocaleString()}`]
+      [L.stats.mart,   `${Math.round(martBest).toLocaleString()}`],
+      [L.stats.train,  `${Math.round(trainBest).toLocaleString()}`]
     ];
     document.getElementById('trophy-grid').innerHTML = tItems.map(([k, v]) =>
       `<div class="t-card"><div class="t-label">${k}</div><div class="t-val">${v}</div></div>`
@@ -636,7 +650,7 @@
     g.fillStyle = '#ffffff'; g.font = '900 46px Inter, sans-serif';
     g.fillText('🎮  ' + L.brand, 64, 108);
     g.fillStyle = '#a5b4fc'; g.font = '700 24px Inter, sans-serif';
-    g.fillText(`${L.streak(streak)}   ·   🎮 ${L.stats.played} ${playedCount} / 11   ·   notopened.com`, 64, 154);
+    g.fillText(`${L.streak(streak)}   ·   🎮 ${L.stats.played} ${playedCount} / 12   ·   notopened.com`, 64, 154);
 
     const cells = [
       ['🏛️ ' + L.stats.stars,  `★ ${monStars} / 36`],
@@ -649,7 +663,8 @@
       ['🚙 ' + L.stats.voxel,  `★ ${voxelStars} / 300`],
       ['🌉 ' + L.stats.bridge, `${Math.round(bridgeBest).toLocaleString()}`],
       ['🍜 ' + L.stats.ramen,  `${Math.round(ramenBest).toLocaleString()}`],
-      ['🏪 ' + L.stats.mart,   `${Math.round(martBest).toLocaleString()}`]
+      ['🏪 ' + L.stats.mart,   `${Math.round(martBest).toLocaleString()}`],
+      ['🚇 ' + L.stats.train,  `${Math.round(trainBest).toLocaleString()}`]
     ];
     const fitFont = (text, maxW, size, weight) => {
       let s = size;
@@ -745,6 +760,7 @@
     { id: 'bridge', game: 'last-bridge',   board: 'score',          order: 'desc', fmt: (s, u) => Math.round(s).toLocaleString() + u.pts },
     { id: 'ramen',  game: 'ramen-rush',    board: 'score',          order: 'desc', fmt: (s, u) => Math.round(s).toLocaleString() + u.pts },
     { id: 'mart',   game: 'mart-dash',     board: 'score',          order: 'desc', fmt: (s, u) => Math.round(s).toLocaleString() + u.pts },
+    { id: 'train',  game: 'last-train',    board: 'score',          order: 'desc', fmt: (s, u) => Math.round(s).toLocaleString() + u.pts },
     { id: 'stack',  game: '3d-stack',      board: 'score',          order: 'desc', fmt: (s, u) => Math.round(s) + u.f },
     { id: 'suika',  game: '3d-suika',      board: 'score',          order: 'desc', fmt: (s, u) => Math.round(s).toLocaleString() + u.pts },
     { id: 'neon',   game: 'neon-slope',    board: 'daily_' + kstDate + '_normal', fallback: 'endless_normal', order: 'desc', fmt: (s) => Math.round(s) + 'm' },
