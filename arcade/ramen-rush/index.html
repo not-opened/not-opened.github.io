@@ -1611,13 +1611,16 @@
   }
 
   function applyTrayTransforms(now, dt) {
-    trayGroup.rotation.z = state.roll;
+    // state.roll > 0 means the RIGHT side of the tray is dipped (input right / drag right).
+    // Three.js +rotation.z lifts +X, so the visual tilt is the opposite sign of roll.
+    trayGroup.rotation.z = -state.roll;
     trayGroup.position.x = state.roll * 0.16;
     bowlGroup.position.x = state.ox;
     bowlGroup.position.z = Math.sin(now * 0.0017) * 0.015;
-    // soup surface: tilt from tray roll + lag from bowl velocity + ripple
+    // soup surface: world-horizontal offset against the dipped tray (+roll slope locally)
+    // + lag from bowl velocity + ripple
     const pos = soupGeo.attributes.position;
-    const cx = clamp(-state.roll * 0.72 - state.vx * 0.05, -0.13, 0.13);
+    const cx = clamp(state.roll * 0.72 - state.vx * 0.05, -0.13, 0.13);
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), z = pos.getZ(i);
       const r = Math.sqrt(x * x + z * z) / SOUP_R;
@@ -1742,7 +1745,8 @@
     s.t += dt;
     const d = s.dir;
     const tip = Math.min(1, s.t / 0.26);
-    bowlGroup.rotation.z = s.bowlRot + d * tip * 1.3;
+    // tip the bowl toward the side it fell off (-rotation.z rolls the top toward +X)
+    bowlGroup.rotation.z = s.bowlRot - d * tip * 1.3;
     bowlGroup.position.x = s.bowlPos.x + d * tip * 0.3;
     bowlGroup.position.y = s.bowlPos.y + Math.sin(tip * Math.PI) * 0.05;
     if (s.t > 0.24) {
@@ -1787,6 +1791,7 @@
     state.roll += (targetRoll - state.roll) * Math.min(1, dt * 13);
 
     const damp = state.slipTimer > 0 ? SLIP_DAMP : DAMP;
+    // roll > 0 = right side dipped -> bowl slides toward +X (the low side)
     const acc = G_TILT * Math.sin(state.roll);
     state.vx += (acc - damp * state.vx) * dt;
     state.ox += state.vx * dt;
