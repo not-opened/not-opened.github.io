@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="2027年韓国旅行の現地費用（ホテル・食費・市内交通・KTX/済州レンタカー・ツアー）を日数・人数・ランク・為替レート別に韓国ウォンと日本円で即座に試算。単価一覧、計算式、予算調整のコツとFAQも解説。">
   <meta name="twitter:image" content="https://notopened.com/en/assets/og-korea-travel-2027.png">
   <!-- PICKLE_INTEGRATION_NOTE: Preserve shared site AdSense (adsbygoogle.js) and Cloudflare Web Analytics beacon from not-opened/not-opened.github.io when deploying. -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "headline": "韓国旅行予算シミュレーター(2027)：韓国ウォン(KRW)・日本円(JPY)自動計算ツール", "name": "韓国旅行予算シミュレーター(2027)：韓国ウォン(KRW)・日本円(JPY)自動計算ツール", "description": "2027年韓国旅行の現地費用（ホテル・食費・交通・KTX/済州レンタカー・ツアー）を日数・人数・レート別に韓国ウォンと日本円で即座に試算できます。", "datePublished": "2026-12-25", "dateModified": "2026-12-26", "inLanguage": "ja", "author": {"@type": "Organization", "name": "NotOpened"}, "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/"}, "mainEntityOfPage": "https://notopened.com/ja/tools/korea-trip-budget-calculator/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "headline": "韓国旅行予算シミュレーター(2027)：韓国ウォン(KRW)・日本円(JPY)自動計算ツール", "name": "韓国旅行予算シミュレーター(2027)：韓国ウォン(KRW)・日本円(JPY)自動計算ツール", "description": "2027年韓国旅行の現地費用（ホテル・食費・交通・KTX/済州レンタカー・ツアー）を日数・人数・レート別に韓国ウォンと日本円で即座に試算できます。", "datePublished": "2026-12-25", "dateModified": "2026-12-30", "inLanguage": "ja", "author": {"@type": "Organization", "name": "NotOpened"}, "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/"}, "mainEntityOfPage": "https://notopened.com/ja/tools/korea-trip-budget-calculator/"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ソウル3泊4日の現地予算は1人いくらくらい必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "航空券を除き、2名1室で中級ホテルに泊まる標準プランなら1人あたり約6〜8万円（食事・カフェ・市内交通・お土産目安込み）が一般的です。"}}, {"@type": "Question", "name": "韓国旅行では現金とクレジットカードどちらが多く使われますか？", "acceptedAnswer": {"@type": "Answer", "text": "9割以上の飲食店・カフェ・コンビニで日本のクレジットカードが使えます。現金はT-moneyカードのチャージと屋台用に1〜2万円相当の両替があれば十分です。"}}, {"@type": "Question", "name": "ホテル代が一番高くなる時期はいつですか？", "acceptedAnswer": {"@type": "Answer", "text": "春の桜シーズン（3月下旬〜4月中旬）、韓国の旧正月・秋夕連休、10月の紅葉シーズンの週末は通常期より2〜4割高くなります。"}}, {"@type": "Question", "name": "このシミュレーターの金額には航空券が含まれますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。日本発着の国際航空券は出発空港やLCC/FSCで大きく変わるため、本ツールは現地滞在費（宿泊・食事・交通・ツアー）のみを試算しています。"}}, {"@type": "Question", "name": "為替レートはどう入力すればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「100円＝何ウォン」の欄に、実際の両替レートやクレジットカード会社のレートに近い数字を入れてください。初期値は930ウォンです。"}}, {"@type": "Question", "name": "3人以上で1室に泊まる場合はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "このツールは部屋数を「人数÷2の切り上げ」で数えるため、3人だと2室分の宿泊費になります。トリプルルームや家族部屋を使う場合は、計算結果より宿泊費が安くなる可能性があります。"}}]}</script>
   <style>
 :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --accent-soft:#eff6ff; --warn-bg:#fffbeb; --warn-border:#fcd34d; }
@@ -122,6 +122,29 @@ dl.faq dd{margin:4px 0 0;color:#334155}
   .table-wrap td::before{display:none !important}
 }
 </style>
+<style id="ja-deep-style-1230r4">
+  .ja-deep h2{font-size:1.35rem;margin:26px 0 10px;}
+  .ja-deep h3{font-size:1.06rem;margin:22px 0 6px;}
+  .ja-deep p{margin:8px 0 14px;}
+  .ja-deep .table-wrap{width:100%;overflow-x:auto;margin:14px 0 18px;}
+  .ja-deep table.resp-table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:0;margin:0;}
+  .ja-deep table.resp-table th,.ja-deep table.resp-table td{border:1px solid var(--border,#e2e8f0);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere;}
+  .ja-deep table.resp-table th{background:#f1f5f9;font-weight:700;color:#0f172a;}
+  .ja-deep .aff-note{font-size:.8rem;color:#64748b;margin:4px 0 16px;}
+  .ja-deep .tip-list{margin:8px 0 12px;padding-left:22px;}
+  .ja-deep .tip-list li{margin:5px 0;overflow-wrap:anywhere;}
+  @media (max-width:640px){
+    .ja-deep table.resp-table{display:block;width:100%;border-collapse:separate;min-width:0}
+    .ja-deep table.resp-table thead{display:none}
+    .ja-deep table.resp-table colgroup{display:none}
+    .ja-deep table.resp-table tbody{display:block}
+    .ja-deep table.resp-table tr{display:block;border:1px solid var(--border,#e2e8f0);border-radius:12px;margin:0 0 12px;padding:6px 12px;background:#fbfdff}
+    .ja-deep table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed var(--border,#e2e8f0);padding:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+    .ja-deep table.resp-table td:last-child{border-bottom:0}
+    .ja-deep table.resp-table td::before{content:attr(data-label);display:block;font-size:.76em;font-weight:750;color:#1d4ed8;opacity:.9;margin-bottom:2px}
+  }
+</style>
+<meta property="article:modified_time" content="2026-12-30T03:10:00+09:00" />
 </head>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -145,7 +168,7 @@ dl.faq dd{margin:4px 0 0;color:#334155}
     <article>
       <div class="breadcrumb"><a href="/ja/travel/">韓国旅行ハブ</a> &rsaquo; 韓国旅行予算シミュレーター</div>
       <h1>韓国旅行予算シミュレーター(2027)：韓国ウォン(KRW)・日本円(JPY)自動計算ツール</h1>
-      <div class="meta-row">最終更新: 2026年12月25日 &middot; NotOpened 韓国トラベル編集部 &middot; インタラクティブ計算ツール</div>
+      <div class="meta-row">最終更新: 2026年12月30日 &middot; NotOpened 韓国トラベル編集部 &middot; インタラクティブ計算ツール</div>
       <div class="disclosure"><strong>アフィリエイト表記:</strong> 本ページの一部予約リンク（12Go Asia・DiscoverCars・GetYourGuide）にはアフィリエイト広告が含まれます。リンク経由で予約されても追加費用はかかりません。</div>
 
       
@@ -217,6 +240,68 @@ dl.faq dd{margin:4px 0 0;color:#334155}
       </ul>
       <h2 id="example">計算例：ソウル4日・2名・「標準」</h2>
       <p>4日・2名・「標準（中級ホテル＋カフェ＆焼肉）」・ソウル市内中心・ツアー1回・100円＝930ウォンで計算すると、宿泊は1室×3泊×₩175,000＝₩525,000、食事は2名×4日×₩65,000＝₩520,000、交通は2名×（4日×₩18,000＋空港往復₩26,000）＝₩196,000、ツアー・観光は2名×（1回×₩85,000＋4日×₩22,000）＝₩346,000。合計は<strong>約₩1,587,000（約17万円）</strong>で、1人1日あたり約₩198,375です。</p>
+      <section class="ja-deep" id="budget-deep-1230r4">
+      <h2 id="examples">よくあるプランの試算例と比較表</h2>
+      <p>下の表は、上のシミュレーターに条件を入れたときに表示される金額を、代表的な旅行プランごとにまとめたものです（100円＝930ウォン、現地費用のみ・国際航空券別）。同じ日数でもホテルのランクや地方移動の選び方で総額が大きく変わるので、自分の旅に近い行を探してから上のフォームで数字を調整してください。</p>
+      <div class="table-wrap">
+        <table class="resp-table">
+          <colgroup><col style="width:17%"><col style="width:27%"><col style="width:19%"><col style="width:17%"><col style="width:20%"></colgroup>
+          <thead><tr><th>プラン</th><th>条件（日数・人数・ランク・移動）</th><th>現地予算 合計</th><th>1人・1日</th><th>日本円の目安</th></tr></thead>
+          <tbody>
+            <tr><td data-label="プラン"><strong>ソウル3泊4日・節約旅</strong></td><td data-label="条件（日数・人数・ランク・移動）">4日・2名・節約派・ソウル市内・ツアー0回</td><td data-label="現地予算 合計">₩748,000</td><td data-label="1人・1日">₩93,500</td><td data-label="日本円の目安">約80,430円</td></tr>
+            <tr><td data-label="プラン"><strong>ソウル4泊5日・標準＋釜山KTX</strong></td><td data-label="条件（日数・人数・ランク・移動）">5日・2名・標準・ソウル＋釜山（KTX往復）・ツアー1回</td><td data-label="現地予算 合計">₩2,212,000</td><td data-label="1人・1日">₩221,200</td><td data-label="日本円の目安">約237,849円</td></tr>
+            <tr><td data-label="プラン"><strong>ソウル5泊6日・ゆったり＋済州島</strong></td><td data-label="条件（日数・人数・ランク・移動）">6日・2名・ゆったり・ソウル＋済州島（国内線＋レンタカー3日）・ツアー2回</td><td data-label="現地予算 合計">₩5,132,000</td><td data-label="1人・1日">₩427,667</td><td data-label="日本円の目安">約551,828円</td></tr>
+            <tr><td data-label="プラン"><strong>ソウル1泊2日・ひとり旅</strong></td><td data-label="条件（日数・人数・ランク・移動）">2日・1名・標準・ソウル市内・ツアー0回</td><td data-label="現地予算 合計">₩411,000</td><td data-label="1人・1日">₩205,500</td><td data-label="日本円の目安">約44,194円</td></tr>
+            <tr><td data-label="プラン"><strong>ソウル3泊4日・3人家族</strong></td><td data-label="条件（日数・人数・ランク・移動）">4日・3名・標準・ソウル市内・ツアー1回</td><td data-label="現地予算 合計">₩2,643,000</td><td data-label="1人・1日">₩220,250</td><td data-label="日本円の目安">約284,194円</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="aff-note">※ すべて上のシミュレーターの初期為替（100円＝930ウォン）で円換算した目安です。3名の行は2人1室の前提で部屋数が2室になるため、1人あたりは2名のときより少し高くなります。実際の為替レートに合わせて円換算を変えたいときは、上の「為替レート」欄を書き換えてください。</p>
+
+      <h3>同じ条件でランクだけ変えると（4日・2名・ソウル市内・ツアー1回）</h3>
+      <p>宿泊・食事・市内交通・体験の単価がランクごとに変わるため、同じ4日・2名でも「節約派」と「ゆったり」では総額が3倍以上変わります。差が大きいのは宿泊の1泊単価と食事の1人1日単価です。自分がどこにお金を使いたいか（ホテル重視か、食事・体験重視か）でランクを選ぶと、予算の配分が決めやすくなります。</p>
+      <div class="table-wrap">
+        <table class="resp-table">
+          <colgroup><col style="width:14%"><col style="width:16%"><col style="width:14%"><col style="width:14%"><col style="width:16%"><col style="width:26%"></colgroup>
+          <thead><tr><th>ランク</th><th>宿泊（3泊・1室）</th><th>食事・カフェ</th><th>交通・地方移動</th><th>ツアー・観光</th><th>合計（日本円目安）</th></tr></thead>
+          <tbody>
+            <tr><td data-label="ランク"><strong>節約派</strong></td><td data-label="宿泊（3泊・1室）">₩240,000</td><td data-label="食事・カフェ">₩280,000</td><td data-label="交通・地方移動">₩132,000</td><td data-label="ツアー・観光">₩266,000</td><td data-label="合計（日本円目安）">₩918,000（約98,710円）</td></tr>
+            <tr><td data-label="ランク"><strong>標準</strong></td><td data-label="宿泊（3泊・1室）">₩525,000</td><td data-label="食事・カフェ">₩520,000</td><td data-label="交通・地方移動">₩196,000</td><td data-label="ツアー・観光">₩346,000</td><td data-label="合計（日本円目安）">₩1,587,000（約170,645円）</td></tr>
+            <tr><td data-label="ランク"><strong>ゆったり</strong></td><td data-label="宿泊（3泊・1室）">₩1,020,000</td><td data-label="食事・カフェ">₩1,040,000</td><td data-label="交通・地方移動">₩332,000</td><td data-label="ツアー・観光">₩530,000</td><td data-label="合計（日本円目安）">₩2,922,000（約314,194円）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="aff-note">※ ツアー・観光には日帰りツアー1回（1人₩85,000）と「その他・入場料」が含まれます。1人・1日あたりは各合計を8（2名×4日）で割って計算できます。</p>
+
+      <h2 id="season">シーズン別 予算のコツ</h2>
+      <p>韓国の宿泊費と交通費は、同じホテルでも時期によって2〜4割ほど変わります。上のシミュレーターは通年ベースの単価なので、繁忙期に行くときは宿泊費を高めに、落ち着いた時期なら少し低めに入れ替えて試算すると実費に近づきます。次の表は、シーズンごとの傾向と予算を抑えるコツをまとめたものです。</p>
+      <div class="table-wrap">
+        <table class="resp-table">
+          <colgroup><col style="width:16%"><col style="width:16%"><col style="width:26%"><col style="width:42%"></colgroup>
+          <thead><tr><th>シーズン</th><th>時期</th><th>宿泊費の傾向</th><th>予算のコツ</th></tr></thead>
+          <tbody>
+            <tr><td data-label="シーズン"><strong>春（桜）</strong></td><td data-label="時期">3月下旬〜4月中旬</td><td data-label="宿泊費の傾向">通常期より2〜4割高。週末はさらに上がりやすい</td><td data-label="予算のコツ">1〜2か月前から早めに予約。ソウル・済州・慶州・鎮海は人気で埋まりやすいので、平日を軸に組むと抑えやすくなります。</td></tr>
+            <tr><td data-label="シーズン"><strong>初夏</strong></td><td data-label="時期">5月〜6月上旬</td><td data-label="宿泊費の傾向">通常期〜やや安め。屋外を歩きやすい</td><td data-label="予算のコツ">連休の前後を外すと宿泊費が安定します。韓屋ステイやゲストハウスも週末以外なら取りやすい時期です。</td></tr>
+            <tr><td data-label="シーズン"><strong>夏（梅雨・猛暑）</strong></td><td data-label="時期">6月下旬〜8月</td><td data-label="宿泊費の傾向">ソウルは通常期並み。7月下旬〜8月の釜山・済州・東海岸は海水浴シーズンで上昇</td><td data-label="予算のコツ">美術館・体験・カフェなど室内中心の日程にすると暑さ対策と費用を両立できます。海沿いは早めの予約とキャンセル無料のプランが安心です。</td></tr>
+            <tr><td data-label="シーズン"><strong>秋（紅葉・秋夕）</strong></td><td data-label="時期">9月〜11月上旬</td><td data-label="宿泊費の傾向">9〜10月は過ごしやすいが、秋夕（チュソク）連休と10月の紅葉週末は2〜4割高</td><td data-label="予算のコツ">秋夕の連休は宿も交通も早く埋まります。KTX・国内線は日程が決まり次第おさえ、地方都市は平日の宿を狙いましょう。</td></tr>
+            <tr><td data-label="シーズン"><strong>冬（スキー・年末年始）</strong></td><td data-label="時期">11月〜2月</td><td data-label="宿泊費の傾向">11月は落ち着きやすい。12月下旬〜年末年始・旧正月（ソルラル）前後は上昇</td><td data-label="予算のコツ">防寒着やカイロは現地でも安く買えるので荷物を軽くしてLCCを使うと割安です。スキー場は平日泊がお得になります。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="aff-note">※ 宿泊費の傾向は一般的な目安で、ホテル・エリア・予約時期によって変わります。繁忙期の実際の料金は早めに各予約サイトで確認してください。</p>
+
+      <h2 id="sources">公式情報・参考ソース</h2>
+      <p>本ページの単価・為替は2027年の旅行計画用の目安です。料金や運賃は変わることがあるため、予約前に公式情報で確認してください。</p>
+      <ul class="tip-list">
+        <li><a href="https://japanese.visitkorea.or.kr/" target="_blank" rel="noopener noreferrer">韓国観光公社 VISITKOREA（日本語）</a> — 宿泊・交通・季節の観光情報</li>
+        <li><a href="https://japanese.visitseoul.net/" target="_blank" rel="noopener noreferrer">ソウル観光公社 Visit Seoul（日本語）</a> — ソウル市内の交通・観光案内</li>
+        <li><a href="https://www.letskorail.com/" target="_blank" rel="noopener noreferrer">KORAIL（韓国鉄道公社）</a> — KTXの時刻・運賃</li>
+        <li><a href="https://www.visitjeju.net/jp/" target="_blank" rel="noopener noreferrer">済州観光公社 Visit Jeju（日本語）</a> — 済州島のレンタカー・観光情報</li>
+        <li><a href="https://www.airport.kr/ap/ja/index.do" target="_blank" rel="noopener noreferrer">仁川国際空港（日本語）</a> — 空港鉄道（AREX）・リムジンバスの案内</li>
+      </ul>
+      <p class="aff-note">※ 外部リンクは2026年12月30日に確認しました。公式の料金・時刻が優先されます。</p>
+      </section>
+
       <h2 id="faq">よくある質問（FAQ）</h2>
       <dl class="faq">
       <dt>ソウル3泊4日の現地予算は1人いくらくらい必要ですか？</dt>
