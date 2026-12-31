@@ -1,0 +1,29 @@
+/* notopened — 홈·아케이드의 「Roblox 신작 3종」 연결 배너 (2026-12-31)
+   페이지 색 변수와 무관하게 자체 색을 쓰므로 어두운 홈(4개 언어)과 밝은/어두운 아케이드 모두에서 읽힌다. */
+.rb-banner {
+  display: flex; align-items: center; gap: 12px 14px; flex-wrap: wrap;
+  margin: 16px 0 0; padding: 12px 14px;
+  border: 1px solid #4a4a8c; border-radius: 18px;
+  background: linear-gradient(135deg, #1c2156 0%, #0b1220 78%);
+  color: #f8fafc; text-decoration: none; box-sizing: border-box; max-width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.rb-banner:hover, .rb-banner:focus-visible { border-color: #facc15; }
+.rb-banner:focus-visible { outline: 2px solid #facc15; outline-offset: 3px; }
+.rb-banner-copy { flex: 1 1 220px; min-width: 0; }
+.rb-banner .rb-eyebrow { display: block; margin: 0; font-size: .68rem; font-weight: 800; letter-spacing: .1em; color: #facc15; line-height: 1.3; }
+.rb-banner .rb-title { display: block; margin: 2px 0 0; font-size: 1.02rem; font-weight: 800; line-height: 1.35; color: #f8fafc; letter-spacing: -.01em; }
+.rb-banner .rb-lede { display: block; margin: 3px 0 0; font-size: .8rem; font-weight: 500; line-height: 1.5; color: #b9c5d9; }
+.rb-banner .rb-icons { display: flex; gap: 6px; flex: none; }
+.rb-banner .rb-icons img { display: block; width: 44px; height: 44px; border-radius: 11px; border: 1px solid #4a4a8c; }
+.rb-banner .rb-cta {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-height: 40px; padding: 0 14px; border-radius: 999px;
+  background: #facc15; color: #1a1403; font-size: .82rem; font-weight: 800; white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .rb-banner { padding: 12px; gap: 10px; }
+  .rb-banner .rb-icons img { width: 38px; height: 38px; border-radius: 9px; }
+  .rb-banner .rb-cta { flex: 1 1 100%; min-height: 44px; }
+}
