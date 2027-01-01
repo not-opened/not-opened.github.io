@@ -143,6 +143,8 @@
 <script id="homepage-arcade-language">
 (() => { const usePageLanguage = () => { try { localStorage.setItem('notopened_lang','zh'); } catch (_) {} }; usePageLanguage(); window.addEventListener('pageshow',usePageLanguage); document.addEventListener('click',e=>{if(e.target.closest?.('a[href^="/arcade/"]'))usePageLanguage();}); })();
 </script>
+<link rel="stylesheet" href="/assets/home-compact.css?v=1">
+<script defer src="/assets/home-compact.js?v=1"></script>
 </head>
 <body>
 <nav class="topbar" aria-label="Primary">
@@ -162,7 +164,8 @@
 </div></nav>
 <main class="wrap">
   <!-- 2026-12-27: 맨 위 간판 — 3D 아케이드 12종 -->
-  <section class="hero arcade-hero" aria-labelledby="arcade-hero-title">
+  <div class="home-front-lane">
+<section class="hero arcade-hero" aria-labelledby="arcade-hero-title">
   <p class="ah-eyebrow">NotOpened 3D 街機</p>
   <h1 id="arcade-hero-title" class="ah-title">3D 街機 <span class="ah-count">12 款</span></h1>
   <p class="ah-lede">免安裝、免登入，瀏覽器打開就能玩的 3D 網頁遊戲 12 款。每日益智遊戲與韓國旅遊免費工具就在下方。</p>
@@ -185,13 +188,23 @@
   <a class="ah-cta" href="/arcade/?lang=zh">查看全部 12 款 <span aria-hidden="true">→</span></a>
   <a class="ah-sub" href="/zh-hant/daily-games/">每日遊戲 6 款 <span aria-hidden="true">→</span></a>
   </div>
-  <p class="ah-more"><b>另外 9 款</b> <span class="ah-item">· ⛳ 3D 粉彩迷你高爾夫</span> <span class="ah-item">· 🌅 3D 療癒公路駕駛</span> <span class="ah-item">· 🧱 3D 堆疊塔 Deluxe</span> <span class="ah-item">· 🏎️ 3D 計時賽車 Deluxe</span> <span class="ah-item">· 🍉 3D 西瓜遊戲 Deluxe</span> <span class="ah-item">· 🏛️ 3D 紀念碑解謎</span> <span class="ah-item">· 🍜 RAMEN RUSH 3D</span> <span class="ah-item">· 🏪 MART DASH 3D</span> <span class="ah-item">· 🚇 LAST TRAIN 3D</span></p>
+  <details class="ah-more-fold"><summary>另外9款遊戲</summary><p class="ah-more"><b>另外 9 款</b> <span class="ah-item">· ⛳ 3D 粉彩迷你高爾夫</span> <span class="ah-item">· 🌅 3D 療癒公路駕駛</span> <span class="ah-item">· 🧱 3D 堆疊塔 Deluxe</span> <span class="ah-item">· 🏎️ 3D 計時賽車 Deluxe</span> <span class="ah-item">· 🍉 3D 西瓜遊戲 Deluxe</span> <span class="ah-item">· 🏛️ 3D 紀念碑解謎</span> <span class="ah-item">· 🍜 RAMEN RUSH 3D</span> <span class="ah-item">· 🏪 MART DASH 3D</span> <span class="ah-item">· 🚇 LAST TRAIN 3D</span></p></details>
   </section>
+<!-- KOREA_TODAY_START -->
+  <section class="korea-today-card" id="korea-today" aria-labelledby="korea-today-title">
+    <p class="today-meta">韓國 Today · 韓國旅遊 · <time datetime="2027-01-01">2027年1月1日</time></p>
+    <h2 id="korea-today-title">新年在首爾留下數位心願</h2>
+    <p class="today-summary">首爾全市免費XR（延展實境）節慶，至1月31日止。到南山、景福宮、首爾廣場等地散步時，可用手機留下照片或新年祝福。</p>
+    <div class="today-actions"><a href="/zh-hant/today/2027-01-01/">參與方式與詳細資訊 →</a><a href="/zh-hant/today/">歷日卡片 →</a></div>
+  </section>
+  <!-- KOREA_TODAY_END -->
+</div>
   <a class="rb-banner" href="/zh-hant/roblox/" aria-label="查看 Roblox 新作 4 款，16 歲以上免費公開介紹">
     <span class="rb-banner-copy">
       <span class="rb-eyebrow">ROBLOX · NEW</span>
       <span class="rb-title">Roblox 新作 4 款公開</span>
       <span class="rb-lede">Sneaky School · 瘋狂外送員 · 我的夢想學院 · My Pizza Has Legs — 16 歲以上免費遊玩・需 Roblox 應用程式</span>
+<span class="rb-compact-info">16歲以上・免費・需 Roblox 應用程式</span>
     </span>
     <span class="rb-icons" aria-hidden="true">
       <img src="/roblox/img/sneaky-school-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
@@ -201,14 +214,7 @@
     </span>
     <span class="rb-cta">查看 4 款遊戲 →</span>
   </a>
-  <!-- KOREA_TODAY_START -->
-  <section class="korea-today-card" id="korea-today" aria-labelledby="korea-today-title">
-    <p class="today-meta">韓國 Today · 韓國旅遊 · <time datetime="2027-01-01">2027年1月1日</time></p>
-    <h2 id="korea-today-title">新年在首爾留下數位心願</h2>
-    <p class="today-summary">首爾全市免費XR（延展實境）節慶，至1月31日止。到南山、景福宮、首爾廣場等地散步時，可用手機留下照片或新年祝福。</p>
-    <div class="today-actions"><a href="/zh-hant/today/2027-01-01/">參與方式與詳細資訊 →</a><a href="/zh-hant/today/">歷日卡片 →</a></div>
-  </section>
-  <!-- KOREA_TODAY_END -->
+  
     <div class="bundle-grid">
     <section class="bundle" id="daily-games" aria-labelledby="b-daily-games">
       <div class="bundle-head"><span class="bundle-no" aria-hidden="true">1</span><h2 id="b-daily-games">每日遊戲</h2></div>

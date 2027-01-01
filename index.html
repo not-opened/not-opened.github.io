@@ -313,6 +313,8 @@
 <script id="homepage-arcade-language">
 (() => { const usePageLanguage = () => { try { localStorage.setItem('notopened_lang','ko'); } catch (_) {} }; usePageLanguage(); window.addEventListener('pageshow',usePageLanguage); document.addEventListener('click',e=>{if(e.target.closest?.('a[href^="/arcade/"]'))usePageLanguage();}); })();
 </script>
+<link rel="stylesheet" href="/assets/home-compact.css?v=1">
+<script defer src="/assets/home-compact.js?v=1"></script>
 </head>
 <body>
   <div class="wrap">
@@ -338,7 +340,8 @@
     <main>
 
       <!-- 2026-12-27: 맨 위 간판 — 3D 아케이드 12종 -->
-      <section class="arcade-hero" aria-labelledby="arcade-hero-title">
+      <div class="home-front-lane">
+<section class="arcade-hero" aria-labelledby="arcade-hero-title">
         <p class="ah-eyebrow">NOTOPENED 3D ARCADE</p>
         <h1 id="arcade-hero-title" class="ah-title">3D 아케이드 <span class="ah-count">12종</span></h1>
         <p class="ah-lede">설치도 로그인도 없이 브라우저에서 바로 켜지는 3D 게임 열두 가지. 한 판이면 충분합니다.</p>
@@ -378,8 +381,24 @@
           <a class="ah-cta" href="/arcade/?lang=ko">전체 12종 보러 가기 <span aria-hidden="true">→</span></a>
           <a class="ah-sub" href="/quiz/daily-games/">데일리 게임즈 5종 <span aria-hidden="true">→</span></a>
         </div>
-        <p class="ah-more"><b>그 외 9종</b> <span class="ah-item">· ⛳ 3D 파스텔 미니골프</span> <span class="ah-item">· 🌅 3D 힐링 드라이브</span> <span class="ah-item">· 🧱 3D 스태킹 Deluxe</span> <span class="ah-item">· 🏎️ 3D 타임어택 레이싱</span> <span class="ah-item">· 🍉 3D 수박게임 Deluxe</span> <span class="ah-item">· 🏛️ 3D 모뉴먼트 퍼즐</span> <span class="ah-item">· 🍜 RAMEN RUSH 3D</span> <span class="ah-item">· 🏪 MART DASH 3D</span> <span class="ah-item">· 🚇 LAST TRAIN 3D</span></p>
+        <details class="ah-more-fold"><summary>나머지 게임 9종</summary><p class="ah-more"><b>그 외 9종</b> <span class="ah-item">· ⛳ 3D 파스텔 미니골프</span> <span class="ah-item">· 🌅 3D 힐링 드라이브</span> <span class="ah-item">· 🧱 3D 스태킹 Deluxe</span> <span class="ah-item">· 🏎️ 3D 타임어택 레이싱</span> <span class="ah-item">· 🍉 3D 수박게임 Deluxe</span> <span class="ah-item">· 🏛️ 3D 모뉴먼트 퍼즐</span> <span class="ah-item">· 🍜 RAMEN RUSH 3D</span> <span class="ah-item">· 🏪 MART DASH 3D</span> <span class="ah-item">· 🚇 LAST TRAIN 3D</span></p></details>
       </section>
+<article class="story" id="today-story" aria-labelledby="story-title">
+          <p class="story-meta"><strong>오늘 왜 이게 뜨지?</strong><span>여행 · <time datetime="2027-01-01">1월 1일</time></span></p>
+          <h2 id="story-title">새해 첫날, 서울 곳곳에 디지털 소원을 남겨보세요</h2>
+          <p class="story-copy">2027년 첫날 서울을 산책한다면 무료 XR 축제 ‘서울, 소원을 남겨봐’를 체험해 보세요. 1월 31일까지 남산·경복궁·서울광장 등 서울 전역에서 사진이나 새해 메시지를 가상 공간에 남길 수 있어요. 휴대폰에서 NIN Spot을 열고 참여하는 방식이에요.</p>
+          <dl class="story-facts">
+            <dt>기간</dt><dd>2027년 1월 31일까지 · 하루 종일</dd>
+            <dt>장소·요금</dt><dd>서울 전역 · 무료 · 시민과 방문객 모두</dd>
+            <dt>참여</dt><dd>휴대폰에서 NIN Spot 열기 · 외부 브라우저 권장</dd>
+          </dl>
+          <div class="story-links">
+            <a class="story-link" href="https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160397&amp;menuNo=200011">서울문화포털 행사 안내</a>
+            <a class="story-link" href="/today/2027-01-01/">참여 방법과 이용 팁</a>
+            <a class="story-link archive-link" href="/today/">지난 카드 보기</a>
+          </div>
+        </article>
+</div>
 
       <!-- 2026-12-31: Roblox 신작 4종 공개 연결 배너 -->
       <a class="rb-banner" href="/roblox/" aria-label="Roblox 신작 4종 16세 이상 무료 공개 소개 보기">
@@ -387,6 +406,7 @@
           <span class="rb-eyebrow">ROBLOX · NEW</span>
           <span class="rb-title">Roblox 신작 4종 공개</span>
           <span class="rb-lede">Sneaky School · 미친 배달부 · 마이 드림 아카데미 · My Pizza Has Legs — 16세 이상 · 무료 플레이 · Roblox 앱 필요</span>
+<span class="rb-compact-info">16세 이상 · 무료 · Roblox 앱 필요</span>
         </span>
         <span class="rb-icons" aria-hidden="true">
           <img src="/roblox/img/sneaky-school-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
@@ -448,24 +468,10 @@
       </nav>
 
       <section class="today-wrap" aria-labelledby="today-title">
-        <h2 id="today-title" class="today-head">오늘 뭐 열어볼까요?<small>오늘의 카드 · 추천 한 판</small></h2>
+        <h2 id="today-title" class="today-head">오늘 뭐 열어볼까요?<small>추천 한 판</small></h2>
       <div class="home-grid">
-        <!-- Replace this card as a unit. The date is the editorial selection date (KST). -->
-        <article class="story" id="today-story" aria-labelledby="story-title">
-          <p class="story-meta"><strong>오늘 왜 이게 뜨지?</strong><span>여행 · <time datetime="2027-01-01">1월 1일</time></span></p>
-          <h2 id="story-title">새해 첫날, 서울 곳곳에 디지털 소원을 남겨보세요</h2>
-          <p class="story-copy">2027년 첫날 서울을 산책한다면 무료 XR 축제 ‘서울, 소원을 남겨봐’를 체험해 보세요. 1월 31일까지 남산·경복궁·서울광장 등 서울 전역에서 사진이나 새해 메시지를 가상 공간에 남길 수 있어요. 휴대폰에서 NIN Spot을 열고 참여하는 방식이에요.</p>
-          <dl class="story-facts">
-            <dt>기간</dt><dd>2027년 1월 31일까지 · 하루 종일</dd>
-            <dt>장소·요금</dt><dd>서울 전역 · 무료 · 시민과 방문객 모두</dd>
-            <dt>참여</dt><dd>휴대폰에서 NIN Spot 열기 · 외부 브라우저 권장</dd>
-          </dl>
-          <div class="story-links">
-            <a class="story-link" href="https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160397&amp;menuNo=200011">서울문화포털 행사 안내</a>
-            <a class="story-link" href="/today/2027-01-01/">참여 방법과 이용 팁</a>
-            <a class="story-link archive-link" href="/today/">지난 카드 보기</a>
-          </div>
-        </article>
+        
+        
 
 
         <aside class="today-pick" id="today-pick" aria-labelledby="pick-title">
@@ -503,7 +509,8 @@
           <span class="dq-note">한국 시간 자정에 새 문제로 바뀝니다 · 고른 답은 어디에도 저장하지 않습니다</span>
         </div>
       </section>
-      <section class="intro" aria-label="사이트 안내">
+      <details class="home-info-fold"><summary>사이트 소개 · 이용 안내 · 자주 묻는 질문</summary>
+<section class="intro" aria-label="사이트 안내">
         <p>홈에는 오늘의 카드 한 장, 역할별로 묶은 바로 열기 세 묶음(매일 하는 게임 · 퀴즈와 도구 · 운세와 여행)과 무료 상담 한 줄, 오늘의 추천 한 판, 그리고 하루 한 문제가 놓여 있어요. 카드와 문제는 하루에 하나씩 새로 바뀌고, 묶음 안의 칸을 누르면 그 코너가 바로 열립니다.</p>
         <p>무엇부터 할지 고르기 어려우면 추천 한 판부터 눌러 보세요. 날짜로만 정해지고, ‘다른 코너 보기’를 누르면 나머지 코너도 볼 수 있습니다.</p>
       </section>
@@ -553,6 +560,7 @@
         </ul>
       </section>
       </div>
+</details>
     </main>
 
     <footer>
