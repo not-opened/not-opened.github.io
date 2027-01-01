@@ -247,12 +247,15 @@
 <script id="homepage-arcade-language">
 (() => { const usePageLanguage = () => { try { localStorage.setItem('notopened_lang','en'); } catch (_) {} }; usePageLanguage(); window.addEventListener('pageshow',usePageLanguage); document.addEventListener('click',e=>{if(e.target.closest?.('a[href^="/arcade/"]'))usePageLanguage();}); })();
 </script>
+<link rel="stylesheet" href="/assets/home-compact.css?v=1">
+<script defer src="/assets/home-compact.js?v=1"></script>
 </head>
 <body>
 <header class="bar wrap"><a class="brand" href="./"><span class="mark" aria-hidden="true">▶</span>notopened</a><nav class="lang-sw" aria-label="Language"><a href="/" lang="ko" hreflang="ko">KO</a><span class="is-current" aria-current="page" lang="en">EN</span><a href="/ja/" lang="ja" hreflang="ja">日本語</a><a href="/zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav></header>
 <nav class="travel-bar wrap" aria-label="Korea travel tools"><a href="/en/travel/#plan-2027">2027 tools &amp; guides</a><a href="/en/tools/lunar-ics/">Lunar .ics calendar</a><a href="#korea-today">Korea Today</a><a href="/en/ask/">Ask Notopened</a></nav>
 <main class="wrap">
 <!-- 2026-12-27: 맨 위 간판 — 3D Arcade 11 -->
+<div class="home-front-lane">
 <section class="arcade-hero" aria-labelledby="intro">
 <p class="ah-eyebrow">NotOpened 3D Arcade</p>
 <h1 id="intro" class="ah-title">3D Arcade <span class="ah-count">12 games</span></h1>
@@ -276,13 +279,21 @@
 <a class="ah-cta" href="/arcade/?lang=en">See all 12 games <span aria-hidden="true">→</span></a>
 <a class="ah-sub" href="/en/daily-games/">Daily Games · 8 <span aria-hidden="true">→</span></a>
 </div>
-<p class="ah-more"><b>Also inside</b> <span class="ah-item">· ⛳ 3D Pastel Mini Golf</span> <span class="ah-item">· 🌅 3D Zen Drive</span> <span class="ah-item">· 🧱 3D Stack Deluxe</span> <span class="ah-item">· 🏎️ 3D Time Attack Racing</span> <span class="ah-item">· 🍉 3D Suika Game Deluxe</span> <span class="ah-item">· 🏛️ 3D Monument Puzzle</span> <span class="ah-item">· 🍜 RAMEN RUSH 3D</span> <span class="ah-item">· 🏪 MART DASH 3D</span> <span class="ah-item">· 🚇 LAST TRAIN 3D</span></p>
+<details class="ah-more-fold"><summary>9 more arcade games</summary><p class="ah-more"><b>Also inside</b> <span class="ah-item">· ⛳ 3D Pastel Mini Golf</span> <span class="ah-item">· 🌅 3D Zen Drive</span> <span class="ah-item">· 🧱 3D Stack Deluxe</span> <span class="ah-item">· 🏎️ 3D Time Attack Racing</span> <span class="ah-item">· 🍉 3D Suika Game Deluxe</span> <span class="ah-item">· 🏛️ 3D Monument Puzzle</span> <span class="ah-item">· 🍜 RAMEN RUSH 3D</span> <span class="ah-item">· 🏪 MART DASH 3D</span> <span class="ah-item">· 🚇 LAST TRAIN 3D</span></p></details>
 </section>
+<section class="route-section card" id="korea-today" aria-labelledby="korea-today-title">
+<p class="eyebrow">Korea Today · Travel · <time datetime="2027-01-01">January 1, 2027</time></p>
+<h2 id="korea-today-title">Leave a Digital New Year Wish Anywhere in Seoul</h2>
+<p>On New Year’s Day, try a free extended-reality (XR) festival during a walk in Seoul. Through January 31, 2027, visitors can leave photos or wishes at locations across the city, including Namsan, Gyeongbokgung and Seoul Plaza, using NIN Spot on a phone.</p>
+<div class="action-row"><a href="/en/today/2027-01-01/">How to join and practical tips</a><a href="https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160397&amp;menuNo=200011">Official event notice (Korean)</a><a href="/en/today/">Korea Today Archive</a><a href="/en/today/?when=running">Only what’s still open</a></div>
+</section>
+</div>
 <a class="rb-banner" href="/en/roblox/" aria-label="See the 4 new Roblox games, free for ages 16+">
 <span class="rb-banner-copy">
 <span class="rb-eyebrow">ROBLOX · NEW</span>
 <span class="rb-title">4 new Roblox games, live now</span>
 <span class="rb-lede">Sneaky School · Crazy Delivery · My Dream Academy · My Pizza Has Legs — free to play, ages 16+ · Roblox app required</span>
+<span class="rb-compact-info">Ages 16+ · Free to play · Roblox app required</span>
 </span>
 <span class="rb-icons" aria-hidden="true">
 <img src="/roblox/img/sneaky-school-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
@@ -367,12 +378,7 @@
 <ul class="resume-list" id="resume-list"></ul>
 <p class="resume-note">These lines are read from what the games on this site already remember in your browser — a score, a finished theme, a question you missed, a ticked item. This page adds nothing to that and sends none of it anywhere.</p>
 </section>
-<section class="route-section card" id="korea-today" aria-labelledby="korea-today-title">
-<p class="eyebrow">Korea Today · Travel · <time datetime="2027-01-01">January 1, 2027</time></p>
-<h2 id="korea-today-title">Leave a Digital New Year Wish Anywhere in Seoul</h2>
-<p>On New Year’s Day, try a free extended-reality (XR) festival during a walk in Seoul. Through January 31, 2027, visitors can leave photos or wishes at locations across the city, including Namsan, Gyeongbokgung and Seoul Plaza, using NIN Spot on a phone.</p>
-<div class="action-row"><a href="/en/today/2027-01-01/">How to join and practical tips</a><a href="https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160397&amp;menuNo=200011">Official event notice (Korean)</a><a href="/en/today/">Korea Today Archive</a><a href="/en/today/?when=running">Only what’s still open</a></div>
-</section>
+
 <section class="route-section" aria-labelledby="routes"><div class="route-title"><h2 id="routes">Pick a photo theme</h2><span class="subdued">4 themes · 24 photos</span></div>
 <div class="routes">
 <a class="route" href="./guess-korea/?region=city"><img src="./assets/gw.webp" alt="Painted roof brackets of Gwanghwamun Gate, a Seoul landmark" loading="lazy" decoding="async"><span class="route-copy"><strong>Seoul Streets</strong><small>6 photos · Markets, gates and city views</small></span></a>
@@ -401,6 +407,7 @@
 </div>
 <p class="theme-hint"><strong>Checking for 2027?</strong> 2027 is the Year of the Goat (Jeongmi), the last samjae year for Pig, Rabbit and Goat signs. The <a href="./guides/korean-zodiac/#samjae2027">2027 zodiac &amp; samjae quick checker</a> works out your animal, ganji and samjae stage from a birth year alone — calculated in your browser.</p>
 <p class="theme-hint ask-hint"><strong>Want your own reading?</strong> Send one question about a dream or saju and get a free, AI-written reply by email — <a href="./ask/">ask Notopened</a>. No account, and replies take time.</p></section>
+<details class="home-info-fold"><summary>More games and travel guides</summary>
 <section class="route-section" id="more-cards-wrap" aria-labelledby="more"><h2 id="more">More Korean games and travel guides</h2><div class="cards" id="more-cards">
 <article class="card" data-pick-key="janggi"><p class="eyebrow">Play · Korean chess</p><h2>Your first Janggi moves</h2>
 <div class="tag-row"><span>2.5D hanja pieces</span><span>25 positions</span><span>3-step hint</span><span>Streak</span></div>
@@ -415,6 +422,8 @@
 <div class="tag-row"><span>42 cards</span><span>Full-screen view</span><span>Allergy card builder</span><span>Emergency numbers</span></div>
 <p>Point at the menu, then turn the phone around: restaurant, café, taxi, pharmacy, shopping and hotel cards in large Korean type with the English underneath. Build an allergy or spice card in a few taps. In an emergency, the <a href="./tools/#contacts">contacts card</a> keeps 112, 119, 1330, 1345 and 1339 one tap away.</p><a href="./tools/">Open the phrase cards →</a><br><a href="./tools/#contacts">Emergency numbers in Korea →</a></article>
 </div></section>
+</details>
+<details class="home-info-fold"><summary>About NotOpened and how to use it</summary>
 <section class="card" id="about-en" aria-labelledby="about-en-title">
 <p class="eyebrow">About this site</p>
 <h2 id="about-en-title">A small, free first look at Korea</h2>
@@ -438,6 +447,7 @@
 </ul>
 <p class="about-updated">Last reviewed: 21 December 2026 · <a href="./about/">More about how pages are made and checked</a></p>
 </section>
+</details>
 <aside class="notes-band" id="korea-notes" aria-labelledby="korea-notes-title">
   <p><strong id="korea-notes-title">NotOpened Korea Notes — free weekly newsletter</strong>Get weekly Korea travel &amp; culture notes free on NotOpened Korea Notes (Substack): bite-sized travel tips, K-culture guides, daily trivia and board game puzzles.</p>
   <a class="button" href="https://notopened.substack.com" target="_blank" rel="noopener noreferrer">Subscribe free on Substack →</a>
