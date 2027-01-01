@@ -152,9 +152,17 @@
     footer a { display: inline-flex; align-items: center; min-height: 40px; color: #ced7e6; text-decoration: none; }
     footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .foot-op { margin: 4px 0 0; }
+    .tbl-cap { margin: 0 0 6px; color: var(--muted); font-size: .82rem; }
     @media (max-width: 560px) {
       .grid { grid-template-columns: 1fr; }
-      .opt-table th { width: 38%; }
+      table.opt-table.resp-table,
+      table.opt-table.resp-table tbody { display: block; width: 100%; }
+      table.opt-table.resp-table tr { display: block; border: 1px solid var(--line); border-radius: 12px; margin: 0 0 10px; padding: 4px 12px; background: var(--card2); }
+      table.opt-table.resp-table th,
+      table.opt-table.resp-table td { display: block; width: auto; border-bottom: 1px dashed var(--line); padding: 8px 0; }
+      table.opt-table.resp-table tr > :last-child { border-bottom: 0; }
+      table.opt-table.resp-table th::before,
+      table.opt-table.resp-table td::before { content: attr(data-label); display: block; font-size: .72em; font-weight: 800; color: var(--gold); opacity: .85; margin-bottom: 2px; letter-spacing: .01em; }
     }
   </style>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
@@ -257,10 +265,11 @@
       <section aria-labelledby="options-title">
         <h2 id="options-title">주소에 붙이는 옵션</h2>
         <div class="panel">
-          <table class="opt-table">
+          <p class="tbl-cap">표. 주소에 붙이는 옵션 2가지</p>
+          <table class="opt-table resp-table">
             <tbody>
-              <tr><th><code>?theme=light</code> · <code>?theme=dark</code></th><td>밝은 테마(기본값)와 어두운 테마를 고릅니다. 값을 빼면 라이트로 보입니다.</td></tr>
-              <tr><th><code>?lang=ko</code> · <code>?lang=en</code></th><td>기본은 한국어 98문항입니다. <code>lang=en</code>은 영문 사진 퀴즈 24문항으로 바뀌고 하단 링크도 영문 사진 퀴즈로 연결됩니다.</td></tr>
+              <tr><th data-label="옵션"><code>?theme=light</code> · <code>?theme=dark</code></th><td data-label="설명">밝은 테마(기본값)와 어두운 테마를 고릅니다. 값을 빼면 라이트로 보입니다.</td></tr>
+              <tr><th data-label="옵션"><code>?lang=ko</code> · <code>?lang=en</code></th><td data-label="설명">기본은 한국어 98문항입니다. <code>lang=en</code>은 영문 사진 퀴즈 24문항으로 바뀌고 하단 링크도 영문 사진 퀴즈로 연결됩니다.</td></tr>
             </tbody>
           </table>
           <p class="muted" style="margin:10px 0 0">예: <code>https://notopened.com/quiz/widget/?theme=dark&amp;lang=en</code></p>
