@@ -125,6 +125,16 @@
   .ah-body small, .ah-game-lead .ah-body small { font-size:.79rem; }
   .ah-play, .ah-game-lead .ah-play { font-size:.82rem; }
 }
+
+/* Korea Today: compact daily card */
+.korea-today-card {margin:0 0 16px;padding:16px 18px;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 14px rgba(15,23,42,.04);scroll-margin-top:10px;}
+.korea-today-card .today-meta{margin:0 0 4px;font-size:.79rem;font-weight:750;color:var(--accent-dark)}
+.korea-today-card h2{margin:0 0 6px;font-size:clamp(1.08rem,3.8vw,1.4rem);line-height:1.4;}
+.korea-today-card .today-summary{margin:0;color:var(--muted);font-size:.91rem;line-height:1.55;}
+.korea-today-card .today-actions{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px}
+.korea-today-card .today-actions a{display:inline-flex;align-items:center;min-height:44px;padding:4px 10px;font-size:.85rem;font-weight:750;color:var(--accent-dark);background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;text-decoration:none;}
+.korea-today-card .today-actions a:hover,.korea-today-card .today-actions a:focus-visible{border-color:var(--accent);text-decoration:underline;}
+@media(max-width:420px){.korea-today-card{padding:14px 12px}.korea-today-card .today-actions a{flex:1 1 auto;justify-content:center;text-align:center}}
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -141,10 +151,11 @@
     <a href="/zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
   </div>
 </nav>
-<nav class="hub-nav" aria-label="3つの入口"><div class="hub-nav-in">
+<nav class="hub-nav" aria-label="メインメニュー"><div class="hub-nav-in">
   <a href="#daily-games">毎日ゲーム</a>
   <a href="#tools">旅行ツール</a>
   <a href="#guides">韓国旅行ガイド</a>
+  <a href="#korea-today">韓国 Today</a>
 </div></nav>
 <main class="wrap">
   <!-- 2026-12-27: 맨 위 간판 — 3D 아케이드 12종 -->
@@ -187,6 +198,14 @@
     </span>
     <span class="rb-cta">4本を見る →</span>
   </a>
+  <!-- KOREA_TODAY_START -->
+  <section class="korea-today-card" id="korea-today" aria-labelledby="korea-today-title">
+    <p class="today-meta">韓国 Today · 韓国旅行 · <time datetime="2027-01-01">2027年1月1日</time></p>
+    <h2 id="korea-today-title">新年のソウルでデジタルの願いごとを残そう</h2>
+    <p class="today-summary">ソウル全域で楽しめる無料のXRフェスティバル。1月31日まで、南山や景福宮、ソウル広場などでスマートフォンを使って写真や新年のメッセージを残せます。</p>
+    <div class="today-actions"><a href="/ja/today/2027-01-01/">参加方法・詳しい情報 →</a><a href="/ja/today/">過去のカード →</a></div>
+  </section>
+  <!-- KOREA_TODAY_END -->
     <div class="bundle-grid">
     <section class="bundle" id="daily-games" aria-labelledby="b-daily-games">
       <div class="bundle-head"><span class="bundle-no" aria-hidden="true">1</span><h2 id="b-daily-games">毎日ゲーム</h2></div>
@@ -227,6 +246,7 @@
     <nav aria-label="Site">
       <a href="/ja/daily-games/">デイリーゲーム</a>
       <a href="/ja/travel/">韓国旅行ハブ</a>
+      <a href="/ja/today/">韓国 Today</a>
       <a href="/ja/guides/incheon-airport-to-seoul-transport/">仁川空港アクセス</a>
       <a href="/">한국어</a>
       <a href="/en/">English</a>
