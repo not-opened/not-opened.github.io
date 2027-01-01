@@ -23,6 +23,13 @@
 .travel-page .promo > small { display: block; color: var(--muted); font-size: .86rem; line-height: 1.55; }
 .travel-page .promo .button { margin-top: 10px; width: 100%; justify-content: center; text-align: center; }
 .travel-page .section-hint { color: var(--muted); font-size: .9rem; margin: -4px 0 10px; max-width: 62ch; }
+/* 2027-01-02 새벽 3차: 반응형 표(resp-table) — 2027 설·추석 예약 일정 */
+.travel-page .table-scroll { overflow-x: auto; }
+.travel-page table.resp-table { width:100%; border-collapse:collapse; font-size:.92rem; margin:10px 0 14px; background:var(--white); }
+.travel-page table.resp-table th, .travel-page table.resp-table td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+.travel-page table.resp-table th { background:#f1f5f9; font-weight:700; }
+.travel-page table.resp-table caption { caption-side:top; text-align:left; font-size:.82rem; color:var(--muted); padding:0 0 6px; }
+@media (max-width:640px){ .travel-page table.resp-table{display:block;width:100%;border-collapse:separate} .travel-page table.resp-table thead{display:none} .travel-page table.resp-table colgroup{display:none} .travel-page table.resp-table tbody{display:block} .travel-page table.resp-table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:6px 12px;background:#fbfdff} .travel-page table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed var(--line);padding:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere} .travel-page table.resp-table td:last-child{border-bottom:0} .travel-page table.resp-table td::before{content:attr(data-label);display:block;font-size:.76em;font-weight:750;color:#1d4ed8;opacity:.9;margin-bottom:2px} .travel-page table.resp-table caption{display:block;width:100%;text-align:left;white-space:normal;padding:0 0 6px} }
 /* 2026-12-14 4차: 긴 여행 허브(7개 절)에서 바로 건너뛰는 목차 */
 .travel-page .travel-jumps { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 14px 0 4px; padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
 .travel-page .travel-jumps a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; }
@@ -249,13 +256,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","url":"https://notopened.com/en/travel/","mainEntity":[
-{"@type":"Question","name":"Can one T-money card pay for my whole family?","acceptedAnswer":{"@type":"Answer","text":"No. One card covers one traveller, and tapping the same card twice on one bus is not allowed. A family of four needs four cards, or a mix of cards and single-ride tickets."}},
-{"@type":"Question","name":"Does the Climate Card include the airport train?","acceptedAnswer":{"@type":"Answer","text":"You can use it to arrive at Incheon Airport Terminals 1 and 2, but you cannot board there with it, and the nonstop AREX train to Seoul Station is not included. For the airport run in either direction, T-money or a separate ticket is simpler."}},
-{"@type":"Question","name":"How many rides a day make the Climate Card worth it?","acceptedAnswer":{"@type":"Answer","text":"Four. At the 1,550 won Seoul subway base fare, three rides cost less than the 5,000 won one-day pass, and four rides cost more."}},
-{"@type":"Question","name":"Can I use these cards outside Seoul?","acceptedAnswer":{"@type":"Answer","text":"T-money works in other Korean cities and on most taxis. The Climate Card short-term pass is a Seoul-area pass; for Gyeongju, Busan or Jeju, keep T-money or buy a local ticket."}},
-{"@type":"Question","name":"Do I still need cash in Korea?","acceptedAnswer":{"@type":"Answer","text":"Cards work almost everywhere, but 20,000 to 30,000 won in small notes still helps at traditional markets and some street stalls. Tipping is not expected."}}
-]}
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","url":"https://notopened.com/en/travel/","mainEntity":[{"@type":"Question","name":"Can one T-money card pay for my whole family?","acceptedAnswer":{"@type":"Answer","text":"No. One card covers one traveller, and tapping the same card twice on one bus is not allowed. A family of four needs four cards, or a mix of cards and single-ride tickets."}},{"@type":"Question","name":"Does the Climate Card include the airport train?","acceptedAnswer":{"@type":"Answer","text":"You can use it to arrive at Incheon Airport Terminals 1 and 2, but you cannot board there with it, and the nonstop AREX train to Seoul Station is not included. For the airport run in either direction, T-money or a separate ticket is simpler."}},{"@type":"Question","name":"How many rides a day make the Climate Card worth it?","acceptedAnswer":{"@type":"Answer","text":"Four. At the ₩1,550 Seoul subway base fare, three rides cost less than the ₩5,000 one-day pass, and four rides cost more. Count your day before you charge."}},{"@type":"Question","name":"Where do I top up?","acceptedAnswer":{"@type":"Answer","text":"T-money: convenience stores and subway ticket machines. Climate Card: only at the designated machines and the mobile apps, and only when you start a new pass period."}},{"@type":"Question","name":"Can I use these cards outside Seoul?","acceptedAnswer":{"@type":"Answer","text":"T-money works in other Korean cities and on most taxis. The Climate Card short-term pass is a Seoul-area pass; for Gyeongju, Busan or Jeju, keep T-money or buy a local ticket."}},{"@type":"Question","name":"Do I still need cash?","acceptedAnswer":{"@type":"Answer","text":"Cards work almost everywhere, but ₩20,000–30,000 in small notes still helps at traditional markets and some street stalls. Tipping is not expected."}},{"@type":"Question","name":"When do Seollal train tickets go on sale for 2027?","acceptedAnswer":{"@type":"Answer","text":"Korail opens Seollal 2027 tickets, for travel on 5–9 February, on 7–8 January from 09:00 to 15:00 for priority passengers (senior members aged 65+, registered disabled passengers, persons of national merit and pregnant women) and on 11–13 January from 07:00 to 13:00 for general booking, by line. Remaining seats go on open sale from 15:00 on 13 January. Book as a rail member through the Korail+ app or the Korail website, and pay by 24:00 on 17 January (20 January for priority bookings) or the booking is cancelled."}},{"@type":"Question","name":"Which palaces close around Seollal and Chuseok 2027?","acceptedAnswer":{"@type":"Answer","text":"Gyeongbokgung and Jongmyo close on Tuesdays; Changdeokgung, Deoksugung, Changgyeonggung, the royal tombs and Sungnyemun close on Mondays. When a closing day falls on a public holiday the palace stays open and closes on the next weekday instead. In 2027 the palaces stay open through the Seollal break (6–9 February) and close on Wednesday 10 February; for Chuseok (14–16 September), Changdeokgung, Deoksugung and Changgyeonggung close on Monday 13 September, while Gyeongbokgung and Jongmyo close on Friday 17 September instead."}}]}
 </script>
 </head>
 <body class="travel-page">
@@ -263,7 +264,7 @@
 <main class="narrow travel-main">
 <a class="back" href="../">← English home</a><h1 class="page-title">Korea travel guides: plan your trip</h1>
 <p class="lede">Start with the question you need answered next. Every card below opens a full English guide on <a href="https://ktrip-notes.blogspot.com/">K-Trip Notes</a>, our travel notebook.</p>
-<nav class="travel-jumps" aria-label="On this page"><a href="#checklist">Checklist</a><a href="#days">Trip length</a><a href="#trip-budget">Trip budget</a><a href="#first">Essentials</a><a href="#trips">Where to go</a><a href="#regions">Regions</a><a href="#practical">Money &amp; seasons</a><a href="#safety">Emergency &amp; 24 places</a><a href="#plan-2027">2027 tools</a><a href="#read-next">Read next</a></nav>
+<nav class="travel-jumps" aria-label="On this page"><a href="#checklist">Checklist</a><a href="#days">Trip length</a><a href="#trip-budget">Trip budget</a><a href="#first">Essentials</a><a href="#trips">Where to go</a><a href="#regions">Regions</a><a href="#practical">Money &amp; seasons</a><a href="#seollal-2027">Seollal 2027</a><a href="#safety">Emergency &amp; 24 places</a><a href="#plan-2027">2027 tools</a><a href="#read-next">Read next</a></nav>
 <section aria-labelledby="checklist"><h2 id="checklist">Before you fly: first-trip checklist</h2>
 <p class="section-hint">Eight things worth settling before the flight. Tick them off as you go; the ticks stay in this browser only.</p>
 <div class="checklist-card">
@@ -420,6 +421,38 @@
 <p class="section-hint">The manners behind those four points — greetings and the age question, spoon and chopsticks, who pours the drink, what a temple expects — are collected in the <a href="../guides/korean-etiquette/">Korean etiquette guide</a>. If your dates run into Seollal, Chuseok or a substitute holiday, the <a href="../guides/korean-holidays/">Korean holidays and lunar calendar guide</a> has the 2026–2027 dates, what actually closes and why Koreans ask which lunar day to move on. Its <a href="../guides/korean-holidays/#bridge">2027 bridge-day planner</a> shows which dates stretch into six or nine days off with a day or two of leave — the weeks when intercity trains fill and roads run slow. When you would rather show than say it, the <a href="../tools/">Korean phrase cards</a> cover ordering, taxis, pharmacies and an allergy card you can build, and the <a href="../tools/#contacts">emergency contacts card</a> keeps 112, 119, 1330, 1345 and 1339 one tap away.</p>
 <p class="section-hint">For what is happening on your exact dates — seasonal events, transport changes and rules — read the <a href="../today/">Korea Today archive by date</a>, and warm up by naming the places you will actually see in the <a href="../guess-korea/?region=all24">24-photo place quiz</a>, then read every one in the <a href="../guess-korea/#place-checklist">24-place guide and checklist</a>.</p>
 </section>
+<section aria-labelledby="seollal-2027"><h2 id="seollal-2027">2027 Seollal and Chuseok: train bookings and palace closures</h2>
+<p class="section-hint">The two lunar holidays set the busiest weeks of the Korean travel year. In 2027 the Seollal break runs Saturday 6 to Tuesday 9 February, and Chuseok runs Tuesday 14 to Thursday 16 September. Here is when Seollal train tickets open, and which palaces close in the days around each holiday.</p>
+<p>Korail, Korea's national railway, published its Seollal 2027 ticket schedule on 30 December 2026. Tickets are sold to rail members only, online, for travel on 5–9 February; a booking needs payment by the deadline or it is cancelled automatically.</p>
+<div class="table-scroll">
+<table class="resp-table">
+<caption>Korail (KTX) Seollal 2027 ticket booking schedule — for travel on 5–9 February 2027</caption>
+<colgroup><col style="width:22%"><col style="width:48%"><col style="width:30%"></colgroup>
+<thead><tr><th>Date</th><th>Who / what</th><th>Time (KST)</th></tr></thead>
+<tbody>
+<tr><td data-label="Date">7–8 Jan (Thu–Fri)</td><td data-label="Who / what">Priority booking for transport-vulnerable passengers: senior members aged 65+, registered disabled passengers, persons of national merit and pregnant women</td><td data-label="Time (KST)">09:00–15:00</td></tr>
+<tr><td data-label="Date">11 Jan (Mon)</td><td data-label="Who / what">General booking: KTX on the Honam, Jeolla, Jungang, Gangneung and Jungbu Naeryuk lines</td><td data-label="Time (KST)">07:00–13:00</td></tr>
+<tr><td data-label="Date">12 Jan (Tue)</td><td data-label="Who / what">General booking: KTX on the Gyeongbu, Gyeongjeon and Donghae lines</td><td data-label="Time (KST)">07:00–13:00</td></tr>
+<tr><td data-label="Date">13 Jan (Wed)</td><td data-label="Who / what">General booking: conventional trains on every line — ITX-Saemaeul, ITX-Maum and Mugunghwa</td><td data-label="Time (KST)">07:00–13:00</td></tr>
+<tr><td data-label="Date">13 Jan (Wed) from 15:00</td><td data-label="Who / what">Remaining seats go on open sale: Korail+ app, Korail website, station ticket offices and external platforms such as Naver and Kakao</td><td data-label="Time (KST)">On sale</td></tr>
+<tr><td data-label="Date">14 Jan (Thu) from 00:00</td><td data-label="Who / what">Payment for booked tickets — by 24:00 on 17 January for general bookings, by 24:00 on 20 January for priority bookings</td><td data-label="Time (KST)">Pay by deadline</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Rail members only, online</strong> — book through the Korail+ app or the Seollal booking page on the Korail website; register and sign in beforehand.</li>
+<li><strong>There is a timer</strong> — 3 minutes for a general booking and 5 minutes for a priority booking once you are on the booking page; have the route, date and passenger count saved.</li>
+<li><strong>External platforms closed during the window</strong> — the AI ticket-booking service and platforms such as Naver and Kakao only reopen for remaining seats from 15:00 on 13 January.</li>
+<li><strong>Chuseok and SRT</strong> — Chuseok tickets follow a separate special booking, and SRT (from Suseo) runs on its own schedule; check the Korail and SR announcements.</li>
+</ul>
+<p><strong>Palace closures around the holidays:</strong> Gyeongbokgung and Jongmyo close on Tuesdays; Changdeokgung, Deoksugung, Changgyeonggung, the royal tombs and Sungnyemun close on Mondays. When a closing day falls on a public holiday (a substitute day included), the palace stays open and the next ordinary weekday becomes the closing day.</p>
+<ul>
+<li><strong>Seollal break (6–9 February)</strong> — all four days are a weekend or a public holiday, so the palaces stay open through the break and close on Wednesday 10 February.</li>
+<li><strong>Chuseok break (14–16 September)</strong> — Changdeokgung, Deoksugung and Changgyeonggung close on Monday 13 September as usual; Gyeongbokgung and Jongmyo are open on Tuesday 14 September (a holiday) and close instead on Friday 17 September.</li>
+<li>Check each palace's official notice for temporary closures or shorter hours.</li>
+</ul>
+<p class="section-hint">The full calendar, bridge-day planner and booking dates are in the <a href="../guides/korean-holidays/">Korean holidays guide</a>, the day-by-day list is in the <a href="../today/2027-01-02/">2027 Korea holidays card</a>, and Seollal customs are in the <a href="../guides/2027-year-of-the-red-goat-korean-zodiac/">Year of the Red Goat guide</a>. Sources: <a href="https://info.korail.com/info/selectBbsNttView.do?bbsNo=199&amp;key=911&amp;nttNo=27789" target="_blank" rel="noopener noreferrer">Korail notice (30 December 2026, Korean)</a> · <a href="https://royal.khs.go.kr/ROYAL/contents/R702000000.do/" target="_blank" rel="noopener noreferrer">Royal Palaces and Tombs Center (Korean)</a>.</p>
+</section>
 <section aria-labelledby="safety"><h2 id="safety">Emergency numbers, and the 24 places guide</h2>
 <p class="section-hint">Two things worth saving before you land: the numbers to call if something goes wrong, and the landmark list you will be standing in front of. Both open in one tap and keep nothing about you.</p>
 <div class="next-grid">
@@ -470,6 +503,10 @@
 <dd>T-money works in other Korean cities and on most taxis. The Climate Card short-term pass is a Seoul-area pass; for Gyeongju, Busan or Jeju, keep T-money or buy a local ticket.</dd>
 <dt>Do I still need cash?</dt>
 <dd>Cards work almost everywhere, but ₩20,000–30,000 in small notes still helps at traditional markets and some street stalls. Tipping is not expected.</dd>
+<dt>When do Seollal train tickets go on sale for 2027?</dt>
+<dd>Korail opens Seollal 2027 tickets, for travel on 5–9 February, on 7–8 January from 09:00 to 15:00 for priority passengers (senior members aged 65+, registered disabled passengers, persons of national merit and pregnant women) and on 11–13 January from 07:00 to 13:00 for general booking, by line. Remaining seats go on open sale from 15:00 on 13 January. Book as a rail member through the Korail+ app or the Korail website, and pay by 24:00 on 17 January (20 January for priority bookings) or the booking is cancelled.</dd>
+<dt>Which palaces close around Seollal and Chuseok 2027?</dt>
+<dd>Gyeongbokgung and Jongmyo close on Tuesdays; Changdeokgung, Deoksugung, Changgyeonggung, the royal tombs and Sungnyemun close on Mondays. When a closing day falls on a public holiday the palace stays open and closes on the next weekday instead. In 2027 the palaces stay open through the Seollal break (6–9 February) and close on Wednesday 10 February; for Chuseok (14–16 September), Changdeokgung, Deoksugung and Changgyeonggung close on Monday 13 September, while Gyeongbokgung and Jongmyo close on Friday 17 September instead.</dd>
 </dl>
 </section>
 
