@@ -887,7 +887,28 @@
   // 3. THREE.JS SCENE SETUP
   // =========================================================================
   const container = $('game-container');
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  } catch (error) {
+    const message = {
+      ko: '이 브라우저에서 3D 그래픽(WebGL)을 시작할 수 없습니다.',
+      en: 'This browser could not start 3D graphics (WebGL).',
+      ja: 'このブラウザーでは 3D グラフィックス（WebGL）を起動できません。',
+      zh: '此瀏覽器無法啟動 3D 圖形（WebGL）。'
+    };
+    const notice = $('start-sub');
+    notice.setAttribute('role', 'status');
+    notice.textContent = message[currentLang] || message.ko;
+    const back = document.createElement('a');
+    back.className = 'btn btn-primary';
+    back.href = '/arcade/';
+    back.textContent = T().dockBack;
+    $('btn-start').replaceWith(back);
+    $('no-dock').remove();
+    console.warn('Ramen Rush 3D initialization failed:', error);
+    return;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputEncoding = THREE.sRGBEncoding;
