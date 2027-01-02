@@ -93,6 +93,29 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
 .lang-sw a.cur{background:var(--accent);border-color:var(--accent);color:#fff}
 .lang-sw a.cur:hover{color:#fff}
 </style>
+<style id="resp-table-1226r3">
+@media (max-width: 640px) {
+  .table-wrap { overflow-x: visible; }
+  .table-wrap table { display: block; width: 100%; min-width: 0; font-size: 0.93rem; }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody { display: block; }
+  .table-wrap tr { display: block; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; background: #fff; }
+  .table-wrap tr:last-child { margin-bottom: 0; }
+  .table-wrap td { display: block; border: 0; padding: 3px 0; text-align: left; overflow-wrap: anywhere; word-break: break-word; }
+  .table-wrap td::before { content: attr(data-label); display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); line-height: 1.5; margin-bottom: 1px; }
+  .table-wrap td:first-child { font-weight: 700; font-size: 1rem; padding-top: 0; }
+  .table-wrap td:first-child::before { display: none; }
+  .table-wrap td:last-child { padding-bottom: 0; }
+}
+@media print {
+  .table-wrap table { display: table !important; }
+  .table-wrap thead { display: table-header-group !important; }
+  .table-wrap tbody { display: table-row-group !important; }
+  .table-wrap tr { display: table-row !important; border: 0 !important; padding: 0 !important; }
+  .table-wrap td, .table-wrap th { display: table-cell !important; border: 1px solid var(--border) !important; padding: 8px 10px !important; }
+  .table-wrap td::before { display: none !important; }
+}
+</style>
 </head>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -140,7 +163,7 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
       <h2 id="bloom-calendar">Typical Regional Bloom Windows (Late March&ndash;Mid April)</h2>
       <p>Official Korea Meteorological Administration (KMA) forecasts are published in late February or early March each year. Historically, recent warm springs have pushed first bloom earlier than 20th-century averages. Use the planning windows below to book refundable hotels early and fine-tune day trips once the 2027 forecast drops:</p>
       <div class="table-wrap">
-        <table>
+        <table class="resp-table">
           <thead>
             <tr>
               <th>Region</th>
@@ -151,34 +174,34 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
           </thead>
           <tbody>
             <tr>
-              <td>Jeju Island</td>
-              <td>March 20&ndash;25</td>
-              <td>March 27&ndash;April 2</td>
-              <td>Jeonnong-ro, Noksan-ro (with canola), Jeju National Univ.</td>
+              <td data-label="Region">Jeju Island</td>
+              <td data-label="Typical First Bloom">March 20&ndash;25</td>
+              <td data-label="Expected Peak Window">March 27&ndash;April 2</td>
+              <td data-label="Signature Spots">Jeonnong-ro, Noksan-ro (with canola), Jeju National Univ.</td>
             </tr>
             <tr>
-              <td>Busan &amp; Jinhae</td>
-              <td>March 22&ndash;27</td>
-              <td>March 29&ndash;April 5</td>
-              <td>Yeojwacheon Stream, Gyeonghwa Station, Oncheoncheon, Dalmaji Hill</td>
+              <td data-label="Region">Busan &amp; Jinhae</td>
+              <td data-label="Typical First Bloom">March 22&ndash;27</td>
+              <td data-label="Expected Peak Window">March 29&ndash;April 5</td>
+              <td data-label="Signature Spots">Yeojwacheon Stream, Gyeonghwa Station, Oncheoncheon, Dalmaji Hill</td>
             </tr>
             <tr>
-              <td>Gyeongju &amp; Daegu</td>
-              <td>March 25&ndash;30</td>
-              <td>April 1&ndash;7</td>
-              <td>Bomun Lake, Daereungwon Stone Wall, E-World</td>
+              <td data-label="Region">Gyeongju &amp; Daegu</td>
+              <td data-label="Typical First Bloom">March 25&ndash;30</td>
+              <td data-label="Expected Peak Window">April 1&ndash;7</td>
+              <td data-label="Signature Spots">Bomun Lake, Daereungwon Stone Wall, E-World</td>
             </tr>
             <tr>
-              <td>Seoul &amp; Incheon</td>
-              <td>March 30&ndash;April 4</td>
-              <td>April 5&ndash;11</td>
-              <td>Seokchon Lake, Yeouido Yunjung-ro, Seoul Forest, Gyeongbokgung</td>
+              <td data-label="Region">Seoul &amp; Incheon</td>
+              <td data-label="Typical First Bloom">March 30&ndash;April 4</td>
+              <td data-label="Expected Peak Window">April 5&ndash;11</td>
+              <td data-label="Signature Spots">Seokchon Lake, Yeouido Yunjung-ro, Seoul Forest, Gyeongbokgung</td>
             </tr>
             <tr>
-              <td>Gangneung &amp; Chuncheon</td>
-              <td>April 2&ndash;7</td>
-              <td>April 8&ndash;15</td>
-              <td>Gyeongpo Lake, Nami Island, Uiamho Trail</td>
+              <td data-label="Region">Gangneung &amp; Chuncheon</td>
+              <td data-label="Typical First Bloom">April 2&ndash;7</td>
+              <td data-label="Expected Peak Window">April 8&ndash;15</td>
+              <td data-label="Signature Spots">Gyeongpo Lake, Nami Island, Uiamho Trail</td>
             </tr>
           </tbody>
         </table>

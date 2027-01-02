@@ -18,13 +18,12 @@
 .gz-page .gz-jumps a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; }
 .gz-page .gz-jumps a:hover, .gz-page .gz-jumps a:focus-visible { border-color: #47775c; background: #eef3e8; }
 .gz-page section { scroll-margin-top: 14px; }
-.gz-page .gz-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
-.gz-page .gz-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .9rem; }
-.gz-page .gz-table th, .gz-page .gz-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.gz-page .gz-table thead th { background: #edf3e8; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #33513f; }
-.gz-page .gz-table tbody tr:last-child td { border-bottom: 0; }
-.gz-page .gz-table .gz-kr { font-weight: 700; white-space: nowrap; }
-.gz-page .gz-table .gz-nowrap { white-space: nowrap; }
+.gz-page .table-scroll { overflow-x: auto; }
+.gz-page table.resp-table { width:100%; border-collapse:collapse; font-size:.9rem; margin:10px 0 14px; background:var(--white); }
+.gz-page table.resp-table th, .gz-page table.resp-table td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+.gz-page table.resp-table th { background:#edf3e8; font-weight:750; color:#33513f; }
+.gz-page table.resp-table caption { caption-side:top; text-align:left; font-size:.82rem; color:var(--muted); padding:0 0 6px; }
+@media (max-width:640px){ .gz-page table.resp-table{display:block;width:100%;border-collapse:separate} .gz-page table.resp-table thead{display:none} .gz-page table.resp-table colgroup{display:none} .gz-page table.resp-table tbody{display:block} .gz-page table.resp-table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:6px 12px;background:var(--white)} .gz-page table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed var(--line);padding:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere} .gz-page table.resp-table td:last-child{border-bottom:0} .gz-page table.resp-table td::before{content:attr(data-label);display:block;font-size:.76em;font-weight:750;color:#1d4ed8;opacity:.9;margin-bottom:2px} .gz-page table.resp-table caption{display:block;width:100%;text-align:left;white-space:normal;padding:0 0 6px} }
 .gz-page .gz-faq details { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; margin: 8px 0; }
 .gz-page .gz-faq summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 750; font-size: .95rem; }
 .gz-page .gz-faq p { margin: 6px 0 2px; font-size: .93rem; }
@@ -167,17 +166,17 @@
 <p>Thinking and feeling describe the criterion a decision is checked against: what holds up under argument, or what keeps the relationship intact. This is the axis with the sharpest edge, because the two sides are both trying to be kind and each experiences the other as careless. Someone bringing a problem may want a plan; someone offering a plan may be trying to be helpful. The adjustment takes one sentence — “Do you want a fix or do you want me to listen?” — and it works in both directions.</p>
 <h3>J / P — the outside of life</h3>
 <p>Judging and perceiving describe how the outside of life is arranged: settled early, or kept open. This axis produces the most visible conflict because it is about time, money and bookings, which are countable. A trip planned hour by hour and a trip planned on arrival are both legitimate, but they are not compatible in the same window. The adjustment is to fix the two things that cannot move — the flight and the first night — and leave the rest open, so neither person spends the trip fighting the itinerary.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
-<caption class="gz-kr" style="text-align:left;padding:8px 10px;">Where each axis usually shows up, and what to try</caption>
+<div class="table-scroll">
+<table class="resp-table">
+<caption>Where each axis usually shows up, and what to try</caption>
+<colgroup><col style="width:12%"><col style="width:43%"><col style="width:45%"></colgroup>
 <thead><tr><th>Axis</th><th>The scene where it shows</th><th>What to try</th></tr></thead>
 <tbody>
-<tr><td class="gz-kr">E / I</td><td>Weekend plans — going out or staying in</td><td>Fill half the day and keep the other half empty</td></tr>
-<tr><td class="gz-kr">S / N</td><td>The same story heard as facts or as meaning</td><td>Say “here is what happened, here is what I felt” separately</td></tr>
-<tr><td class="gz-kr">T / F</td><td>Venting that wanted a solution or wanted company</td><td>Ask “a fix or an ear?” before answering</td></tr>
-<tr><td class="gz-kr">J / P</td><td>A trip booked in advance or decided on the way</td><td>Fix the two things that cannot move, leave the rest open</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Axis" class="gz-kr">E / I</td><td data-label="The scene where it shows">Weekend plans — going out or staying in</td><td data-label="What to try">Fill half the day and keep the other half empty</td></tr>
+<tr><td data-label="Axis" class="gz-kr">S / N</td><td data-label="The scene where it shows">The same story heard as facts or as meaning</td><td data-label="What to try">Say “here is what happened, here is what I felt” separately</td></tr>
+<tr><td data-label="Axis" class="gz-kr">T / F</td><td data-label="The scene where it shows">Venting that wanted a solution or wanted company</td><td data-label="What to try">Ask “a fix or an ear?” before answering</td></tr>
+<tr><td data-label="Axis" class="gz-kr">J / P</td><td data-label="The scene where it shows">A trip booked in advance or decided on the way</td><td data-label="What to try">Fix the two things that cannot move, leave the rest open</td></tr>
+</tbody></table>
 </div>
 <p>One practical note: people are not consistent across all four dials. Many people are settled about work and loose about holidays, or blunt with colleagues and careful with family. When a pairing description does not fit, it is usually because one axis is being read in the wrong setting. Check which setting the two of you actually share before accepting the description.</p>
 </section>
@@ -206,21 +205,21 @@
 <section aria-labelledby="table">
 <h2 id="table">Pairing points by type group</h2>
 <p>The table below is a reading aid, not a ranking. For each grouping it names what the pair does well, where it usually stalls, and one question worth asking before the stall becomes a habit.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
-<caption class="gz-kr" style="text-align:left;padding:8px 10px;">Type groups side by side</caption>
+<div class="table-scroll">
+<table class="resp-table">
+<caption>Type groups side by side</caption>
+<colgroup><col style="width:14%"><col style="width:30%"><col style="width:29%"><col style="width:27%"></colgroup>
 <thead><tr><th>Pairing</th><th>What works</th><th>Where it stalls</th><th>Ask this</th></tr></thead>
 <tbody>
-<tr><td class="gz-kr">Analyst + Analyst</td><td>Long arguments, fast decisions, shared standards</td><td>Nobody names the feeling until it is a complaint</td><td>“How do you actually feel about this one?”</td></tr>
-<tr><td class="gz-kr">Diplomat + Diplomat</td><td>Warmth, patience, reading the mood of a room</td><td>Two people avoiding the same hard sentence</td><td>“What are we both not saying?”</td></tr>
-<tr><td class="gz-kr">Sentinel + Sentinel</td><td>Reliability, shared routines, plans that happen</td><td>Change arrives as a threat rather than a choice</td><td>“Which habit are we keeping on purpose?”</td></tr>
-<tr><td class="gz-kr">Explorer + Explorer</td><td>Spontaneity, humour, willingness to try</td><td>Nothing gets booked, and small admin piles up</td><td>“Who books what, and by when?”</td></tr>
-<tr><td class="gz-kr">Analyst + Diplomat</td><td>Ideas meet meaning; both live in the future</td><td>Feedback arrives as either cold or soft</td><td>“Do you want the reasoning or the reassurance first?”</td></tr>
-<tr><td class="gz-kr">Sentinel + Explorer</td><td>One makes the plan, one makes the day fun</td><td>The plan and the day arrive at different times</td><td>“What is fixed, and what is free?”</td></tr>
-<tr><td class="gz-kr">Analyst + Sentinel</td><td>Competence is respected on both sides</td><td>New ideas meet “why change it?”</td><td>“What would have to be true to try it?”</td></tr>
-<tr><td class="gz-kr">Diplomat + Explorer</td><td>Emotional range plus appetite for experience</td><td>Feeling is expressed, admin is not</td><td>“What is the boring part, and who takes it?”</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Pairing" class="gz-kr">Analyst + Analyst</td><td data-label="What works">Long arguments, fast decisions, shared standards</td><td data-label="Where it stalls">Nobody names the feeling until it is a complaint</td><td data-label="Ask this">“How do you actually feel about this one?”</td></tr>
+<tr><td data-label="Pairing" class="gz-kr">Diplomat + Diplomat</td><td data-label="What works">Warmth, patience, reading the mood of a room</td><td data-label="Where it stalls">Two people avoiding the same hard sentence</td><td data-label="Ask this">“What are we both not saying?”</td></tr>
+<tr><td data-label="Pairing" class="gz-kr">Sentinel + Sentinel</td><td data-label="What works">Reliability, shared routines, plans that happen</td><td data-label="Where it stalls">Change arrives as a threat rather than a choice</td><td data-label="Ask this">“Which habit are we keeping on purpose?”</td></tr>
+<tr><td data-label="Pairing" class="gz-kr">Explorer + Explorer</td><td data-label="What works">Spontaneity, humour, willingness to try</td><td data-label="Where it stalls">Nothing gets booked, and small admin piles up</td><td data-label="Ask this">“Who books what, and by when?”</td></tr>
+<tr><td data-label="Pairing" class="gz-kr">Analyst + Diplomat</td><td data-label="What works">Ideas meet meaning; both live in the future</td><td data-label="Where it stalls">Feedback arrives as either cold or soft</td><td data-label="Ask this">“Do you want the reasoning or the reassurance first?”</td></tr>
+<tr><td data-label="Pairing" class="gz-kr">Sentinel + Explorer</td><td data-label="What works">One makes the plan, one makes the day fun</td><td data-label="Where it stalls">The plan and the day arrive at different times</td><td data-label="Ask this">“What is fixed, and what is free?”</td></tr>
+<tr><td data-label="Pairing" class="gz-kr">Analyst + Sentinel</td><td data-label="What works">Competence is respected on both sides</td><td data-label="Where it stalls">New ideas meet “why change it?”</td><td data-label="Ask this">“What would have to be true to try it?”</td></tr>
+<tr><td data-label="Pairing" class="gz-kr">Diplomat + Explorer</td><td data-label="What works">Emotional range plus appetite for experience</td><td data-label="Where it stalls">Feeling is expressed, admin is not</td><td data-label="Ask this">“What is the boring part, and who takes it?”</td></tr>
+</tbody></table>
 </div>
 <p>Two things are worth noticing in that table. First, every row's difficulty is about <em>process</em>, not affection: when to talk, how to give feedback, who books the thing. Second, every row's question is answerable from experience in under a minute. That is the test of a good pairing reading — if the sentence it produces cannot be checked against something that actually happened, it is decoration.</p>
 </section>

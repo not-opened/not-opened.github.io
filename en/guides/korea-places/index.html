@@ -18,13 +18,12 @@
 .gz-page .gz-jumps a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; }
 .gz-page .gz-jumps a:hover, .gz-page .gz-jumps a:focus-visible { border-color: #47775c; background: #eef3e8; }
 .gz-page section { scroll-margin-top: 14px; }
-.gz-page .gz-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
-.gz-page .gz-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: .9rem; }
-.gz-page .gz-table th, .gz-page .gz-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.gz-page .gz-table thead th { background: #edf3e8; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #33513f; }
-.gz-page .gz-table tbody tr:last-child td { border-bottom: 0; }
-.gz-page .gz-table .gz-kr { font-weight: 700; white-space: nowrap; }
-.gz-page .gz-table .gz-nowrap { white-space: nowrap; }
+.gz-page .table-scroll { overflow-x: auto; }
+.gz-page table.resp-table { width:100%; border-collapse:collapse; font-size:.9rem; margin:10px 0 14px; background:var(--white); }
+.gz-page table.resp-table th, .gz-page table.resp-table td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+.gz-page table.resp-table th { background:#edf3e8; font-weight:750; color:#33513f; }
+.gz-page table.resp-table caption { caption-side:top; text-align:left; font-size:.82rem; color:var(--muted); padding:0 0 6px; }
+@media (max-width:640px){ .gz-page table.resp-table{display:block;width:100%;border-collapse:separate} .gz-page table.resp-table thead{display:none} .gz-page table.resp-table colgroup{display:none} .gz-page table.resp-table tbody{display:block} .gz-page table.resp-table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:6px 12px;background:var(--white)} .gz-page table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed var(--line);padding:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere} .gz-page table.resp-table td:last-child{border-bottom:0} .gz-page table.resp-table td::before{content:attr(data-label);display:block;font-size:.76em;font-weight:750;color:#1d4ed8;opacity:.9;margin-bottom:2px} .gz-page table.resp-table caption{display:block;width:100%;text-align:left;white-space:normal;padding:0 0 6px} }
 .gz-page .gz-faq details { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; margin: 8px 0; }
 .gz-page .gz-faq summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 750; font-size: .95rem; }
 .gz-page .gz-faq p { margin: 6px 0 2px; font-size: .93rem; }
@@ -230,18 +229,19 @@
 
 <section aria-labelledby="table">
 <h2 id="table">The six, compared</h2>
-<div class="gz-table-scroll">
-<table class="gz-table">
+<div class="table-scroll">
+<table class="resp-table">
+<caption>The six landmarks, compared</caption>
+<colgroup><col style="width:12%"><col style="width:31%"><col style="width:14%"><col style="width:12%"><col style="width:31%"></colgroup>
 <thead><tr><th scope="col">Site</th><th scope="col">What it is</th><th scope="col">Era</th><th scope="col">Closed</th><th scope="col">Look at first</th></tr></thead>
 <tbody>
-<tr><td class="gz-kr">Gyeongbokgung</td><td>Main royal palace of Joseon, largely rebuilt in the 1860s</td><td>Founded 1395</td><td>Tuesdays</td><td>The throne hall courtyard, then Gyeonghoeru over its pond</td></tr>
-<tr><td class="gz-kr">Changdeokgung</td><td>Palace that kept its original layout; UNESCO 1997</td><td>Founded 1405</td><td>Mondays</td><td>Injeongjeon, then the Huwon garden on a timed tour</td></tr>
-<tr><td class="gz-kr">Cheomseongdae</td><td>Stone astronomical observatory; National Treasure 31</td><td>7th century, Silla</td><td>Always open</td><td>The 27 stone courses and the south-facing window</td></tr>
-<tr><td class="gz-kr">Bulguksa</td><td>Mountain temple; UNESCO 1995 with Seokguram</td><td>Founded 528, rebuilt 751–774</td><td>Open daily</td><td>Dabotap beside Seokgatap in the main courtyard</td></tr>
-<tr><td class="gz-kr">Seongsan Ilchulbong</td><td>Tuff cone and crater; UNESCO 2007</td><td>About 5,000 years old</td><td>Open daily</td><td>The crater rim, and the layered cliff from the shore</td></tr>
-<tr><td class="gz-kr">Hanok villages</td><td>Bukchon (Seoul, residential) and Jeonju (largest, urban)</td><td>Houses mostly early 1900s</td><td>Bukchon: no visitors 5 p.m.–10 a.m.</td><td>The rooflines from the upper lanes</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Site" class="gz-kr">Gyeongbokgung</td><td data-label="What it is">Main royal palace of Joseon, largely rebuilt in the 1860s</td><td data-label="Era">Founded 1395</td><td data-label="Closed">Tuesdays</td><td data-label="Look at first">The throne hall courtyard, then Gyeonghoeru over its pond</td></tr>
+<tr><td data-label="Site" class="gz-kr">Changdeokgung</td><td data-label="What it is">Palace that kept its original layout; UNESCO 1997</td><td data-label="Era">Founded 1405</td><td data-label="Closed">Mondays</td><td data-label="Look at first">Injeongjeon, then the Huwon garden on a timed tour</td></tr>
+<tr><td data-label="Site" class="gz-kr">Cheomseongdae</td><td data-label="What it is">Stone astronomical observatory; National Treasure 31</td><td data-label="Era">7th century, Silla</td><td data-label="Closed">Always open</td><td data-label="Look at first">The 27 stone courses and the south-facing window</td></tr>
+<tr><td data-label="Site" class="gz-kr">Bulguksa</td><td data-label="What it is">Mountain temple; UNESCO 1995 with Seokguram</td><td data-label="Era">Founded 528, rebuilt 751–774</td><td data-label="Closed">Open daily</td><td data-label="Look at first">Dabotap beside Seokgatap in the main courtyard</td></tr>
+<tr><td data-label="Site" class="gz-kr">Seongsan Ilchulbong</td><td data-label="What it is">Tuff cone and crater; UNESCO 2007</td><td data-label="Era">About 5,000 years old</td><td data-label="Closed">Open daily</td><td data-label="Look at first">The crater rim, and the layered cliff from the shore</td></tr>
+<tr><td data-label="Site" class="gz-kr">Hanok villages</td><td data-label="What it is">Bukchon (Seoul, residential) and Jeonju (largest, urban)</td><td data-label="Era">Houses mostly early 1900s</td><td data-label="Closed">Bukchon: no visitors 5 p.m.–10 a.m.</td><td data-label="Look at first">The rooflines from the upper lanes</td></tr>
+</tbody></table>
 </div>
 <p>Read the closed-day column before you read anything else. The two Seoul palaces close on different days — Tuesday for Gyeongbokgung, Monday for Changdeokgung — and a two-day trip that lands on the wrong pair of mornings will see neither. Jongmyo shrine, which holds the ancestral tablets of the dynasty and is a World Heritage site in its own right, closes on Tuesdays as well.</p>
 </section>

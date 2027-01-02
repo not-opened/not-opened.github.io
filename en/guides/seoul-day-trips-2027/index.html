@@ -93,6 +93,29 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
 .lang-sw a.cur{background:var(--accent);border-color:var(--accent);color:#fff}
 .lang-sw a.cur:hover{color:#fff}
 </style>
+<style id="resp-table-1226r3">
+@media (max-width: 640px) {
+  .table-wrap { overflow-x: visible; }
+  .table-wrap table { display: block; width: 100%; min-width: 0; font-size: 0.93rem; }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody { display: block; }
+  .table-wrap tr { display: block; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; background: #fff; }
+  .table-wrap tr:last-child { margin-bottom: 0; }
+  .table-wrap td { display: block; border: 0; padding: 3px 0; text-align: left; overflow-wrap: anywhere; word-break: break-word; }
+  .table-wrap td::before { content: attr(data-label); display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); line-height: 1.5; margin-bottom: 1px; }
+  .table-wrap td:first-child { font-weight: 700; font-size: 1rem; padding-top: 0; }
+  .table-wrap td:first-child::before { display: none; }
+  .table-wrap td:last-child { padding-bottom: 0; }
+}
+@media print {
+  .table-wrap table { display: table !important; }
+  .table-wrap thead { display: table-header-group !important; }
+  .table-wrap tbody { display: table-row-group !important; }
+  .table-wrap tr { display: table-row !important; border: 0 !important; padding: 0 !important; }
+  .table-wrap td, .table-wrap th { display: table-cell !important; border: 1px solid var(--border) !important; padding: 8px 10px !important; }
+  .table-wrap td::before { display: none !important; }
+}
+</style>
 </head>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -142,7 +165,7 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
 
       <h2 id="matrix">Quick Comparison: 6 Best Day Trips from Seoul</h2>
       <div class="table-wrap">
-        <table>
+        <table class="resp-table">
           <thead>
             <tr>
               <th>Destination</th>
@@ -153,40 +176,40 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
           </thead>
           <tbody>
             <tr>
-              <td>DMZ (Imjingak &amp; 3rd Tunnel)</td>
-              <td>1 hr 15 min</td>
-              <td>Licensed Guided Tour (required)</td>
-              <td>Year-round</td>
+              <td data-label="Destination">DMZ (Imjingak &amp; 3rd Tunnel)</td>
+              <td data-label="One-Way Time">1 hr 15 min</td>
+              <td data-label="Best Transport">Licensed Guided Tour (required)</td>
+              <td data-label="Best Season">Year-round</td>
             </tr>
             <tr>
-              <td>Nami Island + Morning Calm</td>
-              <td>1 hr 30 min</td>
-              <td>Guided Shuttle or Rental Car</td>
-              <td>Autumn, Winter lights, Spring</td>
+              <td data-label="Destination">Nami Island + Morning Calm</td>
+              <td data-label="One-Way Time">1 hr 30 min</td>
+              <td data-label="Best Transport">Guided Shuttle or Rental Car</td>
+              <td data-label="Best Season">Autumn, Winter lights, Spring</td>
             </tr>
             <tr>
-              <td>Suwon Hwaseong Fortress</td>
-              <td>35&ndash;60 min</td>
-              <td>DIY (1-line train or KTX/ITX)</td>
-              <td>Spring &amp; Autumn</td>
+              <td data-label="Destination">Suwon Hwaseong Fortress</td>
+              <td data-label="One-Way Time">35&ndash;60 min</td>
+              <td data-label="Best Transport">DIY (1-line train or KTX/ITX)</td>
+              <td data-label="Best Season">Spring &amp; Autumn</td>
             </tr>
             <tr>
-              <td>Gangneung (East Sea)</td>
-              <td>1 hr 55 min</td>
-              <td>DIY KTX-Eum + Local Taxi/Bus</td>
-              <td>Spring, Summer, Winter snow</td>
+              <td data-label="Destination">Gangneung (East Sea)</td>
+              <td data-label="One-Way Time">1 hr 55 min</td>
+              <td data-label="Best Transport">DIY KTX-Eum + Local Taxi/Bus</td>
+              <td data-label="Best Season">Spring, Summer, Winter snow</td>
             </tr>
             <tr>
-              <td>Seoraksan &amp; Sokcho</td>
-              <td>2 hr 30 min</td>
-              <td>Express Bus, Guided Tour, or Car</td>
-              <td>Autumn foliage (Oct), Spring</td>
+              <td data-label="Destination">Seoraksan &amp; Sokcho</td>
+              <td data-label="One-Way Time">2 hr 30 min</td>
+              <td data-label="Best Transport">Express Bus, Guided Tour, or Car</td>
+              <td data-label="Best Season">Autumn foliage (Oct), Spring</td>
             </tr>
             <tr>
-              <td>Korean Folk Village (Yongin)</td>
-              <td>1 hr 10 min</td>
-              <td>Red Express Bus or Rental Car</td>
-              <td>Spring &amp; Autumn</td>
+              <td data-label="Destination">Korean Folk Village (Yongin)</td>
+              <td data-label="One-Way Time">1 hr 10 min</td>
+              <td data-label="Best Transport">Red Express Bus or Rental Car</td>
+              <td data-label="Best Season">Spring &amp; Autumn</td>
             </tr>
           </tbody>
         </table>

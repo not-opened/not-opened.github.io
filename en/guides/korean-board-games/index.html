@@ -18,13 +18,12 @@
 .gz-page .gz-jumps a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; }
 .gz-page .gz-jumps a:hover, .gz-page .gz-jumps a:focus-visible { border-color: #47775c; background: #eef3e8; }
 .gz-page section { scroll-margin-top: 14px; }
-.gz-page .gz-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
-.gz-page .gz-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: .9rem; }
-.gz-page .gz-table th, .gz-page .gz-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.gz-page .gz-table thead th { background: #edf3e8; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #33513f; }
-.gz-page .gz-table tbody tr:last-child td { border-bottom: 0; }
-.gz-page .gz-table .gz-kr { font-weight: 700; white-space: nowrap; }
-.gz-page .gz-table .gz-nowrap { white-space: nowrap; }
+.gz-page .table-scroll { overflow-x: auto; }
+.gz-page table.resp-table { width:100%; border-collapse:collapse; font-size:.9rem; margin:10px 0 14px; background:var(--white); }
+.gz-page table.resp-table th, .gz-page table.resp-table td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+.gz-page table.resp-table th { background:#edf3e8; font-weight:750; color:#33513f; }
+.gz-page table.resp-table caption { caption-side:top; text-align:left; font-size:.82rem; color:var(--muted); padding:0 0 6px; }
+@media (max-width:640px){ .gz-page table.resp-table{display:block;width:100%;border-collapse:separate} .gz-page table.resp-table thead{display:none} .gz-page table.resp-table colgroup{display:none} .gz-page table.resp-table tbody{display:block} .gz-page table.resp-table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:6px 12px;background:var(--white)} .gz-page table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed var(--line);padding:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere} .gz-page table.resp-table td:last-child{border-bottom:0} .gz-page table.resp-table td::before{content:attr(data-label);display:block;font-size:.76em;font-weight:750;color:#1d4ed8;opacity:.9;margin-bottom:2px} .gz-page table.resp-table caption{display:block;width:100%;text-align:left;white-space:normal;padding:0 0 6px} }
 .gz-page .gz-faq details { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; margin: 8px 0; }
 .gz-page .gz-faq summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 750; font-size: .95rem; }
 .gz-page .gz-faq p { margin: 6px 0 2px; font-size: .93rem; }
@@ -104,18 +103,19 @@
 <section aria-labelledby="difference">
 <h2 id="difference">The decisive difference: enclosed points or a trapped king</h2>
 <p>The real fork in the road is how a game is won. Baduk is scored at the end by counting the empty points each side has walled in. Chess ends the moment a king cannot escape. Janggi ends the same way, but the general is boxed inside a nine-point palace, which changes what "escape" means.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
+<div class="table-scroll">
+<table class="resp-table">
+<caption>Baduk, chess and janggi compared</caption>
+<colgroup><col style="width:12%"><col style="width:30%"><col style="width:25%"><col style="width:33%"></colgroup>
 <thead><tr><th scope="col">Aspect</th><th scope="col">Baduk (바둑)</th><th scope="col">Chess</th><th scope="col">Janggi (장기)</th></tr></thead>
 <tbody>
-<tr><td class="gz-nowrap"><strong>Board and pieces</strong></td><td>19 × 19 lines (beginners use 9 × 9). One kind of stone per side, black and white.</td><td>8 × 8 squares. Six piece types: king, queen, rook, bishop, knight, pawn.</td><td>9 files × 10 ranks, pieces on the lines. Seven types: general, chariot, cannon, horse, elephant, guard, soldier.</td></tr>
-<tr><td class="gz-nowrap"><strong>How you win</strong></td><td>Enclose more empty points (집, jip) than the opponent.</td><td>Checkmate: the king is attacked and has no legal escape.</td><td>Mate the general inside its palace, with no legal escape.</td></tr>
-<tr><td class="gz-nowrap"><strong>Shape of a game</strong></td><td>Stones split the board into territories; the count happens at the end.</td><td>Develop the pieces, attack the king, convert a material gain into mate.</td><td>Cannons and chariots press the palace; you check which escape squares are covered.</td></tr>
-<tr><td class="gz-nowrap"><strong>Who moves first</strong></td><td>Black, with komi (덤) paid to white.</td><td>White.</td><td>The Cho (楚) side, with Han (漢) second; tournaments sometimes draw or agree on the order.</td></tr>
-<tr><td class="gz-nowrap"><strong>Draws and repetition</strong></td><td>Komi makes a draw rare. No immediate recapture after a ko; endless triple-ko or long-cycle repetition can be ruled a draw or replayed.</td><td>Stalemate, threefold repetition, the fifty-move rule, insufficient material, agreement.</td><td>An unresolved bikjang, endless repetition (만년장) and the association's repetition limits.</td></tr>
-<tr><td class="gz-nowrap"><strong>What trips up beginners</strong></td><td>Captured stones are not the score; enclosed space is.</td><td>Each piece moves differently, and a stalemate throws away a win.</td><td>The cannon's screen, the palace's diagonals, and bikjang.</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Aspect" class="gz-nowrap"><strong>Board and pieces</strong></td><td data-label="Baduk (바둑)">19 × 19 lines (beginners use 9 × 9). One kind of stone per side, black and white.</td><td data-label="Chess">8 × 8 squares. Six piece types: king, queen, rook, bishop, knight, pawn.</td><td data-label="Janggi (장기)">9 files × 10 ranks, pieces on the lines. Seven types: general, chariot, cannon, horse, elephant, guard, soldier.</td></tr>
+<tr><td data-label="Aspect" class="gz-nowrap"><strong>How you win</strong></td><td data-label="Baduk (바둑)">Enclose more empty points (집, jip) than the opponent.</td><td data-label="Chess">Checkmate: the king is attacked and has no legal escape.</td><td data-label="Janggi (장기)">Mate the general inside its palace, with no legal escape.</td></tr>
+<tr><td data-label="Aspect" class="gz-nowrap"><strong>Shape of a game</strong></td><td data-label="Baduk (바둑)">Stones split the board into territories; the count happens at the end.</td><td data-label="Chess">Develop the pieces, attack the king, convert a material gain into mate.</td><td data-label="Janggi (장기)">Cannons and chariots press the palace; you check which escape squares are covered.</td></tr>
+<tr><td data-label="Aspect" class="gz-nowrap"><strong>Who moves first</strong></td><td data-label="Baduk (바둑)">Black, with komi (덤) paid to white.</td><td data-label="Chess">White.</td><td data-label="Janggi (장기)">The Cho (楚) side, with Han (漢) second; tournaments sometimes draw or agree on the order.</td></tr>
+<tr><td data-label="Aspect" class="gz-nowrap"><strong>Draws and repetition</strong></td><td data-label="Baduk (바둑)">Komi makes a draw rare. No immediate recapture after a ko; endless triple-ko or long-cycle repetition can be ruled a draw or replayed.</td><td data-label="Chess">Stalemate, threefold repetition, the fifty-move rule, insufficient material, agreement.</td><td data-label="Janggi (장기)">An unresolved bikjang, endless repetition (만년장) and the association's repetition limits.</td></tr>
+<tr><td data-label="Aspect" class="gz-nowrap"><strong>What trips up beginners</strong></td><td data-label="Baduk (바둑)">Captured stones are not the score; enclosed space is.</td><td data-label="Chess">Each piece moves differently, and a stalemate throws away a win.</td><td data-label="Janggi (장기)">The cannon's screen, the palace's diagonals, and bikjang.</td></tr>
+</tbody></table>
 </div>
 <p>Read the "how you win" row twice, because it explains the other rows. In baduk, taking a large group of stones is worth something only because of the space it leaves you; a player who captures and then loses the centre has lost. In chess and janggi the captured pieces are a means, not the goal: the point of winning a queen is that the attack on the king becomes unstoppable. That is why a beginner in chess can win a queen and lose the game two moves later, and why a beginner in baduk can capture twenty stones and still be far behind on the board.</p>
 <div class="gz-note"><strong>One sentence each.</strong> Baduk asks "how much did I enclose?", chess asks "does the king have a square left?", janggi asks "is the palace open, and can the bikjang be resolved?" Keep those three questions and the rest of the rules follow.</div>
@@ -167,16 +167,17 @@
 <section aria-labelledby="choose">
 <h2 id="choose">Which one should you start with?</h2>
 <p>There is no single easiest game, only a game that matches what you enjoy. Pick by the kind of thinking you find fun, not by reputation.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
+<div class="table-scroll">
+<table class="resp-table">
+<caption>Which game should you start with?</caption>
+<colgroup><col style="width:43%"><col style="width:12%"><col style="width:45%"></colgroup>
 <thead><tr><th scope="col">If this sounds like you</th><th scope="col">Start with</th><th scope="col">First step</th></tr></thead>
 <tbody>
-<tr><td>I know almost no rules and want pieces that are already in place</td><td class="gz-kr">Janggi</td><td>Learn the seven pieces, then escape a check in one move.</td></tr>
-<tr><td>I want few rules and to build something with my own stones</td><td class="gz-kr">Baduk</td><td>Play 9 × 9, learn liberties and atari, then count a finished board.</td></tr>
-<tr><td>I already know how the pieces move and like forcing moves</td><td class="gz-kr">Chess</td><td>Mate-in-one and fork puzzles, then a slow game and a review.</td></tr>
-<tr><td>I want to teach a child with a short explanation</td><td class="gz-kr">Janggi → baduk</td><td>Janggi first for "protect my general", then baduk for capturing.</td></tr>
-</tbody>
-</table>
+<tr><td data-label="If this sounds like you">I know almost no rules and want pieces that are already in place</td><td data-label="Start with" class="gz-kr">Janggi</td><td data-label="First step">Learn the seven pieces, then escape a check in one move.</td></tr>
+<tr><td data-label="If this sounds like you">I want few rules and to build something with my own stones</td><td data-label="Start with" class="gz-kr">Baduk</td><td data-label="First step">Play 9 × 9, learn liberties and atari, then count a finished board.</td></tr>
+<tr><td data-label="If this sounds like you">I already know how the pieces move and like forcing moves</td><td data-label="Start with" class="gz-kr">Chess</td><td data-label="First step">Mate-in-one and fork puzzles, then a slow game and a review.</td></tr>
+<tr><td data-label="If this sounds like you">I want to teach a child with a short explanation</td><td data-label="Start with" class="gz-kr">Janggi → baduk</td><td data-label="First step">Janggi first for "protect my general", then baduk for capturing.</td></tr>
+</tbody></table>
 </div>
 <p>Janggi is the gentlest first board for a specific reason: every piece starts in a fixed place and its movement is printed on the piece, so a player who knows nothing can still make a legal first move and learn by answering. Baduk asks for the fewest rules but the most new seeing — liberties, atari, enclosed points — and some people need a few games before the board stops looking like noise. Chess sits between the two: more to memorise at the start, but the target of checkmate is so clear that puzzle-solving becomes fun almost immediately.</p>
 </section>
@@ -184,17 +185,18 @@
 <section aria-labelledby="puzzle">
 <h2 id="puzzle">What a one-move puzzle teaches, and what it does not</h2>
 <p>The practice positions on this site are not games. Each one is a single moment cut out of a game, with the answer already nearly forced. That is useful, and it is also limited.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
+<div class="table-scroll">
+<table class="resp-table">
+<caption>A one-move puzzle compared with a real game</caption>
+<colgroup><col style="width:12%"><col style="width:39%"><col style="width:49%"></colgroup>
 <thead><tr><th scope="col">Aspect</th><th scope="col">A one-move puzzle</th><th scope="col">A real game</th></tr></thead>
 <tbody>
-<tr><td class="gz-nowrap"><strong>Board</strong></td><td>A small position that already has a conclusion.</td><td>From the opening through the middle game to the count or the mate.</td></tr>
-<tr><td class="gz-nowrap"><strong>The answer</strong></td><td>Usually one move, at most three.</td><td>No single right answer; you choose between plans.</td></tr>
-<tr><td class="gz-nowrap"><strong>The opponent</strong></td><td>Replies are nearly forced, so the branch is narrow.</td><td>The opponent has several choices, and some of them are traps.</td></tr>
-<tr><td class="gz-nowrap"><strong>Cost of a miss</strong></td><td>You read the explanation and try again.</td><td>One move can change the whole game.</td></tr>
-<tr><td class="gz-nowrap"><strong>What you train</strong></td><td>Patterns and the order in which to look.</td><td>Time, nerve, judging the opponent, handling a drawn or counted ending.</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Aspect" class="gz-nowrap"><strong>Board</strong></td><td data-label="A one-move puzzle">A small position that already has a conclusion.</td><td data-label="A real game">From the opening through the middle game to the count or the mate.</td></tr>
+<tr><td data-label="Aspect" class="gz-nowrap"><strong>The answer</strong></td><td data-label="A one-move puzzle">Usually one move, at most three.</td><td data-label="A real game">No single right answer; you choose between plans.</td></tr>
+<tr><td data-label="Aspect" class="gz-nowrap"><strong>The opponent</strong></td><td data-label="A one-move puzzle">Replies are nearly forced, so the branch is narrow.</td><td data-label="A real game">The opponent has several choices, and some of them are traps.</td></tr>
+<tr><td data-label="Aspect" class="gz-nowrap"><strong>Cost of a miss</strong></td><td data-label="A one-move puzzle">You read the explanation and try again.</td><td data-label="A real game">One move can change the whole game.</td></tr>
+<tr><td data-label="Aspect" class="gz-nowrap"><strong>What you train</strong></td><td data-label="A one-move puzzle">Patterns and the order in which to look.</td><td data-label="A real game">Time, nerve, judging the opponent, handling a drawn or counted ending.</td></tr>
+</tbody></table>
 </div>
 <p>Puzzles alone make you fast at "find the answer in a position someone else chose", which is most of a beginner's improvement. Games alone make every pattern feel new each time, so the same mistake repeats. The order that works is: puzzles for patterns, a slow game for plans, a review of the game you lost, then back to puzzles of exactly the type you got wrong.</p>
 </section>

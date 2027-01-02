@@ -18,11 +18,12 @@
 .gz-page .gz-jumps a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; }
 .gz-page .gz-jumps a:hover, .gz-page .gz-jumps a:focus-visible { border-color: #47775c; background: #eef3e8; }
 .gz-page section { scroll-margin-top: 14px; }
-.gz-page .gz-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
-.gz-page .gz-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: .9rem; }
-.gz-page .gz-table th, .gz-page .gz-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.gz-page .gz-table thead th { background: #edf3e8; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #33513f; }
-.gz-page .gz-table tbody tr:last-child td { border-bottom: 0; }
+.gz-page .table-scroll { overflow-x: auto; }
+.gz-page table.resp-table { width:100%; border-collapse:collapse; font-size:.9rem; margin:10px 0 14px; background:var(--white); }
+.gz-page table.resp-table th, .gz-page table.resp-table td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+.gz-page table.resp-table th { background:#edf3e8; font-weight:750; color:#33513f; }
+.gz-page table.resp-table caption { caption-side:top; text-align:left; font-size:.82rem; color:var(--muted); padding:0 0 6px; }
+@media (max-width:640px){ .gz-page table.resp-table{display:block;width:100%;border-collapse:separate} .gz-page table.resp-table thead{display:none} .gz-page table.resp-table colgroup{display:none} .gz-page table.resp-table tbody{display:block} .gz-page table.resp-table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:6px 12px;background:var(--white)} .gz-page table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed var(--line);padding:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere} .gz-page table.resp-table td:last-child{border-bottom:0} .gz-page table.resp-table td::before{content:attr(data-label);display:block;font-size:.76em;font-weight:750;color:#1d4ed8;opacity:.9;margin-bottom:2px} .gz-page table.resp-table caption{display:block;width:100%;text-align:left;white-space:normal;padding:0 0 6px} }
 .gz-page .gz-faq details { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; margin: 8px 0; }
 .gz-page .gz-faq summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 750; font-size: .95rem; }
 .gz-page .gz-faq p { margin: 6px 0 2px; font-size: .93rem; }
@@ -235,23 +236,24 @@
 <section aria-labelledby="table-summary">
 <h2 id="table-summary">One table: what is expected, and what is only ceremony</h2>
 <p>A visitor can spend a week in Korea without getting any of this wrong, because most of it is not enforced. The useful distinction is between things that are courteous, things that are noticed, and the small number that are actually rules.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
+<div class="table-scroll">
+<table class="resp-table">
+<caption>What is expected, and what is only ceremony</caption>
+<colgroup><col style="width:22%"><col style="width:50%"><col style="width:28%"></colgroup>
 <thead><tr><th scope="col">Situation</th><th scope="col">What to do</th><th scope="col">How much it matters</th></tr></thead>
 <tbody>
-<tr><td>Meeting someone</td><td>Annyeonghaseyo with a nod; two hands for a card or a gift</td><td>Courteous — noticed, never enforced</td></tr>
-<tr><td>Being asked your age</td><td>Give your birth year; answer plainly</td><td>Courteous — it decides the grammar</td></tr>
-<tr><td>Sitting down to eat</td><td>Wait for the oldest to begin; spoon for rice and soup, chopsticks for side dishes</td><td>Noticed at a mixed-age table</td></tr>
-<tr><td>Sharing side dishes</td><td>Take from your side, once; use the serving spoon for stews</td><td>Noticed</td></tr>
-<tr><td>Pouring a drink</td><td>Never pour your own; two hands for older people</td><td>Noticed, and a strong courtesy</td></tr>
-<tr><td>Declining alcohol</td><td>Say so once, order something else, stay at the table</td><td>Accepted without comment</td></tr>
-<tr><td>In a temple hall</td><td>Shoes off, quiet, no photographs where a sign says no</td><td>A rule of the site</td></tr>
-<tr><td>Palace stonework</td><td>Stay on the path, do not climb or sit on the monument</td><td>Enforced by staff</td></tr>
-<tr><td>Bukchon lanes, 5 p.m.–10 a.m.</td><td>Do not enter the narrow lanes; the hours are a district ordinance</td><td>Enforced, with a fine</td></tr>
-<tr><td>Paying in a restaurant</td><td>Pay at the counter on the way out; no tip</td><td>How it works, not a rule of manners</td></tr>
-<tr><td>A card terminal in another currency</td><td>Choose KRW</td><td>Your own money, not etiquette</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Situation">Meeting someone</td><td data-label="What to do">Annyeonghaseyo with a nod; two hands for a card or a gift</td><td data-label="How much it matters">Courteous — noticed, never enforced</td></tr>
+<tr><td data-label="Situation">Being asked your age</td><td data-label="What to do">Give your birth year; answer plainly</td><td data-label="How much it matters">Courteous — it decides the grammar</td></tr>
+<tr><td data-label="Situation">Sitting down to eat</td><td data-label="What to do">Wait for the oldest to begin; spoon for rice and soup, chopsticks for side dishes</td><td data-label="How much it matters">Noticed at a mixed-age table</td></tr>
+<tr><td data-label="Situation">Sharing side dishes</td><td data-label="What to do">Take from your side, once; use the serving spoon for stews</td><td data-label="How much it matters">Noticed</td></tr>
+<tr><td data-label="Situation">Pouring a drink</td><td data-label="What to do">Never pour your own; two hands for older people</td><td data-label="How much it matters">Noticed, and a strong courtesy</td></tr>
+<tr><td data-label="Situation">Declining alcohol</td><td data-label="What to do">Say so once, order something else, stay at the table</td><td data-label="How much it matters">Accepted without comment</td></tr>
+<tr><td data-label="Situation">In a temple hall</td><td data-label="What to do">Shoes off, quiet, no photographs where a sign says no</td><td data-label="How much it matters">A rule of the site</td></tr>
+<tr><td data-label="Situation">Palace stonework</td><td data-label="What to do">Stay on the path, do not climb or sit on the monument</td><td data-label="How much it matters">Enforced by staff</td></tr>
+<tr><td data-label="Situation">Bukchon lanes, 5 p.m.–10 a.m.</td><td data-label="What to do">Do not enter the narrow lanes; the hours are a district ordinance</td><td data-label="How much it matters">Enforced, with a fine</td></tr>
+<tr><td data-label="Situation">Paying in a restaurant</td><td data-label="What to do">Pay at the counter on the way out; no tip</td><td data-label="How much it matters">How it works, not a rule of manners</td></tr>
+<tr><td data-label="Situation">A card terminal in another currency</td><td data-label="What to do">Choose KRW</td><td data-label="How much it matters">Your own money, not etiquette</td></tr>
+</tbody></table>
 </div>
 <p>If you remember one thing from this page, let it be the shape of the whole: Korean etiquette is mostly about noticing other people — who is older, who has not been served, who lives behind the door you are photographing. The ceremonies are optional; the noticing is not.</p>
 </section>

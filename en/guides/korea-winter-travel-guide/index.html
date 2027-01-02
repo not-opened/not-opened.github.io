@@ -93,6 +93,29 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
 .lang-sw a.cur{background:var(--accent);border-color:var(--accent);color:#fff}
 .lang-sw a.cur:hover{color:#fff}
 </style>
+<style id="resp-table-1226r3">
+@media (max-width: 640px) {
+  .table-wrap { overflow-x: visible; }
+  .table-wrap table { display: block; width: 100%; min-width: 0; font-size: 0.93rem; }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody { display: block; }
+  .table-wrap tr { display: block; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; background: #fff; }
+  .table-wrap tr:last-child { margin-bottom: 0; }
+  .table-wrap td { display: block; border: 0; padding: 3px 0; text-align: left; overflow-wrap: anywhere; word-break: break-word; }
+  .table-wrap td::before { content: attr(data-label); display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); line-height: 1.5; margin-bottom: 1px; }
+  .table-wrap td:first-child { font-weight: 700; font-size: 1rem; padding-top: 0; }
+  .table-wrap td:first-child::before { display: none; }
+  .table-wrap td:last-child { padding-bottom: 0; }
+}
+@media print {
+  .table-wrap table { display: table !important; }
+  .table-wrap thead { display: table-header-group !important; }
+  .table-wrap tbody { display: table-row-group !important; }
+  .table-wrap tr { display: table-row !important; border: 0 !important; padding: 0 !important; }
+  .table-wrap td, .table-wrap th { display: table-cell !important; border: 1px solid var(--border) !important; padding: 8px 10px !important; }
+  .table-wrap td::before { display: none !important; }
+}
+</style>
 </head>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -140,7 +163,7 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
       <h2 id="weather">January &amp; February Weather by Region</h2>
       <p>Korean winters are cold and dry rather than slushy and overcast. Expect bright daytime sun paired with sharp northwest winds, especially in mid-January.</p>
       <div class="table-wrap">
-        <table>
+        <table class="resp-table">
           <thead>
             <tr>
               <th>Region</th>
@@ -151,28 +174,28 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
           </thead>
           <tbody>
             <tr>
-              <td>Seoul &amp; Gyeonggi</td>
-              <td>-7&deg;C to +3&deg;C (19&deg;F to 37&deg;F)</td>
-              <td>Light-to-moderate snow; very dry wind</td>
-              <td>Snowy Gyeongbokgung Palace, Namsan, jjimjilbang spas</td>
+              <td data-label="Region">Seoul &amp; Gyeonggi</td>
+              <td data-label="Typical Jan–Feb Range">-7&deg;C to +3&deg;C (19&deg;F to 37&deg;F)</td>
+              <td data-label="Snow &amp; Conditions">Light-to-moderate snow; very dry wind</td>
+              <td data-label="Best Winter Experience">Snowy Gyeongbokgung Palace, Namsan, jjimjilbang spas</td>
             </tr>
             <tr>
-              <td>Gangwon (Pyeongchang / Gangneung)</td>
-              <td>-10&deg;C to +1&deg;C (14&deg;F to 34&deg;F)</td>
-              <td>Heaviest mountain snowfall; ski season peak</td>
-              <td>Ski resorts, Seoraksan cable car, winter East Sea cafes</td>
+              <td data-label="Region">Gangwon (Pyeongchang / Gangneung)</td>
+              <td data-label="Typical Jan–Feb Range">-10&deg;C to +1&deg;C (14&deg;F to 34&deg;F)</td>
+              <td data-label="Snow &amp; Conditions">Heaviest mountain snowfall; ski season peak</td>
+              <td data-label="Best Winter Experience">Ski resorts, Seoraksan cable car, winter East Sea cafes</td>
             </tr>
             <tr>
-              <td>Busan &amp; South Coast</td>
-              <td>0&deg;C to +9&deg;C (32&deg;F to 48&deg;F)</td>
-              <td>Rare snow; sunny coastal breeze</td>
-              <td>Haeundae coastal walk, hot dwaeji-gukbap, spa resorts</td>
+              <td data-label="Region">Busan &amp; South Coast</td>
+              <td data-label="Typical Jan–Feb Range">0&deg;C to +9&deg;C (32&deg;F to 48&deg;F)</td>
+              <td data-label="Snow &amp; Conditions">Rare snow; sunny coastal breeze</td>
+              <td data-label="Best Winter Experience">Haeundae coastal walk, hot dwaeji-gukbap, spa resorts</td>
             </tr>
             <tr>
-              <td>Jeju Island</td>
-              <td>+3&deg;C to +10&deg;C (37&deg;F to 50&deg;F)</td>
-              <td>Mild coast, snowy Hallasan summit</td>
-              <td>Camellia gardens, tangerine picking, snowy Hallasan trails</td>
+              <td data-label="Region">Jeju Island</td>
+              <td data-label="Typical Jan–Feb Range">+3&deg;C to +10&deg;C (37&deg;F to 50&deg;F)</td>
+              <td data-label="Snow &amp; Conditions">Mild coast, snowy Hallasan summit</td>
+              <td data-label="Best Winter Experience">Camellia gardens, tangerine picking, snowy Hallasan trails</td>
             </tr>
           </tbody>
         </table>

@@ -18,12 +18,12 @@
 .gz-page .gz-jumps a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; }
 .gz-page .gz-jumps a:hover, .gz-page .gz-jumps a:focus-visible { border-color: #47775c; background: #eef3e8; }
 .gz-page section { scroll-margin-top: 14px; }
-.gz-page .gz-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
-.gz-page .gz-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: .9rem; }
-.gz-page .gz-table th, .gz-page .gz-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.gz-page .gz-table thead th { background: #edf3e8; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #33513f; }
-.gz-page .gz-table tbody tr:last-child td { border-bottom: 0; }
-.gz-page .gz-table .gz-kr { font-weight: 700; white-space: nowrap; }
+.gz-page .table-scroll { overflow-x: auto; }
+.gz-page table.resp-table { width:100%; border-collapse:collapse; font-size:.9rem; margin:10px 0 14px; background:var(--white); }
+.gz-page table.resp-table th, .gz-page table.resp-table td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+.gz-page table.resp-table th { background:#edf3e8; font-weight:750; color:#33513f; }
+.gz-page table.resp-table caption { caption-side:top; text-align:left; font-size:.82rem; color:var(--muted); padding:0 0 6px; }
+@media (max-width:640px){ .gz-page table.resp-table{display:block;width:100%;border-collapse:separate} .gz-page table.resp-table thead{display:none} .gz-page table.resp-table colgroup{display:none} .gz-page table.resp-table tbody{display:block} .gz-page table.resp-table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:6px 12px;background:var(--white)} .gz-page table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed var(--line);padding:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere} .gz-page table.resp-table td:last-child{border-bottom:0} .gz-page table.resp-table td::before{content:attr(data-label);display:block;font-size:.76em;font-weight:750;color:#1d4ed8;opacity:.9;margin-bottom:2px} .gz-page table.resp-table caption{display:block;width:100%;text-align:left;white-space:normal;padding:0 0 6px} }
 .gz-page .gz-faq details { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; margin: 8px 0; }
 .gz-page .gz-faq summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 750; font-size: .95rem; }
 .gz-page .gz-faq p { margin: 6px 0 2px; font-size: .93rem; }
@@ -114,25 +114,25 @@
 <p>There are two conventions, and they disagree for one hour of the night. Traditional readings often begin the day at <strong>jasi</strong> (자시), the two-hour period running from 11 p.m. to 1 a.m., which means a birth at 11:30 p.m. belongs to the next day's pillar. Calendar and almanac practice cuts the day at midnight instead. Chart wheels printed by different schools can therefore differ by one pillar for someone born between 11 p.m. and midnight — a difference worth knowing if you are comparing two readings of the same birth.</p>
 <h3>Why the pair has a feeling</h3>
 <p>Each stem and each branch carries one of the five elements, so today's two characters always combine into a short phrase about the day's weather. The stems run in pairs: 갑 <em>gap</em> and 을 <em>eul</em> are wood, 병 <em>byeong</em> and 정 <em>jeong</em> fire, 무 <em>mu</em> and 기 <em>gi</em> earth, 경 <em>gyeong</em> and 신 <em>sin</em> metal, 임 <em>im</em> and 계 <em>gye</em> water. The branches group in fours and twos: 인 <em>in</em> and 묘 <em>myo</em> wood, 사 <em>sa</em> and 오 <em>o</em> fire, 신 <em>sin</em> and 유 <em>yu</em> metal, 해 <em>hae</em> and 자 <em>ja</em> water, with 진 <em>jin</em>, 술 <em>sul</em>, 축 <em>chuk</em> and 미 <em>mi</em> as earth. A 병오 day is fire above fire; an 임자 day is water above water. Read only that far and you already know which element the day is loud about.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
-<caption style="text-align:left;padding:8px 10px;" class="gz-kr">The twelve branches, their animals and their elements</caption>
+<div class="table-scroll">
+<table class="resp-table">
+<caption>The twelve branches, their animals and their elements</caption>
+<colgroup><col style="width:20%"><col style="width:20%"><col style="width:21%"><col style="width:39%"></colgroup>
 <thead><tr><th>Branch</th><th>Animal</th><th>Element</th><th>Hours it governs</th></tr></thead>
 <tbody>
-<tr><td class="gz-kr">자 ja</td><td>Rat</td><td>Water</td><td>23:00–01:00</td></tr>
-<tr><td class="gz-kr">축 chuk</td><td>Ox</td><td>Earth</td><td>01:00–03:00</td></tr>
-<tr><td class="gz-kr">인 in</td><td>Tiger</td><td>Wood</td><td>03:00–05:00</td></tr>
-<tr><td class="gz-kr">묘 myo</td><td>Rabbit</td><td>Wood</td><td>05:00–07:00</td></tr>
-<tr><td class="gz-kr">진 jin</td><td>Dragon</td><td>Earth</td><td>07:00–09:00</td></tr>
-<tr><td class="gz-kr">사 sa</td><td>Snake</td><td>Fire</td><td>09:00–11:00</td></tr>
-<tr><td class="gz-kr">오 o</td><td>Horse</td><td>Fire</td><td>11:00–13:00</td></tr>
-<tr><td class="gz-kr">미 mi</td><td>Goat</td><td>Earth</td><td>13:00–15:00</td></tr>
-<tr><td class="gz-kr">신 sin</td><td>Monkey</td><td>Metal</td><td>15:00–17:00</td></tr>
-<tr><td class="gz-kr">유 yu</td><td>Rooster</td><td>Metal</td><td>17:00–19:00</td></tr>
-<tr><td class="gz-kr">술 sul</td><td>Dog</td><td>Earth</td><td>19:00–21:00</td></tr>
-<tr><td class="gz-kr">해 hae</td><td>Pig</td><td>Water</td><td>21:00–23:00</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Branch" class="gz-kr">자 ja</td><td data-label="Animal">Rat</td><td data-label="Element">Water</td><td data-label="Hours it governs">23:00–01:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">축 chuk</td><td data-label="Animal">Ox</td><td data-label="Element">Earth</td><td data-label="Hours it governs">01:00–03:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">인 in</td><td data-label="Animal">Tiger</td><td data-label="Element">Wood</td><td data-label="Hours it governs">03:00–05:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">묘 myo</td><td data-label="Animal">Rabbit</td><td data-label="Element">Wood</td><td data-label="Hours it governs">05:00–07:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">진 jin</td><td data-label="Animal">Dragon</td><td data-label="Element">Earth</td><td data-label="Hours it governs">07:00–09:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">사 sa</td><td data-label="Animal">Snake</td><td data-label="Element">Fire</td><td data-label="Hours it governs">09:00–11:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">오 o</td><td data-label="Animal">Horse</td><td data-label="Element">Fire</td><td data-label="Hours it governs">11:00–13:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">미 mi</td><td data-label="Animal">Goat</td><td data-label="Element">Earth</td><td data-label="Hours it governs">13:00–15:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">신 sin</td><td data-label="Animal">Monkey</td><td data-label="Element">Metal</td><td data-label="Hours it governs">15:00–17:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">유 yu</td><td data-label="Animal">Rooster</td><td data-label="Element">Metal</td><td data-label="Hours it governs">17:00–19:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">술 sul</td><td data-label="Animal">Dog</td><td data-label="Element">Earth</td><td data-label="Hours it governs">19:00–21:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">해 hae</td><td data-label="Animal">Pig</td><td data-label="Element">Water</td><td data-label="Hours it governs">21:00–23:00</td></tr>
+</tbody></table>
 </div>
 </section>
 
@@ -142,36 +142,36 @@
 
 <h3>First axis: today's stem against your Day stem</h3>
 <p>The ten stems are grouped by how they stand to the self, and that grouping is called the <strong>ten gods</strong> (십신, <em>sipsin</em>). The names sound like a pantheon; they are really five job descriptions, each with a yin and a yang version. You do not need the Korean to use the table.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
-<caption style="text-align:left;padding:8px 10px;" class="gz-kr">Five relations between today's stem and your Day stem</caption>
+<div class="table-scroll">
+<table class="resp-table">
+<caption>Five relations between today's stem and your Day stem</caption>
+<colgroup><col style="width:17%"><col style="width:12%"><col style="width:71%"></colgroup>
 <thead><tr><th>Relation</th><th>Ten gods</th><th>What the day is like</th></tr></thead>
 <tbody>
-<tr><td>Same element</td><td class="gz-kr">비견 · 겁재</td><td>Your own energy doubled — good for pushing something through, and equally good at turning a small disagreement into a contest of pride.</td></tr>
-<tr><td>The element you generate</td><td class="gz-kr">식신 · 상관</td><td>Words and work leaving your hands — a better day for presenting, writing, teaching and talking than for listening.</td></tr>
-<tr><td>The element you control</td><td class="gz-kr">편재 · 정재</td><td>Counting and tidying line up — receipts, schedules, paperwork, the boring half of a project.</td></tr>
-<tr><td>The element that controls you</td><td class="gz-kr">편관 · 정관</td><td>Duties and other people's expectations arrive — following rules and keeping order lets the day pass without friction.</td></tr>
-<tr><td>The element that generates you</td><td class="gz-kr">편인 · 정인</td><td>Help and information come in — reading, learning, resting, and letting someone else carry part of it.</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Relation">Same element</td><td data-label="Ten gods" class="gz-kr">비견 · 겁재</td><td data-label="What the day is like">Your own energy doubled — good for pushing something through, and equally good at turning a small disagreement into a contest of pride.</td></tr>
+<tr><td data-label="Relation">The element you generate</td><td data-label="Ten gods" class="gz-kr">식신 · 상관</td><td data-label="What the day is like">Words and work leaving your hands — a better day for presenting, writing, teaching and talking than for listening.</td></tr>
+<tr><td data-label="Relation">The element you control</td><td data-label="Ten gods" class="gz-kr">편재 · 정재</td><td data-label="What the day is like">Counting and tidying line up — receipts, schedules, paperwork, the boring half of a project.</td></tr>
+<tr><td data-label="Relation">The element that controls you</td><td data-label="Ten gods" class="gz-kr">편관 · 정관</td><td data-label="What the day is like">Duties and other people's expectations arrive — following rules and keeping order lets the day pass without friction.</td></tr>
+<tr><td data-label="Relation">The element that generates you</td><td data-label="Ten gods" class="gz-kr">편인 · 정인</td><td data-label="What the day is like">Help and information come in — reading, learning, resting, and letting someone else carry part of it.</td></tr>
+</tbody></table>
 </div>
 <p>If the names resist you, drop them and keep the first column: the day is either doubling you, drawing something out of you, asking you to manage, asking you to comply, or feeding you. That reading loses nothing important.</p>
 
 <h3>Second axis: today's branch against your Day branch</h3>
 <p>The twelve branches have their own grammar of attraction and collision. Two branches can <strong>harmonise</strong> (합, <em>hap</em>) — lock together into something steadier than either alone — or <strong>clash</strong> (충, <em>chung</em>) — meet head-on. Six pairs do each.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
-<caption style="text-align:left;padding:8px 10px;" class="gz-kr">The six harmonies and the six clashes</caption>
+<div class="table-scroll">
+<table class="resp-table">
+<caption>The six harmonies and the six clashes</caption>
+<colgroup><col style="width:25%"><col style="width:25%"><col style="width:50%"></colgroup>
 <thead><tr><th>Harmony (육합)</th><th>Clash (상충)</th><th>What the clash pair puts in opposition</th></tr></thead>
 <tbody>
-<tr><td class="gz-kr">자 ↔ 축 &nbsp; rat ↔ ox</td><td class="gz-kr">자 ↔ 오 &nbsp; rat ↔ horse</td><td>Midnight against noon; water against fire at their strongest</td></tr>
-<tr><td class="gz-kr">인 ↔ 해 &nbsp; tiger ↔ pig</td><td class="gz-kr">축 ↔ 미 &nbsp; ox ↔ goat</td><td>Two earth branches of opposite season</td></tr>
-<tr><td class="gz-kr">묘 ↔ 술 &nbsp; rabbit ↔ dog</td><td class="gz-kr">인 ↔ 신 &nbsp; tiger ↔ monkey</td><td>Spring wood against autumn metal</td></tr>
-<tr><td class="gz-kr">진 ↔ 유 &nbsp; dragon ↔ rooster</td><td class="gz-kr">묘 ↔ 유 &nbsp; rabbit ↔ rooster</td><td>The two halves of the equinox axis</td></tr>
-<tr><td class="gz-kr">사 ↔ 신 &nbsp; snake ↔ monkey</td><td class="gz-kr">진 ↔ 술 &nbsp; dragon ↔ dog</td><td>Two earth branches on the solstice axis</td></tr>
-<tr><td class="gz-kr">오 ↔ 미 &nbsp; horse ↔ goat</td><td class="gz-kr">사 ↔ 해 &nbsp; snake ↔ pig</td><td>Early summer fire against early winter water</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Harmony (육합)" class="gz-kr">자 ↔ 축 &nbsp; rat ↔ ox</td><td data-label="Clash (상충)" class="gz-kr">자 ↔ 오 &nbsp; rat ↔ horse</td><td data-label="What the clash pair puts in opposition">Midnight against noon; water against fire at their strongest</td></tr>
+<tr><td data-label="Harmony (육합)" class="gz-kr">인 ↔ 해 &nbsp; tiger ↔ pig</td><td data-label="Clash (상충)" class="gz-kr">축 ↔ 미 &nbsp; ox ↔ goat</td><td data-label="What the clash pair puts in opposition">Two earth branches of opposite season</td></tr>
+<tr><td data-label="Harmony (육합)" class="gz-kr">묘 ↔ 술 &nbsp; rabbit ↔ dog</td><td data-label="Clash (상충)" class="gz-kr">인 ↔ 신 &nbsp; tiger ↔ monkey</td><td data-label="What the clash pair puts in opposition">Spring wood against autumn metal</td></tr>
+<tr><td data-label="Harmony (육합)" class="gz-kr">진 ↔ 유 &nbsp; dragon ↔ rooster</td><td data-label="Clash (상충)" class="gz-kr">묘 ↔ 유 &nbsp; rabbit ↔ rooster</td><td data-label="What the clash pair puts in opposition">The two halves of the equinox axis</td></tr>
+<tr><td data-label="Harmony (육합)" class="gz-kr">사 ↔ 신 &nbsp; snake ↔ monkey</td><td data-label="Clash (상충)" class="gz-kr">진 ↔ 술 &nbsp; dragon ↔ dog</td><td data-label="What the clash pair puts in opposition">Two earth branches on the solstice axis</td></tr>
+<tr><td data-label="Harmony (육합)" class="gz-kr">오 ↔ 미 &nbsp; horse ↔ goat</td><td data-label="Clash (상충)" class="gz-kr">사 ↔ 해 &nbsp; snake ↔ pig</td><td data-label="What the clash pair puts in opposition">Early summer fire against early winter water</td></tr>
+</tbody></table>
 </div>
 <p>If your Day branch is 자 (rat), an 오 day clashes with it and a 축 day harmonises with it. A clash day is not a bad day; it is a day when things that usually slide past each other meet. Plans collide, a call goes badly, a queue moves the wrong way. The advice is boring and effective: on a clash day, confirm rather than launch, and tidy rather than begin.</p>
 <p>Beyond pairs there are groups. Three branches form a <strong>samhap</strong> (삼합) — a strong combination of one element: 신·자·진 make water, 해·묘·미 wood, 인·오·술 fire, 사·유·축 metal. When today's branch completes a set with two branches already in your chart, the day is read as unusually concentrated in that element. There are also smaller frictions named 형 (<em>hyeong</em>), 파 (<em>pa</em>) and 해 (<em>hae</em>), which practitioners use for texture rather than for verdicts.</p>
@@ -183,16 +183,16 @@
 <section aria-labelledby="compare">
 <h2 id="compare">Zodiac fortune, star-sign fortune, saju reading — the same day, three resolutions</h2>
 <p>Korean apps and newspapers publish three kinds of daily fortune, often side by side in the same feed. They are not competing claims about the same thing; they start from different amounts of information, and the honest way to choose is to know what each one is looking at.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
-<caption style="text-align:left;padding:8px 10px;" class="gz-kr">Three daily fortunes compared</caption>
+<div class="table-scroll">
+<table class="resp-table">
+<caption>Three daily fortunes compared</caption>
+<colgroup><col style="width:12%"><col style="width:32%"><col style="width:15%"><col style="width:41%"></colgroup>
 <thead><tr><th>Reading</th><th>Input</th><th>How many different answers a day</th><th>Good for</th></tr></thead>
 <tbody>
-<tr><td><strong>Zodiac fortune</strong><br><span class="gz-kr">띠별 운세</span></td><td>The single branch of your birth year, met with today's iljin</td><td>12</td><td>A one-line mood check without entering a birth date; a shared topic with friends born the same year.</td></tr>
-<tr><td><strong>Star-sign fortune</strong><br><span class="gz-kr">별자리 운세</span></td><td>Your sun sign — the position of the sun on your birth date — met with today's iljin</td><td>12</td><td>Reading with people who use the Western calendar and its twelve signs; a light daily habit.</td></tr>
-<tr><td><strong>Saju daily reading</strong><br><span class="gz-kr">사주 오늘의 운세</span></td><td>All eight characters — Day stem, Day branch and the element balance — met with today's iljin</td><td>Ten Day stems × twelve Day branches, and then the rest of the chart</td><td>Choosing between dates, preparing for a specific meeting, understanding why the general fortune felt wrong.</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Reading"><strong>Zodiac fortune</strong><br><span class="gz-kr">띠별 운세</span></td><td data-label="Input">The single branch of your birth year, met with today's iljin</td><td data-label="How many different answers a day">12</td><td data-label="Good for">A one-line mood check without entering a birth date; a shared topic with friends born the same year.</td></tr>
+<tr><td data-label="Reading"><strong>Star-sign fortune</strong><br><span class="gz-kr">별자리 운세</span></td><td data-label="Input">Your sun sign — the position of the sun on your birth date — met with today's iljin</td><td data-label="How many different answers a day">12</td><td data-label="Good for">Reading with people who use the Western calendar and its twelve signs; a light daily habit.</td></tr>
+<tr><td data-label="Reading"><strong>Saju daily reading</strong><br><span class="gz-kr">사주 오늘의 운세</span></td><td data-label="Input">All eight characters — Day stem, Day branch and the element balance — met with today's iljin</td><td data-label="How many different answers a day">Ten Day stems × twelve Day branches, and then the rest of the chart</td><td data-label="Good for">Choosing between dates, preparing for a specific meeting, understanding why the general fortune felt wrong.</td></tr>
+</tbody></table>
 </div>
 <p>The cost of the shortcut is visible in the first two rows: everyone born in the same year reads the same sentence, so a person born in March and a person born in December of the same year are told the same thing about a Tuesday. The cost of the long version is friction: you need a birth date, and ideally an hour, before there is anything to read.</p>
 <h3>The two calendars behind the two answers</h3>

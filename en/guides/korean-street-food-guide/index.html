@@ -105,6 +105,29 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
 .lang-sw a.cur{background:var(--accent);border-color:var(--accent);color:#fff}
 .lang-sw a.cur:hover{color:#fff}
 </style>
+<style id="resp-table-1226r3">
+@media (max-width: 640px) {
+  .table-wrap { overflow-x: visible; }
+  .table-wrap table { display: block; width: 100%; min-width: 0; font-size: 0.93rem; }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody { display: block; }
+  .table-wrap tr { display: block; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; background: #fff; }
+  .table-wrap tr:last-child { margin-bottom: 0; }
+  .table-wrap td { display: block; border: 0; padding: 3px 0; text-align: left; overflow-wrap: anywhere; word-break: break-word; }
+  .table-wrap td::before { content: attr(data-label); display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); line-height: 1.5; margin-bottom: 1px; }
+  .table-wrap td:first-child { font-weight: 700; font-size: 1rem; padding-top: 0; }
+  .table-wrap td:first-child::before { display: none; }
+  .table-wrap td:last-child { padding-bottom: 0; }
+}
+@media print {
+  .table-wrap table { display: table !important; }
+  .table-wrap thead { display: table-header-group !important; }
+  .table-wrap tbody { display: table-row-group !important; }
+  .table-wrap tr { display: table-row !important; border: 0 !important; padding: 0 !important; }
+  .table-wrap td, .table-wrap th { display: table-cell !important; border: 1px solid var(--border) !important; padding: 8px 10px !important; }
+  .table-wrap td::before { display: none !important; }
+}
+</style>
 </head>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -148,7 +171,7 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
 
       <h2 id="savory">10 Iconic Savory Korean Street Foods</h2>
       <div class="table-wrap">
-        <table>
+        <table class="resp-table">
           <thead>
             <tr>
               <th>Dish</th>
@@ -158,16 +181,16 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Tteokbokki (떡볶이)</strong></td><td>Chewy rice cakes simmered in sweet-spicy gochujang sauce</td><td>Medium</td><td>4,000&ndash;5,000</td></tr>
-            <tr><td><strong>Odeng / Eomuk (어묵)</strong></td><td>Fish-cake skewers steeped in savory radish-anchovy broth</td><td>None</td><td>1,000&ndash;1,500 / skewer</td></tr>
-            <tr><td><strong>Bindaetteok (빈대떡)</strong></td><td>Crispy pan-fried mung-bean pancake (Gwangjang Market staple)</td><td>None</td><td>5,000&ndash;7,000</td></tr>
-            <tr><td><strong>Mayak Gimbap (마약김밥)</strong></td><td>Mini sesame-oil rice rolls dipped in tangy mustard-soy sauce</td><td>Mild</td><td>4,000&ndash;5,000</td></tr>
-            <tr><td><strong>Sundae (순대)</strong></td><td>Steamed glass-noodle sausage served with salt or tteokbokki sauce</td><td>None</td><td>4,500&ndash;6,000</td></tr>
-            <tr><td><strong>Twigim (튀김)</strong></td><td>Deep-fried squid, sweet potato, shrimp, and seaweed rolls</td><td>None</td><td>4,000&ndash;5,000 (assorted)</td></tr>
-            <tr><td><strong>Dakgangjeong (닭강정)</strong></td><td>Double-fried crispy chicken glazed in sweet chili-garlic sauce</td><td>Mild&ndash;Med</td><td>6,000&ndash;10,000 (cup/box)</td></tr>
-            <tr><td><strong>Gyeran-ppang (계란빵)</strong></td><td>Warm sweet-savory loaf baked with a whole egg inside</td><td>None</td><td>2,500&ndash;3,500</td></tr>
-            <tr><td><strong>Gamja Hotdog (감자핫도그)</strong></td><td>Korean corn dog coated in crispy diced potatoes and mozzarella</td><td>None</td><td>3,500&ndash;5,000</td></tr>
-            <tr><td><strong>Kalguksu (칼국수)</strong></td><td>Hand-cut knife noodles in hot broth (best at market stalls)</td><td>None</td><td>6,500&ndash;8,500</td></tr>
+            <tr><td data-label="Dish"><strong>Tteokbokki (떡볶이)</strong></td><td data-label="What It Is">Chewy rice cakes simmered in sweet-spicy gochujang sauce</td><td data-label="Spice">Medium</td><td data-label="Typical Price (KRW)">4,000&ndash;5,000</td></tr>
+            <tr><td data-label="Dish"><strong>Odeng / Eomuk (어묵)</strong></td><td data-label="What It Is">Fish-cake skewers steeped in savory radish-anchovy broth</td><td data-label="Spice">None</td><td data-label="Typical Price (KRW)">1,000&ndash;1,500 / skewer</td></tr>
+            <tr><td data-label="Dish"><strong>Bindaetteok (빈대떡)</strong></td><td data-label="What It Is">Crispy pan-fried mung-bean pancake (Gwangjang Market staple)</td><td data-label="Spice">None</td><td data-label="Typical Price (KRW)">5,000&ndash;7,000</td></tr>
+            <tr><td data-label="Dish"><strong>Mayak Gimbap (마약김밥)</strong></td><td data-label="What It Is">Mini sesame-oil rice rolls dipped in tangy mustard-soy sauce</td><td data-label="Spice">Mild</td><td data-label="Typical Price (KRW)">4,000&ndash;5,000</td></tr>
+            <tr><td data-label="Dish"><strong>Sundae (순대)</strong></td><td data-label="What It Is">Steamed glass-noodle sausage served with salt or tteokbokki sauce</td><td data-label="Spice">None</td><td data-label="Typical Price (KRW)">4,500&ndash;6,000</td></tr>
+            <tr><td data-label="Dish"><strong>Twigim (튀김)</strong></td><td data-label="What It Is">Deep-fried squid, sweet potato, shrimp, and seaweed rolls</td><td data-label="Spice">None</td><td data-label="Typical Price (KRW)">4,000&ndash;5,000 (assorted)</td></tr>
+            <tr><td data-label="Dish"><strong>Dakgangjeong (닭강정)</strong></td><td data-label="What It Is">Double-fried crispy chicken glazed in sweet chili-garlic sauce</td><td data-label="Spice">Mild&ndash;Med</td><td data-label="Typical Price (KRW)">6,000&ndash;10,000 (cup/box)</td></tr>
+            <tr><td data-label="Dish"><strong>Gyeran-ppang (계란빵)</strong></td><td data-label="What It Is">Warm sweet-savory loaf baked with a whole egg inside</td><td data-label="Spice">None</td><td data-label="Typical Price (KRW)">2,500&ndash;3,500</td></tr>
+            <tr><td data-label="Dish"><strong>Gamja Hotdog (감자핫도그)</strong></td><td data-label="What It Is">Korean corn dog coated in crispy diced potatoes and mozzarella</td><td data-label="Spice">None</td><td data-label="Typical Price (KRW)">3,500&ndash;5,000</td></tr>
+            <tr><td data-label="Dish"><strong>Kalguksu (칼국수)</strong></td><td data-label="What It Is">Hand-cut knife noodles in hot broth (best at market stalls)</td><td data-label="Spice">None</td><td data-label="Typical Price (KRW)">6,500&ndash;8,500</td></tr>
           </tbody>
         </table>
       </div>

@@ -18,13 +18,12 @@
 .gz-page .gz-jumps a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; }
 .gz-page .gz-jumps a:hover, .gz-page .gz-jumps a:focus-visible { border-color: #47775c; background: #eef3e8; }
 .gz-page section { scroll-margin-top: 14px; }
-.gz-page .gz-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
-.gz-page .gz-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .9rem; }
-.gz-page .gz-table th, .gz-page .gz-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.gz-page .gz-table thead th { background: #edf3e8; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #33513f; }
-.gz-page .gz-table tbody tr:last-child td { border-bottom: 0; }
-.gz-page .gz-table .gz-kr { font-weight: 700; white-space: nowrap; }
-.gz-page .gz-table .gz-nowrap { white-space: nowrap; }
+.gz-page .table-scroll { overflow-x: auto; }
+.gz-page table.resp-table { width:100%; border-collapse:collapse; font-size:.9rem; margin:10px 0 14px; background:var(--white); }
+.gz-page table.resp-table th, .gz-page table.resp-table td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+.gz-page table.resp-table th { background:#edf3e8; font-weight:750; color:#33513f; }
+.gz-page table.resp-table caption { caption-side:top; text-align:left; font-size:.82rem; color:var(--muted); padding:0 0 6px; }
+@media (max-width:640px){ .gz-page table.resp-table{display:block;width:100%;border-collapse:separate} .gz-page table.resp-table thead{display:none} .gz-page table.resp-table colgroup{display:none} .gz-page table.resp-table tbody{display:block} .gz-page table.resp-table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:6px 12px;background:var(--white)} .gz-page table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed var(--line);padding:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere} .gz-page table.resp-table td:last-child{border-bottom:0} .gz-page table.resp-table td::before{content:attr(data-label);display:block;font-size:.76em;font-weight:750;color:#1d4ed8;opacity:.9;margin-bottom:2px} .gz-page table.resp-table caption{display:block;width:100%;text-align:left;white-space:normal;padding:0 0 6px} }
 .gz-page .gz-faq details { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; margin: 8px 0; }
 .gz-page .gz-faq summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 750; font-size: .95rem; }
 .gz-page .gz-faq p { margin: 6px 0 2px; font-size: .93rem; }
@@ -160,16 +159,17 @@
 <section aria-labelledby="rules">
 <h2 id="rules">The four rules behind Korean dream reading</h2>
 <p>Dream dictionaries differ in wording, but the way they read a scene falls into four rules. Learn these four and you can find your own order even for a dream you have never seen in a book.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
+<div class="table-scroll">
+<table class="resp-table">
+<caption>The four rules behind Korean dream reading</caption>
+<colgroup><col style="width:12%"><col style="width:40%"><col style="width:48%"></colgroup>
 <thead><tr><th scope="col">Rule</th><th scope="col">What it looks at</th><th scope="col">Examples</th></tr></thead>
 <tbody>
-<tr><td class="gz-kr">Reverse reading</td><td>The more startling or unwelcome the scene, the more it is read the other way.</td><td>Dying → a long life and a new start · crying → something to laugh about</td></tr>
-<tr><td class="gz-kr">Receiving and losing</td><td>Whether something came toward you or left you.</td><td>A pig held in your arms → good fortune arriving · a lost wallet → energy leaking away</td></tr>
-<tr><td class="gz-kr">Place and direction</td><td>Inside or outside, rising or falling, opening or closing.</td><td>Climbing high → something becoming visible · a door opening → a new phase</td></tr>
-<tr><td class="gz-kr">Who appeared</td><td>Family, someone you know, a stranger or an animal changes the tone.</td><td>A late ancestor → care and advice · a stranger → something you do not know yet</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Rule" class="gz-kr">Reverse reading</td><td data-label="What it looks at">The more startling or unwelcome the scene, the more it is read the other way.</td><td data-label="Examples">Dying → a long life and a new start · crying → something to laugh about</td></tr>
+<tr><td data-label="Rule" class="gz-kr">Receiving and losing</td><td data-label="What it looks at">Whether something came toward you or left you.</td><td data-label="Examples">A pig held in your arms → good fortune arriving · a lost wallet → energy leaking away</td></tr>
+<tr><td data-label="Rule" class="gz-kr">Place and direction</td><td data-label="What it looks at">Inside or outside, rising or falling, opening or closing.</td><td data-label="Examples">Climbing high → something becoming visible · a door opening → a new phase</td></tr>
+<tr><td data-label="Rule" class="gz-kr">Who appeared</td><td data-label="What it looks at">Family, someone you know, a stranger or an animal changes the tone.</td><td data-label="Examples">A late ancestor → care and advice · a stranger → something you do not know yet</td></tr>
+</tbody></table>
 </div>
 <p>The most quoted rule is the <strong>reverse reading</strong>, which is where the saying “dreams mean the opposite” comes from. It is not a rule for every dream. Symbols that already stand for receiving — a pig, dung, a great deal of water — are not flipped; they are read as good dreams in their own right. So turning every unpleasant scene upside down can make you miss the signal in the good ones.</p>
 <p>The second rule, <strong>receiving and losing</strong>, looks at movement. An animal that comes into your arms means something arriving; the same animal running away or being taken means something leaving. Remember whether you picked something up, lost it or handed it over in the dream and the direction of the reading is mostly set.</p>
@@ -180,22 +180,23 @@
 <h2 id="taemong">Taemong: reading the pregnancy dream</h2>
 <p><strong>Taemong</strong> (태몽) is the dream said to announce a pregnancy or a child coming into the family. Its defining movement is something approaching you: an animal entering your arms, fruit or a jewel handed over, or light entering your body from the sky. People often say the scene stays unusually vivid after waking, with colour and touch still clear.</p>
 <p>Three questions give a taemong its frame. <strong>First, what approached</strong> — an animal, fruit, light or a person. <strong>Second, did you receive it or were you chased</strong> — held in the arms or handed over means good fortune arriving; chased or escaping can mean your mind is not yet ready for something. <strong>Third, where did it go</strong> — staying in your arms suggests a lasting bond close by, rising into the sky suggests something that will become widely visible, and returning to water suggests something waiting for its season.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
+<div class="table-scroll">
+<table class="resp-table">
+<caption>Taemong images and their traditional readings</caption>
+<colgroup><col style="width:20%"><col style="width:39%"><col style="width:41%"></colgroup>
 <thead><tr><th scope="col">Taemong image</th><th scope="col">Traditional reading</th><th scope="col">Clue that changes it</th></tr></thead>
 <tbody>
-<tr><td class="gz-kr">Dragon (용)</td><td>A great undertaking, authority, rain and abundance</td><td>Rising into the sky or carrying a pearl; entering the house</td></tr>
-<tr><td class="gz-kr">Tiger (호랑이)</td><td>Courage, protection, a strong presence</td><td>Climbing onto its back; standing face to face</td></tr>
-<tr><td class="gz-kr">Big snake (큰 뱀)</td><td>Wisdom, a long line, something that grows quietly</td><td>Coiling in the house; not striking you</td></tr>
-<tr><td class="gz-kr">Pig or cow (돼지·소)</td><td>Abundance, steady work, food on the table</td><td>A golden pig entering; a calf following you</td></tr>
-<tr><td class="gz-kr">Fish (물고기)</td><td>Accomplishment, many small gains</td><td>A carp leaping or a fish swimming into your hands</td></tr>
-<tr><td class="gz-kr">Peach or apple (복숭아·사과)</td><td>Sweetness, a long-awaited arrival</td><td>Receiving with both hands; eating it</td></tr>
-<tr><td class="gz-kr">Jujube, chestnut, pepper</td><td>Many children or a lively household</td><td>How many you receive; red or ripe</td></tr>
-<tr><td class="gz-kr">Sun, moon or star</td><td>Clarity, something that lights the family</td><td>Entering the room; shining on you</td></tr>
-<tr><td class="gz-kr">Gold, jewel or ring</td><td>Value, a treasured arrival</td><td>Wearing it; dropping and finding it again</td></tr>
-<tr><td class="gz-kr">Flower, butterfly or bird</td><td>Beauty, news, a gentle spirit</td><td>Landing on you; flying away</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Taemong image" class="gz-kr">Dragon (용)</td><td data-label="Traditional reading">A great undertaking, authority, rain and abundance</td><td data-label="Clue that changes it">Rising into the sky or carrying a pearl; entering the house</td></tr>
+<tr><td data-label="Taemong image" class="gz-kr">Tiger (호랑이)</td><td data-label="Traditional reading">Courage, protection, a strong presence</td><td data-label="Clue that changes it">Climbing onto its back; standing face to face</td></tr>
+<tr><td data-label="Taemong image" class="gz-kr">Big snake (큰 뱀)</td><td data-label="Traditional reading">Wisdom, a long line, something that grows quietly</td><td data-label="Clue that changes it">Coiling in the house; not striking you</td></tr>
+<tr><td data-label="Taemong image" class="gz-kr">Pig or cow (돼지·소)</td><td data-label="Traditional reading">Abundance, steady work, food on the table</td><td data-label="Clue that changes it">A golden pig entering; a calf following you</td></tr>
+<tr><td data-label="Taemong image" class="gz-kr">Fish (물고기)</td><td data-label="Traditional reading">Accomplishment, many small gains</td><td data-label="Clue that changes it">A carp leaping or a fish swimming into your hands</td></tr>
+<tr><td data-label="Taemong image" class="gz-kr">Peach or apple (복숭아·사과)</td><td data-label="Traditional reading">Sweetness, a long-awaited arrival</td><td data-label="Clue that changes it">Receiving with both hands; eating it</td></tr>
+<tr><td data-label="Taemong image" class="gz-kr">Jujube, chestnut, pepper</td><td data-label="Traditional reading">Many children or a lively household</td><td data-label="Clue that changes it">How many you receive; red or ripe</td></tr>
+<tr><td data-label="Taemong image" class="gz-kr">Sun, moon or star</td><td data-label="Traditional reading">Clarity, something that lights the family</td><td data-label="Clue that changes it">Entering the room; shining on you</td></tr>
+<tr><td data-label="Taemong image" class="gz-kr">Gold, jewel or ring</td><td data-label="Traditional reading">Value, a treasured arrival</td><td data-label="Clue that changes it">Wearing it; dropping and finding it again</td></tr>
+<tr><td data-label="Taemong image" class="gz-kr">Flower, butterfly or bird</td><td data-label="Traditional reading">Beauty, news, a gentle spirit</td><td data-label="Clue that changes it">Landing on you; flying away</td></tr>
+</tbody></table>
 </div>
 <p>There is an old custom of dividing taemong by gender — dragons, tigers and the sun for a son, peaches, the moon and butterflies for a daughter. This is not a rule for predicting a baby’s sex. It is old poetic language for the temperament a family hoped for, and the real sex cannot be known from a dream — nor does it need to be. Taemong is also not limited to the pregnant person: a spouse, parent or close relative may have one instead, and the family often shares the dream together. The timing is not fixed either; it may come before a pregnancy is known, near birth or even after the child arrives.</p>
 <p>Our <a href="/en/dreams/taemong/">taemong overview</a> collects the ten common symbols, and each has its own detailed page, from <a href="/en/dreams/taemong-dragon/">a dragon taemong</a> to <a href="/en/dreams/taemong-fruit/">peach and apple</a>.</p>
@@ -204,17 +205,18 @@
 <section aria-labelledby="money">
 <h2 id="money">Wealth dreams: reading what comes in</h2>
 <p>Wealth is the most searched theme in Korean dream reading. The symbols traditionally read as wealth are usually messy, bulky, or something that flows in — a pig, dung, a large body of water, fish, grain. Conversely, losing a wallet or dropping counted money is read as energy leaving. The images can feel crude to an English reader, which is exactly why older collections note them with a straight face: they are about something arriving from outside your control.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
+<div class="table-scroll">
+<table class="resp-table">
+<caption>Wealth dreams: reading what comes in</caption>
+<colgroup><col style="width:28%"><col style="width:32%"><col style="width:40%"></colgroup>
 <thead><tr><th scope="col">Scene</th><th scope="col">Traditional reading</th><th scope="col">Clue worth noticing</th></tr></thead>
 <tbody>
-<tr><td class="gz-kr">A pig enters the house</td><td>Good fortune coming in, abundance</td><td>Was it alive? Did it bring piglets?</td></tr>
-<tr><td class="gz-kr">Stepping in dung or getting it on you</td><td>An unexpected gain</td><td>Did the smell disgust you or make you laugh?</td></tr>
-<tr><td class="gz-kr">Clear water flowing into the house</td><td>Flow of wealth and opportunity</td><td>Was it overflowing or calm?</td></tr>
-<tr><td class="gz-kr">Catching a fish</td><td>A result, a return on effort</td><td>How big was it? Did another fish slip away?</td></tr>
-<tr><td class="gz-kr">Losing a wallet or money</td><td>Energy leaking out; a caution</td><td>Who took it? Did you find it again?</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Scene" class="gz-kr">A pig enters the house</td><td data-label="Traditional reading">Good fortune coming in, abundance</td><td data-label="Clue worth noticing">Was it alive? Did it bring piglets?</td></tr>
+<tr><td data-label="Scene" class="gz-kr">Stepping in dung or getting it on you</td><td data-label="Traditional reading">An unexpected gain</td><td data-label="Clue worth noticing">Did the smell disgust you or make you laugh?</td></tr>
+<tr><td data-label="Scene" class="gz-kr">Clear water flowing into the house</td><td data-label="Traditional reading">Flow of wealth and opportunity</td><td data-label="Clue worth noticing">Was it overflowing or calm?</td></tr>
+<tr><td data-label="Scene" class="gz-kr">Catching a fish</td><td data-label="Traditional reading">A result, a return on effort</td><td data-label="Clue worth noticing">How big was it? Did another fish slip away?</td></tr>
+<tr><td data-label="Scene" class="gz-kr">Losing a wallet or money</td><td data-label="Traditional reading">Energy leaking out; a caution</td><td data-label="Clue worth noticing">Who took it? Did you find it again?</td></tr>
+</tbody></table>
 </div>
 <p>One caution matters more than any symbol. A dream is not a basis for a spending or investing decision. When people apply dreams to lotteries or stocks, checking whether the reading “came true” tends to shake their judgment more than help it. Read a wealth dream as a signal of what your mind is focused on lately, and keep real decisions on a separate footing.</p>
 <p>Timing matters too. Wealth dreams often come just before a new job or a large commitment, and then the dream reflects the hope you are already carrying. At those moments the dream is more useful as a check on how prepared you are than as a promise that something will arrive. If money worries are what brought you to the dream, a budget or a conversation with someone you trust will do more than another symbol lookup. You can browse the <a href="/en/dreams/pig-dream/">pig dream</a>, <a href="/en/dreams/poop/">dung dream</a> and <a href="/en/dreams/money-and-gold/">money and gold</a> pages for the longer folklore.</p>
@@ -223,22 +225,23 @@
 <section aria-labelledby="animals">
 <h2 id="animals">Animal dreams: size and behaviour change the reading</h2>
 <p>Animals are the most common symbols in dreams. Each carries a traditional tone, but the same animal can be read in opposite ways depending on how big it is and what it does. A small snake and a huge serpent are not the same dream, and a snake held in your arms is read differently from one that chases you.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
+<div class="table-scroll">
+<table class="resp-table">
+<caption>Animal dreams: size and behaviour change the reading</caption>
+<colgroup><col style="width:15%"><col style="width:35%"><col style="width:50%"></colgroup>
 <thead><tr><th scope="col">Animal</th><th scope="col">Base reading</th><th scope="col">Clue that changes it</th></tr></thead>
 <tbody>
-<tr><td class="gz-kr">Snake (뱀)</td><td>Wisdom, wealth, a warning</td><td>Did not bite → an opportunity; chasing you → a boundary</td></tr>
-<tr><td class="gz-kr">Dragon (용)</td><td>A great event, advancement, taemong</td><td>Rising to the sky; staying in water</td></tr>
-<tr><td class="gz-kr">Tiger (호랑이)</td><td>Strength, protection, authority</td><td>Riding on its back; standing face to face</td></tr>
-<tr><td class="gz-kr">Pig (돼지)</td><td>Wealth, plenty</td><td>Held in your arms; running away</td></tr>
-<tr><td class="gz-kr">Dog (개)</td><td>Loyalty, a friend, protection</td><td>Barking; following you; biting you</td></tr>
-<tr><td class="gz-kr">Cat (고양이)</td><td>Delicacy, intuition, a boundary</td><td>Scratching; being stroked</td></tr>
-<tr><td class="gz-kr">Rat (쥐)</td><td>A small gain, a worry</td><td>Many → busy; one → a small piece of news</td></tr>
-<tr><td class="gz-kr">Bird (새)</td><td>News, freedom</td><td>Flying up → good news; an injured bird → tired heart</td></tr>
-<tr><td class="gz-kr">Fish (물고기)</td><td>A result, reward for effort</td><td>Caught; or only seen swimming below</td></tr>
-<tr><td class="gz-kr">Turtle (거북)</td><td>Longevity, health, patience</td><td>In water; or on a road</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Animal" class="gz-kr">Snake (뱀)</td><td data-label="Base reading">Wisdom, wealth, a warning</td><td data-label="Clue that changes it">Did not bite → an opportunity; chasing you → a boundary</td></tr>
+<tr><td data-label="Animal" class="gz-kr">Dragon (용)</td><td data-label="Base reading">A great event, advancement, taemong</td><td data-label="Clue that changes it">Rising to the sky; staying in water</td></tr>
+<tr><td data-label="Animal" class="gz-kr">Tiger (호랑이)</td><td data-label="Base reading">Strength, protection, authority</td><td data-label="Clue that changes it">Riding on its back; standing face to face</td></tr>
+<tr><td data-label="Animal" class="gz-kr">Pig (돼지)</td><td data-label="Base reading">Wealth, plenty</td><td data-label="Clue that changes it">Held in your arms; running away</td></tr>
+<tr><td data-label="Animal" class="gz-kr">Dog (개)</td><td data-label="Base reading">Loyalty, a friend, protection</td><td data-label="Clue that changes it">Barking; following you; biting you</td></tr>
+<tr><td data-label="Animal" class="gz-kr">Cat (고양이)</td><td data-label="Base reading">Delicacy, intuition, a boundary</td><td data-label="Clue that changes it">Scratching; being stroked</td></tr>
+<tr><td data-label="Animal" class="gz-kr">Rat (쥐)</td><td data-label="Base reading">A small gain, a worry</td><td data-label="Clue that changes it">Many → busy; one → a small piece of news</td></tr>
+<tr><td data-label="Animal" class="gz-kr">Bird (새)</td><td data-label="Base reading">News, freedom</td><td data-label="Clue that changes it">Flying up → good news; an injured bird → tired heart</td></tr>
+<tr><td data-label="Animal" class="gz-kr">Fish (물고기)</td><td data-label="Base reading">A result, reward for effort</td><td data-label="Clue that changes it">Caught; or only seen swimming below</td></tr>
+<tr><td data-label="Animal" class="gz-kr">Turtle (거북)</td><td data-label="Base reading">Longevity, health, patience</td><td data-label="Clue that changes it">In water; or on a road</td></tr>
+</tbody></table>
 </div>
 <p>When you read the table, check two things beside the animal itself. <strong>Size</strong>: an unusually large animal means the symbol is acting strongly; a small one reads as news passing by. <strong>Behaviour</strong>: did it approach, run, bite or walk beside you? That alone can flip the reading. It is why a snake entering your arms and a snake chasing you are both “snake dreams” yet receive opposite advice. For the full entries, see the <a href="/en/dreams/snake/">snake</a>, <a href="/en/dreams/dragon/">dragon</a>, <a href="/en/dreams/tiger/">tiger</a> and other animal guides in the <a href="/en/dreams/">dream library</a>.</p>
 </section>
@@ -246,24 +249,25 @@
 <section aria-labelledby="situations">
 <h2 id="situations">Situation symbols: body, action and everyday objects</h2>
 <p>The most common dream scenes are not animals at all but things happening to your body or in your daily life. Every row below carries a clue that changes the reading, so try to remember not only what happened but what you did about it.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
+<div class="table-scroll">
+<table class="resp-table">
+<caption>Situation symbols: body, action and everyday objects</caption>
+<colgroup><col style="width:17%"><col style="width:34%"><col style="width:49%"></colgroup>
 <thead><tr><th scope="col">Situation</th><th scope="col">Traditional reading</th><th scope="col">Clue that changes it</th></tr></thead>
 <tbody>
-<tr><td class="gz-kr">Teeth falling out</td><td>A change in relationships; sorting out words</td><td>Was there blood? Did it hurt? Did you pick the tooth up?</td></tr>
-<tr><td class="gz-kr">Being chased</td><td>Something postponed; pressure</td><td>Were you caught? Did you hide? Who was chasing?</td></tr>
-<tr><td class="gz-kr">Falling</td><td>A feeling of losing control</td><td>Did you stop falling or start flying?</td></tr>
-<tr><td class="gz-kr">Drowning</td><td>Being pulled into emotion</td><td>Did you swim? Did someone pull you out?</td></tr>
-<tr><td class="gz-kr">Taking an exam</td><td>Tension about being judged</td><td>Did you solve the questions or was the page blank?</td></tr>
-<tr><td class="gz-kr">Death or a funeral</td><td>An ending and a new beginning</td><td>Was it you or someone else?</td></tr>
-<tr><td class="gz-kr">A wedding</td><td>A tie, a responsibility</td><td>Did you feel glad or out of place?</td></tr>
-<tr><td class="gz-kr">Moving house</td><td>A change of environment</td><td>Was the new house bright? Were you packing?</td></tr>
-<tr><td class="gz-kr">A door</td><td>A new phase</td><td>Did it open, or was it locked?</td></tr>
-<tr><td class="gz-kr">Stairs or a lift</td><td>Rising and falling, progress</td><td>Going up, going down, or stuck?</td></tr>
-<tr><td class="gz-kr">Fire</td><td>Heat, passion, change</td><td>Did you put it out or did it spread?</td></tr>
-<tr><td class="gz-kr">Getting lost</td><td>Confusion about direction</td><td>Did someone show you the way or did you find it yourself?</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Situation" class="gz-kr">Teeth falling out</td><td data-label="Traditional reading">A change in relationships; sorting out words</td><td data-label="Clue that changes it">Was there blood? Did it hurt? Did you pick the tooth up?</td></tr>
+<tr><td data-label="Situation" class="gz-kr">Being chased</td><td data-label="Traditional reading">Something postponed; pressure</td><td data-label="Clue that changes it">Were you caught? Did you hide? Who was chasing?</td></tr>
+<tr><td data-label="Situation" class="gz-kr">Falling</td><td data-label="Traditional reading">A feeling of losing control</td><td data-label="Clue that changes it">Did you stop falling or start flying?</td></tr>
+<tr><td data-label="Situation" class="gz-kr">Drowning</td><td data-label="Traditional reading">Being pulled into emotion</td><td data-label="Clue that changes it">Did you swim? Did someone pull you out?</td></tr>
+<tr><td data-label="Situation" class="gz-kr">Taking an exam</td><td data-label="Traditional reading">Tension about being judged</td><td data-label="Clue that changes it">Did you solve the questions or was the page blank?</td></tr>
+<tr><td data-label="Situation" class="gz-kr">Death or a funeral</td><td data-label="Traditional reading">An ending and a new beginning</td><td data-label="Clue that changes it">Was it you or someone else?</td></tr>
+<tr><td data-label="Situation" class="gz-kr">A wedding</td><td data-label="Traditional reading">A tie, a responsibility</td><td data-label="Clue that changes it">Did you feel glad or out of place?</td></tr>
+<tr><td data-label="Situation" class="gz-kr">Moving house</td><td data-label="Traditional reading">A change of environment</td><td data-label="Clue that changes it">Was the new house bright? Were you packing?</td></tr>
+<tr><td data-label="Situation" class="gz-kr">A door</td><td data-label="Traditional reading">A new phase</td><td data-label="Clue that changes it">Did it open, or was it locked?</td></tr>
+<tr><td data-label="Situation" class="gz-kr">Stairs or a lift</td><td data-label="Traditional reading">Rising and falling, progress</td><td data-label="Clue that changes it">Going up, going down, or stuck?</td></tr>
+<tr><td data-label="Situation" class="gz-kr">Fire</td><td data-label="Traditional reading">Heat, passion, change</td><td data-label="Clue that changes it">Did you put it out or did it spread?</td></tr>
+<tr><td data-label="Situation" class="gz-kr">Getting lost</td><td data-label="Traditional reading">Confusion about direction</td><td data-label="Clue that changes it">Did someone show you the way or did you find it yourself?</td></tr>
+</tbody></table>
 </div>
 <p>Notice that nearly every situation has a clue attached. Even within one “teeth falling out” dream, the reading changes according to blood, pain or what you did with the tooth. When you remember a dream, recall both what happened and what you did. Body dreams are especially tied to the day’s condition: on a poor night’s sleep or a day you feel unwell, dreams about teeth, hair or blood grow more frequent. Read those as a message from the body rather than a sign about the future — a glass of water and proper rest come first. For any health question, a doctor’s assessment is the standard, not a dream.</p>
 </section>

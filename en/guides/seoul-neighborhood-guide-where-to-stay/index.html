@@ -105,6 +105,29 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
 .lang-sw a.cur{background:var(--accent);border-color:var(--accent);color:#fff}
 .lang-sw a.cur:hover{color:#fff}
 </style>
+<style id="resp-table-1226r3">
+@media (max-width: 640px) {
+  .table-wrap { overflow-x: visible; }
+  .table-wrap table { display: block; width: 100%; min-width: 0; font-size: 0.93rem; }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody { display: block; }
+  .table-wrap tr { display: block; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; background: #fff; }
+  .table-wrap tr:last-child { margin-bottom: 0; }
+  .table-wrap td { display: block; border: 0; padding: 3px 0; text-align: left; overflow-wrap: anywhere; word-break: break-word; }
+  .table-wrap td::before { content: attr(data-label); display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); line-height: 1.5; margin-bottom: 1px; }
+  .table-wrap td:first-child { font-weight: 700; font-size: 1rem; padding-top: 0; }
+  .table-wrap td:first-child::before { display: none; }
+  .table-wrap td:last-child { padding-bottom: 0; }
+}
+@media print {
+  .table-wrap table { display: table !important; }
+  .table-wrap thead { display: table-header-group !important; }
+  .table-wrap tbody { display: table-row-group !important; }
+  .table-wrap tr { display: table-row !important; border: 0 !important; padding: 0 !important; }
+  .table-wrap td, .table-wrap th { display: table-cell !important; border: 1px solid var(--border) !important; padding: 8px 10px !important; }
+  .table-wrap td::before { display: none !important; }
+}
+</style>
 </head>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -151,7 +174,7 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
 
       <h2 id="matrix">Seoul's 6 Best Areas Compared Side-by-Side</h2>
       <div class="table-wrap">
-        <table>
+        <table class="resp-table">
           <thead>
             <tr>
               <th>Neighborhood</th>
@@ -161,12 +184,12 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Myeongdong</strong></td><td>Airport Bus 6015 / AREX + 10 min taxi</td><td>First-timers, shopping, DMZ/day-tour pickups</td><td>150,000&ndash;260,000</td></tr>
-            <tr><td><strong>Hongdae</strong></td><td>Direct AREX All-Stop (53 min)</td><td>Young travelers, indie cafes, nightlife, budget stays</td><td>110,000&ndash;200,000</td></tr>
-            <tr><td><strong>Insadong / Jongno</strong></td><td>Airport Bus 6002 / 6005</td><td>Palaces, hanok guesthouses, traditional food</td><td>130,000&ndash;230,000</td></tr>
-            <tr><td><strong>Seongsu-dong</strong></td><td>Subway Line 2 / Airport Bus</td><td>Trendy pop-ups, specialty coffee, Seoul Forest</td><td>140,000&ndash;240,000</td></tr>
-            <tr><td><strong>Gangnam</strong></td><td>Airport Bus 6009 / 6020</td><td>Upscale hotels, K-beauty clinics, COEX</td><td>180,000&ndash;320,000</td></tr>
-            <tr><td><strong>Jamsil (Songpa)</strong></td><td>Airport Bus 6006 / 6705A</td><td>Families, Lotte World, Seokchon Lake blossoms</td><td>160,000&ndash;300,000</td></tr>
+            <tr><td data-label="Neighborhood"><strong>Myeongdong</strong></td><td data-label="ICN Airport Access">Airport Bus 6015 / AREX + 10 min taxi</td><td data-label="Best For">First-timers, shopping, DMZ/day-tour pickups</td><td data-label="Typical Mid-Range Hotel (KRW/night)">150,000&ndash;260,000</td></tr>
+            <tr><td data-label="Neighborhood"><strong>Hongdae</strong></td><td data-label="ICN Airport Access">Direct AREX All-Stop (53 min)</td><td data-label="Best For">Young travelers, indie cafes, nightlife, budget stays</td><td data-label="Typical Mid-Range Hotel (KRW/night)">110,000&ndash;200,000</td></tr>
+            <tr><td data-label="Neighborhood"><strong>Insadong / Jongno</strong></td><td data-label="ICN Airport Access">Airport Bus 6002 / 6005</td><td data-label="Best For">Palaces, hanok guesthouses, traditional food</td><td data-label="Typical Mid-Range Hotel (KRW/night)">130,000&ndash;230,000</td></tr>
+            <tr><td data-label="Neighborhood"><strong>Seongsu-dong</strong></td><td data-label="ICN Airport Access">Subway Line 2 / Airport Bus</td><td data-label="Best For">Trendy pop-ups, specialty coffee, Seoul Forest</td><td data-label="Typical Mid-Range Hotel (KRW/night)">140,000&ndash;240,000</td></tr>
+            <tr><td data-label="Neighborhood"><strong>Gangnam</strong></td><td data-label="ICN Airport Access">Airport Bus 6009 / 6020</td><td data-label="Best For">Upscale hotels, K-beauty clinics, COEX</td><td data-label="Typical Mid-Range Hotel (KRW/night)">180,000&ndash;320,000</td></tr>
+            <tr><td data-label="Neighborhood"><strong>Jamsil (Songpa)</strong></td><td data-label="ICN Airport Access">Airport Bus 6006 / 6705A</td><td data-label="Best For">Families, Lotte World, Seokchon Lake blossoms</td><td data-label="Typical Mid-Range Hotel (KRW/night)">160,000&ndash;300,000</td></tr>
           </tbody>
         </table>
       </div>

@@ -18,13 +18,12 @@
 .gz-page .gz-jumps a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; }
 .gz-page .gz-jumps a:hover, .gz-page .gz-jumps a:focus-visible { border-color: #47775c; background: #eef3e8; }
 .gz-page section { scroll-margin-top: 14px; }
-.gz-page .gz-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
-.gz-page .gz-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .9rem; }
-.gz-page .gz-table th, .gz-page .gz-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.gz-page .gz-table thead th { background: #edf3e8; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #33513f; }
-.gz-page .gz-table tbody tr:last-child td { border-bottom: 0; }
-.gz-page .gz-table .gz-kr { font-weight: 700; white-space: nowrap; }
-.gz-page .gz-table .gz-nowrap { white-space: nowrap; }
+.gz-page .table-scroll { overflow-x: auto; }
+.gz-page table.resp-table { width:100%; border-collapse:collapse; font-size:.9rem; margin:10px 0 14px; background:var(--white); }
+.gz-page table.resp-table th, .gz-page table.resp-table td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+.gz-page table.resp-table th { background:#edf3e8; font-weight:750; color:#33513f; }
+.gz-page table.resp-table caption { caption-side:top; text-align:left; font-size:.82rem; color:var(--muted); padding:0 0 6px; }
+@media (max-width:640px){ .gz-page table.resp-table{display:block;width:100%;border-collapse:separate} .gz-page table.resp-table thead{display:none} .gz-page table.resp-table colgroup{display:none} .gz-page table.resp-table tbody{display:block} .gz-page table.resp-table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:6px 12px;background:var(--white)} .gz-page table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed var(--line);padding:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere} .gz-page table.resp-table td:last-child{border-bottom:0} .gz-page table.resp-table td::before{content:attr(data-label);display:block;font-size:.76em;font-weight:750;color:#1d4ed8;opacity:.9;margin-bottom:2px} .gz-page table.resp-table caption{display:block;width:100%;text-align:left;white-space:normal;padding:0 0 6px} }
 .gz-page .gz-faq details { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; margin: 8px 0; }
 .gz-page .gz-faq summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 750; font-size: .95rem; }
 .gz-page .gz-faq p { margin: 6px 0 2px; font-size: .93rem; }
@@ -159,25 +158,25 @@
 <h2 id="month">The month starts at a solar term, not on January 1</h2>
 <p>This is the part that surprises most people. A saju month does not begin on the first of a calendar month. It begins when the sun passes a <strong>solar term</strong> (절기, <em>jeolgi</em>) — the same 24 markers that traditional East Asian calendars used to divide the farming year. The year itself begins at <em>ipchun</em> (입춘, “start of spring”), around February 4.</p>
 <p>So a person born on January 20 is still counted in the previous year for the year pillar, and January babies are often described with the previous year's zodiac animal. Someone born on February 1 or 2 usually falls on the same side of the line. Our zodiac and saju pages use February 4 as the boundary; the real <em>ipchun</em> moment moves between February 3 and 5 from year to year, so a birth within a day of it can land on either side depending on the year.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
-<caption class="gz-kr" style="text-align:left;padding:8px 10px;">The twelve saju months and the solar term that opens each</caption>
+<div class="table-scroll">
+<table class="resp-table">
+<caption>The twelve saju months and the solar term that opens each</caption>
+<colgroup><col style="width:29%"><col style="width:27%"><col style="width:27%"><col style="width:17%"></colgroup>
 <thead><tr><th>Month branch</th><th>Season</th><th>Opening solar term</th><th>Usual date</th></tr></thead>
 <tbody>
-<tr><td class="gz-kr">寅 Tiger (인월)</td><td>Early spring</td><td>입춘 ipchun</td><td class="gz-nowrap">Feb 4</td></tr>
-<tr><td class="gz-kr">卯 Rabbit (묘월)</td><td>Mid spring</td><td>경칩 gyeongchip</td><td class="gz-nowrap">Mar 5</td></tr>
-<tr><td class="gz-kr">辰 Dragon (진월)</td><td>Late spring</td><td>청명 cheongmyeong</td><td class="gz-nowrap">Apr 5</td></tr>
-<tr><td class="gz-kr">巳 Snake (사월)</td><td>Early summer</td><td>입하 ipha</td><td class="gz-nowrap">May 5</td></tr>
-<tr><td class="gz-kr">午 Horse (오월)</td><td>Mid summer</td><td>망종 mangjong</td><td class="gz-nowrap">Jun 6</td></tr>
-<tr><td class="gz-kr">未 Goat (미월)</td><td>Late summer</td><td>소서 soseo</td><td class="gz-nowrap">Jul 7</td></tr>
-<tr><td class="gz-kr">申 Monkey (신월)</td><td>Early autumn</td><td>입추 ipchu</td><td class="gz-nowrap">Aug 7</td></tr>
-<tr><td class="gz-kr">酉 Rooster (유월)</td><td>Mid autumn</td><td>백로 baengno</td><td class="gz-nowrap">Sep 8</td></tr>
-<tr><td class="gz-kr">戌 Dog (술월)</td><td>Late autumn</td><td>한로 hallo</td><td class="gz-nowrap">Oct 8</td></tr>
-<tr><td class="gz-kr">亥 Pig (해월)</td><td>Early winter</td><td>입동 ipdong</td><td class="gz-nowrap">Nov 7</td></tr>
-<tr><td class="gz-kr">子 Rat (자월)</td><td>Mid winter</td><td>대설 daeseol</td><td class="gz-nowrap">Dec 7</td></tr>
-<tr><td class="gz-kr">丑 Ox (축월)</td><td>Late winter</td><td>소한 sohan</td><td class="gz-nowrap">Jan 6</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Month branch" class="gz-kr">寅 Tiger (인월)</td><td data-label="Season">Early spring</td><td data-label="Opening solar term">입춘 ipchun</td><td data-label="Usual date" class="gz-nowrap">Feb 4</td></tr>
+<tr><td data-label="Month branch" class="gz-kr">卯 Rabbit (묘월)</td><td data-label="Season">Mid spring</td><td data-label="Opening solar term">경칩 gyeongchip</td><td data-label="Usual date" class="gz-nowrap">Mar 5</td></tr>
+<tr><td data-label="Month branch" class="gz-kr">辰 Dragon (진월)</td><td data-label="Season">Late spring</td><td data-label="Opening solar term">청명 cheongmyeong</td><td data-label="Usual date" class="gz-nowrap">Apr 5</td></tr>
+<tr><td data-label="Month branch" class="gz-kr">巳 Snake (사월)</td><td data-label="Season">Early summer</td><td data-label="Opening solar term">입하 ipha</td><td data-label="Usual date" class="gz-nowrap">May 5</td></tr>
+<tr><td data-label="Month branch" class="gz-kr">午 Horse (오월)</td><td data-label="Season">Mid summer</td><td data-label="Opening solar term">망종 mangjong</td><td data-label="Usual date" class="gz-nowrap">Jun 6</td></tr>
+<tr><td data-label="Month branch" class="gz-kr">未 Goat (미월)</td><td data-label="Season">Late summer</td><td data-label="Opening solar term">소서 soseo</td><td data-label="Usual date" class="gz-nowrap">Jul 7</td></tr>
+<tr><td data-label="Month branch" class="gz-kr">申 Monkey (신월)</td><td data-label="Season">Early autumn</td><td data-label="Opening solar term">입추 ipchu</td><td data-label="Usual date" class="gz-nowrap">Aug 7</td></tr>
+<tr><td data-label="Month branch" class="gz-kr">酉 Rooster (유월)</td><td data-label="Season">Mid autumn</td><td data-label="Opening solar term">백로 baengno</td><td data-label="Usual date" class="gz-nowrap">Sep 8</td></tr>
+<tr><td data-label="Month branch" class="gz-kr">戌 Dog (술월)</td><td data-label="Season">Late autumn</td><td data-label="Opening solar term">한로 hallo</td><td data-label="Usual date" class="gz-nowrap">Oct 8</td></tr>
+<tr><td data-label="Month branch" class="gz-kr">亥 Pig (해월)</td><td data-label="Season">Early winter</td><td data-label="Opening solar term">입동 ipdong</td><td data-label="Usual date" class="gz-nowrap">Nov 7</td></tr>
+<tr><td data-label="Month branch" class="gz-kr">子 Rat (자월)</td><td data-label="Season">Mid winter</td><td data-label="Opening solar term">대설 daeseol</td><td data-label="Usual date" class="gz-nowrap">Dec 7</td></tr>
+<tr><td data-label="Month branch" class="gz-kr">丑 Ox (축월)</td><td data-label="Season">Late winter</td><td data-label="Opening solar term">소한 sohan</td><td data-label="Usual date" class="gz-nowrap">Jan 6</td></tr>
+</tbody></table>
 </div>
 <p>The dates above slide by a day in some years, which is why a birthday that sits on one of them can be read as either month. The practical consequence is simple: a saju month is about the season the sun was in, so “born in April” and “born in the Dragon month” are not the same statement.</p>
 </section>
@@ -185,23 +184,23 @@
 <section aria-labelledby="stems">
 <h2 id="stems">The ten Heavenly Stems</h2>
 <p>The stems are the top characters. There are ten, and each one belongs to exactly one of the five elements, alternating yin and yang — yang wood, yin wood, yang fire, yin fire, and so on. The image in the last column is the one traditional readings use to describe the stem.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
-<caption class="gz-kr" style="text-align:left;padding:8px 10px;">The ten stems in the order they repeat</caption>
+<div class="table-scroll">
+<table class="resp-table">
+<caption>The ten stems in the order they repeat</caption>
+<colgroup><col style="width:17%"><col style="width:16%"><col style="width:14%"><col style="width:53%"></colgroup>
 <thead><tr><th>Stem</th><th>Element</th><th>Yin / Yang</th><th>Image</th></tr></thead>
 <tbody>
-<tr><td class="gz-kr">甲 gap</td><td>Wood</td><td>Yang</td><td>A tall tree — straight, outward</td></tr>
-<tr><td class="gz-kr">乙 eul</td><td>Wood</td><td>Yin</td><td>A vine — flexible, adapting</td></tr>
-<tr><td class="gz-kr">丙 byeong</td><td>Fire</td><td>Yang</td><td>The sun — visible, open</td></tr>
-<tr><td class="gz-kr">丁 jeong</td><td>Fire</td><td>Yin</td><td>A lamp — focused, warm</td></tr>
-<tr><td class="gz-kr">戊 mu</td><td>Earth</td><td>Yang</td><td>A mountain — steady, still</td></tr>
-<tr><td class="gz-kr">己 gi</td><td>Earth</td><td>Yin</td><td>A field — nurturing, practical</td></tr>
-<tr><td class="gz-kr">庚 gyeong</td><td>Metal</td><td>Yang</td><td>A blade — decisive</td></tr>
-<tr><td class="gz-kr">辛 sin</td><td>Metal</td><td>Yin</td><td>A jewel — precise, refined</td></tr>
-<tr><td class="gz-kr">壬 im</td><td>Water</td><td>Yang</td><td>A river — moving, wide</td></tr>
-<tr><td class="gz-kr">癸 gye</td><td>Water</td><td>Yin</td><td>Rain — quiet, seeping</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Stem" class="gz-kr">甲 gap</td><td data-label="Element">Wood</td><td data-label="Yin / Yang">Yang</td><td data-label="Image">A tall tree — straight, outward</td></tr>
+<tr><td data-label="Stem" class="gz-kr">乙 eul</td><td data-label="Element">Wood</td><td data-label="Yin / Yang">Yin</td><td data-label="Image">A vine — flexible, adapting</td></tr>
+<tr><td data-label="Stem" class="gz-kr">丙 byeong</td><td data-label="Element">Fire</td><td data-label="Yin / Yang">Yang</td><td data-label="Image">The sun — visible, open</td></tr>
+<tr><td data-label="Stem" class="gz-kr">丁 jeong</td><td data-label="Element">Fire</td><td data-label="Yin / Yang">Yin</td><td data-label="Image">A lamp — focused, warm</td></tr>
+<tr><td data-label="Stem" class="gz-kr">戊 mu</td><td data-label="Element">Earth</td><td data-label="Yin / Yang">Yang</td><td data-label="Image">A mountain — steady, still</td></tr>
+<tr><td data-label="Stem" class="gz-kr">己 gi</td><td data-label="Element">Earth</td><td data-label="Yin / Yang">Yin</td><td data-label="Image">A field — nurturing, practical</td></tr>
+<tr><td data-label="Stem" class="gz-kr">庚 gyeong</td><td data-label="Element">Metal</td><td data-label="Yin / Yang">Yang</td><td data-label="Image">A blade — decisive</td></tr>
+<tr><td data-label="Stem" class="gz-kr">辛 sin</td><td data-label="Element">Metal</td><td data-label="Yin / Yang">Yin</td><td data-label="Image">A jewel — precise, refined</td></tr>
+<tr><td data-label="Stem" class="gz-kr">壬 im</td><td data-label="Element">Water</td><td data-label="Yin / Yang">Yang</td><td data-label="Image">A river — moving, wide</td></tr>
+<tr><td data-label="Stem" class="gz-kr">癸 gye</td><td data-label="Element">Water</td><td data-label="Yin / Yang">Yin</td><td data-label="Image">Rain — quiet, seeping</td></tr>
+</tbody></table>
 </div>
 <p>Because a stem carries both an element and a polarity, two stems of the same element are not read the same way. Yang earth is described as a mountain and yin earth as a field: the same material, a different job. When a reading says someone is “a mountain” or “a lamp”, it is naming the stem, not making a claim about character.</p>
 </section>
@@ -209,25 +208,25 @@
 <section aria-labelledby="branches">
 <h2 id="branches">The twelve Earthly Branches</h2>
 <p>The branches are the bottom characters. Each of the twelve also names a zodiac animal, a season and a two-hour period of the day. That is why a moon sign comparison in the West and a “what is your tti (띠)?” question in Korea are answering different questions: the branch tells you the season of the year and the two hours of the day, not a sun-sign slot.</p>
-<div class="gz-table-scroll">
-<table class="gz-table">
-<caption class="gz-kr" style="text-align:left;padding:8px 10px;">The twelve branches — animal, element, season, two-hour period</caption>
+<div class="table-scroll">
+<table class="resp-table">
+<caption>The twelve branches — animal, element, season, two-hour period</caption>
+<colgroup><col style="width:21%"><col style="width:18%"><col style="width:30%"><col style="width:31%"></colgroup>
 <thead><tr><th>Branch</th><th>Element</th><th>Season</th><th>Period</th></tr></thead>
 <tbody>
-<tr><td class="gz-kr">子 Rat</td><td>Water</td><td>Mid winter</td><td class="gz-nowrap">23:00–01:00</td></tr>
-<tr><td class="gz-kr">丑 Ox</td><td>Earth</td><td>Late winter</td><td class="gz-nowrap">01:00–03:00</td></tr>
-<tr><td class="gz-kr">寅 Tiger</td><td>Wood</td><td>Early spring</td><td class="gz-nowrap">03:00–05:00</td></tr>
-<tr><td class="gz-kr">卯 Rabbit</td><td>Wood</td><td>Mid spring</td><td class="gz-nowrap">05:00–07:00</td></tr>
-<tr><td class="gz-kr">辰 Dragon</td><td>Earth</td><td>Late spring</td><td class="gz-nowrap">07:00–09:00</td></tr>
-<tr><td class="gz-kr">巳 Snake</td><td>Fire</td><td>Early summer</td><td class="gz-nowrap">09:00–11:00</td></tr>
-<tr><td class="gz-kr">午 Horse</td><td>Fire</td><td>Mid summer</td><td class="gz-nowrap">11:00–13:00</td></tr>
-<tr><td class="gz-kr">未 Goat</td><td>Earth</td><td>Late summer</td><td class="gz-nowrap">13:00–15:00</td></tr>
-<tr><td class="gz-kr">申 Monkey</td><td>Metal</td><td>Early autumn</td><td class="gz-nowrap">15:00–17:00</td></tr>
-<tr><td class="gz-kr">酉 Rooster</td><td>Metal</td><td>Mid autumn</td><td class="gz-nowrap">17:00–19:00</td></tr>
-<tr><td class="gz-kr">戌 Dog</td><td>Earth</td><td>Late autumn</td><td class="gz-nowrap">19:00–21:00</td></tr>
-<tr><td class="gz-kr">亥 Pig</td><td>Water</td><td>Early winter</td><td class="gz-nowrap">21:00–23:00</td></tr>
-</tbody>
-</table>
+<tr><td data-label="Branch" class="gz-kr">子 Rat</td><td data-label="Element">Water</td><td data-label="Season">Mid winter</td><td data-label="Period" class="gz-nowrap">23:00–01:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">丑 Ox</td><td data-label="Element">Earth</td><td data-label="Season">Late winter</td><td data-label="Period" class="gz-nowrap">01:00–03:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">寅 Tiger</td><td data-label="Element">Wood</td><td data-label="Season">Early spring</td><td data-label="Period" class="gz-nowrap">03:00–05:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">卯 Rabbit</td><td data-label="Element">Wood</td><td data-label="Season">Mid spring</td><td data-label="Period" class="gz-nowrap">05:00–07:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">辰 Dragon</td><td data-label="Element">Earth</td><td data-label="Season">Late spring</td><td data-label="Period" class="gz-nowrap">07:00–09:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">巳 Snake</td><td data-label="Element">Fire</td><td data-label="Season">Early summer</td><td data-label="Period" class="gz-nowrap">09:00–11:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">午 Horse</td><td data-label="Element">Fire</td><td data-label="Season">Mid summer</td><td data-label="Period" class="gz-nowrap">11:00–13:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">未 Goat</td><td data-label="Element">Earth</td><td data-label="Season">Late summer</td><td data-label="Period" class="gz-nowrap">13:00–15:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">申 Monkey</td><td data-label="Element">Metal</td><td data-label="Season">Early autumn</td><td data-label="Period" class="gz-nowrap">15:00–17:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">酉 Rooster</td><td data-label="Element">Metal</td><td data-label="Season">Mid autumn</td><td data-label="Period" class="gz-nowrap">17:00–19:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">戌 Dog</td><td data-label="Element">Earth</td><td data-label="Season">Late autumn</td><td data-label="Period" class="gz-nowrap">19:00–21:00</td></tr>
+<tr><td data-label="Branch" class="gz-kr">亥 Pig</td><td data-label="Element">Water</td><td data-label="Season">Early winter</td><td data-label="Period" class="gz-nowrap">21:00–23:00</td></tr>
+</tbody></table>
 </div>
 <p>Two details are worth keeping. First, the four branches that end a season — Ox, Dragon, Goat and Dog — all carry earth, the element that sits between the seasons and holds them together. Second, the Rat hour straddles midnight, which is why the hour pillar is the one part of a chart people most often leave blank: a birth at 23:30 can be counted with either day depending on the convention.</p>
 </section>
