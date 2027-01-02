@@ -1,4 +1,4 @@
-/* notopened — 홈·아케이드의 「Roblox 신작 3종」 연결 배너 (2026-12-31)
+/* notopened — 홈·아케이드의 「Roblox 신작 5종」 연결 배너 (2026-12-31, 2027-01-02 5종)
    페이지 색 변수와 무관하게 자체 색을 쓰므로 어두운 홈(4개 언어)과 밝은/어두운 아케이드 모두에서 읽힌다. */
 .rb-banner {
   display: flex; align-items: center; gap: 12px 14px; flex-wrap: wrap;

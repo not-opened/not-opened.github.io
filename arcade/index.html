@@ -216,7 +216,7 @@
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
-<link rel="stylesheet" href="/assets/roblox-promo.css?v=1" />
+<link rel="stylesheet" href="/assets/roblox-promo.css?v=2" />
 </head>
 <body>
 <div class="wrap">
@@ -242,19 +242,20 @@
     </div>
   </header>
 
-  <a class="rb-banner" href="/roblox/" aria-label="Roblox 신작 4종 16세 이상 무료 공개 소개 보기">
+  <a class="rb-banner" href="/roblox/" aria-label="Roblox 신작 5종 16세 이상 무료 공개 소개 보기">
     <span class="rb-banner-copy">
       <span class="rb-eyebrow">ROBLOX · NEW</span>
-      <span class="rb-title">Roblox 신작 4종 공개 · New on Roblox</span>
-      <span class="rb-lede">Sneaky School · 미친 배달부 · 마이 드림 아카데미 · My Pizza Has Legs — 16세 이상 무료 플레이</span>
+      <span class="rb-title">Roblox 신작 5종 공개 · New on Roblox</span>
+      <span class="rb-lede">Sneaky School · 미친 배달부 · 마이 드림 아카데미 · My Pizza Has Legs · Adopt &amp; Walk! — 16세 이상 무료 플레이</span>
     </span>
     <span class="rb-icons" aria-hidden="true">
       <img src="/roblox/img/sneaky-school-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
       <img src="/roblox/img/crazy-delivery-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
       <img src="/roblox/img/my-dream-academy-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
       <img src="/roblox/img/my-pizza-has-legs-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
+      <img src="/roblox/img/adopt-and-walk-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
     </span>
-    <span class="rb-cta">4종 소개 보기 →</span>
+    <span class="rb-cta">5종 소개 보기 →</span>
   </a>
 
   <section class="top-panels">
@@ -594,10 +595,10 @@
     const home = {ko:'/',en:'/en/',ja:'/ja/',zh:'/zh-hant/'}[lang];
     document.documentElement.lang = locale;
     const words = {
-      ko:['NotOpened 홈으로','Roblox 신작 4종 공개','Sneaky School · 미친 배달부 · 마이 드림 아카데미 · My Pizza Has Legs — 16세 이상 무료 플레이 · Roblox 앱 필요','4종 소개 보기 →'],
-      en:['NotOpened home','4 new Roblox games','Sneaky School · Crazy Delivery · My Dream Academy · My Pizza Has Legs — free to play, ages 16+ · Roblox app required','See the 4 games →'],
-      ja:['NotOpened ホーム','Roblox 新作4本','Sneaky School · クレイジー配達人 · マイ・ドリーム・アカデミー · My Pizza Has Legs — 16歳以上・無料・Robloxアプリが必要','4本を見る →'],
-      zh:['NotOpened 首頁','Roblox 新作 4 款','Sneaky School · 瘋狂外送員 · 我的夢想學院 · My Pizza Has Legs — 16歲以上免費遊玩・需 Roblox 應用程式','查看 4 款遊戲 →']
+      ko:['NotOpened 홈으로','Roblox 신작 5종 공개','Sneaky School · 미친 배달부 · 마이 드림 아카데미 · My Pizza Has Legs · Adopt & Walk! — 16세 이상 무료 플레이 · Roblox 앱 필요','5종 소개 보기 →'],
+      en:['NotOpened home','5 new Roblox games','Sneaky School · Crazy Delivery · My Dream Academy · My Pizza Has Legs · Adopt & Walk! — free to play, ages 16+ · Roblox app required','See the 5 games →'],
+      ja:['NotOpened ホーム','Roblox 新作5本','Sneaky School · クレイジー配達人 · マイ・ドリーム・アカデミー · My Pizza Has Legs · Adopt & Walk! — 16歳以上・無料・Robloxアプリが必要','5本を見る →'],
+      zh:['NotOpened 首頁','Roblox 新作 5 款','Sneaky School · 瘋狂外送員 · 我的夢想學院 · My Pizza Has Legs · Adopt & Walk! — 16歲以上免費遊玩・需 Roblox 應用程式','查看 5 款遊戲 →']
     }[lang];
     for(const a of document.querySelectorAll('[data-locale-home]')) {a.href=home;a.setAttribute('aria-label',words[0]);}
     const rb=document.querySelector('.rb-banner'); if(rb){rb.href=home+'roblox/';rb.setAttribute('aria-label',words[1]);rb.querySelector('.rb-title').textContent=words[1];rb.querySelector('.rb-lede').textContent=words[2];rb.querySelector('.rb-cta').textContent=words[3];}
