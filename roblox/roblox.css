@@ -1,4 +1,4 @@
-/* notopened Roblox 신작 4종 (/roblox/) — 2026-12-31
+/* notopened Roblox 신작 5종 (/roblox/) — 2027-01-02
    /seo/·/pay/ 와 같은 진한 남색 + 노랑(--gold) 계열. 360px부터 데스크톱까지 가로 넘침 0. */
 :root {
   color-scheme: dark;
@@ -59,8 +59,11 @@ h1 { margin: 6px 0 0; font-size: clamp(1.55rem, 5.2vw, 2.35rem); line-height: 1.
 
 .games { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 @media (min-width: 660px) {
-  /* 4종은 2×2 배치 — 3열 auto-fit이면 4번째 카드가 둘째 줄에 혼자 남는다 */
+  /* 5종은 태블릿 2열, 넓은 화면에서는 3+2 배치 */
   .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .game {
   display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
