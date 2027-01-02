@@ -190,6 +190,23 @@ html, body { overflow-x: hidden; }
   .ls-table-scroll { max-height: 360px; }
 }
 </style>
+<style id="resp-table-0103r3">/* 2027-01-03 3차: 음력→양력 결과 표 resp-table + data-label 카드형(<=640px) */
+@media (max-width:640px){
+  .ls-table-scroll{max-height:none;overflow:visible;border:0;border-radius:0;background:transparent}
+  table.ls-table.resp-table{display:block;width:100%;min-width:0;border-collapse:separate;font-size:.88rem}
+  table.ls-table.resp-table caption{display:block;width:100%;padding:0 0 8px}
+  table.ls-table.resp-table colgroup{display:none}
+  table.ls-table.resp-table thead{display:none}
+  table.ls-table.resp-table tbody{display:block}
+  table.ls-table.resp-table tr{display:block;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px 12px;margin:0 0 10px}
+  table.ls-table.resp-table tr:has(td.empty){border:0;background:transparent;padding:0}
+  table.ls-table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed var(--line);padding:7px 0;text-align:left;overflow-wrap:anywhere}
+  table.ls-table.resp-table tr > :last-child{border-bottom:0}
+  table.ls-table.resp-table td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:750;letter-spacing:.03em;text-transform:uppercase;color:#33513f;margin-bottom:2px}
+  table.ls-table.resp-table td.empty{border:0;padding:4px 0}
+  table.ls-table.resp-table td.empty::before{display:none}
+}
+</style>
 </head>
 <body>
 <div class="ls-wrap ls-page">
@@ -281,10 +298,11 @@ html, body { overflow-x: hidden; }
 
 <section class="ls-card" id="preview" aria-labelledby="preview-h">
   <h2 id="preview-h">2. Preview</h2>
-  <p>Check the solar date, weekday and leap-month flag for each year. If the table is long, scroll inside the box.</p>
+  <p>Check the solar date, weekday and leap-month flag for each year. On a phone each row is shown as a card with its column name; on a desktop, if the table is long, scroll inside the box.</p>
   <div class="ls-table-scroll" tabindex="0" role="region" aria-label="Conversion result table">
-    <table class="ls-table">
+    <table class="ls-table resp-table">
       <caption>Lunar to solar conversion — KASI-based lunar month data, 2024–2049</caption>
+<colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>
       <thead>
         <tr><th scope="col">Occasion</th><th scope="col">Lunar</th><th scope="col">Solar</th><th scope="col">Day</th><th scope="col">Note</th></tr>
       </thead>
@@ -874,19 +892,20 @@ html, body { overflow-x: hidden; }
         tr.setAttribute('data-kind', e.kind);
         if (e.past) { tr.className = 'is-past'; tr.setAttribute('data-past', '1'); }
         var tdTitle = document.createElement('td');
-        tdTitle.className = 'cell-title'; tdTitle.textContent = e.title; tr.appendChild(tdTitle);
+        tdTitle.className = 'cell-title'; tdTitle.setAttribute('data-label', 'Occasion'); tdTitle.textContent = e.title; tr.appendChild(tdTitle);
         var tdL = document.createElement('td');
+        tdL.setAttribute('data-label', 'Lunar');
         tdL.textContent = e.lunarLabel;
         if (e.lunarBadge) {
           tdL.appendChild(document.createTextNode(' '));
           var b = document.createElement('span'); b.className = 'ls-badge'; b.textContent = e.lunarBadge; tdL.appendChild(b);
         }
         tr.appendChild(tdL);
-        var tdS = document.createElement('td'); tdS.className = 'ls-mono'; tdS.textContent = e.solar; tr.appendChild(tdS);
-        var tdD = document.createElement('td'); tdD.textContent = DOW[e.dow]; tr.appendChild(tdD);
+        var tdS = document.createElement('td'); tdS.className = 'ls-mono'; tdS.setAttribute('data-label', 'Solar'); tdS.textContent = e.solar; tr.appendChild(tdS);
+        var tdD = document.createElement('td'); tdD.setAttribute('data-label', 'Day'); tdD.textContent = DOW[e.dow]; tr.appendChild(tdD);
         var note = e.note || '';
         if (e.past) note = (note ? note + ' · ' : '') + 'Past (not in .ics)';
-        var tdN = document.createElement('td'); tdN.className = 'cell-note'; tdN.textContent = note || '—'; tr.appendChild(tdN);
+        var tdN = document.createElement('td'); tdN.className = 'cell-note'; tdN.setAttribute('data-label', 'Note'); tdN.textContent = note || '—'; tr.appendChild(tdN);
         previewBody.appendChild(tr);
       });
     }

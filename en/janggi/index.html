@@ -244,6 +244,25 @@
 .rc-complete p{margin:0}
 .rc-complete a{font-weight:800;color:#1d4d36}
 </style>
+<style id="resp-table-0103r3">/* 2027-01-03 3차: 장기 기물 이동표·점수표 resp-table + data-label 카드형(<=640px) */
+@media (max-width:700px){
+  table.piece-table.resp-table{min-width:0}
+  table.piece-table.resp-table td:first-child{white-space:normal}
+}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible;border:0;border-radius:0;background:transparent}
+  table.piece-table.resp-table, table.score-table.resp-table{display:block;width:100%;min-width:0;border-collapse:separate;font-size:.88rem}
+  table.piece-table.resp-table caption, table.score-table.resp-table caption{display:block;position:static;width:100%;height:auto;clip:auto;overflow:visible;white-space:normal;text-align:left;font-size:.82rem;color:var(--muted);padding:0 0 6px;margin:0}
+  table.piece-table.resp-table colgroup, table.score-table.resp-table colgroup{display:none}
+  table.piece-table.resp-table thead, table.score-table.resp-table thead{display:none}
+  table.piece-table.resp-table tbody, table.score-table.resp-table tbody{display:block}
+  table.piece-table.resp-table tr, table.score-table.resp-table tr{display:block;border:1px solid var(--line);border-radius:12px;background:var(--white);padding:6px 12px;margin:0 0 10px}
+  table.piece-table.resp-table th, table.piece-table.resp-table td, table.score-table.resp-table th, table.score-table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed var(--line);padding:7px 0;text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:0}
+  table.piece-table.resp-table tr > :last-child, table.score-table.resp-table tr > :last-child{border-bottom:0}
+  table.piece-table.resp-table td:first-child{white-space:normal;font-weight:750}
+  table.piece-table.resp-table td::before, table.score-table.resp-table td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:750;letter-spacing:.03em;text-transform:uppercase;color:#33513f;margin-bottom:2px}
+}
+</style>
 </head>
 <body>
 <header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a href="/go-chess/" class="lang" lang="ko">한국어 퍼즐</a></header>
@@ -384,35 +403,38 @@
 <li><strong>Elephant (<span lang="ko">상</span> / <span lang="ko">象</span>):</strong> One point straight, then two points diagonally outward. Both intermediate points must be clear.</li><li><strong>Guard (<span lang="ko">사</span> / <span lang="ko">士</span>):</strong> One point along a marked line, within its own palace.</li><li><strong>Soldier (<span lang="ko">병</span> / <span lang="ko">兵 · 卒</span>):</strong> One point forward or sideways. A forward diagonal is possible along a marked line inside the enemy palace.</li></ul>
 <h3>Piece moves at a glance — Janggi and chess side by side</h3>
 <div class="table-scroll" role="region" aria-label="Janggi piece moves compared with chess" tabindex="0">
-<table class="piece-table">
+<table class="piece-table resp-table">
+<caption>Janggi and chess piece moves side by side</caption>
+<colgroup><col style="width:20%"><col style="width:14%"><col style="width:32%"><col style="width:34%"></colgroup>
 <thead><tr><th scope="col">Janggi piece</th><th scope="col">Chess counterpart</th><th scope="col">How it moves</th><th scope="col">Limits to remember</th></tr></thead>
 <tbody>
-<tr><td>General (<span lang="ko">궁 · 漢</span>)</td><td>King</td><td>One point along a line inside its own 3 × 3 palace.</td><td>Cannot move into check; the two generals may never face each other on an open file (<span lang="ko">비장</span>).</td></tr>
-<tr><td>Chariot (<span lang="ko">차 · 車</span>)</td><td>Rook</td><td>Any distance along a rank or file while the path is clear; also along the marked palace diagonals.</td><td>Stops in front of the first piece it meets and cannot jump.</td></tr>
-<tr><td>Cannon (<span lang="ko">포 · 包</span>)</td><td>No chess piece</td><td>Jumps exactly one non-cannon piece (the screen) to move or capture.</td><td>Cannot move without a screen, cannot capture a cannon, and cannot be the screen for another cannon.</td></tr>
-<tr><td>Horse (<span lang="ko">마 · 馬</span>)</td><td>Knight</td><td>One point straight, then one point diagonally outward.</td><td>Blocked when the point one step straight ahead is occupied (the horse’s <i>meok</i>).</td></tr>
-<tr><td>Elephant (<span lang="ko">상 · 象</span>)</td><td>No chess piece</td><td>One point straight, then two points diagonally outward.</td><td>Both intermediate points must be clear; unlike xiangqi’s elephant it may cross the whole board.</td></tr>
-<tr><td>Guard (<span lang="ko">사 · 士</span>)</td><td>No chess piece</td><td>One point along a line inside its own palace.</td><td>Stays inside the palace, like the general.</td></tr>
-<tr><td>Soldier (<span lang="ko">병 · 卒</span>)</td><td>Pawn</td><td>One point forward or sideways.</td><td>No double first move; a forward diagonal is allowed only along marked lines inside the enemy palace.</td></tr>
+<tr><td data-label="Janggi piece">General (<span lang="ko">궁 · 漢</span>)</td><td data-label="Chess counterpart">King</td><td data-label="How it moves">One point along a line inside its own 3 × 3 palace.</td><td data-label="Limits to remember">Cannot move into check; the two generals may never face each other on an open file (<span lang="ko">비장</span>).</td></tr>
+<tr><td data-label="Janggi piece">Chariot (<span lang="ko">차 · 車</span>)</td><td data-label="Chess counterpart">Rook</td><td data-label="How it moves">Any distance along a rank or file while the path is clear; also along the marked palace diagonals.</td><td data-label="Limits to remember">Stops in front of the first piece it meets and cannot jump.</td></tr>
+<tr><td data-label="Janggi piece">Cannon (<span lang="ko">포 · 包</span>)</td><td data-label="Chess counterpart">No chess piece</td><td data-label="How it moves">Jumps exactly one non-cannon piece (the screen) to move or capture.</td><td data-label="Limits to remember">Cannot move without a screen, cannot capture a cannon, and cannot be the screen for another cannon.</td></tr>
+<tr><td data-label="Janggi piece">Horse (<span lang="ko">마 · 馬</span>)</td><td data-label="Chess counterpart">Knight</td><td data-label="How it moves">One point straight, then one point diagonally outward.</td><td data-label="Limits to remember">Blocked when the point one step straight ahead is occupied (the horse’s <i>meok</i>).</td></tr>
+<tr><td data-label="Janggi piece">Elephant (<span lang="ko">상 · 象</span>)</td><td data-label="Chess counterpart">No chess piece</td><td data-label="How it moves">One point straight, then two points diagonally outward.</td><td data-label="Limits to remember">Both intermediate points must be clear; unlike xiangqi’s elephant it may cross the whole board.</td></tr>
+<tr><td data-label="Janggi piece">Guard (<span lang="ko">사 · 士</span>)</td><td data-label="Chess counterpart">No chess piece</td><td data-label="How it moves">One point along a line inside its own palace.</td><td data-label="Limits to remember">Stays inside the palace, like the general.</td></tr>
+<tr><td data-label="Janggi piece">Soldier (<span lang="ko">병 · 卒</span>)</td><td data-label="Chess counterpart">Pawn</td><td data-label="How it moves">One point forward or sideways.</td><td data-label="Limits to remember">No double first move; a forward diagonal is allowed only along marked lines inside the enemy palace.</td></tr>
 </tbody>
 </table>
 </div>
-<p class="credit">On a phone, swipe the table sideways to see the limits column.</p>
+<p class="credit">On a phone, each piece is shown as a card with its column name above each value.</p>
 <p>On the board the pieces carry their Hanja, as on a real Janggi set: Han (<span lang="ko">한 / 漢</span>, red) uses <span lang="ko">漢 · 車 · 包 · 馬 · 象 · 士 · 兵</span> and Cho (<span lang="ko">초 / 楚</span>, blue) uses <span lang="ko">楚 · 車 · 包 · 馬 · 象 · 士 · 卒</span>. The English name of each piece is read out in the task text and in the button labels.</p>
 <p class="credit"><a href="https://janggi.gg/en/wiki/janggi-gg-rules">Read the full movement rules at Janggi.gg</a>. These are practice positions, not a full match.</p></section>
 <section class="card" id="piece-score" style="margin-top:16px"><h2>What the pieces are worth</h2>
 <div class="tag-row"><span>Common Korean point count</span><span>Used when players exchange pieces</span></div>
 <p>Korean players often count material in points while deciding whether to trade. The general is not counted — losing it ends the game.</p>
-<table class="score-table"><caption class="sr">Point value of each Janggi piece</caption>
+<table class="score-table resp-table"><caption class="sr">Point value of each Janggi piece</caption>
+<colgroup><col style="width:41%"><col style="width:36%"><col style="width:23%"></colgroup>
 <thead><tr><th scope="col">Piece</th><th scope="col">Korean</th><th scope="col">Points</th></tr></thead>
 <tbody>
-<tr><td>Chariot</td><td lang="ko">차 · 車</td><td>13</td></tr>
-<tr><td>Cannon</td><td lang="ko">포 · 包</td><td>7</td></tr>
-<tr><td>Horse</td><td lang="ko">마 · 馬</td><td>5</td></tr>
-<tr><td>Elephant</td><td lang="ko">상 · 象</td><td>3</td></tr>
-<tr><td>Guard</td><td lang="ko">사 · 士</td><td>3</td></tr>
-<tr><td>Soldier</td><td lang="ko">졸 · 兵</td><td>2</td></tr>
-<tr><td>General</td><td lang="ko">궁 · 漢</td><td>—</td></tr>
+<tr><td data-label="Piece">Chariot</td><td data-label="Korean" lang="ko">차 · 車</td><td data-label="Points">13</td></tr>
+<tr><td data-label="Piece">Cannon</td><td data-label="Korean" lang="ko">포 · 包</td><td data-label="Points">7</td></tr>
+<tr><td data-label="Piece">Horse</td><td data-label="Korean" lang="ko">마 · 馬</td><td data-label="Points">5</td></tr>
+<tr><td data-label="Piece">Elephant</td><td data-label="Korean" lang="ko">상 · 象</td><td data-label="Points">3</td></tr>
+<tr><td data-label="Piece">Guard</td><td data-label="Korean" lang="ko">사 · 士</td><td data-label="Points">3</td></tr>
+<tr><td data-label="Piece">Soldier</td><td data-label="Korean" lang="ko">졸 · 兵</td><td data-label="Points">2</td></tr>
+<tr><td data-label="Piece">General</td><td data-label="Korean" lang="ko">궁 · 漢</td><td data-label="Points">—</td></tr>
 </tbody></table>
 <p class="credit">Counts follow the common Korean convention; clubs sometimes adjust the cannon and chariot slightly.</p></section>
 <section class="card" id="movement" style="margin-top:16px"><h2>How each piece moves — and where it stops</h2>

@@ -19,17 +19,17 @@
 .prose th,.prose td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
 .prose th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .prose td strong{color:var(--ink)}
-/* 2026-12-10 8차: 560px 미만에서는 저장 표를 카드형으로 펼쳐 가로 스크롤 없이 읽게 */
-@media (max-width:559px){
+/* 2027-01-03 3차: 640px 이하에서 저장 표(resp-table)를 data-label 카드형으로 펼쳐 가로 스크롤 없이 읽게 */
+@media (max-width:640px){
   .prose table{display:block;min-width:0;font-size:.86rem}
+  .prose table caption{display:block;width:100%;padding:0 2px 8px;text-align:left}
+  .prose table colgroup{display:none}
   .prose table thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;max-width:1px}
   .prose table tbody{display:grid;gap:8px}
   .prose table tr{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
-  .prose table td{display:block;padding:0;border:0}
+  .prose table td{display:block;padding:0;border:0;overflow-wrap:anywhere}
   .prose table td+td{margin-top:7px;padding-top:7px;border-top:1px dashed rgba(148,163,184,.3)}
-  .prose table td::before{display:block;margin-bottom:1px;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-  .prose table td:nth-child(2)::before{content:"Kept in this browser"}
-  .prose table td:nth-child(3)::before{content:"Sent anywhere?"}
+  .prose table td::before{content:attr(data-label);display:block;margin-bottom:1px;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
   .prose table td:first-child strong{font-size:1rem}
 }
 
@@ -190,17 +190,19 @@
 
 <h2 id="data">What is stored in your browser</h2>
 <p>notopened has no accounts, no log-in, no member database and no mailing list. What a game needs to remember is kept in your own browser, and you can clear it at any time from your browser settings.</p>
-<table>
+<table class="resp-table">
+<caption>What each page keeps in your browser</caption>
+<colgroup><col style="width:18%"><col style="width:58%"><col style="width:24%"></colgroup>
 <thead><tr><th>Page</th><th>Kept in this browser</th><th>Sent anywhere?</th></tr></thead>
 <tbody>
-<tr><td><strong>Daily quiz</strong></td><td>Which day you played, your score that day, and a list of questions you missed (removed when you answer them right)</td><td>No</td></tr>
-<tr><td><strong>Photo quiz</strong></td><td>Rounds finished, your best score for each theme, and the places you have stamped. Replaying only the places you missed lasts for that visit and leaves the theme best as it is. On the English photo quiz, the places you marked in the “Been there” checklist stay too (notopened.en.guess.visited.v1)</td><td>No</td></tr>
-<tr><td><strong>Janggi</strong></td><td>Positions cleared, your best streak, the list of positions you missed (removed when you solve them), the last position you opened, and the rules you ticked on the rules checklist (notopened-janggi-checklist-v1)</td><td>No</td></tr>
-<tr><td><strong>Saju</strong></td><td>A birth date you chose to save, so the page can fill it in next time</td><td>No — and it is never written into a share link</td></tr>
-<tr><td><strong>Dreams</strong></td><td>The last few dream guides you opened, the dreams you saved (notopened.en.dreams.saved.v1) and your recent search words (notopened.en.dreams.searches.v1, up to 5), so the page can show them again</td><td>No</td></tr>
-<tr><td><strong>Korea Today</strong></td><td>Which cards you have opened, and a count of days you visited</td><td>No</td></tr>
-<tr><td><strong>Travel</strong></td><td>Ticks in the trip checklists</td><td>No</td></tr>
-<tr><td><strong>Ask Notopened</strong></td><td>Nothing — the form is not saved in your browser</td><td>Yes — the email address and question you submit go to a Google Form, and are deleted after the reply</td></tr>
+<tr><td data-label="Page"><strong>Daily quiz</strong></td><td data-label="Kept in this browser">Which day you played, your score that day, and a list of questions you missed (removed when you answer them right)</td><td data-label="Sent anywhere?">No</td></tr>
+<tr><td data-label="Page"><strong>Photo quiz</strong></td><td data-label="Kept in this browser">Rounds finished, your best score for each theme, and the places you have stamped. Replaying only the places you missed lasts for that visit and leaves the theme best as it is. On the English photo quiz, the places you marked in the “Been there” checklist stay too (notopened.en.guess.visited.v1)</td><td data-label="Sent anywhere?">No</td></tr>
+<tr><td data-label="Page"><strong>Janggi</strong></td><td data-label="Kept in this browser">Positions cleared, your best streak, the list of positions you missed (removed when you solve them), the last position you opened, and the rules you ticked on the rules checklist (notopened-janggi-checklist-v1)</td><td data-label="Sent anywhere?">No</td></tr>
+<tr><td data-label="Page"><strong>Saju</strong></td><td data-label="Kept in this browser">A birth date you chose to save, so the page can fill it in next time</td><td data-label="Sent anywhere?">No — and it is never written into a share link</td></tr>
+<tr><td data-label="Page"><strong>Dreams</strong></td><td data-label="Kept in this browser">The last few dream guides you opened, the dreams you saved (notopened.en.dreams.saved.v1) and your recent search words (notopened.en.dreams.searches.v1, up to 5), so the page can show them again</td><td data-label="Sent anywhere?">No</td></tr>
+<tr><td data-label="Page"><strong>Korea Today</strong></td><td data-label="Kept in this browser">Which cards you have opened, and a count of days you visited</td><td data-label="Sent anywhere?">No</td></tr>
+<tr><td data-label="Page"><strong>Travel</strong></td><td data-label="Kept in this browser">Ticks in the trip checklists</td><td data-label="Sent anywhere?">No</td></tr>
+<tr><td data-label="Page"><strong>Ask Notopened</strong></td><td data-label="Kept in this browser">Nothing — the form is not saved in your browser</td><td data-label="Sent anywhere?">Yes — the email address and question you submit go to a Google Form, and are deleted after the reply</td></tr>
 </tbody>
 </table>
 <p>Share and filter links carry only what is needed to show a view or a result to a friend: a type code, a day, a tone such as ?tone=caution, a region or a direction of play. They do not carry a name, a birth date, a birth time or a contact address. If an old link you were sent contains a birth date, the page does not use it and asks you to type the date yourself.</p>

@@ -202,6 +202,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://notopened.com/en/assets/share-default.jpg">
 <meta name="twitter:image:alt" content="notopened — Korean phrase cards for travellers">
+<style id="resp-table-0103r3">/* 2027-01-03 3차: 여행 도구 안내 표 resp-table + data-label 카드형(<=640px) */
+@media (max-width:640px){
+  .pc-page .pc-table-scroll{overflow-x:visible;border:0;border-radius:0;background:transparent;margin:10px 0 14px}
+  .pc-page table.resp-table{display:block;width:100%;min-width:0;border-collapse:separate;font-size:.9rem}
+  .pc-page table.resp-table caption{display:block;position:static;width:100%;height:auto;clip:auto;overflow:visible;white-space:normal;text-align:left;font-size:.82rem;color:var(--muted);padding:0 0 6px}
+  .pc-page table.resp-table colgroup{display:none}
+  .pc-page table.resp-table thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .pc-page table.resp-table tbody{display:block}
+  .pc-page table.resp-table tr{display:block;border:1px solid var(--line);border-radius:12px;background:var(--white);padding:6px 12px;margin:0 0 10px}
+  .pc-page table.resp-table th, .pc-page table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed var(--line);padding:7px 0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+  .pc-page table.resp-table tr > :last-child{border-bottom:0}
+  .pc-page table.resp-table td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:750;letter-spacing:.03em;text-transform:uppercase;color:#33513f;margin-bottom:2px}
+}
+</style>
 </head>
 <body class="pc-page">
 <header class="bar narrow"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a href="/" class="lang" lang="ko" hreflang="ko">한국어 홈</a></header>
@@ -366,15 +380,17 @@
 <h2 id="reading-h">4. Reading the romanization</h2>
 <p>The romanization on each card is Revised Romanization, the system on Korean road signs and station names. It is not English phonics: read the vowels as a Spanish or Italian speaker would.</p>
 <div class="pc-table-scroll">
-<table>
+<table class="resp-table">
+<caption>Reading the romanization — vowel syllables at a glance</caption>
+<colgroup><col style="width:17%"><col style="width:56%"><col style="width:27%"></colgroup>
 <thead><tr><th>Syllable</th><th>Sounds like</th><th>In a card</th></tr></thead>
 <tbody>
-<tr><td>a · eo · o · u</td><td>“ah” · “uh” · “oh” · “oo”</td><td><span lang="ko">가</span> ga, <span lang="ko">거</span> geo, <span lang="ko">고</span> go, <span lang="ko">구</span> gu</td></tr>
-<tr><td>i · eu</td><td>“ee” · the “i” in “bit”, said with unrounded lips</td><td><span lang="ko">이</span> i, <span lang="ko">그</span> geu</td></tr>
-<tr><td>ae · e</td><td>both close to “eh”</td><td><span lang="ko">해</span> hae, <span lang="ko">네</span> ne</td></tr>
-<tr><td>j · ch</td><td>soft “j” and “ch”, never hard</td><td><span lang="ko">주세요</span> juseyo, <span lang="ko">찬</span> chan</td></tr>
-<tr><td>g · d · b</td><td>lighter than English; between a “k” and a “g” in the middle of a word</td><td><span lang="ko">감사</span> gamsa, <span lang="ko">바</span> ba</td></tr>
-<tr><td>eo in <span lang="ko">-어요</span></td><td>the ending that makes a request polite: “-uh-yo”</td><td><span lang="ko">주세요</span> juseyo, <span lang="ko">해요</span> haeyo</td></tr>
+<tr><td data-label="Syllable">a · eo · o · u</td><td data-label="Sounds like">“ah” · “uh” · “oh” · “oo”</td><td data-label="In a card"><span lang="ko">가</span> ga, <span lang="ko">거</span> geo, <span lang="ko">고</span> go, <span lang="ko">구</span> gu</td></tr>
+<tr><td data-label="Syllable">i · eu</td><td data-label="Sounds like">“ee” · the “i” in “bit”, said with unrounded lips</td><td data-label="In a card"><span lang="ko">이</span> i, <span lang="ko">그</span> geu</td></tr>
+<tr><td data-label="Syllable">ae · e</td><td data-label="Sounds like">both close to “eh”</td><td data-label="In a card"><span lang="ko">해</span> hae, <span lang="ko">네</span> ne</td></tr>
+<tr><td data-label="Syllable">j · ch</td><td data-label="Sounds like">soft “j” and “ch”, never hard</td><td data-label="In a card"><span lang="ko">주세요</span> juseyo, <span lang="ko">찬</span> chan</td></tr>
+<tr><td data-label="Syllable">g · d · b</td><td data-label="Sounds like">lighter than English; between a “k” and a “g” in the middle of a word</td><td data-label="In a card"><span lang="ko">감사</span> gamsa, <span lang="ko">바</span> ba</td></tr>
+<tr><td data-label="Syllable">eo in <span lang="ko">-어요</span></td><td data-label="Sounds like">the ending that makes a request polite: “-uh-yo”</td><td data-label="In a card"><span lang="ko">주세요</span> juseyo, <span lang="ko">해요</span> haeyo</td></tr>
 </tbody>
 </table>
 </div>
@@ -407,15 +423,16 @@
 </div>
 <h3>The two doors, and the numbers that decide them</h3>
 <div class="pc-table-scroll">
-<table>
+<table class="resp-table">
 <caption class="sr">Immediate refund versus airport refund</caption>
+<colgroup><col style="width:17%"><col style="width:39%"><col style="width:44%"></colgroup>
 <thead><tr><th>What</th><th>Immediate refund (at the till)</th><th>Airport refund desk</th></tr></thead>
 <tbody>
-<tr><td>Typical minimum</td><td>15,000 KRW per transaction</td><td>30,000 KRW per store per day</td></tr>
-<tr><td>Upper limit</td><td>Under 1,000,000 KRW per transaction</td><td>No per-receipt cap; goods may be inspected</td></tr>
-<tr><td>Trip total</td><td>Up to 5,000,000 KRW</td><td>Same overall ceiling; plan receipts together</td></tr>
-<tr><td>When you get the money</td><td>The shop hands it back on the spot, so the price at the counter already drops</td><td>After customs check, at the airport, in cash or to a card</td></tr>
-<tr><td>What you need</td><td>Passport, the goods, a “Tax Free” sign on the door</td><td>Passport, receipt, refund form, the goods in your luggage, time</td></tr>
+<tr><td data-label="What">Typical minimum</td><td data-label="Immediate refund (at the till)">15,000 KRW per transaction</td><td data-label="Airport refund desk">30,000 KRW per store per day</td></tr>
+<tr><td data-label="What">Upper limit</td><td data-label="Immediate refund (at the till)">Under 1,000,000 KRW per transaction</td><td data-label="Airport refund desk">No per-receipt cap; goods may be inspected</td></tr>
+<tr><td data-label="What">Trip total</td><td data-label="Immediate refund (at the till)">Up to 5,000,000 KRW</td><td data-label="Airport refund desk">Same overall ceiling; plan receipts together</td></tr>
+<tr><td data-label="What">When you get the money</td><td data-label="Immediate refund (at the till)">The shop hands it back on the spot, so the price at the counter already drops</td><td data-label="Airport refund desk">After customs check, at the airport, in cash or to a card</td></tr>
+<tr><td data-label="What">What you need</td><td data-label="Immediate refund (at the till)">Passport, the goods, a “Tax Free” sign on the door</td><td data-label="Airport refund desk">Passport, receipt, refund form, the goods in your luggage, time</td></tr>
 </tbody>
 </table>
 </div>
@@ -529,14 +546,15 @@
 <h3>Three different rates, and why they disagree</h3>
 <p>The number a converter shows is one rate; the number you actually pay is another. Four routes into won each add their own margin, and knowing roughly how wide that margin is tells you whether a counter is worth queueing at.</p>
 <div class="pc-table-scroll">
-<table>
+<table class="resp-table">
 <caption class="sr">Typical cost of getting won, by route</caption>
+<colgroup><col style="width:14%"><col style="width:31%"><col style="width:55%"></colgroup>
 <thead><tr><th>Where you change money</th><th>What you tend to get</th><th>Worth knowing</th></tr></thead>
 <tbody>
-<tr><td>A card, paying in won</td><td>Close to the market rate, plus a network and issuer margin of roughly 1–2 %</td><td>The simplest option, and the one whose rate appears on your statement a day later. If a terminal offers to charge you in your own currency instead, decline — that “convenience” rate is usually worse.</td></tr>
-<tr><td>A bank counter in Korea</td><td>Roughly 1–2 % off the market rate for major currencies</td><td>Branches keep weekday hours and may ask for your passport. Better rates than the airport, worse than a card.</td></tr>
-<tr><td>A licensed private exchange counter</td><td>Often the narrowest margin for cash, especially in busy districts</td><td>Rates are posted at the window; compare two counters before committing a large amount.</td></tr>
-<tr><td>An airport or hotel desk</td><td>Commonly 5–8 % off the market rate, sometimes more at a hotel</td><td>Fine for the taxi fare you need on arrival, expensive for a week’s spending money.</td></tr>
+<tr><td data-label="Where you change money">A card, paying in won</td><td data-label="What you tend to get">Close to the market rate, plus a network and issuer margin of roughly 1–2 %</td><td data-label="Worth knowing">The simplest option, and the one whose rate appears on your statement a day later. If a terminal offers to charge you in your own currency instead, decline — that “convenience” rate is usually worse.</td></tr>
+<tr><td data-label="Where you change money">A bank counter in Korea</td><td data-label="What you tend to get">Roughly 1–2 % off the market rate for major currencies</td><td data-label="Worth knowing">Branches keep weekday hours and may ask for your passport. Better rates than the airport, worse than a card.</td></tr>
+<tr><td data-label="Where you change money">A licensed private exchange counter</td><td data-label="What you tend to get">Often the narrowest margin for cash, especially in busy districts</td><td data-label="Worth knowing">Rates are posted at the window; compare two counters before committing a large amount.</td></tr>
+<tr><td data-label="Where you change money">An airport or hotel desk</td><td data-label="What you tend to get">Commonly 5–8 % off the market rate, sometimes more at a hotel</td><td data-label="Worth knowing">Fine for the taxi fare you need on arrival, expensive for a week’s spending money.</td></tr>
 </tbody>
 </table>
 </div>
@@ -602,17 +620,18 @@
 </div>
 <h3>Transit and taxi fares at a glance (December 2026)</h3>
 <div class="pc-table-scroll">
-<table>
+<table class="resp-table">
 <caption class="sr">Korean transit, taxi and tipping reference</caption>
+<colgroup><col style="width:15%"><col style="width:17%"><col style="width:68%"></colgroup>
 <thead><tr><th>What</th><th>Price (KRW)</th><th>Worth knowing</th></tr></thead>
 <tbody>
-<tr><td>Seoul subway, with a card</td><td>₩1,550 base</td><td>First 10 km; ₩100 more per 5 km after that. A single-ride ticket costs ₩1,650 plus a ₩500 deposit refunded at your destination.</td></tr>
-<tr><td>Seoul city bus</td><td>₩1,500</td><td>Tap the card getting on; a transfer within 30 minutes (60 minutes from 21:00 to 07:00) is one journey, not two.</td></tr>
-<tr><td>Late-night bus (owl)</td><td>₩2,500</td><td>Routes starting with N, running through the night after the subway stops.</td></tr>
-<tr><td>Climate Card short-term pass</td><td>1 day ₩5,000 · 2 ₩8,000 · 3 ₩10,000 · 5 ₩15,000 · 7 ₩20,000</td><td>Unlimited Seoul subway and Seoul-licensed buses, plus a ₩3,000 physical card. Not the Shinbundang Line, GTX, out-of-Seoul subways or the nonstop AREX train.</td></tr>
-<tr><td>Taxi, medium (daytime)</td><td>₩4,800 base</td><td>First 1.6 km, then ₩100 per 131 m or per 30 seconds in slow traffic.</td></tr>
-<tr><td>Taxi, late night</td><td>₩5,800 (22:00–23:00, 02:00–04:00) · ₩6,700 (23:00–02:00)</td><td>The 20 % or 40 % late-night surcharge is already inside these base fares; going outside Seoul adds 20 % more.</td></tr>
-<tr><td>Tip</td><td>₩0</td><td>Not expected in taxis, restaurants, cafés or hotels. The menu price includes VAT.</td></tr>
+<tr><td data-label="What">Seoul subway, with a card</td><td data-label="Price (KRW)">₩1,550 base</td><td data-label="Worth knowing">First 10 km; ₩100 more per 5 km after that. A single-ride ticket costs ₩1,650 plus a ₩500 deposit refunded at your destination.</td></tr>
+<tr><td data-label="What">Seoul city bus</td><td data-label="Price (KRW)">₩1,500</td><td data-label="Worth knowing">Tap the card getting on; a transfer within 30 minutes (60 minutes from 21:00 to 07:00) is one journey, not two.</td></tr>
+<tr><td data-label="What">Late-night bus (owl)</td><td data-label="Price (KRW)">₩2,500</td><td data-label="Worth knowing">Routes starting with N, running through the night after the subway stops.</td></tr>
+<tr><td data-label="What">Climate Card short-term pass</td><td data-label="Price (KRW)">1 day ₩5,000 · 2 ₩8,000 · 3 ₩10,000 · 5 ₩15,000 · 7 ₩20,000</td><td data-label="Worth knowing">Unlimited Seoul subway and Seoul-licensed buses, plus a ₩3,000 physical card. Not the Shinbundang Line, GTX, out-of-Seoul subways or the nonstop AREX train.</td></tr>
+<tr><td data-label="What">Taxi, medium (daytime)</td><td data-label="Price (KRW)">₩4,800 base</td><td data-label="Worth knowing">First 1.6 km, then ₩100 per 131 m or per 30 seconds in slow traffic.</td></tr>
+<tr><td data-label="What">Taxi, late night</td><td data-label="Price (KRW)">₩5,800 (22:00–23:00, 02:00–04:00) · ₩6,700 (23:00–02:00)</td><td data-label="Worth knowing">The 20 % or 40 % late-night surcharge is already inside these base fares; going outside Seoul adds 20 % more.</td></tr>
+<tr><td data-label="What">Tip</td><td data-label="Price (KRW)">₩0</td><td data-label="Worth knowing">Not expected in taxis, restaurants, cafés or hotels. The menu price includes VAT.</td></tr>
 </tbody>
 </table>
 </div>
@@ -628,13 +647,15 @@
 
 <h3>Numbers worth keeping</h3>
 <div class="pc-table-scroll">
-<table>
+<table class="resp-table">
+<caption>Emergency and helpline numbers in Korea</caption>
+<colgroup><col style="width:8%"><col style="width:20%"><col style="width:72%"></colgroup>
 <thead><tr><th>Number</th><th>What it reaches</th><th>When to use it</th></tr></thead>
 <tbody>
-<tr><td>112</td><td>Police</td><td>Crime, lost property, a dispute you cannot resolve in words. Interpretation is available.</td></tr>
-<tr><td>119</td><td>Fire and ambulance</td><td>Medical emergency or fire. Say the district and the nearest landmark first.</td></tr>
-<tr><td>1330</td><td>Korea Travel Hotline</td><td>24-hour travel help in English, Japanese, Chinese and Russian: directions, opening hours, complaints.</td></tr>
-<tr><td>1345</td><td>Immigration Contact Center</td><td>Visa, stay extension and foreigner registration questions.</td></tr>
+<tr><td data-label="Number">112</td><td data-label="What it reaches">Police</td><td data-label="When to use it">Crime, lost property, a dispute you cannot resolve in words. Interpretation is available.</td></tr>
+<tr><td data-label="Number">119</td><td data-label="What it reaches">Fire and ambulance</td><td data-label="When to use it">Medical emergency or fire. Say the district and the nearest landmark first.</td></tr>
+<tr><td data-label="Number">1330</td><td data-label="What it reaches">Korea Travel Hotline</td><td data-label="When to use it">24-hour travel help in English, Japanese, Chinese and Russian: directions, opening hours, complaints.</td></tr>
+<tr><td data-label="Number">1345</td><td data-label="What it reaches">Immigration Contact Center</td><td data-label="When to use it">Visa, stay extension and foreigner registration questions.</td></tr>
 </tbody>
 </table>
 </div>

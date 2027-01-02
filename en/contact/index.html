@@ -71,6 +71,25 @@
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+<style id="resp-table-0103r3">/* 2027-01-03 3차: contact tables as resp-table + data-label cards (<=640px) */
+.prose table.resp-table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:.92rem}
+.prose table.resp-table caption{caption-side:top;text-align:left;font-size:.82rem;color:var(--muted);padding:0 0 6px}
+.prose table.resp-table th,.prose table.resp-table td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.prose table.resp-table thead th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:750}
+.prose table.resp-table td a{overflow-wrap:anywhere}
+@media (max-width:640px){
+  .prose table.resp-table{display:block;width:100%;border-collapse:separate;font-size:.88rem}
+  .prose table.resp-table caption{display:block;width:100%;padding:0 2px 6px}
+  .prose table.resp-table colgroup{display:none}
+  .prose table.resp-table thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .prose table.resp-table tbody{display:block}
+  .prose table.resp-table tr{display:block;border:1px solid var(--line);border-radius:14px;background:var(--white);padding:8px 12px;margin:0 0 10px}
+  .prose table.resp-table tbody th[scope="row"]{display:block;width:100%;padding:2px 0 6px;border-bottom:1px dashed var(--line);color:var(--ink);font-size:.96rem;font-weight:750}
+  .prose table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed var(--line);padding:7px 0;overflow-wrap:anywhere}
+  .prose table.resp-table tr > :last-child{border-bottom:0}
+  .prose table.resp-table td::before{content:attr(data-label);display:block;font-size:.7rem;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+</style>
 </head>
 <body>
 <header class="bar wrap"><a class="brand" href="../"><span class="mark" aria-hidden="true">▶</span>notopened</a><a class="lang" href="/contact/" lang="ko" hreflang="ko">한국어</a></header>
@@ -121,15 +140,17 @@
 
 <h2>Check this before you write</h2>
 <p>Several common problems are fixed faster by a quick look than by waiting for a reply.</p>
-<table>
+<table class="resp-table">
+<caption>Check this before you write — what you see, what to check, where to go</caption>
+<colgroup><col style="width:24%"><col style="width:52%"><col style="width:24%"></colgroup>
 <thead><tr><th scope="col">What you see</th><th scope="col">What to check first</th><th scope="col">Where to go</th></tr></thead>
 <tbody>
-<tr><th scope="row">Scores or streaks do not carry over</th><td>Whether you are in a private window, and whether site data was cleared. Records live per device and per browser.</td><td><a href="../daily/">Daily quiz</a> · <a href="../janggi/">Janggi</a></td></tr>
-<tr><th scope="row">The saju page shows nothing new</th><td>That the birth date and time fields are filled in, and that the calculate button was pressed again after a change.</td><td><a href="../saju/">Saju</a></td></tr>
-<tr><th scope="row">A dream search returns nothing</th><td>Try a shorter word — “snake” rather than “being chased by a snake”.</td><td><a href="../dreams/">Dreams</a></td></tr>
-<tr><th scope="row">Text is cut off or a button ignores taps</th><td>Reload once and return the browser text size to default. If it still happens, send the page address.</td><td><a href="../today/">Cards</a></td></tr>
-<tr><th scope="row">A card's dates have passed</th><td>Cards are marked as ended rather than deleted, so the record stays. The next date gets its own card.</td><td><a href="../today/">Cards</a></td></tr>
-<tr><th scope="row">Not sure where to start with Baduk, chess or Janggi</th><td>The Korean board-game guide hub has a 30-second self-check: pick three answers (where you are, the game that draws you, a tactic you miss) and it suggests a first page and three steps. The choices stay in your browser.</td><td><a href="../janggi/">Janggi lesson</a> · <a href="/go-chess/guides/#gd-check" lang="ko">30-second self-check (Korean)</a></td></tr>
+<tr><th scope="row">Scores or streaks do not carry over</th><td data-label="What to check first">Whether you are in a private window, and whether site data was cleared. Records live per device and per browser.</td><td data-label="Where to go"><a href="../daily/">Daily quiz</a> · <a href="../janggi/">Janggi</a></td></tr>
+<tr><th scope="row">The saju page shows nothing new</th><td data-label="What to check first">That the birth date and time fields are filled in, and that the calculate button was pressed again after a change.</td><td data-label="Where to go"><a href="../saju/">Saju</a></td></tr>
+<tr><th scope="row">A dream search returns nothing</th><td data-label="What to check first">Try a shorter word — “snake” rather than “being chased by a snake”.</td><td data-label="Where to go"><a href="../dreams/">Dreams</a></td></tr>
+<tr><th scope="row">Text is cut off or a button ignores taps</th><td data-label="What to check first">Reload once and return the browser text size to default. If it still happens, send the page address.</td><td data-label="Where to go"><a href="../today/">Cards</a></td></tr>
+<tr><th scope="row">A card's dates have passed</th><td data-label="What to check first">Cards are marked as ended rather than deleted, so the record stays. The next date gets its own card.</td><td data-label="Where to go"><a href="../today/">Cards</a></td></tr>
+<tr><th scope="row">Not sure where to start with Baduk, chess or Janggi</th><td data-label="What to check first">The Korean board-game guide hub has a 30-second self-check: pick three answers (where you are, the game that draws you, a tactic you miss) and it suggests a first page and three steps. The choices stay in your browser.</td><td data-label="Where to go"><a href="../janggi/">Janggi lesson</a> · <a href="/go-chess/guides/#gd-check" lang="ko">30-second self-check (Korean)</a></td></tr>
 </tbody>
 </table>
 
@@ -143,13 +164,15 @@
 <h2>What we keep, and for how long</h2>
 <p>The <a href="../privacy/">Privacy Policy</a> lists each page's storage. In short:</p>
 <p>Short notes kept per service (in Korean) list the exact browser storage keys: <a href="/quiz/privacy.html" lang="ko">quiz</a> · <a href="/fortune/privacy/" lang="ko">fortune &amp; dreams</a> · <a href="/go-chess/privacy.html" lang="ko">board games</a>, with the summary table on the <a href="/en/about/">About page</a>.</p>
-<table>
+<table class="resp-table">
+<caption>What we keep, and for how long</caption>
+<colgroup><col style="width:29%"><col style="width:38%"><col style="width:33%"></colgroup>
 <thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">How long</th></tr></thead>
 <tbody>
-<tr><th scope="row">A free advice question and reply address</th><td>The mailbox used to send the answer, plus the request record</td><td>Cleared after the answer</td></tr>
-<tr><th scope="row">Emails you send us</th><td>The operations mailbox</td><td>Kept only as long as needed, then trimmed</td></tr>
-<tr><th scope="row">Scores, missed questions, streaks</th><td>Your browser storage (no server)</td><td>Gone when you clear site data</td></tr>
-<tr><th scope="row">Birth date and time</th><td>Used in the browser for the chart only</td><td>Never placed in a share link or address</td></tr>
+<tr><th scope="row">A free advice question and reply address</th><td data-label="Where">The mailbox used to send the answer, plus the request record</td><td data-label="How long">Cleared after the answer</td></tr>
+<tr><th scope="row">Emails you send us</th><td data-label="Where">The operations mailbox</td><td data-label="How long">Kept only as long as needed, then trimmed</td></tr>
+<tr><th scope="row">Scores, missed questions, streaks</th><td data-label="Where">Your browser storage (no server)</td><td data-label="How long">Gone when you clear site data</td></tr>
+<tr><th scope="row">Birth date and time</th><td data-label="Where">Used in the browser for the chart only</td><td data-label="How long">Never placed in a share link or address</td></tr>
 </tbody>
 </table>
 

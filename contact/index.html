@@ -263,6 +263,24 @@
     }
   </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+<style id="resp-table-0103r3">/* 2027-01-03 3차: 문의 전 확인표·보관 기간 표를 resp-table + data-label 카드형으로 */
+.prose table.resp-table { width: 100%; border-collapse: collapse; }
+.prose table.resp-table caption { caption-side: top; text-align: left; font-size: 0.82rem; color: var(--muted); padding: 0 0 6px; }
+.prose table.resp-table th, .prose table.resp-table td { border-bottom: 1px solid var(--line); padding: 8px 8px; text-align: left; vertical-align: top; color: #e2e8f0; overflow-wrap: anywhere; }
+.prose table.resp-table thead th { color: var(--muted); font-weight: 700; font-size: 0.86rem; }
+@media (max-width: 640px) {
+  .prose table.resp-table { display: block; width: 100%; table-layout: auto; border-collapse: separate; }
+  .prose table.resp-table caption { display: block; width: 100%; padding: 0 2px 8px; }
+  .prose table.resp-table colgroup { display: none; }
+  .prose table.resp-table thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .prose table.resp-table tbody { display: block; }
+  .prose table.resp-table tr { display: block; border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 8px 12px; margin: 0 0 10px; }
+  .prose table.resp-table tbody th[scope="row"] { display: block; width: 100%; padding: 2px 0 7px; border-bottom: 1px dashed var(--line); color: var(--gold); font-size: 0.98rem; font-weight: 800; background: none; }
+  .prose table.resp-table td { display: block; width: 100%; border: 0; border-bottom: 1px dashed var(--line); padding: 8px 0; }
+  .prose table.resp-table tr > :last-child { border-bottom: 0; padding-bottom: 2px; }
+  .prose table.resp-table td::before { content: attr(data-label); display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.03em; color: var(--muted); margin-bottom: 2px; }
+}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -333,17 +351,19 @@
 
         <h2>문의 전에 스스로 확인할 수 있는 것</h2>
         <p>아래 증상은 메일을 기다리지 않고 바로 해결되는 경우가 많습니다. 먼저 한 번 확인해 보세요.</p>
-        <table>
+        <table class="resp-table">
+<caption>문의 전에 스스로 확인할 수 있는 것 — 증상별 먼저 확인할 내용</caption>
+<colgroup><col style="width:24%"><col style="width:48%"><col style="width:28%"></colgroup>
           <thead>
             <tr><th scope="col">증상</th><th scope="col">먼저 확인할 것</th><th scope="col">바로 가기</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">점수·오답 노트가 이어지지 않는다</th><td>시크릿 창이 아닌지, 브라우저 데이터를 지우지 않았는지 봅니다. 기록은 기기와 브라우저마다 따로 남습니다.</td><td><a href="/quiz/">상식 퀴즈</a> · <a href="/go-chess/">바둑·체스·장기</a></td></tr>
-            <tr><th scope="row">운세 화면이 그대로다</th><td>입력한 생년월일·출생시간이 비어 있지 않은지, 결과 화면에서 다시 계산을 눌렀는지 확인합니다.</td><td><a href="/fortune/">오늘의 운세</a></td></tr>
-            <tr><th scope="row">꿈 검색에서 결과가 안 나온다</th><td>단어를 짧게 바꿔 봅니다. 예: ‘뱀에게 쫓기는 꿈’을 ‘뱀’으로.</td><td><a href="/fortune/?tab=dream">꿈풀이</a></td></tr>
-            <tr><th scope="row">글자가 잘리거나 버튼이 눌리지 않는다</th><td>화면을 한 번 새로 고쳐 보고, 브라우저 글자 크기를 기본으로 돌려 봅니다. 그래도 같으면 메일로 알려 주세요.</td><td><a href="/today/">지난 카드</a></td></tr>
-            <tr><th scope="row">지난 카드의 기간이 지났다</th><td>카드 위 ‘행사 종료’ 표시를 확인합니다. 지난 일정은 지우지 않고 그대로 남겨 둡니다.</td><td><a href="/today/">지난 카드</a></td></tr>
-            <tr><th scope="row">바둑·체스·장기, 어느 코스부터 볼지 모르겠다</th><td>가이드 모음의 30초 입문 자가진단에서 지금 상태·끌리는 종목·자주 틀리는 전술 세 가지만 고르면 시작할 페이지와 이어 볼 세 단계를 알려 줍니다. 고른 답은 브라우저에만 저장됩니다.</td><td><a href="/go-chess/guides/#gd-check">30초 입문 자가진단</a></td></tr>
+            <tr><th scope="row">점수·오답 노트가 이어지지 않는다</th><td data-label="먼저 확인할 것">시크릿 창이 아닌지, 브라우저 데이터를 지우지 않았는지 봅니다. 기록은 기기와 브라우저마다 따로 남습니다.</td><td data-label="바로 가기"><a href="/quiz/">상식 퀴즈</a> · <a href="/go-chess/">바둑·체스·장기</a></td></tr>
+            <tr><th scope="row">운세 화면이 그대로다</th><td data-label="먼저 확인할 것">입력한 생년월일·출생시간이 비어 있지 않은지, 결과 화면에서 다시 계산을 눌렀는지 확인합니다.</td><td data-label="바로 가기"><a href="/fortune/">오늘의 운세</a></td></tr>
+            <tr><th scope="row">꿈 검색에서 결과가 안 나온다</th><td data-label="먼저 확인할 것">단어를 짧게 바꿔 봅니다. 예: ‘뱀에게 쫓기는 꿈’을 ‘뱀’으로.</td><td data-label="바로 가기"><a href="/fortune/?tab=dream">꿈풀이</a></td></tr>
+            <tr><th scope="row">글자가 잘리거나 버튼이 눌리지 않는다</th><td data-label="먼저 확인할 것">화면을 한 번 새로 고쳐 보고, 브라우저 글자 크기를 기본으로 돌려 봅니다. 그래도 같으면 메일로 알려 주세요.</td><td data-label="바로 가기"><a href="/today/">지난 카드</a></td></tr>
+            <tr><th scope="row">지난 카드의 기간이 지났다</th><td data-label="먼저 확인할 것">카드 위 ‘행사 종료’ 표시를 확인합니다. 지난 일정은 지우지 않고 그대로 남겨 둡니다.</td><td data-label="바로 가기"><a href="/today/">지난 카드</a></td></tr>
+            <tr><th scope="row">바둑·체스·장기, 어느 코스부터 볼지 모르겠다</th><td data-label="먼저 확인할 것">가이드 모음의 30초 입문 자가진단에서 지금 상태·끌리는 종목·자주 틀리는 전술 세 가지만 고르면 시작할 페이지와 이어 볼 세 단계를 알려 줍니다. 고른 답은 브라우저에만 저장됩니다.</td><td data-label="바로 가기"><a href="/go-chess/guides/#gd-check">30초 입문 자가진단</a></td></tr>
           </tbody>
         </table>
 
@@ -355,15 +375,17 @@
         </ul>
         <p>개인정보 처리 방침은 <a href="/privacy/">개인정보처리방침</a>에 페이지별로 적어 두었습니다. 어떤 값을 받고 어디에 두는지, 얼마 동안 남는지를 아래 표로도 정리했습니다.</p>
         <p>서비스별로 브라우저에 남는 기록과 저장 이름만 더 자세히 적은 안내도 따로 있습니다 — <a href="/quiz/privacy.html">상식·사진 퀴즈 개인정보 안내</a> · <a href="/fortune/privacy/">운세·꿈풀이 개인정보 안내</a> · <a href="/go-chess/privacy.html">바둑·체스·장기 개인정보 안내</a>.</p>
-        <table>
+        <table class="resp-table">
+<caption>무료운세 상담과 문의 메일 — 맡기는 정보와 보관 기간</caption>
+<colgroup><col style="width:25%"><col style="width:35%"><col style="width:40%"></colgroup>
           <thead>
             <tr><th scope="col">무엇을</th><th scope="col">어디에</th><th scope="col">얼마나</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">무료 상담 질문·이메일</th><td>답변 발송용 메일함과 신청 기록</td><td>답변을 마친 뒤 정리해 파기</td></tr>
-            <tr><th scope="row">문의 메일</th><td>운영 메일함</td><td>확인과 회신이 끝난 뒤 필요한 것만 남기고 정리</td></tr>
-            <tr><th scope="row">점수·오답·연속 일수</th><td>쓰신 브라우저 저장소(서버 없음)</td><td>브라우저 데이터를 지우면 함께 삭제</td></tr>
-            <tr><th scope="row">생년월일·출생시간</th><td>운세 계산을 위해 브라우저에서만 사용</td><td>공유 링크·주소에 싣지 않음</td></tr>
+            <tr><th scope="row">무료 상담 질문·이메일</th><td data-label="어디에">답변 발송용 메일함과 신청 기록</td><td data-label="얼마나">답변을 마친 뒤 정리해 파기</td></tr>
+            <tr><th scope="row">문의 메일</th><td data-label="어디에">운영 메일함</td><td data-label="얼마나">확인과 회신이 끝난 뒤 필요한 것만 남기고 정리</td></tr>
+            <tr><th scope="row">점수·오답·연속 일수</th><td data-label="어디에">쓰신 브라우저 저장소(서버 없음)</td><td data-label="얼마나">브라우저 데이터를 지우면 함께 삭제</td></tr>
+            <tr><th scope="row">생년월일·출생시간</th><td data-label="어디에">운세 계산을 위해 브라우저에서만 사용</td><td data-label="얼마나">공유 링크·주소에 싣지 않음</td></tr>
           </tbody>
         </table>
 
